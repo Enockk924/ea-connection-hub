@@ -1,0 +1,173 @@
+import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
+import {
+  initializeTestEnvironment,
+  assertFails,
+  assertSucceeds
+} from "@firebase/rules-unit-testing";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  setDoc,
+  where
+} from "firebase/firestore";
+import { readFile } from "node:fs/promises";
+
+const projectId = "ea-connection-hub-rules-test";
+let testEnv;
+
+beforeAll(async () => {
+  const rules = await readFile("firestore.rules", "utf8");
+  testEnv = await initializeTestEnvironment({
+    projectId,
+    firestore: { rules }
+  });
+});
+
+afterAll(async () => {
+  await testEnv?.cleanup();
+});
+
+beforeEach(async () => {
+  await testEnv.clearFirestore();
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    const db = context.firestore();
+    await setDoc(doc(db, "jobs/public-job"), {
+      title: "Sample public job",
+      status: "published",
+      visibility: "public"
+    });
+    await setDoc(doc(db, "jobs/draft-job"), {
+      title: "Sample draft job",
+      status: "draft",
+      visibility: "public"
+    });
+    await setDoc(doc(db, "jobs/private-job"), {
+      title: "Sample private job",
+      status: "published",
+      visibility: "private"
+    });
+    await setDoc(doc(db, "talentProfiles/public-profile"), {
+      displayName: "Sample worker",
+      status: "published",
+      publicProfile: true
+    });
+    await setDoc(doc(db, "talentProfiles/private-profile"), {
+      displayName: "Private sample",
+      status: "published",
+      publicProfile: false
+    });
+    await setDoc(doc(db, "users/user-a"), { displayName: "User A" });
+    await setDoc(doc(db, "users/user-b"), { displayName: "User B" });
+    await setDoc(doc(db, "applications/app-a"), {
+      applicantUid: "user-a",
+      jobId: "public-job"
+    });
+    await setDoc(doc(db, "rentalEnquiries/enquiry-a"), {
+      requesterUid: "user-a",
+      vehicleId: "sample-vehicle"
+    });
+    await setDoc(doc(db, "reports/report-a"), { reason: "sample" });
+    await setDoc(doc(db, "unlistedCollection/item-a"), { value: "sample" });
+  });
+});
+
+describe("Firestore security rules", () => {
+  it("allows visitors to read only published public jobs", async () => {
+    const db = testEnv.unauthenticatedContext().firestore();
+    await assertSucceeds(getDoc(doc(db, "jobs/public-job")));
+    await assertFails(getDoc(doc(db, "jobs/draft-job")));
+    await assertFails(getDoc(doc(db, "jobs/private-job")));
+  });
+
+  it("requires public job queries to constrain both visibility fields", async () => {
+    const db = testEnv.unauthenticatedContext().firestore();
+    const publicJobs = query(
+      collection(db, "jobs"),
+      where("status", "==", "published"),
+      where("visibility", "==", "public")
+    );
+    await assertSucceeds(getDocs(publicJobs));
+    await assertFails(getDocs(collection(db, "jobs")));
+  });
+
+  it("allows visitors to read only explicitly public talent profiles", async () => {
+    const db = testEnv.unauthenticatedContext().firestore();
+    await assertSucceeds(getDoc(doc(db, "talentProfiles/public-profile")));
+    await assertFails(getDoc(doc(db, "talentProfiles/private-profile")));
+    const publicProfiles = query(
+      collection(db, "talentProfiles"),
+      where("status", "==", "published"),
+      where("publicProfile", "==", true)
+    );
+    await assertSucceeds(getDocs(publicProfiles));
+  });
+
+  it("lets users read their own account record, not another user's", async () => {
+    const db = testEnv.authenticatedContext("user-a").firestore();
+    await assertSucceeds(getDoc(doc(db, "users/user-a")));
+    await assertFails(getDoc(doc(db, "users/user-b")));
+  });
+
+  it("limits application reads to the applicant", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a").firestore();
+    const otherDb = testEnv.authenticatedContext("user-b").firestore();
+    await assertSucceeds(getDoc(doc(ownerDb, "applications/app-a")));
+    await assertFails(getDoc(doc(otherDb, "applications/app-a")));
+    const ownerQuery = query(
+      collection(ownerDb, "applications"),
+      where("applicantUid", "==", "user-a")
+    );
+    await assertSucceeds(getDocs(ownerQuery));
+  });
+
+  it("limits rental enquiry reads to the requester", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a").firestore();
+    const otherDb = testEnv.authenticatedContext("user-b").firestore();
+    await assertSucceeds(getDoc(doc(ownerDb, "rentalEnquiries/enquiry-a")));
+    await assertFails(getDoc(doc(otherDb, "rentalEnquiries/enquiry-a")));
+    const ownerQuery = query(
+      collection(ownerDb, "rentalEnquiries"),
+      where("requesterUid", "==", "user-a")
+    );
+    await assertSucceeds(getDocs(ownerQuery));
+  });
+
+  it("denies ordinary user writes to protected records", async () => {
+    const db = testEnv.authenticatedContext("user-a").firestore();
+    await assertFails(setDoc(doc(db, "jobs/new-job"), {
+      status: "published",
+      visibility: "public"
+    }));
+    await assertFails(setDoc(doc(db, "applications/new-app"), {
+      applicantUid: "user-a"
+    }));
+    await assertFails(setDoc(doc(db, "users/user-a"), {
+      displayName: "Changed by client"
+    }));
+  });
+
+  it("denies report and unlisted collection access to ordinary users and visitors", async () => {
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+    const userDb = testEnv.authenticatedContext("user-a").firestore();
+    await assertFails(getDoc(doc(visitorDb, "reports/report-a")));
+    await assertFails(getDoc(doc(userDb, "reports/report-a")));
+    await assertFails(getDoc(doc(visitorDb, "unlistedCollection/item-a")));
+    await assertFails(setDoc(doc(userDb, "unlistedCollection/new-item"), {
+      value: "blocked"
+    }));
+  });
+
+  it("allows a trusted admin claim to manage protected records", async () => {
+    const adminDb = testEnv.authenticatedContext("admin-user", {
+      admin: true
+    }).firestore();
+    await assertSucceeds(getDoc(doc(adminDb, "reports/report-a")));
+    await assertSucceeds(setDoc(doc(adminDb, "jobs/admin-job"), {
+      status: "published",
+      visibility: "public"
+    }));
+  });
+});
