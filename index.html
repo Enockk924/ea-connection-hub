@@ -57,5 +57,10 @@
     <section id="news"><div class="wrap"><div class="newsbox"><div><div class="kicker">EA Connect News & Insights</div><h2>Regional stories. Practical knowledge.</h2><p>Our planned editorial desk will publish original explainers and reporting on work, business, mobility, technology, education and regional opportunities. We will credit sources and distinguish reporting from sponsored content.</p></div><span class="btn light">Editorial section planned</span></div></div></section>
   </main>
   <footer><div class="wrap"><div class="foot"><div><a class="brand" href="#home"><span class="mark">EA</span><span>EA CONNECTION HUB<small style="color:#b7c9bd">OPPORTUNITY HAS NO BORDERS</small></span></a><p>A regional connection platform for East Africa. Built to help people, employers and businesses find the right opportunities and connections.</p></div><div class="foot-links"><a href="#divisions">Explore</a><a href="#how">How it works</a><a href="#trust">Trust & safety</a><a href="#news">News</a></div></div><div class="copyright">© 2026 EA Connection Hub. Platform development in progress. Listings, accounts and transactions are not yet live.</div></div></footer>
+  <script type="module">
+    import { app, auth, db, firebaseProjectId } from "./firebase.js";
+    document.documentElement.dataset.firebase = "initialized";
+    console.info("EA Connection Hub Firebase initialized", { projectId: firebaseProjectId, appName: app.name, authReady: Boolean(auth), firestoreReady: Boolean(db) });
+  </script>
 </body>
 </html>
