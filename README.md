@@ -62,3 +62,14 @@ https://github.com/Enockk924/ea-connection-hub
 - The account access page has not yet been deployed or tested in a live browser.
 - Role-specific profiles and dashboards are not active yet. Firestore rules remain private/deny-all until secure, role-aware rules are prepared and reviewed.
 - Do not use this early account page as evidence that job applications, employer listings, rentals or payments are operational.
+
+
+## Firestore security baseline
+
+- A conservative `firestore.rules` file is committed for review and later deployment.
+- Public discovery reads are limited to explicitly published/public records in the named listing collections.
+- User account records are private to the signed-in owner and trusted admins.
+- Application and rental-enquiry records are not publicly readable; client writes remain disabled until their schemas and validation are implemented.
+- Listing writes and administrative access require a trusted server-side Firebase Authentication custom claim.
+- Unlisted collections are denied by default.
+- These rules have been committed to the repository but have **not** been published to Firebase or tested in the Firebase Rules Playground. Keep the existing deny-all rules in Firebase until the new rules are reviewed and tested against the completed data model.
