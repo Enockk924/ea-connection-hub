@@ -36,15 +36,26 @@ EA Connection Hub is a planned regional platform connecting people, employers, a
 
 ## Current status
 
+### Completed foundations
+
 - [x] Dedicated public GitHub repository created.
-- [x] Initial responsive homepage committed.
+- [x] Initial responsive homepage committed, including three advertisement placeholders.
 - [x] Firebase project, Cloud Firestore database and Email/Password authentication provider configured.
-- [x] Firebase web app registered and client initialization committed to the repository (deployment and live verification still pending).
-- [ ] Secure Firestore rules, role-based dashboards and permissions.
+- [x] Firebase web app registered and client initialization committed to the repository.
+- [x] Account access page committed at `auth.html`.
+- [x] Initial role and data model documented.
+- [x] Secure role-request pathway added to the proposed Firestore rules, with automated allow/deny tests.
+- [x] Latest GitHub Actions Firestore emulator test run passed on 1 December 2026.
+
+### Still to build and verify
+
+- [ ] Complete role-specific permissions for all approved user workflows.
+- [ ] Role-based profiles and dashboards.
 - [ ] Jobs, talent, car hire, advertising and marketplace workflows.
 - [ ] News publishing and editorial controls.
 - [ ] Moderation, reporting, verification and privacy controls.
-- [ ] Testing, security review and deployment.
+- [ ] Full security review and live deployment.
+- [ ] Live-browser testing of registration, sign-in, email verification and password reset.
 - [ ] Custom domain and AdSense readiness review.
 
 **Important:** The current homepage is an early public-facing project shell. Accounts, live listings, applications, rentals, payments and news publishing are not yet operational. Do not treat it as a production service.
@@ -53,16 +64,14 @@ EA Connection Hub is a planned regional platform connecting people, employers, a
 
 https://github.com/Enockk924/ea-connection-hub
 
+## Account access
 
-## Account access milestone
-
-- An account access page is now committed at `auth.html`.
+- The account access page is committed at `auth.html`.
 - The homepage links to the sign-in and registration page.
-- The page uses Firebase Authentication email/password registration, sign-in, email verification and password reset.
-- The account access page has not yet been deployed or tested in a live browser.
-- Role-specific profiles and dashboards are not active yet. Firestore rules remain private/deny-all until secure, role-aware rules are prepared and reviewed.
-- Do not use this early account page as evidence that job applications, employer listings, rentals or payments are operational.
-
+- The page is designed for Firebase Authentication email/password registration, sign-in, email verification and password reset.
+- The page has not yet been deployed or tested in a live browser.
+- Role-specific profiles and dashboards are not active.
+- Do not treat this early account page as evidence that job applications, employer listings, rentals or payments are operational.
 
 ## Firestore security baseline
 
@@ -71,18 +80,17 @@ https://github.com/Enockk924/ea-connection-hub
 - User account records are private to the signed-in owner and trusted admins.
 - Application and rental-enquiry records are not publicly readable; client writes remain disabled until their schemas and validation are implemented.
 - Listing writes and administrative access require a trusted server-side Firebase Authentication custom claim.
+- A signed-in user can submit a limited role request for their own account; users cannot approve their own requests or grant themselves admin access.
 - Unlisted collections are denied by default.
-- These rules have been committed to the repository but have **not** been published to Firebase or tested in the Firebase Rules Playground. Keep the existing deny-all rules in Firebase until the new rules are reviewed and tested against the completed data model.
-
+- These proposed rules have **not** been published to Firebase or tested in the Firebase Rules Playground. The live Firebase database should remain on its existing deny-all rules until the complete permission model is reviewed and approved.
 
 ## Local Firestore rules tests
 
 - [x] Added Firebase Emulator configuration in `firebase.json`.
 - [x] Added isolated Node test dependencies and scripts in `package.json`.
 - [x] Added automated allow/deny tests in `tests/firestore.rules.test.js`.
-- [x] GitHub Actions installed dependencies and passed the Firestore emulator rules test suite on 1 December 2026.
-- [ ] Run the tests locally as an additional maintainer check.
-- [ ] Extend tests to cover the approved role-specific workflows before production deployment.
+- [x] Added tests for the restricted role-request creation and protection against unauthorized changes.
+- [x] GitHub Actions Firestore emulator test run passed on 1 December 2026, including the role-request tests.
 
 Run locally with Node.js installed:
 
@@ -91,14 +99,14 @@ npm install
 npm run test:rules
 ```
 
-The test command targets the isolated emulator project ID `ea-connection-hub-rules-test`, not the live Firebase project. The emulator uses the repository's `firestore.rules` file. The GitHub Actions emulator test job passed on 1 December 2026. The test suite currently validates the conservative baseline; additional role-specific workflow tests are still required. Do not publish proposed rules to the live Firebase project until the expanded permission model is implemented and reviewed.
+The test command targets the isolated emulator project ID `ea-connection-hub-rules-test`, not the live Firebase project. The emulator uses the repository's `firestore.rules` file. The passing automated suite is an important development check, but it does not mean all role-specific workflows are implemented or that the proposed rules are ready for production. Extend the tests as each workflow is built. Do not publish the proposed rules to the live Firebase project until the complete permission model is implemented and reviewed.
 
 ## Role and data model
 
 - The first role and data model specification is documented in [docs/role-and-data-model.md](docs/role-and-data-model.md).
 - It defines the account approval lifecycle, listing ownership, moderation, private workflow collections and release gates.
-- This is a design baseline; role-specific permissions and dashboards are not yet enabled.
+- This is a design baseline; full role-specific permissions and dashboards are not yet enabled.
 
+## Advertising placement preparation
 
-Advertising placement preparation
 Three responsive advertisement spaces have been added to the homepage layout. They are reserved placeholders only: no advertising network script, live ads, tracking code or AdSense account approval is implied. AdSense code should only be added after the site is deployed, the required pages and original content are ready, and the site has been reviewed for policy compliance.
