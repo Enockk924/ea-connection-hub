@@ -73,3 +73,21 @@ https://github.com/Enockk924/ea-connection-hub
 - Listing writes and administrative access require a trusted server-side Firebase Authentication custom claim.
 - Unlisted collections are denied by default.
 - These rules have been committed to the repository but have **not** been published to Firebase or tested in the Firebase Rules Playground. Keep the existing deny-all rules in Firebase until the new rules are reviewed and tested against the completed data model.
+
+
+## Local Firestore rules tests
+
+- [x] Added Firebase Emulator configuration in `firebase.json`.
+- [x] Added isolated Node test dependencies and scripts in `package.json`.
+- [x] Added automated allow/deny tests in `tests/firestore.rules.test.js`.
+- [ ] Install dependencies and run the tests in a local development environment.
+- [ ] Review any failures and correct the rules/tests before considering production deployment.
+
+Run locally with Node.js installed:
+
+```sh
+npm install
+npm run test:rules
+```
+
+The test command targets the isolated emulator project ID `ea-connection-hub-rules-test`, not the live Firebase project. The emulator uses the repository's `firestore.rules` file. These tests have been committed but have **not yet been executed** in this environment. Do not publish the proposed rules to the live Firebase project as a substitute for emulator testing.
