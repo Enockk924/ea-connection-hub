@@ -80,8 +80,9 @@ https://github.com/Enockk924/ea-connection-hub
 - [x] Added Firebase Emulator configuration in `firebase.json`.
 - [x] Added isolated Node test dependencies and scripts in `package.json`.
 - [x] Added automated allow/deny tests in `tests/firestore.rules.test.js`.
-- [ ] Install dependencies and run the tests in a local development environment.
-- [ ] Review any failures and correct the rules/tests before considering production deployment.
+- [x] GitHub Actions installed dependencies and passed the Firestore emulator rules test suite on 1 December 2026.
+- [ ] Run the tests locally as an additional maintainer check.
+- [ ] Extend tests to cover the approved role-specific workflows before production deployment.
 
 Run locally with Node.js installed:
 
@@ -90,7 +91,7 @@ npm install
 npm run test:rules
 ```
 
-The test command targets the isolated emulator project ID `ea-connection-hub-rules-test`, not the live Firebase project. The emulator uses the repository's `firestore.rules` file. These tests have been committed but have **not yet been executed** in this environment. Do not publish the proposed rules to the live Firebase project as a substitute for emulator testing.
+The test command targets the isolated emulator project ID `ea-connection-hub-rules-test`, not the live Firebase project. The emulator uses the repository's `firestore.rules` file. The GitHub Actions emulator test job passed on 1 December 2026. The test suite currently validates the conservative baseline; additional role-specific workflow tests are still required. Do not publish proposed rules to the live Firebase project until the expanded permission model is implemented and reviewed.
 
 ## Role and data model
 
