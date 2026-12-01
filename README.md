@@ -91,3 +91,9 @@ npm run test:rules
 ```
 
 The test command targets the isolated emulator project ID `ea-connection-hub-rules-test`, not the live Firebase project. The emulator uses the repository's `firestore.rules` file. These tests have been committed but have **not yet been executed** in this environment. Do not publish the proposed rules to the live Firebase project as a substitute for emulator testing.
+
+## Role and data model
+
+- The first role and data model specification is documented in [docs/role-and-data-model.md](docs/role-and-data-model.md).
+- It defines the account approval lifecycle, listing ownership, moderation, private workflow collections and release gates.
+- This is a design baseline; role-specific permissions and dashboards are not yet enabled.
