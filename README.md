@@ -38,8 +38,9 @@ EA Connection Hub is a planned regional platform connecting people, employers, a
 
 - [x] Dedicated public GitHub repository created.
 - [x] Initial responsive homepage committed.
-- [ ] Backend, database and authentication.
-- [ ] Role-based dashboards and permissions.
+- [x] Firebase project, Cloud Firestore database and Email/Password authentication provider configured.
+- [x] Firebase web app registered and client initialization committed to the repository (deployment and live verification still pending).
+- [ ] Secure Firestore rules, role-based dashboards and permissions.
 - [ ] Jobs, talent, car hire, advertising and marketplace workflows.
 - [ ] News publishing and editorial controls.
 - [ ] Moderation, reporting, verification and privacy controls.
