@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "EA Connection Hub web platform and Firestore security tests",
   "scripts": {
-    "test:rules": "firebase emulators:exec --only firestore \"npm run test:rules:emulator\"",
+    "test:rules": "firebase emulators:exec --project ea-connection-hub-rules-test --only firestore \"npm run test:rules:emulator\"",
     "test:rules:emulator": "vitest run tests/firestore.rules.test.js"
   },
   "devDependencies": {
