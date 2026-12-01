@@ -75,21 +75,29 @@
         </div>
         <button id="submit-button" class="primary" type="submit">Sign in</button>
       </form>
+      <section id="role-recovery" class="hidden" aria-labelledby="role-recovery-title" style="margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#f8faf6">
+        <h2 id="role-recovery-title" style="font-size:17px;margin:0 0 8px">Complete your account request</h2>
+        <p style="font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 14px">Your login account exists, but your account-type request is not yet recorded. Choose your details and retry. This does not grant account permissions.</p>
+        <div style="display:grid;gap:12px">
+          <div><label for="retry-role">Account type</label><select id="retry-role"><option value="">Choose account type</option><option value="jobSeeker">Find work / create a worker profile</option><option value="employer">Hire workers for my company</option><option value="recruitmentAgency">Recruitment agency</option><option value="vehicleOwner">List a vehicle for hire</option><option value="advertiser">Advertise a brand or campaign</option><option value="business">Promote my business, products or services</option><option value="customer">Find or use services and rentals</option></select></div>
+          <div><label for="retry-country">Country</label><select id="retry-country"><option value="">Choose your country</option><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select></div>
+          <button id="retry-role-button" class="primary" type="button">Submit account request</button>
+        </div>
+      </section>
       <p class="fine">Your account is protected by Firebase Authentication. Never share your password or verification links. Creating an account does not guarantee a job, rental or business opportunity.</p>
     </section>
     <a class="home" href="./index.html">← Back to EA Connection Hub home</a>
   </main>
   <script type="module">
     import { auth, db } from "./firebase.js";
-    import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
     import {
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
       sendEmailVerification,
       sendPasswordResetEmail,
       updateProfile,
-      onAuthStateChanged,
-      signOut
+      onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
     const form = document.getElementById("account-form");
@@ -110,6 +118,11 @@
     const message = document.getElementById("message");
     const intro = document.getElementById("intro");
     const pageTitle = document.getElementById("page-title");
+    const roleRecovery = document.getElementById("role-recovery");
+    const retryRole = document.getElementById("retry-role");
+    const retryCountry = document.getElementById("retry-country");
+    const retryRoleButton = document.getElementById("retry-role-button");
+    let currentUser = null;
     let mode = "signin";
     let busy = false;
 
@@ -216,10 +229,14 @@
             showMessage("Account created. Check your inbox to verify your email. Your account-type request is awaiting review.", "success");
           } catch (roleError) {
             console.error("Role request could not be saved:", roleError);
-            showMessage("Your login account was created and a verification email was sent, but your account-type request could not be saved yet. The platform's database security setup must be completed before role requests can be accepted. Please do not create another account.", "info");
+            roleRecovery.classList.remove("hidden");
+            retryRole.value = accountRole.value;
+            retryCountry.value = country.value;
+            showMessage("Your login account was created and the verification email was sent. Your account-type request still needs to be submitted. You do not need to create another account; use the request panel below to retry when the database is ready.", "info");
           }
         } else {
           const credential = await signInWithEmailAndPassword(auth, email.value.trim(), password.value);
+          currentUser = credential.user;
           if (credential.user.emailVerified) {
             showMessage("You are signed in successfully. Your account dashboard will be added in the next development stage.", "success");
           } else {
@@ -255,10 +272,50 @@
       }
     });
 
-    onAuthStateChanged(auth, (user) => {
-      if (!user) return;
-      if (user.emailVerified) {
-        showMessage("Signed in as " + (user.displayName || user.email) + ". The role-based dashboard is the next development stage.", "success");
+    retryRoleButton.addEventListener("click", async () => {
+      if (!currentUser || !currentUser.uid) {
+        showMessage("Please sign in to the account you created before submitting its account request.", "info");
+        return;
+      }
+      if (!retryRole.value || !retryCountry.value) {
+        showMessage("Choose both an account type and your country.", "error");
+        return;
+      }
+      if (busy) return;
+      busy = true;
+      retryRoleButton.disabled = true;
+      try {
+        const requestRef = doc(db, "roleRequests", currentUser.uid);
+        const existing = await getDoc(requestRef);
+        if (existing.exists()) {
+          roleRecovery.classList.add("hidden");
+          showMessage("An account-type request is already recorded for this account. It remains subject to review.", "success");
+          return;
+        }
+        await setDoc(requestRef, { uid: currentUser.uid, requestedRole: retryRole.value, country: retryCountry.value, status: "pending", createdAt: serverTimestamp() });
+        roleRecovery.classList.add("hidden");
+        showMessage("Your account-type request has been submitted and is awaiting review. It does not grant permissions automatically.", "success");
+      } catch (error) {
+        console.error("Role request retry failed:", error);
+        showMessage("The request could not be saved yet. Please try again after the platform database security setup is complete. Your login account remains safe; do not create another account.", "info");
+      } finally {
+        busy = false;
+        retryRoleButton.disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user || null;
+      if (!user) { roleRecovery.classList.add("hidden"); return; }
+      try {
+        const requestSnapshot = await getDoc(doc(db, "roleRequests", user.uid));
+        if (!requestSnapshot.exists()) {
+          roleRecovery.classList.remove("hidden");
+          showMessage("You are signed in, but your account-type request is not yet recorded. Complete it below.", "info");
+        } else { roleRecovery.classList.add("hidden"); }
+      } catch (error) {
+        console.warn("Could not check account request status:", error);
+        roleRecovery.classList.remove("hidden");
       }
     });
 
