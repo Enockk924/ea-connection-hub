@@ -1,2 +1,53 @@
-# ea-connection-hub
-East Africa's jobs, talent, car hire, business marketplace and opportunities platform.
+# EA Connection Hub
+
+**Opportunity has no borders.**
+
+EA Connection Hub is a planned regional platform connecting people, employers, agencies, vehicle owners, advertisers and businesses across East Africa.
+
+## Initial regional scope
+
+- Kenya
+- Uganda
+- Tanzania
+- Rwanda
+- Burundi
+- South Sudan
+
+## Platform divisions
+
+1. **EA Jobs & Recruitment** — direct employers, recruitment agencies, companies and household employers.
+2. **EA Talent & Work** — worker profiles, skills, availability, freelance and temporary work.
+3. **EA Car Hire & Rentals** — rental companies and private vehicle owners, with location, vehicle and date discovery.
+4. **EA Brand on Wheels** — vehicle advertising opportunities connecting brands with eligible vehicle owners and fleets.
+5. **EA Business Marketplace** — business profiles, products, services and commercial opportunities.
+6. **EA Opportunities & Learning** — tenders, scholarships, training, funding and other opportunities.
+7. **EA Connect News & Insights** — original regional reporting and practical explainers, with clear sourcing and sponsored-content labelling.
+
+## Development principles
+
+- Public browsing should not require registration.
+- Registration is required for actions such as applying, publishing listings, managing rentals or running campaigns.
+- Role-based accounts and dashboards.
+- Recruitment agencies can manage vacancies for multiple client companies.
+- Job seeker access remains free as the baseline.
+- Verification, reporting, moderation and transparent charges are core requirements.
+- Never publish fabricated listings, testimonials, news or partner claims.
+- Do not activate payments or commissions until the legal, tax, consumer-protection and data-protection requirements for the relevant countries have been reviewed.
+
+## Current status
+
+- [x] Dedicated public GitHub repository created.
+- [x] Initial responsive homepage committed.
+- [ ] Backend, database and authentication.
+- [ ] Role-based dashboards and permissions.
+- [ ] Jobs, talent, car hire, advertising and marketplace workflows.
+- [ ] News publishing and editorial controls.
+- [ ] Moderation, reporting, verification and privacy controls.
+- [ ] Testing, security review and deployment.
+- [ ] Custom domain and AdSense readiness review.
+
+**Important:** The current homepage is an early public-facing project shell. Accounts, live listings, applications, rentals, payments and news publishing are not yet operational. Do not treat it as a production service.
+
+## Repository
+
+https://github.com/Enockk924/ea-connection-hub
