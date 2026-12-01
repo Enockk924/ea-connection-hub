@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create an EA Connection Hub account or sign in securely.">
+  <meta name="theme-color" content="#102b25">
+  <title>Account Access | EA Connection Hub</title>
+  <style>
+    :root{--ink:#142b25;--muted:#64736e;--green:#146b50;--lime:#c9ef78;--cream:#f6f7f1;--white:#fff;--line:#e3e9e2;--red:#a33434}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#102b25,#1d4938);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);display:grid;place-items:center;padding:22px}
+    a{color:var(--green);font-weight:700;text-decoration:none}.shell{width:min(100%,480px)}.brand{display:flex;align-items:center;gap:11px;color:white;font-weight:850;letter-spacing:-.4px;margin:0 0 22px}.mark{width:42px;height:42px;border-radius:13px;background:var(--lime);color:#173326;display:grid;place-items:center;font-weight:900}.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#d3e1d7}
+    .panel{background:var(--white);border:1px solid #ffffff40;border-radius:22px;padding:clamp(22px,6vw,34px);box-shadow:0 24px 70px #071b1640}.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--green);font-weight:850}.panel h1{font-size:30px;line-height:1.1;letter-spacing:-1px;margin:9px 0}.intro{font-size:14px;color:var(--muted);margin:0 0 22px}.tabs{display:grid;grid-template-columns:1fr 1fr;background:#edf3ec;border-radius:12px;padding:4px;margin:0 0 22px}.tabs button{border:0;border-radius:9px;padding:11px;background:transparent;color:var(--muted);font-weight:750;font-size:14px;cursor:pointer}.tabs button[aria-selected=true]{background:white;color:var(--green);box-shadow:0 1px 5px #142b2515}
+    form{display:grid;gap:14px}label{font-size:13px;font-weight:750;display:block;margin-bottom:6px}input{width:100%;min-height:48px;border:1px solid #ccd8ce;border-radius:10px;padding:12px 13px;font:inherit;font-size:15px;color:var(--ink);background:white}input:focus{outline:3px solid #146b5025;border-color:var(--green)}.primary{width:100%;min-height:49px;border:0;border-radius:999px;background:var(--green);color:white;font-size:15px;font-weight:800;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}.subrow{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;margin-top:2px}.subrow button,.back{border:0;background:none;padding:0;color:var(--green);font:inherit;font-weight:750;cursor:pointer}.message{display:none;padding:12px 13px;border-radius:10px;font-size:13px;line-height:1.45;margin:0 0 14px}.message.show{display:block}.message.info{background:#edf5e8;color:#214d35}.message.error{background:#fff0ef;color:var(--red)}.message.success{background:#eaf6f0;color:#175b3b}.fine{font-size:12px;line-height:1.5;color:var(--muted);margin:18px 0 0}.home{display:block;text-align:center;color:#e7efe8;font-size:13px;margin:18px 0}.hidden{display:none!important}
+    @media(max-width:420px){body{padding:15px}.panel{border-radius:17px}.panel h1{font-size:27px}.subrow{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <a class="brand" href="./index.html"><span class="mark">EA</span><span>EA CONNECTION HUB<small>OPPORTUNITY HAS NO BORDERS</small></span></a>
+    <section class="panel" aria-labelledby="page-title">
+      <div class="eyebrow">Your regional connection starts here</div>
+      <h1 id="page-title">Welcome to EA Connection Hub</h1>
+      <p class="intro" id="intro">Sign in to continue to your account, or create a new account to get started.</p>
+      <div class="tabs" role="tablist" aria-label="Account access">
+        <button id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <form id="account-form" novalidate>
+        <div id="name-field" class="hidden">
+          <label for="full-name">Your name</label>
+          <input id="full-name" name="fullName" type="text" autocomplete="name" maxlength="80" placeholder="Enter your name">
+        </div>
+        <div>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+        </div>
+        <div id="confirm-field" class="hidden">
+          <label for="confirm-password">Confirm password</label>
+          <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Enter your password again">
+        </div>
+        <div class="subrow">
+          <span id="password-note">Use the password you created for this account.</span>
+          <button id="forgot-button" type="button">Forgot password?</button>
+        </div>
+        <button id="submit-button" class="primary" type="submit">Sign in</button>
+      </form>
+      <p class="fine">Your account is protected by Firebase Authentication. Never share your password or verification links. Creating an account does not guarantee a job, rental or business opportunity.</p>
+    </section>
+    <a class="home" href="./index.html">← Back to EA Connection Hub home</a>
+  </main>
+  <script type="module">
+    import { auth } from "./firebase.js";
+    import {
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      sendPasswordResetEmail,
+      updateProfile,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const form = document.getElementById("account-form");
+    const signinTab = document.getElementById("signin-tab");
+    const signupTab = document.getElementById("signup-tab");
+    const nameField = document.getElementById("name-field");
+    const confirmField = document.getElementById("confirm-field");
+    const fullName = document.getElementById("full-name");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm-password");
+    const submitButton = document.getElementById("submit-button");
+    const forgotButton = document.getElementById("forgot-button");
+    const message = document.getElementById("message");
+    const intro = document.getElementById("intro");
+    const pageTitle = document.getElementById("page-title");
+    let mode = "signin";
+    let busy = false;
+
+    function showMessage(text, type = "info") {
+      message.textContent = text;
+      message.className = "message show " + type;
+    }
+    function clearMessage() {
+      message.textContent = "";
+      message.className = "message";
+    }
+    function setMode(nextMode) {
+      mode = nextMode;
+      const signup = mode === "signup";
+      signinTab.setAttribute("aria-selected", String(!signup));
+      signupTab.setAttribute("aria-selected", String(signup));
+      nameField.classList.toggle("hidden", !signup);
+      confirmField.classList.toggle("hidden", !signup);
+      fullName.required = signup;
+      confirmPassword.required = signup;
+      password.autocomplete = signup ? "new-password" : "current-password";
+      submitButton.textContent = signup ? "Create account" : "Sign in";
+      pageTitle.textContent = signup ? "Create your account" : "Welcome back";
+      intro.textContent = signup
+        ? "Create your EA Connection Hub account using your email address."
+        : "Sign in to continue to your EA Connection Hub account.";
+      forgotButton.classList.toggle("hidden", signup);
+      clearMessage();
+    }
+    function friendlyError(error) {
+      const code = error && error.code ? error.code : "";
+      const known = {
+        "auth/email-already-in-use": "An account already uses this email. Please sign in instead.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Choose a stronger password with at least 6 characters.",
+        "auth/invalid-credential": "The email or password is incorrect. Please check and try again.",
+        "auth/user-disabled": "This account has been disabled. Please contact platform support.",
+        "auth/too-many-requests": "Too many attempts. Please wait a while and try again.",
+        "auth/network-request-failed": "Connection problem. Check your internet and try again.",
+        "auth/operation-not-allowed": "Email and password sign-in is not enabled in Firebase Authentication."
+      };
+      return known[code] || "We couldn't complete that request. Please try again.";
+    }
+
+    signinTab.addEventListener("click", () => setMode("signin"));
+    signupTab.addEventListener("click", () => setMode("signup"));
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      clearMessage();
+      if (!email.value.trim() || !password.value) {
+        showMessage("Enter your email address and password.", "error");
+        return;
+      }
+      if (mode === "signup") {
+        if (!fullName.value.trim()) {
+          showMessage("Enter your name to create your account.", "error");
+          fullName.focus();
+          return;
+        }
+        if (password.value.length < 6) {
+          showMessage("Your password must contain at least 6 characters.", "error");
+          password.focus();
+          return;
+        }
+        if (password.value !== confirmPassword.value) {
+          showMessage("The passwords do not match. Please check them.", "error");
+          confirmPassword.focus();
+          return;
+        }
+      }
+      busy = true;
+      submitButton.disabled = true;
+      try {
+        if (mode === "signup") {
+          const credential = await createUserWithEmailAndPassword(auth, email.value.trim(), password.value);
+          await updateProfile(credential.user, { displayName: fullName.value.trim() });
+          await sendEmailVerification(credential.user);
+          showMessage("Your account has been created. Please check your inbox for the email verification link. Your account is not yet a role-specific profile.", "success");
+          form.reset();
+          setMode("signin");
+          showMessage("Account created. A verification email has been sent. Check your inbox (and spam folder), then sign in.", "success");
+        } else {
+          const credential = await signInWithEmailAndPassword(auth, email.value.trim(), password.value);
+          if (credential.user.emailVerified) {
+            showMessage("You are signed in successfully. Your account dashboard will be added in the next development stage.", "success");
+          } else {
+            showMessage("You are signed in, but your email is not verified yet. Check your inbox for the verification link.", "info");
+          }
+        }
+      } catch (error) {
+        showMessage(friendlyError(error), "error");
+      } finally {
+        busy = false;
+        submitButton.disabled = false;
+      }
+    });
+
+    forgotButton.addEventListener("click", async () => {
+      clearMessage();
+      if (!email.value.trim()) {
+        showMessage("Enter your email address first, then tap Forgot password again.", "info");
+        email.focus();
+        return;
+      }
+      if (busy) return;
+      busy = true;
+      forgotButton.disabled = true;
+      try {
+        await sendPasswordResetEmail(auth, email.value.trim());
+        showMessage("If an account exists for that address, a password reset email has been sent. Check your inbox and spam folder.", "success");
+      } catch (error) {
+        showMessage(friendlyError(error), "error");
+      } finally {
+        busy = false;
+        forgotButton.disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) return;
+      if (user.emailVerified) {
+        showMessage("Signed in as " + (user.displayName || user.email) + ". The role-based dashboard is the next development stage.", "success");
+      }
+    });
+
+    setMode("signin");
+  </script>
+</body>
+</html>
