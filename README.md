@@ -52,3 +52,13 @@ EA Connection Hub is a planned regional platform connecting people, employers, a
 ## Repository
 
 https://github.com/Enockk924/ea-connection-hub
+
+
+## Account access milestone
+
+- An account access page is now committed at `auth.html`.
+- The homepage links to the sign-in and registration page.
+- The page uses Firebase Authentication email/password registration, sign-in, email verification and password reset.
+- The account access page has not yet been deployed or tested in a live browser.
+- Role-specific profiles and dashboards are not active yet. Firestore rules remain private/deny-all until secure, role-aware rules are prepared and reviewed.
+- Do not use this early account page as evidence that job applications, employer listings, rentals or payments are operational.
