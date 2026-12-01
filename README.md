@@ -98,3 +98,7 @@ The test command targets the isolated emulator project ID `ea-connection-hub-rul
 - The first role and data model specification is documented in [docs/role-and-data-model.md](docs/role-and-data-model.md).
 - It defines the account approval lifecycle, listing ownership, moderation, private workflow collections and release gates.
 - This is a design baseline; role-specific permissions and dashboards are not yet enabled.
+
+
+Advertising placement preparation
+Three responsive advertisement spaces have been added to the homepage layout. They are reserved placeholders only: no advertising network script, live ads, tracking code or AdSense account approval is implied. AdSense code should only be added after the site is deployed, the required pages and original content are ready, and the site has been reviewed for policy compliance.
