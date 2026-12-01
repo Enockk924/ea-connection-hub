@@ -11,7 +11,8 @@ import {
   getDocs,
   query,
   setDoc,
-  where
+  where,
+  serverTimestamp
 } from "firebase/firestore";
 import { readFile } from "node:fs/promises";
 
@@ -149,7 +150,86 @@ describe("Firestore security rules", () => {
     }));
   });
 
-  it("denies report and unlisted collection access to ordinary users and visitors", async () => {
+  it("allows a user to submit only their own valid pending role request", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a").firestore();
+    const otherDb = testEnv.authenticatedContext("user-b").firestore();
+    await assertSucceeds(setDoc(doc(ownerDb, "roleRequests/user-a"), {
+      uid: "user-a",
+      requestedRole: "employer",
+      country: "KE",
+      status: "pending",
+      createdAt: serverTimestamp()
+    }));
+    await assertSucceeds(getDoc(doc(ownerDb, "roleRequests/user-a")));
+    await assertFails(getDoc(doc(otherDb, "roleRequests/user-a")));
+    await assertFails(setDoc(doc(ownerDb, "roleRequests/user-b"), {
+      uid: "user-b",
+      requestedRole: "employer",
+      country: "KE",
+      status: "pending",
+      createdAt: serverTimestamp()
+    }));
+  });
+
+  it("rejects privileged, malformed, or altered role requests", async () => {
+    const db = testEnv.authenticatedContext("user-a").firestore();
+    await assertFails(setDoc(doc(db, "roleRequests/admin-request"), {
+      uid: "user-a",
+      requestedRole: "admin",
+      country: "KE",
+      status: "pending",
+      createdAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(db, "roleRequests/bad-country"), {
+      uid: "user-a",
+      requestedRole: "jobSeeker",
+      country: "XX",
+      status: "pending",
+      createdAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(db, "roleRequests/extra-field"), {
+      uid: "user-a",
+      requestedRole: "jobSeeker",
+      country: "KE",
+      status: "pending",
+      createdAt: serverTimestamp(),
+      approved: true
+    }));
+    await assertFails(setDoc(doc(db, "roleRequests/wrong-status"), {
+      uid: "user-a",
+      requestedRole: "jobSeeker",
+      country: "KE",
+      status: "approved",
+      createdAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(db, "roleRequests/no-timestamp"), {
+      uid: "user-a",
+      requestedRole: "jobSeeker",
+      country: "KE",
+      status: "pending"
+    }));
+    await assertFails(setDoc(doc(db, "roleRequests/no-owner"), {
+      requestedRole: "jobSeeker",
+      country: "KE",
+      status: "pending",
+      createdAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(db, "roleRequests/user-a"), {
+      uid: "user-a",
+      requestedRole: "jobSeeker",
+      country: "KE",
+      status: "pending",
+      createdAt: serverTimestamp()
+    }).then(() => setDoc(doc(db, "roleRequests/user-a"), {
+      uid: "user-a",
+      requestedRole: "employer",
+      country: "KE",
+      status: "pending",
+      createdAt: serverTimestamp()
+    })));
+  });
+
+  it("denies report and unlisted collection access to ordinary users and visitors", async () =>
     const visitorDb = testEnv.unauthenticatedContext().firestore();
     const userDb = testEnv.authenticatedContext("user-a").firestore();
     await assertFails(getDoc(doc(visitorDb, "reports/report-a")));
