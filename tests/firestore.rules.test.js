@@ -214,19 +214,20 @@ describe("Firestore security rules", () => {
       status: "pending",
       createdAt: serverTimestamp()
     }));
-    await assertFails(setDoc(doc(db, "roleRequests/user-a"), {
+    await assertSucceeds(setDoc(doc(db, "roleRequests/user-a"), {
       uid: "user-a",
       requestedRole: "jobSeeker",
       country: "KE",
       status: "pending",
       createdAt: serverTimestamp()
-    }).then(() => setDoc(doc(db, "roleRequests/user-a"), {
+    }));
+    await assertFails(setDoc(doc(db, "roleRequests/user-a"), {
       uid: "user-a",
       requestedRole: "employer",
       country: "KE",
       status: "pending",
       createdAt: serverTimestamp()
-    })));
+    }));
   });
 
   it("denies report and unlisted collection access to ordinary users and visitors", async () =>
