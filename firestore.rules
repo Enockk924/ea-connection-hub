@@ -1,0 +1,88 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Admin access must be granted with a trusted server-side custom claim.
+    // Never let a browser/client set its own admin claim.
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    // Public discovery is read-only. A listing must explicitly be both
+    // published and public before it can be read without an account.
+    function isPublicListing() {
+      return resource.data.status == "published"
+        && resource.data.visibility == "public";
+    }
+
+    match /jobs/{listingId} {
+      allow read: if isAdmin() || isPublicListing();
+      allow write: if isAdmin();
+    }
+
+    match /talentProfiles/{profileId} {
+      allow read: if isAdmin()
+        || (resource.data.status == "published"
+          && resource.data.publicProfile == true);
+      allow write: if isAdmin();
+    }
+
+    match /vehicles/{vehicleId} {
+      allow read: if isAdmin() || isPublicListing();
+      allow write: if isAdmin();
+    }
+
+    match /vehicleCampaigns/{campaignId} {
+      allow read: if isAdmin() || isPublicListing();
+      allow write: if isAdmin();
+    }
+
+    match /businesses/{businessId} {
+      allow read: if isAdmin() || isPublicListing();
+      allow write: if isAdmin();
+    }
+
+    match /opportunities/{opportunityId} {
+      allow read: if isAdmin() || isPublicListing();
+      allow write: if isAdmin();
+    }
+
+    match /newsArticles/{articleId} {
+      allow read: if isAdmin() || isPublicListing();
+      allow write: if isAdmin();
+    }
+
+    // Account records and private workflows are not publicly readable.
+    // Writes remain disabled until their exact data model and validation
+    // rules have been implemented and tested.
+    match /users/{userId} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == userId);
+      allow write: if isAdmin();
+    }
+
+    match /applications/{applicationId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.applicantUid == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    match /rentalEnquiries/{enquiryId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.requesterUid == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    match /reports/{reportId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Default-deny: every collection not explicitly listed above is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
