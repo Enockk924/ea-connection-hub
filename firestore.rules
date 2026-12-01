@@ -12,8 +12,6 @@ service cloud.firestore {
       return signedIn() && request.auth.token.admin == true;
     }
 
-    // Public discovery is read-only. A listing must explicitly be both
-    // published and public before it can be read without an account.
     function isPublicListing() {
       return resource.data.status == "published"
         && resource.data.visibility == "public";
@@ -56,9 +54,31 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Account records and private workflows are not publicly readable.
-    // Writes remain disabled until their exact data model and validation
-    // rules have been implemented and tested.
+    // A user may submit one non-privileged account-type request for their UID.
+    // A request never grants the requested role. Only trusted admins can review it.
+    match /roleRequests/{userId} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == userId);
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          "uid", "requestedRole", "country", "status", "createdAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "uid", "requestedRole", "country", "status", "createdAt"
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.requestedRole in [
+          "jobSeeker", "employer", "recruitmentAgency",
+          "vehicleOwner", "advertiser", "business", "customer"
+        ]
+        && request.resource.data.country in ["KE", "UG", "TZ", "RW", "BI", "SS"]
+        && request.resource.data.status == "pending"
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    // Account records and private workflows remain restricted until their
+    // complete role-specific schemas and validation are implemented.
     match /users/{userId} {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == userId);
       allow write: if isAdmin();
@@ -80,7 +100,6 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
-    // Default-deny: every collection not explicitly listed above is closed.
     match /{document=**} {
       allow read, write: if false;
     }
