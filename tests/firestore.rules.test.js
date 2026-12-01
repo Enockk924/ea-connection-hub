@@ -230,7 +230,7 @@ describe("Firestore security rules", () => {
     }));
   });
 
-  it("denies report and unlisted collection access to ordinary users and visitors", async () =>
+  it("denies report and unlisted collection access to ordinary users and visitors", async () => {
     const visitorDb = testEnv.unauthenticatedContext().firestore();
     const userDb = testEnv.authenticatedContext("user-a").firestore();
     await assertFails(getDoc(doc(visitorDb, "reports/report-a")));
