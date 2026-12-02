@@ -15,10 +15,12 @@
     .filters{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;align-items:end;box-shadow:0 8px 28px #142b2508}
     label{display:block;font-size:12px;font-weight:800;margin:0 0 6px}input,select{width:100%;min-height:46px;border:1px solid #cbd7ce;border-radius:10px;padding:10px 12px;font:inherit;background:white;color:var(--ink)}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #146b5040;outline-offset:2px}
     button,.btn{border:0;border-radius:999px;background:var(--green);color:white;font-weight:800;padding:12px 18px;min-height:46px;font:inherit;cursor:pointer}.btn.secondary{background:#edf5e8;color:var(--ink)}
+    .quick-explore{margin:20px 0 24px}.quick-heading h2{font-size:19px;margin:0 0 3px}.quick-heading p{font-size:13px;color:var(--muted);margin:0 0 12px}.quick-links{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.quick-links a{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:5px;min-height:92px;transition:transform .15s,border-color .15s}.quick-links a:hover,.quick-links a:focus-visible{border-color:var(--green);transform:translateY(-2px)}.quick-links a span{font-weight:850;font-size:13px;color:var(--ink)}.quick-links a small{font-size:11px;line-height:1.35;color:var(--muted)}
     .meta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 14px;color:var(--muted);font-size:13px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-height:220px}.tag{font-size:10px;font-weight:850;letter-spacing:1px;text-transform:uppercase;color:var(--green)}.card h2{font-size:18px;line-height:1.25;margin:10px 0 7px}.card .open{display:inline-block;margin-top:12px;font-size:13px;color:var(--green);font-weight:850}.card p{font-size:13px;color:var(--muted);margin:0 0 12px;white-space:pre-line}.details{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:10px}.pill{background:#f0f4ee;color:#41554a;border-radius:99px;padding:5px 9px;font-size:11px}.empty,.notice{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;text-align:center;color:var(--muted)}.empty h2{color:var(--ink);margin:0 0 8px}.empty p{margin:0 auto 15px;max-width:560px;font-size:14px}.notice{margin-top:16px;font-size:13px;text-align:left}.status{font-size:13px;color:var(--muted);min-height:22px}.status.error{color:var(--red)}.status.ok{color:var(--green)}
     footer{background:#102b25;color:#dbe7de;padding:24px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:900px){.quick-links{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters .wide{grid-column:1/-1}.results{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:520px){.head{align-items:flex-start}.nav{gap:4px}.nav a{padding:8px;font-size:12px}.filters,.results{grid-template-columns:1fr}.filters .wide{grid-column:auto}.meta{align-items:flex-start;flex-direction:column}.card{min-height:0}}
+    @media(max-width:520px){.quick-links{grid-template-columns:1fr 1fr}.quick-links a{min-height:82px}.head{align-items:flex-start}.nav{gap:4px}.nav a{padding:8px;font-size:12px}.filters,.results{grid-template-columns:1fr}.filters .wide{grid-column:auto}.meta{align-items:flex-start;flex-direction:column}.card{min-height:0}}
   </style>
 </head>
 <body>
@@ -33,6 +35,16 @@
     <div><label for="country">Country</label><select id="country"><option value="all">All six countries</option><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select></div>
     <div><button type="submit">Search</button></div>
   </form>
+  <section class="quick-explore" aria-label="Explore by category">
+    <div class="quick-heading"><h2>Explore by category</h2><p>Go directly to the type of opportunity you need.</p></div>
+    <div class="quick-links">
+      <a data-category-link="jobs" href="./browse.html?category=jobs"><span>Jobs & recruitment</span><small>Vacancies and government hiring</small></a>
+      <a data-category-link="opportunities" href="./browse.html?category=opportunities"><span>Scholarships & opportunities</span><small>Learning, tenders, grants and programmes</small></a>
+      <a data-category-link="news" href="./browse.html?category=news"><span>News & insights</span><small>Updates from across the region</small></a>
+      <a data-source-link href="./sources.html"><span>Official sources</span><small>Government and public programme portals</small></a>
+      <a href="./radar.html"><span>Opportunity Radar</span><small>New discovery leads from monitored feeds</small></a>
+    </div>
+  </section>
   <div class="meta"><span id="count">Preparing public listings…</span><span>Only published, public records are shown.</span></div>
   <p class="status" id="status" role="status" aria-live="polite">Connecting to the public directory…</p>
   <section id="results" class="results" aria-label="Public listings"></section>
@@ -67,6 +79,18 @@
   const countryNames = {KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"};
   const selectedCountry = params.get("country");
   if (Object.hasOwn(countryNames, selectedCountry)) countryInput.value = selectedCountry;
+  function updateQuickLinks() {
+    const code = countryInput.value;
+    document.querySelectorAll("[data-category-link]").forEach(link => {
+      const url = new URL("./browse.html", location.href);
+      if (code !== "all") url.searchParams.set("country", code);
+      url.searchParams.set("category", link.dataset.categoryLink);
+      link.href = url.pathname + url.search;
+    });
+    const sourceLink = document.querySelector("[data-source-link]");
+    if (sourceLink) sourceLink.href = code === "all" ? "./sources.html" : "./sources.html#" + code.toLowerCase();
+  }
+  updateQuickLinks();
   if (countryInput.value !== "all") {
     const countryName = countryNames[countryInput.value];
     document.querySelector(".intro .eyebrow").textContent = countryName + " · COUNTRY OPPORTUNITY CENTRE";
@@ -166,6 +190,7 @@
   categoryInput.addEventListener("change",render);
   countryInput.addEventListener("change",()=>{
     const code = countryInput.value;
+    updateQuickLinks();
     const next = new URL(location.href);
     if (code === "all") next.searchParams.delete("country"); else next.searchParams.set("country",code);
     history.replaceState(null,"",next.pathname + next.search + next.hash);
