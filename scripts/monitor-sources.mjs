@@ -22,6 +22,46 @@ const FEEDS = [
     note: "Search result lead only. Verify the issuing institution and original notice."
   })),
   {
+    id: "afdb-vacancies",
+    name: "African Development Bank — Vacancies",
+    country: "AFRICA",
+    feedUrl: "https://www.afdb.org/en/about-us/careers/current-vacancies/rss",
+    siteUrl: "https://www.afdb.org/en/about-us/careers/current-vacancies",
+    sourceType: "Official institutional RSS feed",
+    allowedHosts: ["www.afdb.org"],
+    note: "Official AfDB vacancy feed. Confirm eligibility, location and closing date on the original notice."
+  },
+  {
+    id: "afdb-consultants",
+    name: "African Development Bank — Consultant opportunities",
+    country: "AFRICA",
+    feedUrl: "https://www.afdb.org/en/about-us/careers/current-vacancies/consultants/rss",
+    siteUrl: "https://www.afdb.org/en/about-us/careers/current-vacancies/consultants",
+    sourceType: "Official institutional RSS feed",
+    allowedHosts: ["www.afdb.org"],
+    note: "Official AfDB consultant opportunity feed. Check assignment location and eligibility."
+  },
+  {
+    id: "afdb-project-procurement",
+    name: "African Development Bank — Project procurement",
+    country: "AFRICA",
+    feedUrl: "https://www.afdb.org/en/projects-and-operations/procurement.xml",
+    siteUrl: "https://www.afdb.org/en/projects-and-operations/procurement",
+    sourceType: "Official institutional RSS feed",
+    allowedHosts: ["www.afdb.org"],
+    note: "Official AfDB project procurement feed. Check the beneficiary country and tender deadline."
+  },
+  {
+    id: "afdb-corporate-procurement",
+    name: "African Development Bank — Corporate procurement",
+    country: "AFRICA",
+    feedUrl: "https://www.afdb.org/en/about-us/corporate-procurement/procurement-notices/current-solicitations.xml",
+    siteUrl: "https://www.afdb.org/en/about-us/corporate-procurement/procurement-notices/current-solicitations",
+    sourceType: "Official institutional RSS feed",
+    allowedHosts: ["www.afdb.org"],
+    note: "Official AfDB corporate solicitation feed. Review eligibility and the original closing date."
+  },
+  {
     id: "kenya-news-agency",
     name: "Kenya News Agency",
     country: "KE",
@@ -63,6 +103,8 @@ function tag(block, name) {
   const match = block.match(new RegExp("<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)<\\/" + name + ">", "i"));
   return match ? decodeXml(match[1]) : "";
 }
+
+const STRONG_OPPORTUNITY_SIGNAL = /\\b(vacanc(?:y|ies)|recruitment|job opening|internship|apprenticeship|scholarship|bursar(?:y|ies)|fellowship|tender|procurement|expression of interest|request for proposals?|request for quotations?|call for applications|call for proposals|applications open|apply now|application deadline|registration open|grant opportunity|funding opportunity|consultant opportunit(?:y|ies)|consultancy opportunit(?:y|ies))\\b/i;
 
 function classify(text) {
   return KEYWORDS.filter(([, pattern]) => pattern.test(text)).map(([label]) => label);
@@ -124,8 +166,12 @@ async function main() {
       let parsedUrl;
       try { parsedUrl = new URL(sourceUrl); } catch { continue; }
       if (parsedUrl.protocol !== "https:" || !source.allowedHosts.includes(parsedUrl.hostname)) continue;
-      const matchedTopics = classify(title + " " + description);
-      if (!matchedTopics.length) continue;
+      const searchableText = title + " " + description;
+      const matchedTopics = classify(searchableText);
+      // Avoid promoting generic news mentions (for example, a story that merely
+      // mentions "training" or "youth") into opportunity leads without a clear
+      // vacancy, application, procurement, scholarship or funding signal.
+      if (!matchedTopics.length || !STRONG_OPPORTUNITY_SIGNAL.test(searchableText)) continue;
       const publishedAt = Number.isNaN(Date.parse(publishedRaw)) ? null : new Date(publishedRaw).toISOString();
       const id = Buffer.from(sourceUrl).toString("base64url").slice(0, 48);
       byUrl.set(sourceUrl, {
