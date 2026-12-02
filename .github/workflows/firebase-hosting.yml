@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "browse.html"
+      - "details.html"
       - "auth.html"
       - "firebase.js"
       - "assets/**"
