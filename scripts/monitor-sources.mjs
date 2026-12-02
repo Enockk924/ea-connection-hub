@@ -144,6 +144,7 @@ async function main() {
   }
 
   const items = [...byUrl.values()]
+    .filter(item => !/^(facebook|x|twitter|instagram|tiktok|youtube|threads|reddit)$/i.test((item.publisherName || "").trim()))
     .sort((a, b) => (Date.parse(b.publishedAt || "") || 0) - (Date.parse(a.publishedAt || "") || 0))
     .slice(0, MAX_ITEMS);
   await mkdir("data", { recursive: true });
