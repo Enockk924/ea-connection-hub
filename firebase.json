@@ -2,6 +2,21 @@
   "firestore": {
     "rules": "firestore.rules"
   },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/tests/**",
+      "**/docs/**",
+      "README.md",
+      "package.json",
+      "package-lock.json",
+      "firestore.rules",
+      "*.log"
+    ]
+  },
   "emulators": {
     "firestore": {
       "port": 8080
