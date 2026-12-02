@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T23:23:19.774Z",
+  "generatedAt": "2026-12-02T23:26:05.728Z",
   "successfulFeeds": 7,
   "feedCount": 11,
   "sourceErrors": [
@@ -21,12 +21,13 @@
       "message": "HTTP 403"
     }
   ],
-  "monitoringMode": "RSS keyword discovery; human verification required before opportunity publication",
+  "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Opposition demands IEBC independence in recruitment of CEO - Capital FM Africa",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxNUE9HVjFfQkgyTVZ2aVRWUlR1VzY5SHFld0oxdThQWTFObWhqbTM5aUkxNGk4N2Z6dlJWUi14MHB5NmlibS05YmNvY1RkWlh0WldZR1N4S0JPOTFtbkRnUDNCNUxjc0V1WE9NR295OUhsYnNKbHpvbl9ERGREMm5vb3pZQ2VrQjN3V01ZMA?oc=5\" target=\"_blank\">Opposition demands IEBC independence in recruitment of CEO</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Capital FM Africa</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "Capital FM Africa",
       "sourceType": "News search feed — independent aggregator",
@@ -197,6 +198,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Applications open for the 2026/2027 INTERACT-Africa postgraduate scholarships - HapaKenya -",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQNGg5ZHhVSFpkZ1FZS001VkJqMUpnSXBkMUU4ZW1HU21kQXVQbEZyNTU5WUt0LThXMExsZUttWXJrVVd0WXFldUxWU2w3eWY2QkJJZ2YzY1hkSDZtTXR4eUktbVZMY2M5TzVfMEs0YUIyRTNBdGFSb210WEdsMkpJbENqd3g5YzZyM01mbmg0ZXFwVE9zNkxldG5nNTNpTnNnenZ2ZjNqWHdCN2tNMXVsdw?oc=5\" target=\"_blank\">Applications open for the 2026/2027 INTERACT-Africa postgraduate scholarships</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">HapaKenya -</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "HapaKenya -",
       "sourceType": "News search feed — independent aggregator",
@@ -299,6 +301,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Kenya sets out reservist recruitment and firearm recovery plans for Kerio Valley - London Daily News",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxQcjJ6d3M1eUE3dXNoT0IyN2JFM051U0sxNUNZaU9kSTA5Q0hpZVhKREMtUTl3bGVsQjlOWnVwRGkwM0FIdGgzZ2FnLTM0SVdWcE4xYVhzLTE2dXpLVWN5WXAzM3lCTGF6NVFXX1BzQ0dhblBMcTlSZGlEa3Q5dC1pVUhRS1VqUURvZ3VPZ0txNWxxalRCT0wzZ1I4eXRFMHVaakhpT3dkdzRVa1lneTYw?oc=5\" target=\"_blank\">Kenya sets out reservist recruitment and firearm recovery plans for Kerio Valley</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">London Daily News</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "London Daily News",
       "sourceType": "News search feed — independent aggregator",
@@ -333,6 +336,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Kazi Majuu: Kenyans Eye Overseas Jobs As Government Announces Three-Day Recruitment Drive at KICC - Techweez",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSWp0amRKVXF1SEk2UFd1QWV5WTNaNVBkSm1IQ2Q0RHdHc1RQWUU2TEQtVEJkM1ZteXI2bVozTzFYM1lMZDVXZ3Fob2tlcENGTUM3NzlQbVZiWnVOSTR1dV9OMExrSzFZR28zZWNWcUJiT291czZveENWd3hDS1Npa0ZaNlQteUZVV05CeTJERTg1LWxzeU94aEFXaldseTl3V1ZLY2djcWZNOU5xT0VKdDczQmRuQzdvUjFSeFVXOV90T0ctNkJkZQ?oc=5\" target=\"_blank\">Kazi Majuu: Kenyans Eye Overseas Jobs As Government Announces Three-Day Recruitment Drive at KICC</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Techweez</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "Techweez",
       "sourceType": "News search feed — independent aggregator",
@@ -401,6 +405,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Kazi Majuu: Labour Ministry announces dates and venue for overseas jobs recruitment - Bizna Kenya",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMidEFVX3lxTE00UjNLaHNwekF0Y2J3SEh1NkNtVktOUHNjQTd5WUZ5TFFMZUl3TzBCclZVN3lDUnZCejQ2MVRfQjQzSUszaHdBVnpCSzlTOUtMRDhqd1NGV2xWdEhGLXdMT19rbldUMlZVbzI4bzh3UmMxMWVS?oc=5\" target=\"_blank\">Kazi Majuu: Labour Ministry announces dates and venue for overseas jobs recruitment</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bizna Kenya</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "Bizna Kenya",
       "sourceType": "News search feed — independent aggregator",
@@ -486,6 +491,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "KDF warns recruitment officers against bribery and favouritism ahead of December exercise - The Eastleigh Voice",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxOc1dEOV9VUGF4cF9vQjIxMnRSYmdCeEhDMXRJTFVEUkFsSmZFQXJxbHhKSVVqcUJHNTdfUjhZdEFvVk1tbTVrOXIzVkdQdVZHLTg2UWZDZkNxdXBPalhXU25HRVV5OXVPU2Z3NFFVVFVVNzlNcnVPUkhjQ1FHTVYwWTZuNW9RcmRHeFNLcE5aRl9BWG1DRHdiRUdPWkpLX2FfUUdkT0ZrOEk3b0xvX3ZDQXd0dzJGNnY4dFU5aktIWWQtRzhUb2dDWWh3?oc=5\" target=\"_blank\">KDF warns recruitment officers against bribery and favouritism ahead of December exercise</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Eastleigh Voice</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "The Eastleigh Voice",
       "sourceType": "News search feed — independent aggregator",
@@ -520,6 +526,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "KDF SETS THE STANDARD FOR A CREDIBLE AND MERIT-BASED RECRUITMENT - Ministry of Defence – Kenya",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMilwFBVV95cUxPYzUxXzF0S3Z2RURtOU1VX2FLRTdzN2NVeHFUMUlsUXZLWndrVE5JZXI3SUJuQjBBUF9rQkpxLWFIcF9OUEpHOUZ1ZEpjdlV1SEc4MVhJOF9iSzdWd0Rfc1o3b280dTREdHNQSGh1WDNEZE5mT1cxejA4ckJOQlVnZjhTb3NuUlJJa09tTl90S2ptMnlnSGo4?oc=5\" target=\"_blank\">KDF SETS THE STANDARD FOR A CREDIBLE AND MERIT-BASED RECRUITMENT</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Ministry of Defence – Kenya</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "Ministry of Defence – Kenya",
       "sourceType": "News search feed — independent aggregator",
@@ -657,6 +664,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Kenya Power Recruitment: Engineers Wanted as Workforce Gap Widens - Techweez",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxOSXJoWnJjMUFyNklULXhnSHRiT2VKUURhaERFYnpIWW1oQ3ZOb0FjazNSN0RXRElNUDFVVUVQU3hnc21ZaHV5ck82UXk0Z2tKS0x4ZncybmhaQzNIc1ZTRHZNU2xEdGlpNWt6aVppeEgxMzZXYXppVGpjUS1wQl9IWjRITHE0MS1SM2FaMGRHQmJPVEZIUE5DanFTOVFjZw?oc=5\" target=\"_blank\">Kenya Power Recruitment: Engineers Wanted as Workforce Gap Widens</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Techweez</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "Techweez",
       "sourceType": "News search feed — independent aggregator",
@@ -913,6 +921,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Jobs abroad: Uganda govt starts screening recruitment firms - New Vision online",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxPVW9CQTEtZXBhb3RMZ2VfTXhQQ3dGV2NWVUt4Z0Q2akcwVy0ySy1OOGVEOTJZdjhONTlvU2tpZ3ZNSTQ3Q0hzWTBuNE9XSmswZUtyUm5Yd2Mwc01zN0w4R201R3NpamNPLW5kXzRYeUpsN2kxZU5LSTdqMWwxdDB3elhITFlMQTBxWFViVER6TFNlNVdKWGdlUWV3ZDJlR0dZLWQxa3o3bw?oc=5\" target=\"_blank\">Jobs abroad: Uganda govt starts screening recruitment firms</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">New Vision online</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "New Vision online",
       "sourceType": "News search feed — independent aggregator",
@@ -964,6 +973,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Kenya, Saudi Arabia agree on recruitment cost cap in new labour deal targeting 10,000 workers monthly - The Kenyan Diaspora Media",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMi2gFBVV95cUxObzZlTGdxSjZVZTVfSnlOR0d6ZkpLRnlJNEhBQ0hvc1JNUkRCcnp2RmU2VDhJWXJTWEV1YUp6b1ZoMzBaLU82YWdrWmtuLTZDeEM5RVFvaklIUzBIZ3hxcWQwUkhRV25ObHQybUFnOGs1TWtpNjAzYWlmNnNDOFpxUENUT2tJNjRrZFk0aDBqV1lUVHhHb1hkbDdTZHZPQkJLZHd1VmF2bWMwQ2xKeUJiNnFfQlYxTzNOd1V0MzlPWW16TzBZWlN4U05Vb1BVd3M2S2tUdmlHVkhldw?oc=5\" target=\"_blank\">Kenya, Saudi Arabia agree on recruitment cost cap in new labour deal targeting 10,000 workers monthly</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Kenyan Diaspora Media</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "The Kenyan Diaspora Media",
       "sourceType": "News search feed — independent aggregator",
@@ -1032,6 +1042,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Kenya, Saudi Arabia agree on recruitment deal targeting 10,000 workers monthly - The Eastleigh Voice",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMiuAFBVV95cUxOa1NwcnEzSlRUTmdFajJKR3BEMmZTWktzWU4tRDQ3SDRCX1ZOYVVFT2pGZngxTWVkSW1CS3IwcGJ4T1ZValJrVkUtNjhMdUpILU1sMXZoV0tyeUY4SktKcl9PV1NsOXNXd2pLZU9PSVkxZDBHbXNPQWV4TUd5M0dzNEV0R09LaEEzZUo4bGRuVVNNNDRQZGhONEdFNVdhMEd4Mk0xNGNReXp5X1hDUEdlaXFhZ0JnQUYt?oc=5\" target=\"_blank\">Kenya, Saudi Arabia agree on recruitment deal targeting 10,000 workers monthly</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Eastleigh Voice</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "The Eastleigh Voice",
       "sourceType": "News search feed — independent aggregator",
@@ -1457,6 +1468,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Govt launches free NYOTA digital training to unlock procurement opportunities - Kenya News Agency",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQWdLNllsMGI1WnFIaEkzOHVwYzduOERDLVI4TmtKSjd2WEFLckgyLXFxa2VzMHdQVjRSYjdReUtOdzRGaF9ocW9CN1BZVVdlMkx4WGxMb2taQzBKendOdmxlbldsVVV0dFc4ZUlxQWR4MWMwb3dyYnZkYU5RRUVvczJCVE82c1RxSDJpbFJCRGZCeE1uWkNJRjAwcVJkVUpqbUtoUkhaV0FyZw?oc=5\" target=\"_blank\">Govt launches free NYOTA digital training to unlock procurement opportunities</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Kenya News Agency</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "Kenya News Agency",
       "sourceType": "News search feed — independent aggregator",
@@ -1467,6 +1479,24 @@
       "topics": [
         "tenders and procurement",
         "youth and skills"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
+      "title": "“The God of South Sudan will never forgive you”: VP Nyandeng condemns child recruitment - Eye Radio",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNThPT0RqdDBKWGIxMjAtVnBIOEExUzg3UUNKOTg0cFBJa2lQYnVUY25jQUNxbkdqby1BSFI3TTFnSnNEdDVmSmRrc18wd190VUljSWtSWjdfSGQ2VHVJakZaQjFZeWtabDl4QWk5WjFnUHFlZ2hzTHR6djJLN090YjhuMnFzS0ZCWHpsZGNzZ1RPdFpQTno3ZmQ1NUEwWXVFWGRXZERURXByd9IBrwFBVV95cUxNejFuQ0tGT3pCZ1lBMWg2VlhFMDZVWDVCVk5Ka3A3MGFWcTBZX1RIWkR3RS1IUzV0c3FsYlJsRGt4NnpaUXJXb2p6R0t3Y1pjd0RmQTlUVXNQTkZqSnNJaDFjOHp5cEpNdHo3SVpJZ1dRU2oxbnFpRmJ4RThUakcwUG14ZU9VQ0RLcm82SC1WU3pkY1dXeUUxU2QtZDVGNFVoaEY4WnljQUtFYXIzOXFn?oc=5\" target=\"_blank\">“The God of South Sudan will never forgive you”: VP Nyandeng condemns child recruitment</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Eye Radio</font>",
+      "deadlineAt": null,
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Eye Radio",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "SS",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNThPT0RqdDBKWGIxMjAtVnBIOEExUzg3UUNKOTg0cFBJa2lQYnVUY25jQUNxbkdqby1BSFI3TTFnSnNEdDVmSmRrc18wd190VUljSWtSWjdfSGQ2VHVJakZaQjFZeWtabDl4QWk5WjFnUHFlZ2hzTHR6djJLN090YjhuMnFzS0ZCWHpsZGNzZ1RPdFpQTno3ZmQ1NUEwWXVFWGRXZERURXByd9IBrwFBVV95cUxNejFuQ0tGT3pCZ1lBMWg2VlhFMDZVWDVCVk5Ka3A3MGFWcTBZX1RIWkR3RS1IUzV0c3FsYlJsRGt4NnpaUXJXb2p6R0t3Y1pjd0RmQTlUVXNQTkZqSnNJaDFjOHp5cEpNdHo3SVpJZ1dRU2oxbnFpRmJ4RThUakcwUG14ZU9VQ0RLcm82SC1WU3pkY1dXeUUxU2QtZDVGNFVoaEY4WnljQUtFYXIzOXFn?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-11-04T05:29:08.000Z",
+      "topics": [
+        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -1501,6 +1531,24 @@
       "publishedAt": "2026-11-03T08:00:00.000Z",
       "topics": [
         "youth and skills"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
+      "title": "S.Sudan police recruitment sparks clampdown fears ahead of first-ever polls - Modern Ghana",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxQUmFnaWl5U1M3M1RIUGpPTkxJelFqaVpUM2dmX3M5d1k3RXdCd1pZLVR1SFg5RHE0UE5hQjRGZGhPV1dSdFJxaVo5VmtIX045aGJPTHpmQ3ViU0ZaNWRndWxOamVscVVNX2tIcW5kOVpSUzJ5bEdnWmoxUHZkSUV5dWNoNHJtSnZaWmEzRmg0c3VsS2trbzA4b3NB0gGYAUFVX3lxTE1XSXRXRmZjYUthbzdjMEpRbDI0VFZfYkxlT1FfRVBwRnVsNjN0OUVlYVZ6MFZKNVhub2tEMS1kb1B2T0FlWV9kRFRrOGJSUlZFWWNBNUVSVkZIWjd2YlNlS2dpSWp2Yk16dFQxdEZadnlENmdVS0pDRVFWaWlGQ1dpZFI2YWpqNGlKVmoyYTcyWFBrOGZjdERp?oc=5\" target=\"_blank\">S.Sudan police recruitment sparks clampdown fears ahead of first-ever polls</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Modern Ghana</font>",
+      "deadlineAt": null,
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Modern Ghana",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "SS",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUmFnaWl5U1M3M1RIUGpPTkxJelFqaVpUM2dmX3M5d1k3RXdCd1pZLVR1SFg5RHE0UE5hQjRGZGhPV1dSdFJxaVo5VmtIX045aGJPTHpmQ3ViU0ZaNWRndWxOamVscVVNX2tIcW5kOVpSUzJ5bEdnWmoxUHZkSUV5dWNoNHJtSnZaWmEzRmg0c3VsS2trbzA4b3NB0gGYAUFVX3lxTE1XSXRXRmZjYUthbzdjMEpRbDI0VFZfYkxlT1FfRVBwRnVsNjN0OUVlYVZ6MFZKNVhub2tEMS1kb1B2T0FlWV9kRFRrOGJSUlZFWWNBNUVSVkZIWjd2YlNlS2dpSWp2Yk16dFQxdEZadnlENmdVS0pDRVFWaWlGQ1dpZFI2YWpqNGlKVmoyYTcyWFBrOGZjdERp?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-11-03T08:00:00.000Z",
+      "topics": [
+        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -1577,6 +1625,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Kenya's Ruto secures Putin's pledge to halt military recruitment, expand ties - Anadolu Ajansı",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxOOXZaelF0Um94OFYzaHl4STZ4REJjNmtoV0dMWm5acXhYUUYtNkc1WjdpTHZMN3JWWTFsOFRtOVBDSmtKVS1kS1VZeHJnN3l5T2xrTFIwMEUwNUJ3OTUxWW5hNHMzOEs2aW5JZDd3Mks4aEV5ZGV2ZzhYb0ZOM2p4NkdFMEowakZfaTFYR3RSS1RidmE4RmhxUDZFTHRjX2RmbXg1X2I5NG01d2hSQ3gtbHU0UEI?oc=5\" target=\"_blank\">Kenya's Ruto secures Putin's pledge to halt military recruitment, expand ties</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Anadolu Ajansı</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "Anadolu Ajansı",
       "sourceType": "News search feed — independent aggregator",
@@ -1594,6 +1643,7 @@
       "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
       "title": "Ruto secures Putin deal to halt recruitment of Kenyans into Russian army - Daily Nation",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxNaDZvNjNxeFp2NWt0Q1N3VHRNNEZyZ2FULTdkc2FCTmdtWFZGS2l3TE9rb2NrZEJ4RUFaRnhiN1pDZnl0b2h2d2R6VWpueWl0a3lUMHI0a0x1Y3ZqeTlXRFpteGVrOVhIT210V2hxbFdGVjJZMWg0WTN2bG05UFp5V2FNRnRQckFCQnZPYWI1bGhxY2pDQ1BmRVJUN2dZTGlDZTQydA?oc=5\" target=\"_blank\">Ruto secures Putin deal to halt recruitment of Kenyans into Russian army</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily Nation</font>",
+      "deadlineAt": null,
       "sourceName": "Google News keyword radar",
       "publisherName": "Daily Nation",
       "sourceType": "News search feed — independent aggregator",
@@ -2028,41 +2078,6 @@
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-10-20T07:00:00.000Z",
       "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
-      "title": "RCATIC and Airways International commission air traffic control simulator to strengthen controller training in Rwanda and Africa - ATC Network",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMigwJBVV95cUxPYnpNbWVBRWZWU2t6MFJ4Wi00cFdBbVJGOWxvanRUUF8yWEp3TmV3dmZTS2JZLS0tY3lIOFVXRFlZandjbFZlT3pDNmMzb0xMTmNMbTZ6M2hvSmpWOXVyYUlYNWpPV3hBLVg5TVdXMF9kTXNCUFNvZThjSjB0ektWOHFOS3JFNEVnYTJfYWh5QW1rOUFGdHoyY1UzbXByMFk3RGJqQTlWWWdNUWVLVnllbUdrMVNBcUhYZ21wOTVWRWl6NHZDVWk5SkM4M0RobnpOUzhxeGNtR3kwWVF5OFBrT1F6X0ROUVVrNG55MTgxX2Z1dWUzckFUbW9VT0Z4UkhnVk5j?oc=5\" target=\"_blank\">RCATIC and Airways International commission air traffic control simulator to strengthen controller training in Rwanda and Africa</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">ATC Network</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "ATC Network",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPYnpNbWVBRWZWU2t6MFJ4Wi00cFdBbVJGOWxvanRUUF8yWEp3TmV3dmZTS2JZLS0tY3lIOFVXRFlZandjbFZlT3pDNmMzb0xMTmNMbTZ6M2hvSmpWOXVyYUlYNWpPV3hBLVg5TVdXMF9kTXNCUFNvZThjSjB0ektWOHFOS3JFNEVnYTJfYWh5QW1rOUFGdHoyY1UzbXByMFk3RGJqQTlWWWdNUWVLVnllbUdrMVNBcUhYZ21wOTVWRWl6NHZDVWk5SkM4M0RobnpOUzhxeGNtR3kwWVF5OFBrT1F6X0ROUVVrNG55MTgxX2Z1dWUzckFUbW9VT0Z4UkhnVk5j?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-19T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
-      "title": "Tanzania, China sign pact to boost vocational training, youth jobs - The Citizen",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdDhkcEplNnJrY0s0V2UtZTROc0puYkRkSk9wcmNOd19OczFjVEZqVHFfRzh2d08xbHdCQmxoaGxQXzVlUktvSTBSdVhNYVRNTzJleWRYU1djRmVob19ZNTR0MUs4S2RTaEQtVzJqZXFWOU1Bcy04dWN2UDFxOTlSYlJaNktUS0VmdHR4dF9EQWtaT3d2NE4ybkItNFAzRFRhc3B5TlhBOEk4Z2xVVWRKRklGdXZsRkRIdXFyOHlXbGdBQQ?oc=5\" target=\"_blank\">Tanzania, China sign pact to boost vocational training, youth jobs</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Citizen</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Citizen",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdDhkcEplNnJrY0s0V2UtZTROc0puYkRkSk9wcmNOd19OczFjVEZqVHFfRzh2d08xbHdCQmxoaGxQXzVlUktvSTBSdVhNYVRNTzJleWRYU1djRmVob19ZNTR0MUs4S2RTaEQtVzJqZXFWOU1Bcy04dWN2UDFxOTlSYlJaNktUS0VmdHR4dF9EQWtaT3d2NE4ybkItNFAzRFRhc3B5TlhBOEk4Z2xVVWRKRklGdXZsRkRIdXFyOHlXbGdBQQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-17T07:00:00.000Z",
-      "topics": [
-        "government recruitment",
         "youth and skills"
       ],
       "discoveryStatus": "lead-needs-review",
