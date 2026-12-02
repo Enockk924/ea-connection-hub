@@ -134,6 +134,21 @@
     resultsNode.replaceChildren();
     countNode.textContent = filtered.length + (filtered.length === 1 ? " public listing" : " public listings");
     emptyNode.hidden = filtered.length !== 0;
+    if (filtered.length === 0) {
+      const countryLabel = countryNames[country] || "East Africa";
+      const guidance = {
+        jobs: ["No published jobs yet", "There are no approved job listings for this selection right now. Check the official recruitment portals for fresh vacancies, and revisit EA Connection Hub as new listings are reviewed."],
+        talent: ["No public talent profiles yet", "No approved public talent profiles match this selection. Try another country or return later as professionals choose to publish their profiles."],
+        vehicles: ["No vehicle listings yet", "There are no approved car-hire or rental listings for this selection. Check back as verified providers are added."],
+        campaigns: ["No vehicle advertising campaigns yet", "There are no published vehicle advertising campaigns for this selection. Check back when businesses launch new campaigns."],
+        businesses: ["No public businesses yet", "There are no approved business profiles matching this selection. Try another country or revisit as local businesses join the directory."],
+        opportunities: ["No published opportunities yet", "No approved scholarships, tenders, grants or programmes match this selection right now. Check official sources for announcements that have not yet been listed here."],
+        news: ["No regional stories published yet", "There are no published News & Insights articles matching this selection yet. Check back for updates from across East Africa."]
+      };
+      const message = guidance[category] || ["No matching public listings yet", "Try another search or country. New listings appear here only after they have been reviewed and published."];
+      emptyNode.querySelector("h2").textContent = message[0];
+      emptyNode.querySelector("p").textContent = country === "all" ? message[1] : message[1].replaceAll("this selection", countryLabel);
+    }
     for (const record of filtered) {
       const card = document.createElement("article");
       card.className = "card";
