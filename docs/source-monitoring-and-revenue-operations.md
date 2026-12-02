@@ -8,7 +8,7 @@
 - The monitor reads Google News keyword RSS search feeds for all six launch countries over HTTPS and also attempts the Kenya News Agency public RSS endpoint.
 - It extracts headline, short summary, publisher, source URL and publication date.
 - Keyword matching identifies possible jobs, internships, scholarships, tenders, funding, youth and training stories.
-- Duplicate source URLs are collapsed; the newest 80 matching leads are retained.
+- Duplicate source URLs are collapsed; the newest 120 matching leads are retained.
 - The generated JSON is committed to `data/source-radar.json`.
 - The public `radar.html` page reads that JSON and links users to the original publisher.
 - A matching headline is labelled as a discovery lead only. It is not automatically converted into a vacancy or a verified grant, and does not assert that an application window is open.
