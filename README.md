@@ -37,7 +37,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - Public discovery page (`browse.html`) with country, division and keyword filters for published public records only.
 - Public listing detail page (`details.html`) that rechecks publication visibility and expiry before showing allowlisted fields.
 - Official opportunity-source directory (`sources.html`) linking to verified government recruitment and programme sources, starting with Kenya and Tanzania.
-- Scheduled RSS discovery monitor (`scripts/monitor-sources.mjs`) and public Opportunity Radar (`radar.html`); initial feed is Kenya News Agency only and results are leads requiring human verification.
+- Scheduled six-country Google News RSS keyword discovery plus a Kenya News Agency RSS attempt (`scripts/monitor-sources.mjs`) and public Opportunity Radar (`radar.html`); results are discovery leads requiring human verification, not verified opportunities.
 - [x] Firebase project and web app configuration.
 - [x] Firebase Authentication account-access page with email/password flows.
 - [x] Role-request flow; requested roles do not grant privileges automatically.
