@@ -100,7 +100,15 @@ The assistant must say when it does not know, must not invent listings, guarante
 
 ## 6. Platform owner revenue model
 
-The platform should be useful before charging. Keep basic public browsing and job-seeker registration/application free as the starting policy. Revenue is earned from optional business value, not from promising employment.
+The platform should be useful before charging. Keep basic public browsing, the Official Source Directory, Opportunity Radar discovery, reading public opportunity information, job-seeker registration and job applications free. Do not charge users to discover or apply for public jobs, scholarships, grants, tenders, youth programmes or government services. Do not take a percentage of a public grant, scholarship or government award. Revenue is earned from optional business value, not from promising employment.
+
+### Public-free and business-paid policy
+
+**Always free for the public:** browse public listings; use the official-source directory; read automatically discovered leads; search basic jobs and opportunities; register as a job seeker; apply for jobs; read safety guidance and report suspicious listings. External institutions may have their own lawful application or tender requirements, but EA Connection Hub does not add a discovery or application fee.
+
+**Potentially paid for organisations and optional services:** clearly labelled featured vacancies; employer hiring packages; enhanced agency tools and team seats; premium business profiles; paid business advertising; vehicle-campaign facilitation; confirmed rental booking facilitation; sponsored content and disclosed partner referrals. Basic public visibility and early-stage access may remain free while the platform builds trust and demand.
+
+**Commission rules:** never charge candidates for access to a vacancy or a guaranteed interview/job. Never charge a person to access a public scholarship, grant or government programme, and never deduct a share from a public award. Any commission must relate to a separately agreed commercial service (for example, a confirmed rental booking or completed vehicle advertising campaign), be disclosed before commitment, and be supported by written terms, cancellation/refund handling and country-specific legal/tax review. No fee or commission becomes active until payment and reconciliation workflows have been implemented and tested.
 
 ### Revenue streams to build and test
 
