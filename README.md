@@ -37,6 +37,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - Public discovery page (`browse.html`) with country, division and keyword filters for published public records only.
 - Public listing detail page (`details.html`) that rechecks publication visibility and expiry before showing allowlisted fields.
 - Official opportunity-source directory (`sources.html`) linking to verified government recruitment and programme sources, starting with Kenya and Tanzania.
+- Scheduled RSS discovery monitor (`scripts/monitor-sources.mjs`) and public Opportunity Radar (`radar.html`); initial feed is Kenya News Agency only and results are leads requiring human verification.
 - [x] Firebase project and web app configuration.
 - [x] Firebase Authentication account-access page with email/password flows.
 - [x] Role-request flow; requested roles do not grant privileges automatically.
@@ -49,7 +50,8 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 
 ### Not yet production features
 
-- [ ] Automated source monitoring/import, verified announcement summaries, search pagination, richer filters, saved searches and authenticated account actions remain in development.
+- [x] Initial scheduled RSS keyword monitor and public discovery-lead radar (Kenya News Agency feed only; not a verified opportunity importer).
+- [ ] Multi-country official-feed coverage, verified announcement summaries, human moderation queue, expiry checks, search pagination, richer filters, saved searches and authenticated account actions remain in development.
 - [ ] Complete role-specific dashboards and profile workflows.
 - [ ] Employer vacancy publishing and applicant tracking.
 - [ ] Agency approval, public directory, agency workspace and employer mandates.
@@ -68,6 +70,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 ## Product, data and revenue blueprints
 
 - [Production blueprint and revenue plan](docs/production-blueprint-and-revenue-plan.md)
+- [Source monitoring and revenue operations](docs/source-monitoring-and-revenue-operations.md)
 - [Firestore schema contracts](docs/firestore-schema-contracts.md)
 - [Role and data model baseline](docs/role-and-data-model.md)
 
