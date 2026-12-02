@@ -64,6 +64,17 @@
   const form = document.querySelector("#filters");
   let records = [];
   if (sources.some(s => s.key === params.get("category"))) categoryInput.value = params.get("category");
+  const countryNames = {KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"};
+  const selectedCountry = params.get("country");
+  if (Object.hasOwn(countryNames, selectedCountry)) countryInput.value = selectedCountry;
+  if (countryInput.value !== "all") {
+    const countryName = countryNames[countryInput.value];
+    document.querySelector(".intro .eyebrow").textContent = countryName + " · COUNTRY OPPORTUNITY CENTRE";
+    document.querySelector(".intro h1").textContent = "Explore opportunities in " + countryName + ".";
+    document.querySelector(".intro p").textContent = "Search published EA Connection Hub listings in " + countryName + ", or visit official government and public programme sources for announcements not yet listed here. Public discovery is free.";
+    const sourceLink = document.querySelector("#empty a[href=\"./sources.html\"]");
+    if (sourceLink) sourceLink.href = "./sources.html#" + countryInput.value.toLowerCase();
+  }
 
   function clean(value) {
     if (value === null || value === undefined) return "";
@@ -153,7 +164,19 @@
   form.addEventListener("submit",event=>{event.preventDefault();render();});
   searchInput.addEventListener("input",render);
   categoryInput.addEventListener("change",render);
-  countryInput.addEventListener("change",render);
+  countryInput.addEventListener("change",()=>{
+    const code = countryInput.value;
+    const next = new URL(location.href);
+    if (code === "all") next.searchParams.delete("country"); else next.searchParams.set("country",code);
+    history.replaceState(null,"",next.pathname + next.search + next.hash);
+    const name = countryNames[code];
+    document.querySelector(".intro .eyebrow").textContent = name ? name + " · COUNTRY OPPORTUNITY CENTRE" : "Open discovery · East Africa";
+    document.querySelector(".intro h1").textContent = name ? "Explore opportunities in " + name + "." : "Explore real opportunities.";
+    document.querySelector(".intro p").textContent = name ? "Search published EA Connection Hub listings in " + name + ", or visit official government and public programme sources for announcements not yet listed here. Public discovery is free." : "Browse public listings from Kenya, Uganda, Tanzania, Rwanda, Burundi and South Sudan. You can search without creating an account. An account is needed only when a service requires you to take action.";
+    const sourceLink = document.querySelector("#empty a[href*=\"sources.html\"]");
+    if (sourceLink) sourceLink.href = name ? "./sources.html#" + code.toLowerCase() : "./sources.html";
+    render();
+  });
   load().catch(error=>{
     console.error("Directory loading failed",error);
     statusNode.className = "status error";
