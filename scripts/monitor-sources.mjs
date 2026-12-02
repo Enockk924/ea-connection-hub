@@ -120,6 +120,7 @@ async function main() {
     for (const entry of entries) {
       const { title, description, sourceUrl, publisherName, publishedRaw } = entry;
       if (!title || !sourceUrl) continue;
+      if (/^(facebook|x|twitter|instagram|tiktok|youtube|threads|reddit)$/i.test(publisherName.trim())) continue;
       let parsedUrl;
       try { parsedUrl = new URL(sourceUrl); } catch { continue; }
       if (parsedUrl.protocol !== "https:" || !source.allowedHosts.includes(parsedUrl.hostname)) continue;
