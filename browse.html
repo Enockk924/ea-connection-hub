@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover published jobs, talent, vehicles, campaigns, businesses and opportunities across East Africa.">
+  <meta name="theme-color" content="#102b25">
+  <title>Explore Opportunities | EA Connection Hub</title>
+  <style>
+    :root{--ink:#142b25;--muted:#64736e;--green:#146b50;--lime:#c9ef78;--cream:#f6f7f1;--white:#fff;--line:#e3e9e2;--red:#9b3030}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{background:#102b25;color:white;padding:16px 0}.head{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:850;letter-spacing:.2px}.brand small{display:block;color:#c9d9ce;font-size:10px;letter-spacing:1.5px}.nav{display:flex;gap:14px;align-items:center;font-size:13px}.nav a{padding:9px 13px;border-radius:99px}.nav .join{background:var(--lime);color:#173326;font-weight:800}
+    main{padding:38px 0 70px}.eyebrow{color:var(--green);font-size:11px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}.intro{max-width:760px}.intro h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-1.8px;margin:9px 0 12px}.intro p{color:var(--muted);margin:0 0 24px}
+    .filters{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;align-items:end;box-shadow:0 8px 28px #142b2508}
+    label{display:block;font-size:12px;font-weight:800;margin:0 0 6px}input,select{width:100%;min-height:46px;border:1px solid #cbd7ce;border-radius:10px;padding:10px 12px;font:inherit;background:white;color:var(--ink)}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #146b5040;outline-offset:2px}
+    button,.btn{border:0;border-radius:999px;background:var(--green);color:white;font-weight:800;padding:12px 18px;min-height:46px;font:inherit;cursor:pointer}.btn.secondary{background:#edf5e8;color:var(--ink)}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 14px;color:var(--muted);font-size:13px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-height:220px}.tag{font-size:10px;font-weight:850;letter-spacing:1px;text-transform:uppercase;color:var(--green)}.card h2{font-size:18px;line-height:1.25;margin:10px 0 7px}.card p{font-size:13px;color:var(--muted);margin:0 0 12px;white-space:pre-line}.details{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:10px}.pill{background:#f0f4ee;color:#41554a;border-radius:99px;padding:5px 9px;font-size:11px}.empty,.notice{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;text-align:center;color:var(--muted)}.empty h2{color:var(--ink);margin:0 0 8px}.empty p{margin:0 auto 15px;max-width:560px;font-size:14px}.notice{margin-top:16px;font-size:13px;text-align:left}.status{font-size:13px;color:var(--muted);min-height:22px}.status.error{color:var(--red)}.status.ok{color:var(--green)}
+    footer{background:#102b25;color:#dbe7de;padding:24px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters .wide{grid-column:1/-1}.results{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.head{align-items:flex-start}.nav{gap:4px}.nav a{padding:8px;font-size:12px}.filters,.results{grid-template-columns:1fr}.filters .wide{grid-column:auto}.meta{align-items:flex-start;flex-direction:column}.card{min-height:0}}
+  </style>
+</head>
+<body>
+<header><div class="wrap head"><a class="brand" href="./index.html">EA CONNECTION HUB<small>OPPORTUNITY HAS NO BORDERS</small></a><nav class="nav" aria-label="Main navigation"><a href="./index.html">Home</a><a class="join" href="./auth.html">Sign in / Register</a></nav></div></header>
+<main class="wrap">
+  <div class="intro"><div class="eyebrow">Open discovery · East Africa</div><h1>Explore real opportunities.</h1><p>Browse public listings from Kenya, Uganda, Tanzania, Rwanda, Burundi and South Sudan. You can search without creating an account. An account is needed only when a service requires you to take action.</p></div>
+  <form class="filters" id="filters">
+    <div class="wide"><label for="search">Search words</label><input id="search" type="search" maxlength="100" placeholder="Title, skills, business, location…"></div>
+    <div><label for="category">Division</label><select id="category">
+      <option value="all">All public listings</option><option value="jobs">Jobs & Recruitment</option><option value="talent">Talent & Work</option><option value="vehicles">Car Hire & Rentals</option><option value="campaigns">Brand on Wheels</option><option value="businesses">Business Marketplace</option><option value="opportunities">Opportunities & Learning</option><option value="news">News & Insights</option>
+    </select></div>
+    <div><label for="country">Country</label><select id="country"><option value="all">All six countries</option><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select></div>
+    <div><button type="submit">Search</button></div>
+  </form>
+  <div class="meta"><span id="count">Preparing public listings…</span><span>Only published, public records are shown.</span></div>
+  <p class="status" id="status" role="status" aria-live="polite">Connecting to the public directory…</p>
+  <section id="results" class="results" aria-label="Public listings"></section>
+  <section id="empty" class="empty" hidden><h2>No matching public listings yet</h2><p>Try another search or country. New listings appear here only after they have been reviewed and published. We do not fill this page with invented examples.</p><a class="btn secondary" href="./index.html">Return to the home page</a></section>
+  <aside class="notice"><strong>Stay safe:</strong> Never pay a person who promises you a job. Confirm employers, providers and opportunity sources independently. Do not share passwords, PINs, one-time codes or identity documents through public messages. Use the report/support route when it becomes available.</aside>
+</main>
+<footer><div class="wrap"><span>© 2026 EA Connection Hub</span><span>Public directory · Listings are subject to review and expiry</span></div></footer>
+<script type="module">
+  import { db } from "./firebase.js";
+  import { collection, getDocs, limit, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const sources = [
+    {key:"jobs",name:"Jobs & Recruitment",collection:"jobs",title:"title",description:"description",country:"country",location:"locationLabel",extra:["employmentType","sector"]},
+    {key:"talent",name:"Talent & Work",collection:"talentProfiles",title:"displayName",description:"summary",country:null,location:null,extra:["headline","availability"]},
+    {key:"vehicles",name:"Car Hire & Rentals",collection:"vehicles",title:"make",description:"termsSummary",country:"country",location:"locationLabel",extra:["model","vehicleType","pricingCurrency","pricingAmount","pricingUnit"]},
+    {key:"campaigns",name:"Brand on Wheels",collection:"vehicleCampaigns",title:"campaignTitle",description:"vehicleRequirements",country:"country",location:null,extra:["compensationCurrency","compensationAmount","compensationBasis"]},
+    {key:"businesses",name:"Business Marketplace",collection:"businesses",title:"displayName",description:"description",country:"country",location:"locationLabel",extra:["category"]},
+    {key:"opportunities",name:"Opportunities & Learning",collection:"opportunities",title:"title",description:"eligibilitySummary",country:null,location:null,extra:["type","providerName"]},
+    {key:"news",name:"News & Insights",collection:"newsArticles",title:"title",description:"summary",country:null,location:null,extra:["authorName"]}
+  ];
+  const params = new URLSearchParams(location.search);
+  const searchInput = document.querySelector("#search");
+  const categoryInput = document.querySelector("#category");
+  const countryInput = document.querySelector("#country");
+  const resultsNode = document.querySelector("#results");
+  const emptyNode = document.querySelector("#empty");
+  const statusNode = document.querySelector("#status");
+  const countNode = document.querySelector("#count");
+  const form = document.querySelector("#filters");
+  let records = [];
+  if (sources.some(s => s.key === params.get("category"))) categoryInput.value = params.get("category");
+
+  function clean(value) {
+    if (value === null || value === undefined) return "";
+    if (Array.isArray(value)) return value.filter(v => typeof v === "string").join(", ");
+    if (typeof value === "number") return String(value);
+    if (typeof value === "string") return value;
+    return "";
+  }
+  function timestamp(value) {
+    if (value && typeof value.toDate === "function") return value.toDate().getTime();
+    if (typeof value === "string" || typeof value === "number") return new Date(value).getTime() || 0;
+    return 0;
+  }
+  function addText(parent, tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = value;
+    parent.append(node);
+    return node;
+  }
+  function render() {
+    const term = searchInput.value.trim().toLowerCase();
+    const category = categoryInput.value;
+    const country = countryInput.value;
+    const filtered = records.filter(record => {
+      if (category !== "all" && record.category !== category) return false;
+      if (country !== "all" && record.country !== country && !(record.preferredCountries || []).includes(country) && !(record.countryScope || []).includes(country)) return false;
+      if (term && !record.searchText.includes(term)) return false;
+      return true;
+    });
+    resultsNode.replaceChildren();
+    countNode.textContent = filtered.length + (filtered.length === 1 ? " public listing" : " public listings");
+    emptyNode.hidden = filtered.length !== 0;
+    for (const record of filtered) {
+      const card = document.createElement("article");
+      card.className = "card";
+      addText(card,"span","tag",record.categoryName);
+      addText(card,"h2","",record.title || "Untitled public listing");
+      if (record.description) addText(card,"p","",record.description.slice(0,420));
+      const details = document.createElement("div");
+      details.className = "details";
+      if (record.location) addText(details,"span","pill",record.location);
+      if (record.countryName) addText(details,"span","pill",record.countryName);
+      for (const item of record.extras.slice(0,3)) addText(details,"span","pill",item);
+      card.append(details);
+      resultsNode.append(card);
+    }
+  }
+  async function load() {
+    statusNode.className = "status";
+    statusNode.textContent = "Loading approved public records…";
+    countNode.textContent = "Loading…";
+    const batches = await Promise.all(sources.map(async source => {
+      try {
+        const constraints = [where("status","==","published")];
+        if (source.key !== "talent") constraints.push(where("visibility","==","public"));
+        else constraints.push(where("publicProfile","==",true));
+        const snapshot = await getDocs(query(collection(db,source.collection),...constraints,limit(50)));
+        return snapshot.docs.map(document => {
+          const data = document.data();
+          const title = source.key === "vehicles" ? [clean(data.make),clean(data.model)].filter(Boolean).join(" ") : clean(data[source.title]);
+          const countryCode = source.country ? clean(data[source.country]) : "";
+          const countryMap = {KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"};
+          const extras = source.extra.map(key => clean(data[key])).filter(Boolean);
+          const locationLabel = clean(data[source.location]);
+          const description = clean(data[source.description]);
+          const searchable = [title,description,locationLabel,countryCode,...extras,clean(data.headline),clean(data.skills),clean(data.sectors),clean(data.providerName)].join(" ").toLowerCase();
+          return {category:source.key,categoryName:source.name,title,description,country:countryCode,countryName:countryMap[countryCode] || "",preferredCountries:Array.isArray(data.preferredCountries)?data.preferredCountries:[],countryScope:Array.isArray(data.countryScope)?data.countryScope:[],location:locationLabel,extras,searchText:searchable,publishedAt:timestamp(data.publishedAt)};
+        });
+      } catch (error) {
+        console.warn("Public directory source unavailable:",source.collection,error);
+        return [];
+      }
+    }));
+    records = batches.flat().sort((a,b)=>b.publishedAt-a.publishedAt);
+    statusNode.className = "status ok";
+    statusNode.textContent = "Directory checked. Only records allowed by the public database rules can appear.";
+    render();
+  }
+  form.addEventListener("submit",event=>{event.preventDefault();render();});
+  searchInput.addEventListener("input",render);
+  categoryInput.addEventListener("change",render);
+  countryInput.addEventListener("change",render);
+  load().catch(error=>{
+    console.error("Directory loading failed",error);
+    statusNode.className = "status error";
+    statusNode.textContent = "The public directory could not be reached right now. Please try again later.";
+    countNode.textContent = "Directory temporarily unavailable";
+    emptyNode.hidden = true;
+  });
+</script>
+</body>
+</html>
