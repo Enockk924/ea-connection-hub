@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
 
 const OUTPUT = "data/source-radar.json";
 const MAX_ITEMS = 120;
@@ -21,46 +22,6 @@ const FEEDS = [
     allowedHosts: ["news.google.com"],
     note: "Search result lead only. Verify the issuing institution and original notice."
   })),
-  {
-    id: "afdb-vacancies",
-    name: "African Development Bank — Vacancies",
-    country: "AFRICA",
-    feedUrl: "https://www.afdb.org/en/about-us/careers/current-vacancies/rss",
-    siteUrl: "https://www.afdb.org/en/about-us/careers/current-vacancies",
-    sourceType: "Official institutional RSS feed",
-    allowedHosts: ["www.afdb.org"],
-    note: "Official AfDB vacancy feed. Confirm eligibility, location and closing date on the original notice."
-  },
-  {
-    id: "afdb-consultants",
-    name: "African Development Bank — Consultant opportunities",
-    country: "AFRICA",
-    feedUrl: "https://www.afdb.org/en/about-us/careers/current-vacancies/consultants/rss",
-    siteUrl: "https://www.afdb.org/en/about-us/careers/current-vacancies/consultants",
-    sourceType: "Official institutional RSS feed",
-    allowedHosts: ["www.afdb.org"],
-    note: "Official AfDB consultant opportunity feed. Check assignment location and eligibility."
-  },
-  {
-    id: "afdb-project-procurement",
-    name: "African Development Bank — Project procurement",
-    country: "AFRICA",
-    feedUrl: "https://www.afdb.org/en/projects-and-operations/procurement.xml",
-    siteUrl: "https://www.afdb.org/en/projects-and-operations/procurement",
-    sourceType: "Official institutional RSS feed",
-    allowedHosts: ["www.afdb.org"],
-    note: "Official AfDB project procurement feed. Check the beneficiary country and tender deadline."
-  },
-  {
-    id: "afdb-corporate-procurement",
-    name: "African Development Bank — Corporate procurement",
-    country: "AFRICA",
-    feedUrl: "https://www.afdb.org/en/about-us/corporate-procurement/procurement-notices/current-solicitations.xml",
-    siteUrl: "https://www.afdb.org/en/about-us/corporate-procurement/procurement-notices/current-solicitations",
-    sourceType: "Official institutional RSS feed",
-    allowedHosts: ["www.afdb.org"],
-    note: "Official AfDB corporate solicitation feed. Review eligibility and the original closing date."
-  },
   {
     id: "kenya-news-agency",
     name: "Kenya News Agency",
@@ -138,14 +99,21 @@ function extractDeadline(text) {
 }
 
 async function fetchFeed(source) {
-  const response = await fetch(source.feedUrl, {
-    headers: {
-      "user-agent": "EAConnectionHub-SourceRadar/1.0 (+https://ea-connection-hub.web.app/sources.html)",
-      accept: "application/rss+xml, application/atom+xml, application/xml, text/xml"
-    },
-    signal: AbortSignal.timeout(25000)
-  });
-  if (!response.ok) throw new Error("HTTP " + response.status);
+  let response;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    response = await fetch(source.feedUrl, {
+      headers: {
+        "user-agent": "EAConnectionHub-SourceRadar/1.0 (+https://ea-connection-hub.web.app/sources.html)",
+        accept: "application/rss+xml, application/atom+xml, application/xml, text/xml"
+      },
+      signal: AbortSignal.timeout(25000)
+    });
+    if (response.ok) break;
+    if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 2) {
+      throw new Error("HTTP " + response.status);
+    }
+    await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+  }
   const xml = await response.text();
   if (!/<(rss|feed)(\s|>)/i.test(xml)) throw new Error("Response was not RSS or Atom XML");
   const rss = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => match[1]);
@@ -174,12 +142,14 @@ async function main() {
   const byUrl = new Map((previous.items || []).map(item => [item.sourceUrl, item]));
   let successfulFeeds = 0;
   const sourceErrors = [];
+  const successfulSources = [];
 
   for (const source of FEEDS) {
     let entries;
     try {
       entries = await fetchFeed(source);
       successfulFeeds += 1;
+      successfulSources.push({ source: source.id, name: source.name, country: source.country });
     } catch (error) {
       sourceErrors.push({ source: source.id, message: String(error.message || error) });
       console.warn("Skipping temporarily unavailable feed " + source.id + ": " + (error.message || error));
@@ -206,7 +176,7 @@ async function main() {
         byUrl.delete(sourceUrl);
         continue;
       }
-      const id = Buffer.from(sourceUrl).toString("base64url").slice(0, 48);
+      const id = createHash("sha256").update(sourceUrl).digest("hex").slice(0, 24);
       byUrl.set(sourceUrl, {
         id, title: title.slice(0, 240), summary: description.slice(0, 700), deadlineAt,
         sourceName: source.name, publisherName: publisherName.slice(0, 120),
@@ -234,6 +204,7 @@ async function main() {
     successfulFeeds,
     feedCount: FEEDS.length,
     sourceErrors,
+    successfulSources,
     monitoringMode: "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
     items
   }, null, 2) + "\n");
