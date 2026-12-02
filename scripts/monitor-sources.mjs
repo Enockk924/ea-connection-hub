@@ -113,13 +113,13 @@ function classify(text) {
 // Only assign a closing deadline when the source explicitly labels one.
 // Date-only deadlines remain active through the end of that calendar day.
 function extractDeadline(text) {
-  const cue = /(?:deadline|closing date|closes? on|applications? close|submit(?:ting)? by|submission deadline|date limite|date de clôture|clôture le)\\s*[:：-]?\\s*([^.;|]{3,45})/i;
+  const cue = /(?:deadline|closing date|closes? on|applications? close|submit(?:ting)? by|submission deadline|date limite|date de clôture|clôture le)\s*[:：-]?\s*([^.;|]{3,45})/i;
   const match = String(text || "").match(cue);
   if (!match) return null;
   const value = match[1].trim();
   let year, month, day, parsed;
-  let iso = value.match(/\\b(20\\d{2})-(\\d{1,2})-(\\d{1,2})\\b/);
-  let numeric = value.match(/\\b(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](20\\d{2})\\b/);
+  const iso = value.match(/\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/);
+  const numeric = value.match(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d{2})\b/);
   if (iso) {
     year = Number(iso[1]); month = Number(iso[2]); day = Number(iso[3]);
   } else if (numeric) {
