@@ -156,7 +156,7 @@ async function main() {
       continue;
     }
 
-    const observedSourceUrls = new Set();
+    const eligibleSourceUrls = new Set();
     for (const entry of entries) {
       const { title, description, sourceUrl, publisherName, publishedRaw } = entry;
       if (!title || !sourceUrl) continue;
@@ -164,13 +164,13 @@ async function main() {
       let parsedUrl;
       try { parsedUrl = new URL(sourceUrl); } catch { continue; }
       if (parsedUrl.protocol !== "https:" || !source.allowedHosts.includes(parsedUrl.hostname)) continue;
-      observedSourceUrls.add(sourceUrl);
       const searchableText = title + " " + description;
       const matchedTopics = classify(searchableText);
-      // Avoid promoting generic news mentions (for example, a story that merely
-      // mentions "training" or "youth") into opportunity leads without a clear
-      // vacancy, application, procurement, scholarship or funding signal.
-      if (!matchedTopics.length || !STRONG_OPPORTUNITY_SIGNAL.test(searchableText)) continue;
+      // The headline itself must carry a clear action signal. This avoids
+      // turning general reporting about jobs, training or recruitment into
+      // apparent opportunities merely because those words appear in a story.
+      if (!matchedTopics.length || !STRONG_OPPORTUNITY_SIGNAL.test(title)) continue;
+      eligibleSourceUrls.add(sourceUrl);
       const publishedAt = Number.isNaN(Date.parse(publishedRaw)) ? null : new Date(publishedRaw).toISOString();
       const deadlineAt = extractDeadline(searchableText);
       // Remove notices automatically once a clearly stated closing deadline has passed.
@@ -195,7 +195,7 @@ async function main() {
     for (const [url, item] of byUrl) {
       const belongsToSource = item.sourceId === source.id ||
         (!item.sourceId && item.sourceName === source.name && item.country === source.country);
-      if (belongsToSource && !observedSourceUrls.has(url)) byUrl.delete(url);
+      if (belongsToSource && !eligibleSourceUrls.has(url)) byUrl.delete(url);
     }
   }
 
