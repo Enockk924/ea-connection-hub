@@ -1,6 +1,11 @@
 name: Monitor public opportunity sources
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/monitor-sources.mjs"
+      - ".github/workflows/source-monitor.yml"
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
@@ -15,7 +20,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -28,13 +33,24 @@ jobs:
       - name: Fetch and classify public RSS headlines
         run: node scripts/monitor-sources.mjs
       - name: Save updated discovery feed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/source-radar.json
           if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No feed changes to commit."
           else
             git commit -m "Update automated opportunity discovery feed"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Publish updated radar to Firebase Hosting
+        if: steps.commit.outputs.changed == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_EA_CONNECTION_HUB }}
+          projectId: ea-connection-hub
+          channelId: live
