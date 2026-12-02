@@ -1,14 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T22:56:42.170Z",
-  "successfulFeeds": 6,
+  "generatedAt": "2026-12-02T22:57:46.719Z",
+  "successfulFeeds": 7,
   "feedCount": 7,
-  "sourceErrors": [
-    {
-      "source": "kenya-news-agency",
-      "message": "The operation was aborted due to timeout"
-    }
-  ],
+  "sourceErrors": [],
   "monitoringMode": "RSS keyword discovery; human verification required before opportunity publication",
   "items": [
     {
@@ -58,23 +53,6 @@
       "publishedAt": "2026-12-02T16:00:48.000Z",
       "topics": [
         "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
-      "title": "Kenya News Agency - KNA. . President William Samoei Ruto: This project has an estimated 560 million barrels and is expected to create 3000 jobs overall - Facebook",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi3gFBVV95cUxOWjRKNHN6V25WSlp4OTBFZ2g1ZklpMmZEcDdwSGxEaDhQdEM4THpZZ2lHU3l6NHVNUGtDMUlGXzZtOFY5YUVEM2psMl9fVWYwaEd5bUhPMFIyWEkwUllEVklWb0s4cFlPZHdJMHFiY09OMTZFclh6ejZpclpfNDl2LTVXY3VqQlFMNE90WTBuenFFT1lMTnpPVkdaUUxaVEQteW1kX3RySGxZSUhRMUxBTUxzd1ZFSW5ySUNxWmpieGw2WGdKS0c3QXh6MzFpblRLUEdIaHN2R2I1Z1RKdHc?oc=5\" target=\"_blank\">Kenya News Agency - KNA. . President William Samoei Ruto: This project has an estimated 560 million barrels and is expected to create 3000 jobs overall</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Facebook</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Facebook",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOWjRKNHN6V25WSlp4OTBFZ2g1ZklpMmZEcDdwSGxEaDhQdEM4THpZZ2lHU3l6NHVNUGtDMUlGXzZtOFY5YUVEM2psMl9fVWYwaEd5bUhPMFIyWEkwUllEVklWb0s4cFlPZHdJMHFiY09OMTZFclh6ejZpclpfNDl2LTVXY3VqQlFMNE90WTBuenFFT1lMTnpPVkdaUUxaVEQteW1kX3RySGxZSUhRMUxBTUxzd1ZFSW5ySUNxWmpieGw2WGdKS0c3QXh6MzFpblRLUEdIaHN2R2I1Z1RKdHc?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-02T15:27:01.000Z",
-      "topics": [
-        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -2050,6 +2028,24 @@
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-10-19T07:00:00.000Z",
       "topics": [
+        "youth and skills"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "aHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVz",
+      "title": "Tanzania, China sign pact to boost vocational training, youth jobs - The Citizen",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdDhkcEplNnJrY0s0V2UtZTROc0puYkRkSk9wcmNOd19OczFjVEZqVHFfRzh2d08xbHdCQmxoaGxQXzVlUktvSTBSdVhNYVRNTzJleWRYU1djRmVob19ZNTR0MUs4S2RTaEQtVzJqZXFWOU1Bcy04dWN2UDFxOTlSYlJaNktUS0VmdHR4dF9EQWtaT3d2NE4ybkItNFAzRFRhc3B5TlhBOEk4Z2xVVWRKRklGdXZsRkRIdXFyOHlXbGdBQQ?oc=5\" target=\"_blank\">Tanzania, China sign pact to boost vocational training, youth jobs</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Citizen</font>",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "The Citizen",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "TZ",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdDhkcEplNnJrY0s0V2UtZTROc0puYkRkSk9wcmNOd19OczFjVEZqVHFfRzh2d08xbHdCQmxoaGxQXzVlUktvSTBSdVhNYVRNTzJleWRYU1djRmVob19ZNTR0MUs4S2RTaEQtVzJqZXFWOU1Bcy04dWN2UDFxOTlSYlJaNktUS0VmdHR4dF9EQWtaT3d2NE4ybkItNFAzRFRhc3B5TlhBOEk4Z2xVVWRKRklGdXZsRkRIdXFyOHlXbGdBQQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-10-17T07:00:00.000Z",
+      "topics": [
+        "government recruitment",
         "youth and skills"
       ],
       "discoveryStatus": "lead-needs-review",
