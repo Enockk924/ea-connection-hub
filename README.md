@@ -34,6 +34,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 ### Existing foundations
 
 - [x] Public GitHub repository and responsive homepage.
+- Public discovery page (`browse.html`) with country, division and keyword filters for published public records only.
 - [x] Firebase project and web app configuration.
 - [x] Firebase Authentication account-access page with email/password flows.
 - [x] Role-request flow; requested roles do not grant privileges automatically.
@@ -46,7 +47,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 
 ### Not yet production features
 
-- [ ] Public live listing search and detail pages.
+- [ ] Public live listing detail pages, pagination and advanced search remain in development.
 - [ ] Complete role-specific dashboards and profile workflows.
 - [ ] Employer vacancy publishing and applicant tracking.
 - [ ] Agency approval, public directory, agency workspace and employer mandates.
