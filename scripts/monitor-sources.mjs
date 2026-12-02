@@ -156,6 +156,7 @@ async function main() {
       continue;
     }
 
+    const observedSourceUrls = new Set();
     for (const entry of entries) {
       const { title, description, sourceUrl, publisherName, publishedRaw } = entry;
       if (!title || !sourceUrl) continue;
@@ -163,6 +164,7 @@ async function main() {
       let parsedUrl;
       try { parsedUrl = new URL(sourceUrl); } catch { continue; }
       if (parsedUrl.protocol !== "https:" || !source.allowedHosts.includes(parsedUrl.hostname)) continue;
+      observedSourceUrls.add(sourceUrl);
       const searchableText = title + " " + description;
       const matchedTopics = classify(searchableText);
       // Avoid promoting generic news mentions (for example, a story that merely
@@ -179,12 +181,21 @@ async function main() {
       const id = createHash("sha256").update(sourceUrl).digest("hex").slice(0, 24);
       byUrl.set(sourceUrl, {
         id, title: title.slice(0, 240), summary: description.slice(0, 700), deadlineAt,
-        sourceName: source.name, publisherName: publisherName.slice(0, 120),
+        sourceId: source.id, sourceName: source.name, publisherName: publisherName.slice(0, 120),
         sourceType: source.sourceType, country: source.country,
         sourceUrl, sourceSiteUrl: source.siteUrl, publishedAt,
         topics: matchedTopics, discoveryStatus: "lead-needs-review",
         disclaimer: "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
       });
+    }
+
+    // A successful feed refresh is also a freshness signal: remove this
+    // source's old leads once they no longer appear in its current feed.
+    // If the feed failed, this pruning is skipped and existing leads survive.
+    for (const [url, item] of byUrl) {
+      const belongsToSource = item.sourceId === source.id ||
+        (!item.sourceId && item.sourceName === source.name && item.country === source.country);
+      if (belongsToSource && !observedSourceUrls.has(url)) byUrl.delete(url);
     }
   }
 
