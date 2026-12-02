@@ -50,7 +50,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 
 ### Not yet production features
 
-- [x] Initial scheduled RSS keyword monitor and public discovery-lead radar (Kenya News Agency feed only; not a verified opportunity importer).
+- [x] Initial scheduled RSS keyword monitor and public discovery-lead radar (six-country news-search feeds plus a Kenya News Agency feed attempt; not a verified opportunity importer).
 - [ ] Multi-country official-feed coverage, verified announcement summaries, human moderation queue, expiry checks, search pagination, richer filters, saved searches and authenticated account actions remain in development.
 - [ ] Complete role-specific dashboards and profile workflows.
 - [ ] Employer vacancy publishing and applicant tracking.
