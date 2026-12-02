@@ -7,6 +7,7 @@ on:
       - "index.html"
       - "browse.html"
       - "details.html"
+      - "sources.html"
       - "auth.html"
       - "firebase.js"
       - "assets/**"
