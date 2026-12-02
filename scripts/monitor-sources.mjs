@@ -85,7 +85,7 @@ async function main() {
       if (!title || !sourceUrl) continue;
       let parsedUrl;
       try { parsedUrl = new URL(sourceUrl); } catch { continue; }
-      if (parsedUrl.protocol !== "https:" || parsedUrl.hostname !== "www.kenyanews.go.ke") continue;
+      if (parsedUrl.protocol !== "https:" || !["www.kenyanews.go.ke", "kenyanews.go.ke"].includes(parsedUrl.hostname)) continue;
       const matchedTopics = classify(title + " " + description);
       if (!matchedTopics.length) continue;
       const publishedAt = Number.isNaN(Date.parse(publishedRaw)) ? null : new Date(publishedRaw).toISOString();
