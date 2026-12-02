@@ -1,15 +1,34 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 
 const OUTPUT = "data/source-radar.json";
-const MAX_ITEMS = 80;
+const MAX_ITEMS = 120;
+const countryFeeds = [
+  ["KE", "Kenya", "en-KE", "KE"],
+  ["UG", "Uganda", "en-UG", "UG"],
+  ["TZ", "Tanzania", "en-TZ", "TZ"],
+  ["RW", "Rwanda", "en-RW", "RW"],
+  ["BI", "Burundi", "fr-BI", "BI"],
+  ["SS", "South Sudan", "en-SS", "SS"]
+];
 const FEEDS = [
+  ...countryFeeds.map(([country, label, language, region]) => ({
+    id: "google-news-" + country.toLowerCase(),
+    name: "Google News keyword radar",
+    country,
+    feedUrl: "https://news.google.com/rss/search?q=(jobs+OR+internships+OR+scholarships+OR+tenders+OR+grants+OR+training+OR+recruitment+OR+NYOTA+OR+%22Hustler+Fund%22)+ " + encodeURIComponent(label) + "&hl=" + language + "&gl=" + region + "&ceid=" + region + ":" + language.split("-")[0],
+    siteUrl: "https://news.google.com/",
+    sourceType: "News search feed — independent aggregator",
+    allowedHosts: ["news.google.com"],
+    note: "Search result lead only. Verify the issuing institution and original notice."
+  })),
   {
     id: "kenya-news-agency",
     name: "Kenya News Agency",
     country: "KE",
     feedUrl: "https://www.kenyanews.go.ke/feed/",
     siteUrl: "https://www.kenyanews.go.ke/",
-    sourceType: "Public news feed",
+    sourceType: "Public news RSS feed",
+    allowedHosts: ["www.kenyanews.go.ke", "kenyanews.go.ke"],
     note: "Public RSS endpoint; matching stories are discovery leads, not confirmed open opportunities."
   }
 ];
@@ -49,56 +68,78 @@ function classify(text) {
   return KEYWORDS.filter(([, pattern]) => pattern.test(text)).map(([label]) => label);
 }
 
+async function fetchFeed(source) {
+  const response = await fetch(source.feedUrl, {
+    headers: {
+      "user-agent": "EAConnectionHub-SourceRadar/1.0 (+https://ea-connection-hub.web.app/sources.html)",
+      accept: "application/rss+xml, application/atom+xml, application/xml, text/xml"
+    },
+    signal: AbortSignal.timeout(25000)
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  const xml = await response.text();
+  if (!/<(rss|feed)(\s|>)/i.test(xml)) throw new Error("Response was not RSS or Atom XML");
+  const rss = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => match[1]);
+  const entries = rss.length ? rss : [...xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)].map(match => match[1]);
+  return entries.map(block => {
+    const title = tag(block, "title");
+    const description = tag(block, "description") || tag(block, "summary") || tag(block, "content");
+    let sourceUrl = tag(block, "link");
+    if (!sourceUrl) {
+      const href = block.match(/<link\b[^>]*href=["']([^"']+)["']/i);
+      sourceUrl = href ? href[1] : "";
+    }
+    const publisherName = tag(block, "source");
+    const publishedRaw = tag(block, "pubDate") || tag(block, "published") || tag(block, "updated");
+    return { title, description, sourceUrl, publisherName, publishedRaw };
+  });
+}
+
 async function readExisting() {
-  try {
-    return JSON.parse(await readFile(OUTPUT, "utf8"));
-  } catch {
-    return { schemaVersion: 1, items: [] };
-  }
+  try { return JSON.parse(await readFile(OUTPUT, "utf8")); }
+  catch { return { schemaVersion: 1, items: [] }; }
 }
 
 async function main() {
   const previous = await readExisting();
   const byUrl = new Map((previous.items || []).map(item => [item.sourceUrl, item]));
   let successfulFeeds = 0;
+  const sourceErrors = [];
 
   for (const source of FEEDS) {
-    const response = await fetch(source.feedUrl, {
-      headers: { "user-agent": "EAConnectionHub-SourceRadar/1.0 (+https://ea-connection-hub.web.app/sources.html)", accept: "application/rss+xml, application/atom+xml, application/xml, text/xml" },
-      signal: AbortSignal.timeout(20000)
-    });
-    if (!response.ok) throw new Error(source.id + " returned HTTP " + response.status);
-    const xml = await response.text();
-    if (!/<(rss|feed)(\s|>)/i.test(xml)) throw new Error(source.id + " did not return an RSS or Atom feed");
+    let entries;
+    try {
+      entries = await fetchFeed(source);
+      successfulFeeds += 1;
+    } catch (error) {
+      sourceErrors.push({ source: source.id, message: String(error.message || error) });
+      console.warn("Skipping temporarily unavailable feed " + source.id + ": " + (error.message || error));
+      continue;
+    }
 
-    const blocks = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => match[1]);
-    const atomBlocks = blocks.length ? blocks : [...xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)].map(match => match[1]);
-    for (const block of atomBlocks) {
-      const title = tag(block, "title");
-      const description = tag(block, "description") || tag(block, "summary") || tag(block, "content");
-      let sourceUrl = tag(block, "link");
-      if (!sourceUrl) {
-        const href = block.match(/<link\b[^>]*href=["']([^"']+)["']/i);
-        sourceUrl = href ? href[1] : "";
-      }
-      const publishedRaw = tag(block, "pubDate") || tag(block, "published") || tag(block, "updated");
+    for (const entry of entries) {
+      const { title, description, sourceUrl, publisherName, publishedRaw } = entry;
       if (!title || !sourceUrl) continue;
       let parsedUrl;
       try { parsedUrl = new URL(sourceUrl); } catch { continue; }
-      if (parsedUrl.protocol !== "https:" || !["www.kenyanews.go.ke", "kenyanews.go.ke"].includes(parsedUrl.hostname)) continue;
+      if (parsedUrl.protocol !== "https:" || !source.allowedHosts.includes(parsedUrl.hostname)) continue;
       const matchedTopics = classify(title + " " + description);
       if (!matchedTopics.length) continue;
       const publishedAt = Number.isNaN(Date.parse(publishedRaw)) ? null : new Date(publishedRaw).toISOString();
       const id = Buffer.from(sourceUrl).toString("base64url").slice(0, 48);
       byUrl.set(sourceUrl, {
         id, title: title.slice(0, 240), summary: description.slice(0, 700),
-        sourceName: source.name, sourceType: source.sourceType, country: source.country,
+        sourceName: source.name, publisherName: publisherName.slice(0, 120),
+        sourceType: source.sourceType, country: source.country,
         sourceUrl, sourceSiteUrl: source.siteUrl, publishedAt,
         topics: matchedTopics, discoveryStatus: "lead-needs-review",
         disclaimer: "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
       });
     }
-    successfulFeeds += 1;
+  }
+
+  if (successfulFeeds === 0) {
+    throw new Error("No source feeds could be reached. Existing public radar data was left unchanged.");
   }
 
   const items = [...byUrl.values()]
@@ -110,10 +151,11 @@ async function main() {
     generatedAt: new Date().toISOString(),
     successfulFeeds,
     feedCount: FEEDS.length,
+    sourceErrors,
     monitoringMode: "RSS keyword discovery; human verification required before opportunity publication",
     items
   }, null, 2) + "\n");
-  console.log("Monitored " + successfulFeeds + " feed(s); retained " + items.length + " opportunity-related discovery leads.");
+  console.log("Monitored " + successfulFeeds + " of " + FEEDS.length + " feed(s); retained " + items.length + " discovery leads.");
 }
 
 main().catch(error => {
