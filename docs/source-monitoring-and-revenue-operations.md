@@ -5,11 +5,13 @@
 ## 1. What is implemented
 
 - GitHub Actions scheduled monitor runs every six hours and can also be started manually.
-- The monitor reads Google News keyword RSS search feeds for all six launch countries over HTTPS and also attempts the Kenya News Agency public RSS endpoint.
+- The monitor reads Google News keyword RSS search feeds for all six launch countries over HTTPS and also attempts the Kenya News Agency public RSS endpoint. Unreachable AfDB RSS endpoint guesses were removed from the active monitor rather than being presented as working feeds; AfDB links remain discoverable through the Official Sources Directory until a permitted, reachable feed endpoint is verified.
 - It extracts headline, short summary, publisher, source URL and publication date.
 - Keyword matching identifies possible jobs, internships, scholarships, tenders, funding, youth and training stories.
 - Duplicate source URLs are collapsed; the newest 120 matching leads are retained.
-- The generated JSON is committed to `data/source-radar.json`.
+- The generated JSON is committed to `data/source-radar.json`; it records which feeds responded and which failed so the public Radar can display source health.
+- Discovery lead IDs use a URL hash to avoid collisions between long URLs that share the same prefix.
+- The monitor retries rate limits and common temporary server errors, and its Git rebase step prefers the newly generated feed file if another commit updates the feed during the same run.
 - The public `radar.html` page reads that JSON and links users to the original publisher.
 - A matching headline is labelled as a discovery lead only. It is not automatically converted into a vacancy or a verified grant, and does not assert that an application window is open.
 
