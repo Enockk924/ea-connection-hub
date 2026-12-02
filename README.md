@@ -36,6 +36,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Public GitHub repository and responsive homepage.
 - Public discovery page (`browse.html`) with country, division and keyword filters for published public records only.
 - Public listing detail page (`details.html`) that rechecks publication visibility and expiry before showing allowlisted fields.
+- Official opportunity-source directory (`sources.html`) linking to verified government recruitment and programme sources, starting with Kenya and Tanzania.
 - [x] Firebase project and web app configuration.
 - [x] Firebase Authentication account-access page with email/password flows.
 - [x] Role-request flow; requested roles do not grant privileges automatically.
@@ -48,7 +49,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 
 ### Not yet production features
 
-- [ ] Search pagination, richer filters, saved searches and authenticated account actions remain in development.
+- [ ] Automated source monitoring/import, verified announcement summaries, search pagination, richer filters, saved searches and authenticated account actions remain in development.
 - [ ] Complete role-specific dashboards and profile workflows.
 - [ ] Employer vacancy publishing and applicant tracking.
 - [ ] Agency approval, public directory, agency workspace and employer mandates.
