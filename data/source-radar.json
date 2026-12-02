@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T23:56:53.184Z",
+  "generatedAt": "2026-12-02T23:59:17.409Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -63,125 +63,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "e7c3474c7ec27ac6b0bcf179",
-      "title": "\"Maisha ni kujituma\": Graduates flock KICC for overseas jobs before Dec deadline - Tuko News",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeG9XNVp5MktNaVlLQmZxckVqTjJDZGlMTmZLbzRNSFVhYXhpUmtCNzdxTjdpZzlRV25HUGtEaFREaWd0M09qUW0tRkNfVHFJN2FxSERYdEx3VXdhR1l4U3JGOElCUE1SdDMwWjY0UGJEdFZ1N25SX3NRc0ZYRWVtQ2I2X0tKNm9mMnBDaEVKYm5oYlBJM0ZIN3hpaTBwelhLaWpoYUpSVE0?oc=5\" target=\"_blank\">\"Maisha ni kujituma\": Graduates flock KICC for overseas jobs before Dec deadline</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Tuko News</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Tuko News",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeG9XNVp5MktNaVlLQmZxckVqTjJDZGlMTmZLbzRNSFVhYXhpUmtCNzdxTjdpZzlRV25HUGtEaFREaWd0M09qUW0tRkNfVHFJN2FxSERYdEx3VXdhR1l4U3JGOElCUE1SdDMwWjY0UGJEdFZ1N25SX3NRc0ZYRWVtQ2I2X0tKNm9mMnBDaEVKYm5oYlBJM0ZIN3hpaTBwelhLaWpoYUpSVE0?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-02T17:03:56.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "8a4a92ff006b5a4fc66c2a89",
-      "title": "Family Group Foundation, Millitary Wives Association of Kenya advance youth employment as 114 graduate with technical skills - Bizna Kenya",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi4AFBVV95cUxNdGVvQ0M0dTQyQkF1RERCV1MyZ0lCb19jc3Q0dWVieElrQzhiT0RTQ0o4Y25tVDJzbUdzNHFpRzR5OW9LUERrd0s1YlJ0VEpzamxKcjZ5VjR3ZGVobWtxTU5NLVZURGR0RGNWdG9zanowRGNBV3hYN0FsN1dCYUR2V21GeGkydTR0UWJfWEIzV2txNFU5akt1dU9JS3MyRU1rSG1NWWhOYVFsbUUzSmVFb1hkby1EbTU1SmxBZ1BIVWdrWkxVeUkxdmVpV2hKT3UyM1Y5enRVOWN4ZHp2bnhGTg?oc=5\" target=\"_blank\">Family Group Foundation, Millitary Wives Association of Kenya advance youth employment as 114 graduate with technical skills</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bizna Kenya</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Bizna Kenya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNdGVvQ0M0dTQyQkF1RERCV1MyZ0lCb19jc3Q0dWVieElrQzhiT0RTQ0o4Y25tVDJzbUdzNHFpRzR5OW9LUERrd0s1YlJ0VEpzamxKcjZ5VjR3ZGVobWtxTU5NLVZURGR0RGNWdG9zanowRGNBV3hYN0FsN1dCYUR2V21GeGkydTR0UWJfWEIzV2txNFU5akt1dU9JS3MyRU1rSG1NWWhOYVFsbUUzSmVFb1hkby1EbTU1SmxBZ1BIVWdrWkxVeUkxdmVpV2hKT3UyM1Y5enRVOWN4ZHp2bnhGTg?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-02T16:00:48.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "91c6d09ba37f41f34664c7d3",
-      "title": "Kenya signs deal with 3 UK Crown dependencies for diaspora jobs - Daily Nation",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxPSDk1R2NQUi1mYVEtWndwQnduX0ltdWVUeEp3eWcxakhuQVZDTnc3OG1wbndFSzJJdUYyd3JWSF9XTE5XczRlQU9ldzNBaF9GR2xidGE4TlNteGFaU0VxQW1yUmkyUWo5d0tnUkpyVmx3NkVtOEVQNU5hS2NzTklkd05yQ2QwNV85ckI3QTVyWHg2M2RITW9OMVpQVUxjQjZ2ZjJvQmpuczEzTXVLcXh0a0wwY2hFTy1CY3dHMG8zMA?oc=5\" target=\"_blank\">Kenya signs deal with 3 UK Crown dependencies for diaspora jobs</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily Nation</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Daily Nation",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSDk1R2NQUi1mYVEtWndwQnduX0ltdWVUeEp3eWcxakhuQVZDTnc3OG1wbndFSzJJdUYyd3JWSF9XTE5XczRlQU9ldzNBaF9GR2xidGE4TlNteGFaU0VxQW1yUmkyUWo5d0tnUkpyVmx3NkVtOEVQNU5hS2NzTklkd05yQ2QwNV85ckI3QTVyWHg2M2RITW9OMVpQVUxjQjZ2ZjJvQmpuczEzTXVLcXh0a0wwY2hFTy1CY3dHMG8zMA?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-02T10:54:45.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "e17ddcf1ef0503dce07eb0ac",
-      "title": "Russia Opens Jobs For Kenyans Under Govt's Kazi Majuu Program - The Kenya Times",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTE9FdVh5ZnducUd5WGR6dDZiNVhaVUJKWGd5QlNrbXFMNUd3c09mcHloWFdZakd5a1JZZFlWSVotbUhqc2xHcnJ3WmRLZ0ZOYktHcWVJUnpXQ3B2NFRXX2VPclVyUEtJcE55N2ZrSkRoLWo?oc=5\" target=\"_blank\">Russia Opens Jobs For Kenyans Under Govt's Kazi Majuu Program</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Kenya Times</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Kenya Times",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FdVh5ZnducUd5WGR6dDZiNVhaVUJKWGd5QlNrbXFMNUd3c09mcHloWFdZakd5a1JZZFlWSVotbUhqc2xHcnJ3WmRLZ0ZOYktHcWVJUnpXQ3B2NFRXX2VPclVyUEtJcE55N2ZrSkRoLWo?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-02T10:47:49.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "03e421bfb94aa9f9f8d9cb6f",
-      "title": "Muganza: Africa Must Turn Ideas Into Businesses That Create Jobs - Taarifa Rwanda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxPTGQzN1ZaRUN5ZTlMUXF0SUZwNmJhTmJjUVA0R0xfTnlRcTdsdzhjckdjWWh1Y0FxTVh1VC1hS2FUcTYtckQ1NVViTTc5U3NXc1pNT3BXX0pSRGdpdkdPZldCZ0FpcnY2M3p3S2VuMXJ6OHhlTVJvWFloMVlIZTlMM0lWNFgwSDhSN19KajlJUTZpRm9VeVgtVUVB?oc=5\" target=\"_blank\">Muganza: Africa Must Turn Ideas Into Businesses That Create Jobs</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Taarifa Rwanda</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Taarifa Rwanda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPTGQzN1ZaRUN5ZTlMUXF0SUZwNmJhTmJjUVA0R0xfTnlRcTdsdzhjckdjWWh1Y0FxTVh1VC1hS2FUcTYtckQ1NVViTTc5U3NXc1pNT3BXX0pSRGdpdkdPZldCZ0FpcnY2M3p3S2VuMXJ6OHhlTVJvWFloMVlIZTlMM0lWNFgwSDhSN19KajlJUTZpRm9VeVgtVUVB?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-02T09:53:12.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "8855288fdb633674024c1527",
-      "title": "Rwanda Defence Force praised for training Central African Republic troops - Umunota.com",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxNVWtkNEJqWFhYeWgyRTZWZTFXdnA4c1Y0akhWVzAzaXBydGNiQm9vZ1k4QXdPVFIzaEJVREdGUWh5OUVFZFBUbkFGVXZxTXF6bVR1cF8zSHhUbGxPMGFaWGVmRGZZbnFjRjRMZHVxNUlpVkJKZG1qeHZNWkh4ejJmYXFBdkU3b1N1VFF6TDBONUYwdTJfMlJNR0s5SGxSUQ?oc=5\" target=\"_blank\">Rwanda Defence Force praised for training Central African Republic troops</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Umunota.com</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Umunota.com",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVWtkNEJqWFhYeWgyRTZWZTFXdnA4c1Y0akhWVzAzaXBydGNiQm9vZ1k4QXdPVFIzaEJVREdGUWh5OUVFZFBUbkFGVXZxTXF6bVR1cF8zSHhUbGxPMGFaWGVmRGZZbnFjRjRMZHVxNUlpVkJKZG1qeHZNWkh4ejJmYXFBdkU3b1N1VFF6TDBONUYwdTJfMlJNR0s5SGxSUQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-02T09:46:26.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "99a4eb010f4a52e85413eb85",
-      "title": "TSC lowers teacher training entry grade to C plain - Bizna Kenya",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5OWXRnNGV1R0p0eGxKYk1SRFVhMFhnMXhUdVl0YXplZnMxTnZyd3FJV21BQWt3Rzl5WnFnQU9BcjVEeVVtVDBjOFZKRlJtX3pyNlhQYW5MdmpNWXFBQ2h2cDhCaEpPS1h4c19nRV85M0dsZDFwM3NWWHlkLWdQcms?oc=5\" target=\"_blank\">TSC lowers teacher training entry grade to C plain</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bizna Kenya</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Bizna Kenya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5OWXRnNGV1R0p0eGxKYk1SRFVhMFhnMXhUdVl0YXplZnMxTnZyd3FJV21BQWt3Rzl5WnFnQU9BcjVEeVVtVDBjOFZKRlJtX3pyNlhQYW5MdmpNWXFBQ2h2cDhCaEpPS1h4c19nRV85M0dsZDFwM3NWWHlkLWdQcms?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-02T08:42:07.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "f39f1164ed71f108cca04e9e",
       "title": "Applications open for the 2026/2027 INTERACT-Africa postgraduate scholarships - HapaKenya -",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQNGg5ZHhVSFpkZ1FZS001VkJqMUpnSXBkMUU4ZW1HU21kQXVQbEZyNTU5WUt0LThXMExsZUttWXJrVVd0WXFldUxWU2w3eWY2QkJJZ2YzY1hkSDZtTXR4eUktbVZMY2M5TzVfMEs0YUIyRTNBdGFSb210WEdsMkpJbENqd3g5YzZyM01mbmg0ZXFwVE9zNkxldG5nNTNpTnNnenZ2ZjNqWHdCN2tNMXVsdw?oc=5\" target=\"_blank\">Applications open for the 2026/2027 INTERACT-Africa postgraduate scholarships</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">HapaKenya -</font>",
@@ -201,74 +82,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "3bb398b643fd81d0e56fc5d6",
-      "title": "Beyond the classroom: Exploring Germany’s vocational training pathway for Ugandan youth - Daily Monitor",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxQYl8yQnl3M0JIams1YXlQcnhadHBOUXJXTUVlR3JkNmVnTHhBd0g2aTR0dzRRemhNZVo4UVJsTHR4RHNfMkFoR0dWNEFZOS1IWExKSmdEVzVRTHM1Nzk2Y0xYQWN2dGdWWEdwQ3drWTU1WkdoQUNHYkJhVEhxLVZYd3VHUDFwNkVqMjJqRmNPbDlweU44Unk3Q2o2eXQ5a1RQN1ZYc3hMQzA2NThUQXgtQVp1UnN6R2RDVFgwN2trRGItbmpBZmxNNE4yb0Q2TzFHVEJOVmJ3QVhsRXM?oc=5\" target=\"_blank\">Beyond the classroom: Exploring Germany’s vocational training pathway for Ugandan youth</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily Monitor</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Daily Monitor",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQYl8yQnl3M0JIams1YXlQcnhadHBOUXJXTUVlR3JkNmVnTHhBd0g2aTR0dzRRemhNZVo4UVJsTHR4RHNfMkFoR0dWNEFZOS1IWExKSmdEVzVRTHM1Nzk2Y0xYQWN2dGdWWEdwQ3drWTU1WkdoQUNHYkJhVEhxLVZYd3VHUDFwNkVqMjJqRmNPbDlweU44Unk3Q2o2eXQ5a1RQN1ZYc3hMQzA2NThUQXgtQVp1UnN6R2RDVFgwN2trRGItbmpBZmxNNE4yb0Q2TzFHVEJOVmJ3QVhsRXM?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-02T05:46:45.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "213fa4e4e981da89f6923336",
-      "title": "Kenya and Europe Deepen Digital Partnership to Drive AI Adoption, Jobs and Digital Trade - https://newstrends.co.ke/",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxPV1hlWjAtMEY5REN6VlN6a1VJTENaT1BhSzcxc19qd3NPVlA1cFVwa0hOQnlxMHpuQTN3MjkwWm92N0p2czlPX2M2em1HYVNaZ2MzODVoVlU2eHZreWxDdVdKeFlQaWdkc0hhNUpfLWZXODdKZ0k1cEI3Y1BiRWdudHFyODRWYlNQNDcyWGtoaDFhUGtVbXNLbW44TmUxRWc4MWtrbWx4R2NFOTdQa2lQSjNqcw?oc=5\" target=\"_blank\">Kenya and Europe Deepen Digital Partnership to Drive AI Adoption, Jobs and Digital Trade</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">https://newstrends.co.ke/</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "https://newstrends.co.ke/",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPV1hlWjAtMEY5REN6VlN6a1VJTENaT1BhSzcxc19qd3NPVlA1cFVwa0hOQnlxMHpuQTN3MjkwWm92N0p2czlPX2M2em1HYVNaZ2MzODVoVlU2eHZreWxDdVdKeFlQaWdkc0hhNUpfLWZXODdKZ0k1cEI3Y1BiRWdudHFyODRWYlNQNDcyWGtoaDFhUGtVbXNLbW44TmUxRWc4MWtrbWx4R2NFOTdQa2lQSjNqcw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-01T16:05:46.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "6c6ac8d08b8ea86954d17f4b",
-      "title": "How Kenyans find jobs on Scotland farms - Business Daily",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxPXzBac0drVlJNWlBBNlNCS2xSQnVrLVF6NUtOSHMtaFd0V0hwMmY5dFByWm10RUJkX21fejFvaFlBOGZpdHg2cTRRV3RyT1hmaEFBOTdIU0dBekgzZ1VDeDBPS0tyZlRlQzRzc2oxSFdGaU5SRTBJSHNHYUhXUXpRdFpEUFFBWmJtOVJZdm5OekR0MFdFVEtjekQwbWJtSEdkc2w4ZkdScw?oc=5\" target=\"_blank\">How Kenyans find jobs on Scotland farms</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Business Daily</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Business Daily",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPXzBac0drVlJNWlBBNlNCS2xSQnVrLVF6NUtOSHMtaFd0V0hwMmY5dFByWm10RUJkX21fejFvaFlBOGZpdHg2cTRRV3RyT1hmaEFBOTdIU0dBekgzZ1VDeDBPS0tyZlRlQzRzc2oxSFdGaU5SRTBJSHNHYUhXUXpRdFpEUFFBWmJtOVJZdm5OekR0MFdFVEtjekQwbWJtSEdkc2w4ZkdScw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-01T16:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "1e8a7adfca972bb0f016057f",
-      "title": "Cristiano Ronaldo's son joins training at father's club - Mozzart Sport Kenya",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxQeGlVZlJraFIxbFE5OUlOYlVvTXZtWDFIaFdlR0FmaWZsMEluWEZVdHZzMC10blVMWmJtSXNSbDRsVmJDcTlSTS1YNFVfZHdrd09yUUk3ZjhiRmpMU3BMaUpHQ1dHcTBwT0pPbUpGWloteUJ2SEtHcjBWVWZNXzFKZkVNWjE1V1J1Z3c4U1lCLTlPb0hIdkZIYjNBcVMzRTdRMVNBZjZMSQ?oc=5\" target=\"_blank\">Cristiano Ronaldo's son joins training at father's club</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Mozzart Sport Kenya</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Mozzart Sport Kenya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeGlVZlJraFIxbFE5OUlOYlVvTXZtWDFIaFdlR0FmaWZsMEluWEZVdHZzMC10blVMWmJtSXNSbDRsVmJDcTlSTS1YNFVfZHdrd09yUUk3ZjhiRmpMU3BMaUpHQ1dHcTBwT0pPbUpGWloteUJ2SEtHcjBWVWZNXzFKZkVNWjE1V1J1Z3c4U1lCLTlPb0hIdkZIYjNBcVMzRTdRMVNBZjZMSQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-01T11:49:36.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "df55a97ef14773bef45397c1",
       "title": "Kenya sets out reservist recruitment and firearm recovery plans for Kerio Valley - London Daily News",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxQcjJ6d3M1eUE3dXNoT0IyN2JFM051U0sxNUNZaU9kSTA5Q0hpZVhKREMtUTl3bGVsQjlOWnVwRGkwM0FIdGgzZ2FnLTM0SVdWcE4xYVhzLTE2dXpLVWN5WXAzM3lCTGF6NVFXX1BzQ0dhblBMcTlSZGlEa3Q5dC1pVUhRS1VqUURvZ3VPZ0txNWxxalRCT0wzZ1I4eXRFMHVaakhpT3dkdzRVa1lneTYw?oc=5\" target=\"_blank\">Kenya sets out reservist recruitment and firearm recovery plans for Kerio Valley</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">London Daily News</font>",
@@ -281,23 +94,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcjJ6d3M1eUE3dXNoT0IyN2JFM051U0sxNUNZaU9kSTA5Q0hpZVhKREMtUTl3bGVsQjlOWnVwRGkwM0FIdGgzZ2FnLTM0SVdWcE4xYVhzLTE2dXpLVWN5WXAzM3lCTGF6NVFXX1BzQ0dhblBMcTlSZGlEa3Q5dC1pVUhRS1VqUURvZ3VPZ0txNWxxalRCT0wzZ1I4eXRFMHVaakhpT3dkdzRVa1lneTYw?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-12-01T11:46:40.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "b3c24374c7420504fc0b9804",
-      "title": "Students in technical colleges asked to create jobs - NTV Uganda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9TRnJWcEZzUldfRkhUY29zVGFiQ2FPa0xzV3FjMDdhMGV3Uld3US1YTjY2RGs5WmhsRGZLc2RHcHJJRGhzcnA4S01HQjhVVmY1dHA4dmh0eXFHX3dZdWhmTjFYZGlNcEFoQjZ5YnNPSTl1SlRwQ0pLUlNIbDhUaEk?oc=5\" target=\"_blank\">Students in technical colleges asked to create jobs</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">NTV Uganda</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "NTV Uganda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9TRnJWcEZzUldfRkhUY29zVGFiQ2FPa0xzV3FjMDdhMGV3Uld3US1YTjY2RGs5WmhsRGZLc2RHcHJJRGhzcnA4S01HQjhVVmY1dHA4dmh0eXFHX3dZdWhmTjFYZGlNcEFoQjZ5YnNPSTl1SlRwQ0pLUlNIbDhUaEk?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-01T11:17:42.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -324,40 +120,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "367d694fb25599cfc6bd26d1",
-      "title": "Kenya launches overseas job drive across Europe and Middle East - hrme.economictimes.indiatimes.com",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVk5xOVpib2h6VE52aTN6YVFRZGVrbnVjMGlYQ0lMNE1fRXhiQTVLb0ZOYlRUTjhYb3VJWXRJMlplbzFES3NLSFdBOUM4Tlg5UWtOcUVwaXk4bXJfV2hjTEhoNVVGc3lmc0l2MEFuMXBGNEZTWkVRUURhU0FkYVFjNER0eDZaSktZM3JZS2F1VHk5X1hYZDRQb0EwZlIwdmllTjV4WUE2aXdPUVFNd3QwUHZNNGhmWmxQSWhHU0hTeU9rbjFNbXpsSDFxTmZyc2V6aGdOU9IB2gFBVV95cUxPOUk5QWk0NFVlLS15aGVtSTc5WV9UbW1BN2k0OHRwNTBKUUNCTHdoOU84UDV4WlEtSXMzUlBBaGR5RzVSNVhFZjRpN3VUMS1UaU1ackhRbjlfZ3ctNWRob0dCQzloMUo1WHNQLWlHc1lTS2xUVEVxaXRvZnVDek05THFJRUdyLUlIZHpfV2JqWWJwSkd3X0hhSFNndU92Z3UyblRCVFJBanNiOUxNeUFFUkk0WEJYcnFPUFhIc1hJS0lQaEtCN0QzU191RW9yQzVhTThHejZrdHB3Zw?oc=5\" target=\"_blank\">Kenya launches overseas job drive across Euro",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "hrme.economictimes.indiatimes.com",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVk5xOVpib2h6VE52aTN6YVFRZGVrbnVjMGlYQ0lMNE1fRXhiQTVLb0ZOYlRUTjhYb3VJWXRJMlplbzFES3NLSFdBOUM4Tlg5UWtOcUVwaXk4bXJfV2hjTEhoNVVGc3lmc0l2MEFuMXBGNEZTWkVRUURhU0FkYVFjNER0eDZaSktZM3JZS2F1VHk5X1hYZDRQb0EwZlIwdmllTjV4WUE2aXdPUVFNd3QwUHZNNGhmWmxQSWhHU0hTeU9rbjFNbXpsSDFxTmZyc2V6aGdOU9IB2gFBVV95cUxPOUk5QWk0NFVlLS15aGVtSTc5WV9UbW1BN2k0OHRwNTBKUUNCTHdoOU84UDV4WlEtSXMzUlBBaGR5RzVSNVhFZjRpN3VUMS1UaU1ackhRbjlfZ3ctNWRob0dCQzloMUo1WHNQLWlHc1lTS2xUVEVxaXRvZnVDek05THFJRUdyLUlIZHpfV2JqWWJwSkd3X0hhSFNndU92Z3UyblRCVFJBanNiOUxNeUFFUkk0WEJYcnFPUFhIc1hJS0lQaEtCN0QzU191RW9yQzVhTThHejZrdHB3Zw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-01T11:00:10.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "e86eff479c1679d875fb56a5",
-      "title": "Avoid KSh 200k fee: How Kenyans can apply for Gulf jobs without paying agents - Tuko News",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxPbzNDQW42R05YbEl3S1d3eTgzamNyWUZINUFJVjRoTHFiVU1na0pfQnlDc2dBRkRydTdVclo2SVhQM0l3Z1RTRDByc2RDN0g5WGVKakh3Z0RkWTc0TDRnNWNvRkx3MHA5QklGWHRLYVRKMHd2THM0NGJzdUVzWkY2T2hFNGZyVmxYc0lTSERLWS04SGpfMDd4bkNZUzZRUVg2QTUtOQ?oc=5\" target=\"_blank\">Avoid KSh 200k fee: How Kenyans can apply for Gulf jobs without paying agents</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Tuko News</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Tuko News",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPbzNDQW42R05YbEl3S1d3eTgzamNyWUZINUFJVjRoTHFiVU1na0pfQnlDc2dBRkRydTdVclo2SVhQM0l3Z1RTRDByc2RDN0g5WGVKakh3Z0RkWTc0TDRnNWNvRkx3MHA5QklGWHRLYVRKMHd2THM0NGJzdUVzWkY2T2hFNGZyVmxYc0lTSERLWS04SGpfMDd4bkNZUzZRUVg2QTUtOQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-01T10:53:51.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "8e9b35b73c63a8581b88f0ff",
       "title": "Kazi Majuu: Labour Ministry announces dates and venue for overseas jobs recruitment - Bizna Kenya",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMidEFVX3lxTE00UjNLaHNwekF0Y2J3SEh1NkNtVktOUHNjQTd5WUZ5TFFMZUl3TzBCclZVN3lDUnZCejQ2MVRfQjQzSUszaHdBVnpCSzlTOUtMRDhqd1NGV2xWdEhGLXdMT19rbldUMlZVbzI4bzh3UmMxMWVS?oc=5\" target=\"_blank\">Kazi Majuu: Labour Ministry announces dates and venue for overseas jobs recruitment</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bizna Kenya</font>",
@@ -370,74 +132,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE00UjNLaHNwekF0Y2J3SEh1NkNtVktOUHNjQTd5WUZ5TFFMZUl3TzBCclZVN3lDUnZCejQ2MVRfQjQzSUszaHdBVnpCSzlTOUtMRDhqd1NGV2xWdEhGLXdMT19rbldUMlZVbzI4bzh3UmMxMWVS?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-12-01T08:16:09.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "b59d630b4f41ddeb61c323d7",
-      "title": "British-American Company Threatens to Exit Kenyan Market, 75,000 Jobs at Risk - Tuko News",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxQMVE4UWJjWElHdGR5RFpfb0E2R3FBSFlwVW8wVzRyTmtmYlM4LTQ5QXc1M0hrVEUzMElWM1RuVWF4VjhwY1d2LVlfOUxOUGJIakdtTW9aTDllRjQ5VGJEVFVWOEF2ekJnRFJmX25uajJKNGFORFU4T1pKLXFjYkRTVnlwVGZ0aDJ1NkQxb01GYktLZzQ3SE1LX3pHeTByNldiSFhsZXdjVU5CcFVtMFIxS3FHbVU4ZVl6Q09hRTNCRVRITWVwYmNzdF9B?oc=5\" target=\"_blank\">British-American Company Threatens to Exit Kenyan Market, 75,000 Jobs at Risk</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Tuko News</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Tuko News",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQMVE4UWJjWElHdGR5RFpfb0E2R3FBSFlwVW8wVzRyTmtmYlM4LTQ5QXc1M0hrVEUzMElWM1RuVWF4VjhwY1d2LVlfOUxOUGJIakdtTW9aTDllRjQ5VGJEVFVWOEF2ekJnRFJmX25uajJKNGFORFU4T1pKLXFjYkRTVnlwVGZ0aDJ1NkQxb01GYktLZzQ3SE1LX3pHeTByNldiSFhsZXdjVU5CcFVtMFIxS3FHbVU4ZVl6Q09hRTNCRVRITWVwYmNzdF9B?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-30T13:07:30.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "b97b2285eb645c37bef56117",
-      "title": "Uganda's Eye Care Workforce Set for Boost as COECSA, UK Renew 10-Year Training Partnership - Nilepost",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQnROcHhpTzdlamtjTDBaTWtNZW8yeXpzeWhJUVhjTlVvU21EVGkwRmRGT0o3RE43OXI4aWhJdGdzUS1YM2dRRHB2NWVvNkZOTXBNQ0VVT0tSOGNHY28yVklwbDJCbU1VVUlZd1JxQ1M0UHVYV3dEV3pCZmczQTZUemNnX21UTkpOV0JjWUVObnZBNXBfNUFJXzN3REpRNXJOOV81WHBCUV93N1BaLS1QS3M1RnBlNnBmMjd2b2c1QXfSAcgBQVVfeXFMTVFSTWV0R3JzZEF1UDgzV2x1TzZmeVhfNjlKYVZCeGlmaVZpVTdjcFdWeE1SWWxpRHpETzhMOUQ1cFUwcHFJWDVHbzhGUjhtQk9fZzM1MGJVdTFIaW50S0lyNXJUcWRkMEpkdEFxWGJpWlp6LTFEX2NZT3RHcnBhdWh5dTc2UkZTeFpKWXdPcVZPVDB1UFdkWHZhczRqUEwyR2JRaTVPUTdvRnlnSEpmT3VvV19sWEZwWS1tR0NmQzctUXVmZjRld2s?oc=5\" target=\"_blank\">Uganda's Eye Care Workforce Set for Boost as COECSA, UK Renew 10-Year Training Partnership</a>&n",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Nilepost",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQnROcHhpTzdlamtjTDBaTWtNZW8yeXpzeWhJUVhjTlVvU21EVGkwRmRGT0o3RE43OXI4aWhJdGdzUS1YM2dRRHB2NWVvNkZOTXBNQ0VVT0tSOGNHY28yVklwbDJCbU1VVUlZd1JxQ1M0UHVYV3dEV3pCZmczQTZUemNnX21UTkpOV0JjWUVObnZBNXBfNUFJXzN3REpRNXJOOV81WHBCUV93N1BaLS1QS3M1RnBlNnBmMjd2b2c1QXfSAcgBQVVfeXFMTVFSTWV0R3JzZEF1UDgzV2x1TzZmeVhfNjlKYVZCeGlmaVZpVTdjcFdWeE1SWWxpRHpETzhMOUQ1cFUwcHFJWDVHbzhGUjhtQk9fZzM1MGJVdTFIaW50S0lyNXJUcWRkMEpkdEFxWGJpWlp6LTFEX2NZT3RHcnBhdWh5dTc2UkZTeFpKWXdPcVZPVDB1UFdkWHZhczRqUEwyR2JRaTVPUTdvRnlnSEpmT3VvV19sWEZwWS1tR0NmQzctUXVmZjRld2s?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-30T12:18:47.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "fe76657cd3366c063bb739e2",
-      "title": "Jobs at Stake as British Company Threatens to Exit Kenyan Market After 120 Years - Kenyans.co.ke",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQYnNIRFUwblh4MGdLT0FnSEhxY2R2QjFZUW1BN1F1S1lJU0F4QUhfajZzUFhqY09wd3ZxcUQxUTRkRXlyemNnbmFYejF5TFpPUXVMbEZRU3hQaFdTVFBMM2EzaWFyankwZDVlNF82T3RSbzU4bVRoc1pIVWRSNDdpbmxfYmRFTzB4bUxfOTQybFdRcjJGdUlyRXFmNmdGNVVLYXNfVklVUktobjZ1NzNnRA?oc=5\" target=\"_blank\">Jobs at Stake as British Company Threatens to Exit Kenyan Market After 120 Years</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Kenyans.co.ke</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Kenyans.co.ke",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQYnNIRFUwblh4MGdLT0FnSEhxY2R2QjFZUW1BN1F1S1lJU0F4QUhfajZzUFhqY09wd3ZxcUQxUTRkRXlyemNnbmFYejF5TFpPUXVMbEZRU3hQaFdTVFBMM2EzaWFyankwZDVlNF82T3RSbzU4bVRoc1pIVWRSNDdpbmxfYmRFTzB4bUxfOTQybFdRcjJGdUlyRXFmNmdGNVVLYXNfVklVUktobjZ1NzNnRA?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-30T12:02:33.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "a68c87bebf536424d0781589",
-      "title": "BAT Kenya Warns of Factory Closure Over Proposed Laws, 75,000 Jobs at Risk - Business Today Kenya",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTE1rNTd6c3pnNldIWTBTanZzN0hMSHFiU0JyeXRxNEpKVVZrM0gtTTAyNEpTVmhmeEQ0RThxcG53R0xqMFpJd2hIVjZzcVE0cEd1d002XzN6OEs5UE56c2RnNUEwTURKOXJMVnZlRFA0dVI?oc=5\" target=\"_blank\">BAT Kenya Warns of Factory Closure Over Proposed Laws, 75,000 Jobs at Risk</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Business Today Kenya</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Business Today Kenya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1rNTd6c3pnNldIWTBTanZzN0hMSHFiU0JyeXRxNEpKVVZrM0gtTTAyNEpTVmhmeEQ0RThxcG53R0xqMFpJd2hIVjZzcVE0cEd1d002XzN6OEs5UE56c2RnNUEwTURKOXJMVnZlRFA0dVI?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-30T10:19:43.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -464,23 +158,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "041525976be4defd66d68d8b",
-      "title": "Who Funds the Training and Recordkeeping That Uganda’s Village Savings and Loan Associations Need? - fundsforNGOs",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi9wFBVV95cUxQV2VJM2R4TldiWWNWR1had01Vd2VFSXl5blRfM01HRWFKM0pmNlpERWpCdjMyX3FNY20zRHdRcGpGQXI5aGk5OTRPNnJjVk9iZjZCZWNZOTU3MEh1Y2NpbkYzZGVqQjdBWUFJeUdOaWZtRVJwTHdnRzBKcDRPeFR6dFkzT3dhRE5mdDJwTEFoR2FoY3lhTEd2eG5YWDZmaHcxMGphNGpuTW9Wc2l4aVRoaHQ1WG5ub05YQXlCSnlxOXgySlE2cHpBUV81cFZpT2FfaXE1RkcwOE04TW5KWjhkS2Q5Y3VUZDZCTDdBVFhoQ2JEVGVzQ09n0gH8AUFVX3lxTE5YNDY2dnNfUXQ2MmtoNEhRTlE1RFktaUFJQ3BrdzYwY0VvWDVkSHRYb2ZfSjZtZkhLUG9MWGRnNFhudDdFeGtXYWV6WUUtdkNaRmJCaXNTS2JxakFsemFieVozZXExaWVoamFmN3VpSVRfLVNpaThBbGR2Q3pZU2YzdldGQ25fZGxBUFQ0NkdtekFKVnF6aV9yUG1DVXd3aThVZWVSaEdTRVlxc3p5QkJ5TXRzSUhEY2tHc3dOUUo3VDcwRjktbU1YZ0NIRFBrazFET1NsS29mcTFEQ1RxQUU4aW5KUzM3NDZicU",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQV2VJM2R4TldiWWNWR1had01Vd2VFSXl5blRfM01HRWFKM0pmNlpERWpCdjMyX3FNY20zRHdRcGpGQXI5aGk5OTRPNnJjVk9iZjZCZWNZOTU3MEh1Y2NpbkYzZGVqQjdBWUFJeUdOaWZtRVJwTHdnRzBKcDRPeFR6dFkzT3dhRE5mdDJwTEFoR2FoY3lhTEd2eG5YWDZmaHcxMGphNGpuTW9Wc2l4aVRoaHQ1WG5ub05YQXlCSnlxOXgySlE2cHpBUV81cFZpT2FfaXE1RkcwOE04TW5KWjhkS2Q5Y3VUZDZCTDdBVFhoQ2JEVGVzQ09n0gH8AUFVX3lxTE5YNDY2dnNfUXQ2MmtoNEhRTlE1RFktaUFJQ3BrdzYwY0VvWDVkSHRYb2ZfSjZtZkhLUG9MWGRnNFhudDdFeGtXYWV6WUUtdkNaRmJCaXNTS2JxakFsemFieVozZXExaWVoamFmN3VpSVRfLVNpaThBbGR2Q3pZU2YzdldGQ25fZGxBUFQ0NkdtekFKVnF6aV9yUG1DVXd3aThVZWVSaEdTRVlxc3p5QkJ5TXRzSUhEY2tHc3dOUUo3VDcwRjktbU1YZ0NIRFBrazFET1NsS29mcTFEQ1RxQUU4aW5KUzM3NDZicURBbk45NVducHhaQ3hxWUdvZw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-30T07:04:19.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "27613dcd1910ce1d9c55d632",
       "title": "KDF SETS THE STANDARD FOR A CREDIBLE AND MERIT-BASED RECRUITMENT - Ministry of Defence – Kenya",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMilwFBVV95cUxPYzUxXzF0S3Z2RURtOU1VX2FLRTdzN2NVeHFUMUlsUXZLWndrVE5JZXI3SUJuQjBBUF9rQkpxLWFIcF9OUEpHOUZ1ZEpjdlV1SEc4MVhJOF9iSzdWd0Rfc1o3b280dTREdHNQSGh1WDNEZE5mT1cxejA4ckJOQlVnZjhTb3NuUlJJa09tTl90S2ptMnlnSGo4?oc=5\" target=\"_blank\">KDF SETS THE STANDARD FOR A CREDIBLE AND MERIT-BASED RECRUITMENT</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Ministry of Defence – Kenya</font>",
@@ -500,160 +177,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "547241ad01d69400f7230db2",
-      "title": "Kenya: Ruto Warns Against Scrapping Housing Programme, SHA, Says 1.1mn Jobs At Risk - allAfrica.com",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE0wdUlTRHFGMThsOXp0bllVMTdHTDlvQzlMYmg1bkQ3b3l6V1F1SnEyTWF1QUFDem1RSjBndjU3S3BpX2pXdzhJekFpZ3dMX1FMZkcyUEo0VUhyNFk?oc=5\" target=\"_blank\">Kenya: Ruto Warns Against Scrapping Housing Programme, SHA, Says 1.1mn Jobs At Risk</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">allAfrica.com</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "allAfrica.com",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0wdUlTRHFGMThsOXp0bllVMTdHTDlvQzlMYmg1bkQ3b3l6V1F1SnEyTWF1QUFDem1RSjBndjU3S3BpX2pXdzhJekFpZ3dMX1FMZkcyUEo0VUhyNFk?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-30T03:04:26.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "41897134d26035215e326fbc",
-      "title": "5 Foundations Funding Technical and Vocational Training in Rwanda - fundsforNGOs - Grants and Resources for Sustainability",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMizgFBVV95cUxOSXpSRWc4cUtDZlVVUFVnSEFsTEJEM2k2TWt3bEtuOVR5d3Zpck90MmVJa3AxX240akxXWnBqSkFPbS14TlhORUVtbXdIYzZJQ2ZOZmJ4STMwR2VteGNKWWdOSGtJaGx1ZUdEaHVuMTF6WVhpWEdORzh3RndfYnlOOVhxNm1JMzEzWHZGeFNjRUFHQ0tjUjFETHIyV1duZmlyWUxaNHR0MExXV0tNdEx4VWFuTER1b0lVZVptbTBIVnpCT25CTXJPUVExVnM1UdIB0wFBVV95cUxOY1RYV1NuRjBTMXJWeGNkWjNGcnZGM1ZSY1NZLUhNbVJqSVZIZUpOM0IxN184cWJPTVUxbDRZTzkwbmZVcHlkX3JkMGVjLVVLaEc1azFKNUd5aUdZTFBkYUlRWHJ3czdxTC1aWndoWW9JcTZyYXZOa2R5dVp5OHBZNlFtNGs3NkRMMXY0MDR1X1E3RGY4SGRfYXY0dzR2ZG51QlhGV1VlUjliQW5STHJ3MTJGWk5qZG5CQjdjbV82UFUtdmZfektwX19jRHFRZm5tSVlv?oc=5\" target=\"_blank\">5 Foundations Funding Technical and Vocational Training in Rwan",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs - Grants and Resources for Sustainability",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOSXpSRWc4cUtDZlVVUFVnSEFsTEJEM2k2TWt3bEtuOVR5d3Zpck90MmVJa3AxX240akxXWnBqSkFPbS14TlhORUVtbXdIYzZJQ2ZOZmJ4STMwR2VteGNKWWdOSGtJaGx1ZUdEaHVuMTF6WVhpWEdORzh3RndfYnlOOVhxNm1JMzEzWHZGeFNjRUFHQ0tjUjFETHIyV1duZmlyWUxaNHR0MExXV0tNdEx4VWFuTER1b0lVZVptbTBIVnpCT25CTXJPUVExVnM1UdIB0wFBVV95cUxOY1RYV1NuRjBTMXJWeGNkWjNGcnZGM1ZSY1NZLUhNbVJqSVZIZUpOM0IxN184cWJPTVUxbDRZTzkwbmZVcHlkX3JkMGVjLVVLaEc1azFKNUd5aUdZTFBkYUlRWHJ3czdxTC1aWndoWW9JcTZyYXZOa2R5dVp5OHBZNlFtNGs3NkRMMXY0MDR1X1E3RGY4SGRfYXY0dzR2ZG51QlhGV1VlUjliQW5STHJ3MTJGWk5qZG5CQjdjbV82UFUtdmZfektwX19jRHFRZm5tSVlv?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-29T04:48:31.000Z",
-      "topics": [
-        "funding and enterprise",
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "8233eb7a4c05379e3491c329",
-      "title": "Watch Rwanda Plans Motorsport Academy, Bets on F1 for Jobs - Bloomberg",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbUE0X2JlM2VNRGhrZWhUWEdXVkUwSkptcnAxQUd4aVd3Q2dkc0NIVnE0UzZVTVM0bFNRTGJyZ1gyQWN5ZS04YUpkMWM0VVd3UmxONi1Yb2k0S04yYmVkTGw0Z01qYzNoOVU0UUVZS3lYRlR3MEROUkhSdFMzN2JLVHNQb3UtUUhuR1lxSkJ3QTgxOURvT1BMMjRIblB3WDNhOWxiQUw1cFh6UWM?oc=5\" target=\"_blank\">Watch Rwanda Plans Motorsport Academy, Bets on F1 for Jobs</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bloomberg</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Bloomberg",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbUE0X2JlM2VNRGhrZWhUWEdXVkUwSkptcnAxQUd4aVd3Q2dkc0NIVnE0UzZVTVM0bFNRTGJyZ1gyQWN5ZS04YUpkMWM0VVd3UmxONi1Yb2k0S04yYmVkTGw0Z01qYzNoOVU0UUVZS3lYRlR3MEROUkhSdFMzN2JLVHNQb3UtUUhuR1lxSkJ3QTgxOURvT1BMMjRIblB3WDNhOWxiQUw1cFh6UWM?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-29T00:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "2250a3172b8a3e4b0adce645",
-      "title": "Rwanda’s First Endovascular Neurosurgeon About to Complete Training - Taarifa Rwanda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxQdktYOWdxQVhGZ3FtVDhham9nbG1ISmI0djVJOGkteU1UUDJkcmh3dXdnWmlRNW0wU1UtaDdpZU5uMkw4SHpycGE2ZWRpUUVwSG5vNjZDYUxDUl8yczRPNjV2VFM1QlZCbUFrU05PRjllUDh4aUpxbkY0TXFzU3lOeUhndGRIanlHVXdlVzlhNVA5OVJ5ejRVTzkxNXB1Zw?oc=5\" target=\"_blank\">Rwanda’s First Endovascular Neurosurgeon About to Complete Training</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Taarifa Rwanda</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Taarifa Rwanda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdktYOWdxQVhGZ3FtVDhham9nbG1ISmI0djVJOGkteU1UUDJkcmh3dXdnWmlRNW0wU1UtaDdpZU5uMkw4SHpycGE2ZWRpUUVwSG5vNjZDYUxDUl8yczRPNjV2VFM1QlZCbUFrU05PRjllUDh4aUpxbkY0TXFzU3lOeUhndGRIanlHVXdlVzlhNVA5OVJ5ejRVTzkxNXB1Zw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-27T14:14:18.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "290ef2fb5a9618bdc263354b",
-      "title": "South Sudan and India exchange skills development experiences and chart a way forward for TVET in South Sudan - UNESCO",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi0AFBVV95cUxQbm9DREdncHlJaDVuWEtfa3p1Zm1HQWppR3B2R1FqeHN1SHJlZERCWERVQlB3a1oyUUN4dHNCVWNERjJNWUFyVFhsOUl6TXBPM1VXV0JPR3Y2RVc2YzhLUDYxUUtkN3lFaVM5dGxxck5uV2NXNGcyQURoUlVsd1FteWItbloxdjdybHZMbVBia05YRUpjaEM0cUFUUnB2aWZVYm1oSG5PZzB1UVVXVUpQekZLdzFtM2RVN2ZtSHNVc2ZzYTZQTGN3anlHLXAxVDEw?oc=5\" target=\"_blank\">South Sudan and India exchange skills development experiences and chart a way forward for TVET in South Sudan</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">UNESCO</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "UNESCO",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "SS",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQbm9DREdncHlJaDVuWEtfa3p1Zm1HQWppR3B2R1FqeHN1SHJlZERCWERVQlB3a1oyUUN4dHNCVWNERjJNWUFyVFhsOUl6TXBPM1VXV0JPR3Y2RVc2YzhLUDYxUUtkN3lFaVM5dGxxck5uV2NXNGcyQURoUlVsd1FteWItbloxdjdybHZMbVBia05YRUpjaEM0cUFUUnB2aWZVYm1oSG5PZzB1UVVXVUpQekZLdzFtM2RVN2ZtSHNVc2ZzYTZQTGN3anlHLXAxVDEw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-26T16:39:41.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "9cf4d6b7dcbb4c7ad0d93c4e",
-      "title": "4 Funding Options for Disability-Led Employment Programmes in Rwanda - fundsforNGOs - Grants and Resources for Sustainability",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi0gFBVV95cUxNSjdUOXd2S0RhUU1zV1BiT3V1VXhVbGgwQldBc043WHh2NEtNeVBMTTVWTXZqN0tsUDNzTXlmS184SHZXaWw2bWVsZy1HZ3llVjVVbkthSEJOc3ZEb2drWjlEWnpzV3hjekczaF9RbmhpMkpqeXc3QWJENWNNUmlycjRRSmU1b0lNamgzQ05kazExa25Za2JhdUltTURDQk13YTZpYjlBR2JzSExaSXI0S1J0eW9nTHY3ME1yczBZR1pZUUtMU2FqYi1uNWxBOEFpTnfSAdcBQVVfeXFMTTRfcW1EZjlvM0JwT2phWUJZNXRWWENMdzVIZEtqVFpLbUhKQnV2c3FKajE0akFnM2pUcTV5UTBkLWhmbTFHLXdRYi1VckZCaFgzQmtYcXhGWnE0czg5U251MEVoMVJHT2RMZkthUmNkXzY2WlJhRHNzLTktN3NKRDF0QTN0ck11cDAxSC0tc2kyaWxnam1EQUdsRldSZFF5VUJEaDZGeUVOM1o3dklPU2RwNDZnaWJFdlJVX0tWblZ6aWxxX0dXZVBQNE91LUE3U05EQ1dFU3M?oc=5\" target=\"_blank\">4 Funding Options for Disability-Led Employment Prog",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs - Grants and Resources for Sustainability",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNSjdUOXd2S0RhUU1zV1BiT3V1VXhVbGgwQldBc043WHh2NEtNeVBMTTVWTXZqN0tsUDNzTXlmS184SHZXaWw2bWVsZy1HZ3llVjVVbkthSEJOc3ZEb2drWjlEWnpzV3hjekczaF9RbmhpMkpqeXc3QWJENWNNUmlycjRRSmU1b0lNamgzQ05kazExa25Za2JhdUltTURDQk13YTZpYjlBR2JzSExaSXI0S1J0eW9nTHY3ME1yczBZR1pZUUtMU2FqYi1uNWxBOEFpTnfSAdcBQVVfeXFMTTRfcW1EZjlvM0JwT2phWUJZNXRWWENMdzVIZEtqVFpLbUhKQnV2c3FKajE0akFnM2pUcTV5UTBkLWhmbTFHLXdRYi1VckZCaFgzQmtYcXhGWnE0czg5U251MEVoMVJHT2RMZkthUmNkXzY2WlJhRHNzLTktN3NKRDF0QTN0ck11cDAxSC0tc2kyaWxnam1EQUdsRldSZFF5VUJEaDZGeUVOM1o3dklPU2RwNDZnaWJFdlJVX0tWblZ6aWxxX0dXZVBQNE91LUE3U05EQ1dFU3M?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-26T03:25:57.000Z",
-      "topics": [
-        "funding and enterprise"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "c844d16cd412a1f3a490bb24",
-      "title": "Ex-rebel fighters in Rwanda get skills training to rebuild lives - Inshorts",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbXVRaGktVjNCMTBFYWtjOEdpcjFwUXMtNS1uMTVTcFN3c1ZkWDVqZF84c1pqdlljNXRqcFAtQm1xdDcxdXAxQVdYUktVcUZZMkhBSHJ6bDhWQkQ0cGYtRVprMWZFRFBDVENKTXpLVW5zQmFfbm9GZlJUVC1VVC1IS0tCVmtsT3pKTHRQYnFXTUNGcTNfaGJ6ZURRNURZYjZrc3UtbnhtWDcyYlE?oc=5\" target=\"_blank\">Ex-rebel fighters in Rwanda get skills training to rebuild lives</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Inshorts</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Inshorts",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbXVRaGktVjNCMTBFYWtjOEdpcjFwUXMtNS1uMTVTcFN3c1ZkWDVqZF84c1pqdlljNXRqcFAtQm1xdDcxdXAxQVdYUktVcUZZMkhBSHJ6bDhWQkQ0cGYtRVprMWZFRFBDVENKTXpLVW5zQmFfbm9GZlJUVC1VVC1IS0tCVmtsT3pKTHRQYnFXTUNGcTNfaGJ6ZURRNURZYjZrc3UtbnhtWDcyYlE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-20T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "3e0dac96e2476e5cf5a29810",
-      "title": "Vocational training seen as key to PDM success in Northern Uganda - NTV Uganda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMilwFBVV95cUxOSF8zenNQa3ExU2FHYlAzNGpKSmpGcFhrWFdTT0w2dWViN2p0dENOMDhsWVkydHB1aXR3VFVibnA0ZFd2S2JUNlNGdXRWUjdzdU04MjZUOVdBWE1FTWJRb3JQT1hoR1JwRDZVSHpfWDliQ0RHRGtYNUlmVmtEYldHMzJ6V1dBVl9WNk14R0tjTGRYZVdNZWpZ?oc=5\" target=\"_blank\">Vocational training seen as key to PDM success in Northern Uganda</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">NTV Uganda</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "NTV Uganda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSF8zenNQa3ExU2FHYlAzNGpKSmpGcFhrWFdTT0w2dWViN2p0dENOMDhsWVkydHB1aXR3VFVibnA0ZFd2S2JUNlNGdXRWUjdzdU04MjZUOVdBWE1FTWJRb3JQT1hoR1JwRDZVSHpfWDliQ0RHRGtYNUlmVmtEYldHMzJ6V1dBVl9WNk14R0tjTGRYZVdNZWpZ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-17T18:59:58.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "40ce536b80ddc5fd2a11f5b4",
-      "title": "Spiro, ESP launch e-mobility pilot training 500 women in Rwanda - Dealroom",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxQZW13MTl2ZWZYVmY2dVNVMEVRMnRuallENmV5SXJ6bmpOaDZFZzVQd1piMjVwMGJEcUQ4d29YQUpxVWRkZ2RtV29KcUtDa1RtVW9qQ19od1hTZm5tVm1JR3hVQnVDUmdxTGlVa29nX3BfUUctR1ZXeTNLTkt5T0VCTWpBOWV5XzhSZzJmQVZ6TVZ5X0t0NVFXdG5mbUg?oc=5\" target=\"_blank\">Spiro, ESP launch e-mobility pilot training 500 women in Rwanda</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Dealroom</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Dealroom",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZW13MTl2ZWZYVmY2dVNVMEVRMnRuallENmV5SXJ6bmpOaDZFZzVQd1piMjVwMGJEcUQ4d29YQUpxVWRkZ2RtV29KcUtDa1RtVW9qQ19od1hTZm5tVm1JR3hVQnVDUmdxTGlVa29nX3BfUUctR1ZXeTNLTkt5T0VCTWpBOWV5XzhSZzJmQVZ6TVZ5X0t0NVFXdG5mbUg?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-17T09:37:55.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "c1963f6ac214d8bf50a1bae0",
       "title": "Jobs abroad: Uganda govt starts screening recruitment firms - New Vision online",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxPVW9CQTEtZXBhb3RMZ2VfTXhQQ3dGV2NWVUt4Z0Q2akcwVy0ySy1OOGVEOTJZdjhONTlvU2tpZ3ZNSTQ3Q0hzWTBuNE9XSmswZUtyUm5Yd2Mwc01zN0w4R201R3NpamNPLW5kXzRYeUpsN2kxZU5LSTdqMWwxdDB3elhITFlMQTBxWFViVER6TFNlNVdKWGdlUWV3ZDJlR0dZLWQxa3o3bw?oc=5\" target=\"_blank\">Jobs abroad: Uganda govt starts screening recruitment firms</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">New Vision online</font>",
@@ -666,745 +189,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVW9CQTEtZXBhb3RMZ2VfTXhQQ3dGV2NWVUt4Z0Q2akcwVy0ySy1OOGVEOTJZdjhONTlvU2tpZ3ZNSTQ3Q0hzWTBuNE9XSmswZUtyUm5Yd2Mwc01zN0w4R201R3NpamNPLW5kXzRYeUpsN2kxZU5LSTdqMWwxdDB3elhITFlMQTBxWFViVER6TFNlNVdKWGdlUWV3ZDJlR0dZLWQxa3o3bw?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-11-17T08:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "633a69429d9a5810959dca96",
-      "title": "Bondo Army Secondary School Passes Out 405 Learners From Patriotism Training - UPDF",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxOZTh0elN6bUtieFJWUWNOUS1yUXNVZ0cycDlQbG9RU2c4ZVloX0xRQ0J3OTZCUk1IZURrZVY0UUstYWpzVkVaU1N0QzdjVC1ObUJXaHdqYUVSRGRkVElkLUU0eGdwZDVYN1dFOWRPcUxvdS02ZkM0LUMzZUgxSmlGVFRSUjNld0ZRa3BKX3hyOGwxZ28tTDhrV0dfeU5vc3J6RlBsaDhnNS1hdG9oTS1Z0gG0AUFVX3lxTE9xWWxrSEJuMEQ0WV9xV0h4dTJQUmpVMHlhYmdQaVpKSExFREdTN1BmTGdaRVdXbHB6UktuVWdiR2dNcWpKUDZDSGpFS2JvakV0NUIyVncyRnVIMVV5Nkd6TC1PVFp0cHVLYmVZOXk1NnM0ek9KZVl0R2JBdVlxeDhHM1ppVlV1RW5RWk5xVllIVGVNenhTTzJlZnBJb3cyNkY1WVJBR3ZibWhFRGFWWmdjd1VMYw?oc=5\" target=\"_blank\">Bondo Army Secondary School Passes Out 405 Learners From Patriotism Training</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">UPDF</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "UPDF",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZTh0elN6bUtieFJWUWNOUS1yUXNVZ0cycDlQbG9RU2c4ZVloX0xRQ0J3OTZCUk1IZURrZVY0UUstYWpzVkVaU1N0QzdjVC1ObUJXaHdqYUVSRGRkVElkLUU0eGdwZDVYN1dFOWRPcUxvdS02ZkM0LUMzZUgxSmlGVFRSUjNld0ZRa3BKX3hyOGwxZ28tTDhrV0dfeU5vc3J6RlBsaDhnNS1hdG9oTS1Z0gG0AUFVX3lxTE9xWWxrSEJuMEQ0WV9xV0h4dTJQUmpVMHlhYmdQaVpKSExFREdTN1BmTGdaRVdXbHB6UktuVWdiR2dNcWpKUDZDSGpFS2JvakV0NUIyVncyRnVIMVV5Nkd6TC1PVFp0cHVLYmVZOXk1NnM0ek9KZVl0R2JBdVlxeDhHM1ppVlV1RW5RWk5xVllIVGVNenhTTzJlZnBJb3cyNkY1WVJBR3ZibWhFRGFWWmdjd1VMYw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-16T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "448eb5cc2a0daafba3034a95",
-      "title": "Ugandan man recounts narrow escape from Russia’s war recruitment trap - NTV Uganda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSDROeUlxVWtnNWY1RHp4Rk1HeFg5dnExMUF5QW1HMGNMU21oZVpuOEZ3NEx3T2FUZEZmdnN5bTh3aVlmU2ZqVFhZR25RTlVzMTFib2ZJXzNybmxhTUVBUzRpWGVfNUFvUEdMR2pTZWpub1ZTcDdnb2FKbW9fLThGRTVYdlIxM3hnbGQ2TEtja21tUUttcEJuNmlmNHRUc3o4Qm92ZVlrRi0?oc=5\" target=\"_blank\">Ugandan man recounts narrow escape from Russia’s war recruitment trap</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">NTV Uganda</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "NTV Uganda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSDROeUlxVWtnNWY1RHp4Rk1HeFg5dnExMUF5QW1HMGNMU21oZVpuOEZ3NEx3T2FUZEZmdnN5bTh3aVlmU2ZqVFhZR25RTlVzMTFib2ZJXzNybmxhTUVBUzRpWGVfNUFvUEdMR2pTZWpub1ZTcDdnb2FKbW9fLThGRTVYdlIxM3hnbGQ2TEtja21tUUttcEJuNmlmNHRUc3o4Qm92ZVlrRi0?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-14T18:42:37.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "c8d8b1edd8360349d99b93f8",
-      "title": "Museveni Orders Training of 200 Specialists to Care for Uganda’s Elderly - ChimpReports",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxOSHBENUtVMGdmWjRWTkltNmYyTjVrNWhsdWJKWGtUTjV1MUgtNVBzN2U3VFJnWTBvYzVoUEM5U0x6ZXpBS0dJbG1WYzV4UnNCdUp4M3Y0R2hSRWFSRFVKdVdCWUJvQ2YwMkhZcDNMV0w4QW5ZM0RYWDJRaEJLX2lsV19INk5nUXYtZmFRY3B3UTQ3Sk5CT0JHMUlxc18wUQ?oc=5\" target=\"_blank\">Museveni Orders Training of 200 Specialists to Care for Uganda’s Elderly</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">ChimpReports</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "ChimpReports",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSHBENUtVMGdmWjRWTkltNmYyTjVrNWhsdWJKWGtUTjV1MUgtNVBzN2U3VFJnWTBvYzVoUEM5U0x6ZXpBS0dJbG1WYzV4UnNCdUp4M3Y0R2hSRWFSRFVKdVdCWUJvQ2YwMkhZcDNMV0w4QW5ZM0RYWDJRaEJLX2lsV19INk5nUXYtZmFRY3B3UTQ3Sk5CT0JHMUlxc18wUQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-14T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "cb93a58d0da4107216657b64",
-      "title": "President Hassan Leads Tanzania’s Push to Unlock Clean Energy Investment, Green Industries and Jobs at COP31 - Sustainable Energy for All | SEforALL",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxPaXNEeHpxb3JDYWRzVVdoaTE2OEJ2OEJJRkMyZ2E5VEVSU3pGZVE3MzFxbW0za2VmWVRNcmJKZkZRa2RNTDlrdnJqX2RHNlc3UDVtQmhzbmNxcGR4LVZqc2NPc1UxS29uZzRibE9LYWVjenI2enNDOU1GOEpGT1NRNTlzS1ZtWmU1blRhdkRucUNmZjNPLWQyMV94Y3NGRVJ4VVlxMldhV3hvNVpFbm5CRG1ZaXBFbzE1cmJUdm0xOA?oc=5\" target=\"_blank\">President Hassan Leads Tanzania’s Push to Unlock Clean Energy Investment, Green Industries and Jobs at COP31</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Sustainable Energy for All | SEforALL</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Sustainable Energy for All | SEforALL",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaXNEeHpxb3JDYWRzVVdoaTE2OEJ2OEJJRkMyZ2E5VEVSU3pGZVE3MzFxbW0za2VmWVRNcmJKZkZRa2RNTDlrdnJqX2RHNlc3UDVtQmhzbmNxcGR4LVZqc2NPc1UxS29uZzRibE9LYWVjenI2enNDOU1GOEpGT1NRNTlzS1ZtWmU1blRhdkRucUNmZjNPLWQyMV94Y3NGRVJ4VVlxMldhV3hvNVpFbm5CRG1ZaXBFbzE1cmJUdm0xOA?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-14T08:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "dace952686582279d1fa4be5",
-      "title": "Trade for Jobs Uganda partners with DeLaval to advance dairy productivity - Dairy Business Middle East & Africa",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxPNFdyenp3Q29vRkZIQ09XQTlId2JXM0VndjRqTDFGeF9WVFd0UmJ2Vm1WeE85dERkeVota2N6NzZPVzRTMTl3YW5jTnd3WHpFeG9ia0JxdlAyWlh2a1FpZHZobnZvQ195WVpBbmxVOGhsMVlzTG5rbVN4SUFIb1Z6ck9FTGNfU0V6TWN5TUhEVVFDdk5RZzZzMUFvNm1BT3VVaFowR2hwMS00aEh3a2ttUHRIVTI?oc=5\" target=\"_blank\">Trade for Jobs Uganda partners with DeLaval to advance dairy productivity</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Dairy Business Middle East & Africa</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Dairy Business Middle East & Africa",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNFdyenp3Q29vRkZIQ09XQTlId2JXM0VndjRqTDFGeF9WVFd0UmJ2Vm1WeE85dERkeVota2N6NzZPVzRTMTl3YW5jTnd3WHpFeG9ia0JxdlAyWlh2a1FpZHZobnZvQ195WVpBbmxVOGhsMVlzTG5rbVN4SUFIb1Z6ck9FTGNfU0V6TWN5TUhEVVFDdk5RZzZzMUFvNm1BT3VVaFowR2hwMS00aEh3a2ttUHRIVTI?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-13T08:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "d26e00ccb99b116e0305e5db",
-      "title": "Tourism Contributes Shs6.99 Trillion to Uganda’s Economy, Sustains 876,000 Jobs – Report - SoftPower News",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbkJSX29lbGt1ZEh3T00yX3g3THZuY0pMcElfUkI4TnhsU0drcDNocHNZaUFVX20zRzZJMUk4SGllc0xGaUhxcWcyWTZqMk04Q3lERENlX0JFVVV1Z3FRV29paWRadzVkcTRYTVFvejllZnhqMklKTFdmUjNQNmFGRDE5MUk1bzVDNmpyUE1RR2kxQ21ZeXp2WWQ5WGg2dThoVDJGRnJUZ28?oc=5\" target=\"_blank\">Tourism Contributes Shs6.99 Trillion to Uganda’s Economy, Sustains 876,000 Jobs – Report</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SoftPower News</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "SoftPower News",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbkJSX29lbGt1ZEh3T00yX3g3THZuY0pMcElfUkI4TnhsU0drcDNocHNZaUFVX20zRzZJMUk4SGllc0xGaUhxcWcyWTZqMk04Q3lERENlX0JFVVV1Z3FRV29paWRadzVkcTRYTVFvejllZnhqMklKTFdmUjNQNmFGRDE5MUk1bzVDNmpyUE1RR2kxQ21ZeXp2WWQ5WGg2dThoVDJGRnJUZ28?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-12T08:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "b2cdcc63a9006a918120cd36",
-      "title": "Uganda’s War for Talent Shifts from Recruitment to Retaining and Developing Skilled Workers - Nilepost",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxOc2pXTHA0UkctZGhJc0U0RF9UYlI1aGZRWXpHbkpCYUwwaG9LLTFYN1FpbDVFckV6dmpPbEw4bTZzN0ZWSnlBVUFNRVdRNUFmcjhFSE52blc1RGNKZ1Z5UUc1NHMtZE1oRTJ0anhuMUFSMS1JZWMyUWZjM3ZKanEtYWFDN3I3T0lYM3dvclZhSjJNdXpZZzhnV1BqeUQ5RC12Nl95Q21NRno0TEI0NXcwZzVvRldGaXZZVWJuTGNYRy0yUEXSAcsBQVVfeXFMTmhxbDlTTWNhNWh6TWxGemRYYU9KbzJlSUpxSXNPdDZITEc5MVhUeUZRMnUyNlU4X2FwSmhwS21NRGNleVM4SGV2SXBNZDlGdFgxLWxJSTAzZjdnUHdRNWkydUtkR09TWVlJYm5pMGM3TGpWNW0ycnBVUGF0VGh5MTNhVWltS2hxdGtieU52LTBpVFhBMWFMSm90RWhDMVVWOUxvQ1R4RWRsNW9DWXFobXk2eFZ5Umd4VFdpR1JsWFl4LU1qb3Y5dy1Yd0k?oc=5\" target=\"_blank\">Uganda’s War for Talent Shifts from Recruitment to Retaining and Developing Skilled Work",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Nilepost",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOc2pXTHA0UkctZGhJc0U0RF9UYlI1aGZRWXpHbkpCYUwwaG9LLTFYN1FpbDVFckV6dmpPbEw4bTZzN0ZWSnlBVUFNRVdRNUFmcjhFSE52blc1RGNKZ1Z5UUc1NHMtZE1oRTJ0anhuMUFSMS1JZWMyUWZjM3ZKanEtYWFDN3I3T0lYM3dvclZhSjJNdXpZZzhnV1BqeUQ5RC12Nl95Q21NRno0TEI0NXcwZzVvRldGaXZZVWJuTGNYRy0yUEXSAcsBQVVfeXFMTmhxbDlTTWNhNWh6TWxGemRYYU9KbzJlSUpxSXNPdDZITEc5MVhUeUZRMnUyNlU4X2FwSmhwS21NRGNleVM4SGV2SXBNZDlGdFgxLWxJSTAzZjdnUHdRNWkydUtkR09TWVlJYm5pMGM3TGpWNW0ycnBVUGF0VGh5MTNhVWltS2hxdGtieU52LTBpVFhBMWFMSm90RWhDMVVWOUxvQ1R4RWRsNW9DWXFobXk2eFZ5Umd4VFdpR1JsWFl4LU1qb3Y5dy1Yd0k?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-12T08:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "718a67cee12ad46a58ecff90",
-      "title": "Uganda’s TVET: from skills training to meaningful livelihood - Uganda Observer",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxOQVlWTGUyRWVENzVRMUhWcVhRRi10aXhUQnhNMmhWbDlsM2NfYjhMRUpwc0FMNGc2V19lWWprcjN2QVkzb0NaaXgxRW0tWUhCUkV6T1BJbEktTnRlT0RzUUJZR0dFelJpQlB2cUgzbWlvWFhHMzBIMU5ObXIweHFJN1lEelZSUGlWOVE4MTBEWUt2QXM?oc=5\" target=\"_blank\">Uganda’s TVET: from skills training to meaningful livelihood</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Uganda Observer</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Uganda Observer",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOQVlWTGUyRWVENzVRMUhWcVhRRi10aXhUQnhNMmhWbDlsM2NfYjhMRUpwc0FMNGc2V19lWWprcjN2QVkzb0NaaXgxRW0tWUhCUkV6T1BJbEktTnRlT0RzUUJZR0dFelJpQlB2cUgzbWlvWFhHMzBIMU5ObXIweHFJN1lEelZSUGlWOVE4MTBEWUt2QXM?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-11T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "0dc3bb9d6ee3be1eb86dee97",
-      "title": "Russia sends training warship to Nigeria, Tanzania, Republic of Congo and other African countries as Moscow steps up efforts to expand its military influence across the continent - Business Insider Africa",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi2gFBVV95cUxPNVo2cWZVcUxRY1UxcXpJdEFhd25YWThveGx4enZqYm8tRGFla3FkQWd3TVI3NUhPZmU3d3hrcHFaSWx3ZUJDVFllbVpoNk9HcWppc00zNFRJQmttWkhJVzc2Ym9OWlVuQ21FemU3X3R2UzBrU013RExFN2YwRmVGaXNFN3hWNXFVb2pRaFA5RkJKcDloVzZ6emhXRHM3cko1UkM5c1U2QUo3R1B3dXJTS0tsZzdKZWFndF9iT2luYVJ2QkRhNmJhaWFZclZabFhfSWs5Z3BsM3Q5Zw?oc=5\" target=\"_blank\">Russia sends training warship to Nigeria, Tanzania, Republic of Congo and other African countries as Moscow steps up efforts to expand its military influence across the continent</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Business Insider Africa</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Business Insider Africa",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPNVo2cWZVcUxRY1UxcXpJdEFhd25YWThveGx4enZqYm8tRGFla3FkQWd3TVI3NUhPZmU3d3hrcHFaSWx3ZUJDVFllbVpoNk9HcWppc00zNFRJQmttWkhJVzc2Ym9OWlVuQ21FemU3X3R2UzBrU013RExFN2YwRmVGaXNFN3hWNXFVb2pRaFA5RkJKcDloVzZ6emhXRHM3cko1UkM5c1U2QUo3R1B3dXJTS0tsZzdKZWFndF9iT2luYVJ2QkRhNmJhaWFZclZabFhfSWs5Z3BsM3Q5Zw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-11T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "e8e867a918da7af9ed8500b7",
-      "title": "Prime Minister Makes Case for Green Industry as Rwanda Seeks Jobs and Investment at COP31 - Taarifa Rwanda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxPMUxtQjBkQzFMVW9MYmFNeHhsLTA0SFMwWmd6YUE4R0JRTngyYUJfRGRETWV5Y0lRRFhRT2tIYWk2Q0prRmJpSHRpanZGek1MdmJhRzFyUkt1S3lnVk0ycHpzSTJJYXJPa1ZUT2FGemFoOUFNTm5zN3Bua0I0ZFRFclIzT0VOMUEyWkZEZmtLRmo2Z25MV2o3dmNpa0IxdlV1cTd4X01GX1pOOVRsdi1DNk1ZOUVkRUdIWVZRUQ?oc=5\" target=\"_blank\">Prime Minister Makes Case for Green Industry as Rwanda Seeks Jobs and Investment at COP31</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Taarifa Rwanda</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Taarifa Rwanda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMUxtQjBkQzFMVW9MYmFNeHhsLTA0SFMwWmd6YUE4R0JRTngyYUJfRGRETWV5Y0lRRFhRT2tIYWk2Q0prRmJpSHRpanZGek1MdmJhRzFyUkt1S3lnVk0ycHpzSTJJYXJPa1ZUT2FGemFoOUFNTm5zN3Bua0I0ZFRFclIzT0VOMUEyWkZEZmtLRmo2Z25MV2o3dmNpa0IxdlV1cTd4X01GX1pOOVRsdi1DNk1ZOUVkRUdIWVZRUQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-11T08:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "37fa0837b4d1ac03570e2361",
-      "title": "Uganda Rolls Out Nationwide Trauma Training to Prevent Avoidable Deaths - Nilepost",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxQX2ZoTUwzM1o1cGVXQ3RKb2JEVlQzTGtkdVZJQTBrQjJ3OENGSC1TN3lBTkdIR0xWVlA1UlpNVkpHaF8zZnJqRUNULW5MZGZXVjNRb010Z0haWkV3ajFhSWdPcjYwVnBkckVqeTk3Ui1MN2RKLWlUbGJ0cnhjWDU4Q1VGWGxtczFiaVN0d08zTUpxNjVpdG5vTEFqWDV4cXI1YnJJU0tkR2dMd1hsbVVj0gG3AUFVX3lxTE9XR01lWU1leWVHZHFWM0pDT3NjX2JSLWFiNlZxTFM2UW41NUtUS2d3SkNyX2lqUmNYeWxOZ3d6NVFmWWJtNzRZUUJQb0ZKdmx6VHUzWWlMUFJhamstLXQyN3BGZml1ejdkeWlGb3J6Sy1mdHAxcm9YQk5LU2hSS1BaMXAwMm81MDdSbFo2MjZ3RU5Ud1ZFaUxhM1plWnRVcVJtcy1jbVJ2MFRGWmpCMTNKU1FBLXRlSQ?oc=5\" target=\"_blank\">Uganda Rolls Out Nationwide Trauma Training to Prevent Avoidable Deaths</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Nilepost</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Nilepost",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQX2ZoTUwzM1o1cGVXQ3RKb2JEVlQzTGtkdVZJQTBrQjJ3OENGSC1TN3lBTkdIR0xWVlA1UlpNVkpHaF8zZnJqRUNULW5MZGZXVjNRb010Z0haWkV3ajFhSWdPcjYwVnBkckVqeTk3Ui1MN2RKLWlUbGJ0cnhjWDU4Q1VGWGxtczFiaVN0d08zTUpxNjVpdG5vTEFqWDV4cXI1YnJJU0tkR2dMd1hsbVVj0gG3AUFVX3lxTE9XR01lWU1leWVHZHFWM0pDT3NjX2JSLWFiNlZxTFM2UW41NUtUS2d3SkNyX2lqUmNYeWxOZ3d6NVFmWWJtNzRZUUJQb0ZKdmx6VHUzWWlMUFJhamstLXQyN3BGZml1ejdkeWlGb3J6Sy1mdHAxcm9YQk5LU2hSS1BaMXAwMm81MDdSbFo2MjZ3RU5Ud1ZFaUxhM1plWnRVcVJtcy1jbVJ2MFRGWmpCMTNKU1FBLXRlSQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-10T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "1439af67304d28d5540b98f7",
-      "title": "Casino operators warn 15% tax could put 2,500 jobs at risk - Pulse Uganda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxPeW9QUk1IM2RkUE16a2xLaHFqZF9rcUhPMF9MRUd0NlJEU1h0aDJLZDhPaXY0RUNTNUpzTDlaaUMwVEFWYmR6WlkxRXB2M2ktVVU1WmpWVkpvc2tud1JXSkpqSWJFYXdwUzdKclNZanpGelVhelBPcFFZNTlfNE5HMElVNlEtWXhPTzl0V2FR?oc=5\" target=\"_blank\">Casino operators warn 15% tax could put 2,500 jobs at risk</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Pulse Uganda</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Pulse Uganda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPeW9QUk1IM2RkUE16a2xLaHFqZF9rcUhPMF9MRUd0NlJEU1h0aDJLZDhPaXY0RUNTNUpzTDlaaUMwVEFWYmR6WlkxRXB2M2ktVVU1WmpWVkpvc2tud1JXSkpqSWJFYXdwUzdKclNZanpGelVhelBPcFFZNTlfNE5HMElVNlEtWXhPTzl0V2FR?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "5494a9b8b51b2a024170268a",
-      "title": "Uganda, Italy collaborate to establish coffee training centre - Farmers Review Africa",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxOeUZTYno5X2duZTRmMkhLT2J5aUl0aUVlYmg1QUhUa1lZWnFHR3VIOEdSOGNtcDd3RzlBeWxMQWhFSTluNkNsM2pEb2hoRkVXT1Jzb08yOUw1X29Cb1RfVTJnaXhuSFVPMzVsUXUzYWVuMmxCV1ZNbTdfVFB5RFRhb0llLXJVZVhibnFPXzlLNFE4ZWRMdkdhbw?oc=5\" target=\"_blank\">Uganda, Italy collaborate to establish coffee training centre</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Farmers Review Africa</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Farmers Review Africa",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeUZTYno5X2duZTRmMkhLT2J5aUl0aUVlYmg1QUhUa1lZWnFHR3VIOEdSOGNtcDd3RzlBeWxMQWhFSTluNkNsM2pEb2hoRkVXT1Jzb08yOUw1X29Cb1RfVTJnaXhuSFVPMzVsUXUzYWVuMmxCV1ZNbTdfVFB5RFRhb0llLXJVZVhibnFPXzlLNFE4ZWRMdkdhbw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "ace8b3a7f80ad5ed68680411",
-      "title": "Judicial Training Institute Moves to Address Language Barriers in Uganda's Courts - Nilepost",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxPbk5pZ2t3eE42N3htYW5admotbERQNmN4bGZjcjdCUEs3d0dwLXZkZ1ktLUtFdGJRTV83Q1JTMGZlazZoYTBBRTZzcjNiZUdTQy1FcjVteElHQzNxeEVJeE54VV91X0QyelNKaFNsdFkxX0Vmd2p1YTBpSl9memRvOEU1bjB5OTR1U3hjdDZXb3FXeUlqYndMYTlZMTJKbEYwVmVSRDRPSFlqRXM1bURxY3lFQm9JZ9IBvgFBVV95cUxNOXFhRkhJV1hMVU43cXFpX29HRURlR243ZXhxM0F3LU1KZElfN0V3dzZGZnVvMDVKd3NLSXAyNm5uS2NFR2VqQko0YWI5ODZyNFIxZ3J4cVZYX0wxVVhVVWp3WE5tMGhpWkdRUTIxaFlqaEVoeXdnTU5HVE94bjg5Z2xuSkk2cnBGbnhEYXR3Y0RGTFlnTDc5QmZVM1hFeG9Qa0lHUHZBSU9rWEYzWTJmSlU0c0JhRmhLbzY1LWt3?oc=5\" target=\"_blank\">Judicial Training Institute Moves to Address Language Barriers in Uganda's Courts</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Nile",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Nilepost",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbk5pZ2t3eE42N3htYW5admotbERQNmN4bGZjcjdCUEs3d0dwLXZkZ1ktLUtFdGJRTV83Q1JTMGZlazZoYTBBRTZzcjNiZUdTQy1FcjVteElHQzNxeEVJeE54VV91X0QyelNKaFNsdFkxX0Vmd2p1YTBpSl9memRvOEU1bjB5OTR1U3hjdDZXb3FXeUlqYndMYTlZMTJKbEYwVmVSRDRPSFlqRXM1bURxY3lFQm9JZ9IBvgFBVV95cUxNOXFhRkhJV1hMVU43cXFpX29HRURlR243ZXhxM0F3LU1KZElfN0V3dzZGZnVvMDVKd3NLSXAyNm5uS2NFR2VqQko0YWI5ODZyNFIxZ3J4cVZYX0wxVVhVVWp3WE5tMGhpWkdRUTIxaFlqaEVoeXdnTU5HVE94bjg5Z2xuSkk2cnBGbnhEYXR3Y0RGTFlnTDc5QmZVM1hFeG9Qa0lHUHZBSU9rWEYzWTJmSlU0c0JhRmhLbzY1LWt3?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "26972696d3d94333bf62225d",
-      "title": "Rwanda – Training and refresher course for bursars of the Africa Great Lakes Province - ANS - Agenzia iNfo Salesiana",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaUdUUTJ2YjJqbU5HQ2NBa0hJemZySko3N3BkTUdLbDF6SjVlOGkwWDMzc3d1aTRHMmRwY2V2N2g4MGZURXkyeU85TXg1OFY3dS11cmVER1dsT2pJLUllMjRMX0VjYVN5Mmx3cWZSYWQ1RkJqZUFZRUVRcGhsYnBudzV6Y1MtNFo2Y3lpMlRnU3ZKMzlJTnpucUxsaW02Tnk2Ty1iS1VWMTNELVJQc21XaGFnQmFlQkFXU3VXT2hfRUxCT25DaFdyRjVjOEgxbU1jejhZLWhYcVl0QQ?oc=5\" target=\"_blank\">Rwanda – Training and refresher course for bursars of the Africa Great Lakes Province</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">ANS - Agenzia iNfo Salesiana</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "ANS - Agenzia iNfo Salesiana",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaUdUUTJ2YjJqbU5HQ2NBa0hJemZySko3N3BkTUdLbDF6SjVlOGkwWDMzc3d1aTRHMmRwY2V2N2g4MGZURXkyeU85TXg1OFY3dS11cmVER1dsT2pJLUllMjRMX0VjYVN5Mmx3cWZSYWQ1RkJqZUFZRUVRcGhsYnBudzV6Y1MtNFo2Y3lpMlRnU3ZKMzlJTnpucUxsaW02Tnk2Ty1iS1VWMTNELVJQc21XaGFnQmFlQkFXU3VXT2hfRUxCT25DaFdyRjVjOEgxbU1jejhZLWhYcVl0QQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "0c06cf6934998da831d48d8b",
-      "title": "Rwanda’s new five-year teacher training programme targets all-round primary school teachers - Umunota.com",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxQclN3SkdPTE50bGZpeXZsbjZmSDk0WWZNZDEtY1d5bU84WHRCTEFYVWFwbFVqZ2RWZDhvbzBKT2xsSnBGVTQ5WkM1dHc5aWZFT3Z4NGNFMFRWNndSejdOSFllaTRXTUw1M0pwcU44dTZ3OWVjcEhGaV9YU3NnN0IxSXhCcDY4TWZveFNpaEQ1MGxZdklYeldZN0xuaUFuOHlqWXNSYmFLTXJkd05ISTdsWk9HRjc?oc=5\" target=\"_blank\">Rwanda’s new five-year teacher training programme targets all-round primary school teachers</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Umunota.com</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Umunota.com",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQclN3SkdPTE50bGZpeXZsbjZmSDk0WWZNZDEtY1d5bU84WHRCTEFYVWFwbFVqZ2RWZDhvbzBKT2xsSnBGVTQ5WkM1dHc5aWZFT3Z4NGNFMFRWNndSejdOSFllaTRXTUw1M0pwcU44dTZ3OWVjcEhGaV9YU3NnN0IxSXhCcDY4TWZveFNpaEQ1MGxZdklYeldZN0xuaUFuOHlqWXNSYmFLTXJkd05ISTdsWk9HRjc?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "a4ee7a80119c3fc1e58df355",
-      "title": "Business: Uganda braces for first coffee training centre - New Vision online",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxOVl9ZamR0MzFfM1lmZGZhbE5iZlVINl84SWFyS0FLc3d5OVY3VlFKVlhMMGk2OWNET0JnTWxqV0NYS2swTWp2bUo0T0hjb0JkdzRHczRHOHlfV0NrNnhuZUM3Zm1fTnhrMDFSYXUyQlpxbEpIaFRVZk4yNXRpR25CWWhKUnZpUGRTY0gxbjktQjJ2ZkFIdWhoQ2x5NlFmWWNJZXJReWhXVU4ybE5y?oc=5\" target=\"_blank\">Business: Uganda braces for first coffee training centre</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">New Vision online</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "New Vision online",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVl9ZamR0MzFfM1lmZGZhbE5iZlVINl84SWFyS0FLc3d5OVY3VlFKVlhMMGk2OWNET0JnTWxqV0NYS2swTWp2bUo0T0hjb0JkdzRHczRHOHlfV0NrNnhuZUM3Zm1fTnhrMDFSYXUyQlpxbEpIaFRVZk4yNXRpR25CWWhKUnZpUGRTY0gxbjktQjJ2ZkFIdWhoQ2x5NlFmWWNJZXJReWhXVU4ybE5y?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-07T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "dfce65f9f6211972a95d7768",
-      "title": "Education: Uganda Aviation Academy eyes regional training hu - NewVision.co.ug",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxQckMxMGRvcWZ3ZE40b3psT1RuMzY0SG9aZFZqWmd5R1JYckkxRUVQdk44MTBCN0JncDZXejV5ajlMcU1mYUJVcjZ1TVdBZDZsb0ZjYktPUTAtZFBPeWZmSHprYnU2NzJXSkhsUUw3WWVNSmJsMllYUXExdGc4a1JSV1dvdE05UGotV2E4aU1taDlCd2kwYzM4Z0Q5LUpudG8tR2dneGRQTVVROGo3Ymc?oc=5\" target=\"_blank\">Education: Uganda Aviation Academy eyes regional training hu</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">NewVision.co.ug</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "NewVision.co.ug",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQckMxMGRvcWZ3ZE40b3psT1RuMzY0SG9aZFZqWmd5R1JYckkxRUVQdk44MTBCN0JncDZXejV5ajlMcU1mYUJVcjZ1TVdBZDZsb0ZjYktPUTAtZFBPeWZmSHprYnU2NzJXSkhsUUw3WWVNSmJsMllYUXExdGc4a1JSV1dvdE05UGotV2E4aU1taDlCd2kwYzM4Z0Q5LUpudG8tR2dneGRQTVVROGo3Ymc?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-07T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "5ca158d9abcf9a820442bd1f",
-      "title": "Rwanda Polytechnic awards vocational training certificates to 333 RDF soldiers - Umunota.com",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ2Ryc2YxUHBLbjNiVGxPX0hyeDF4UnFLdndvUnNRYlpyZU5DMG9TYjVyckphR3hHVl9lMVVSVkJwMUVPYThLSHV4TDBUQnV6QmF5dDI4LUtSblVpbTByTTNWUE95czUwaS0tbEpfZ2hlTGhBMHhOQnNoLUFBeEVCZmd4N0NrYjNlT1BtS2FCaHpwd3RuR1pKZkpYcW1LOFlDY2pTZA?oc=5\" target=\"_blank\">Rwanda Polytechnic awards vocational training certificates to 333 RDF soldiers</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Umunota.com</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Umunota.com",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ2Ryc2YxUHBLbjNiVGxPX0hyeDF4UnFLdndvUnNRYlpyZU5DMG9TYjVyckphR3hHVl9lMVVSVkJwMUVPYThLSHV4TDBUQnV6QmF5dDI4LUtSblVpbTByTTNWUE95czUwaS0tbEpfZ2hlTGhBMHhOQnNoLUFBeEVCZmd4N0NrYjNlT1BtS2FCaHpwd3RuR1pKZkpYcW1LOFlDY2pTZA?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-07T07:57:13.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "20de7226102daea46d302431",
-      "title": "KOFIH Alumni Showcase Impact of South Korean Training on Uganda’s Health Sector - Nilepost",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxOWTFNV0ZCa3JweFRTQkFsN3VtZlJlNUR6YWdPM3dFb2NFaG5lS3JWX2JqZHNURHhuTWp3aEZvOXhxbXdaTEo0NHhyazBJaEZkTG11OTdZeDBqT3J4d3JEMlIxNEtuWUpJQWVVbm9jdmU4dUREel9MM0hLU2RhSnpjSy04aTZOTm9WTFNjdENHenhKSmstOHVxZmFSYlZmb3dXLUdDRUVjMTgwQ041ZlBSanZ4TdIBuwFBVV95cUxPZi00eWR3WUZBOHZJUXNaTHVpMFpaVHoyaG96MFdCUXdOZ1hHR3FuSU1SdXo3OVI3Zy1Jb01SeGhGUkxLUmZvZzlUVEF1NXQwU1BGbVVqNEhTLWQyYW5JOU5zc0FmcDVYTUhJZGlPQ19zamg5WXd3bWVhUWRSSnBUTFptWko4WDNmWXRxSEhtMEZQN2VjOHpFNkdIY0R1NUlzSWJXZ0FVOVBFMldKZ2U4ZTBBd2xrUGhleDdN?oc=5\" target=\"_blank\">KOFIH Alumni Showcase Impact of South Korean Training on Uganda’s Health Sector</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Nilepost</font",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Nilepost",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWTFNV0ZCa3JweFRTQkFsN3VtZlJlNUR6YWdPM3dFb2NFaG5lS3JWX2JqZHNURHhuTWp3aEZvOXhxbXdaTEo0NHhyazBJaEZkTG11OTdZeDBqT3J4d3JEMlIxNEtuWUpJQWVVbm9jdmU4dUREel9MM0hLU2RhSnpjSy04aTZOTm9WTFNjdENHenhKSmstOHVxZmFSYlZmb3dXLUdDRUVjMTgwQ041ZlBSanZ4TdIBuwFBVV95cUxPZi00eWR3WUZBOHZJUXNaTHVpMFpaVHoyaG96MFdCUXdOZ1hHR3FuSU1SdXo3OVI3Zy1Jb01SeGhGUkxLUmZvZzlUVEF1NXQwU1BGbVVqNEhTLWQyYW5JOU5zc0FmcDVYTUhJZGlPQ19zamg5WXd3bWVhUWRSSnBUTFptWko4WDNmWXRxSEhtMEZQN2VjOHpFNkdIY0R1NUlzSWJXZ0FVOVBFMldKZ2U4ZTBBd2xrUGhleDdN?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-06T08:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "35d6604e2653a0c17eb4d1f6",
-      "title": "CAR OFFICERS AND OTHER RANKS COMPLETE BASIC SPECIAL OPERATIONS FORCE TRAINING IN RWANDA - mod.gov.rw",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMizgFBVV95cUxQZDIxNUhwNGttYmlPVFU0SzkzcUlZQUxBVWxyV2hPZzA3OUxGSDVINnlmRGV6dWxJZ2tOa3hxeWtLVVhUeEFtc1JVVHlRb0tkTkkyaGt1UmIwVWdVd1NmdFpGNWZtMXo0NzlCWmgtc1gxY0F3ekpuMk9zUFdyR0VnRFZrODlaeEVpNWd3TVBBRHh3MTAxb3lidFFBMG9hTTlzc0t5WVc1bDlxbTFlZzJpWDFRUExXTFVMeVJNZ1RJX196Z3VzbjRsSjk1Z2c3dw?oc=5\" target=\"_blank\">CAR OFFICERS AND OTHER RANKS COMPLETE BASIC SPECIAL OPERATIONS FORCE TRAINING IN RWANDA</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">mod.gov.rw</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "mod.gov.rw",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZDIxNUhwNGttYmlPVFU0SzkzcUlZQUxBVWxyV2hPZzA3OUxGSDVINnlmRGV6dWxJZ2tOa3hxeWtLVVhUeEFtc1JVVHlRb0tkTkkyaGt1UmIwVWdVd1NmdFpGNWZtMXo0NzlCWmgtc1gxY0F3ekpuMk9zUFdyR0VnRFZrODlaeEVpNWd3TVBBRHh3MTAxb3lidFFBMG9hTTlzc0t5WVc1bDlxbTFlZzJpWDFRUExXTFVMeVJNZ1RJX196Z3VzbjRsSjk1Z2c3dw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-02T18:04:50.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "a66ea4b460bc8e006b12ec7b",
-      "title": "From Simcoe County to Rwanda: local support backs farming training and hunger relief - OrilliaMatters.com",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMizwFBVV95cUxPcm15aWp3V1FUcmJkQWNxREN6WDV2YnVqNXRIMlBnU3VHdkJvSGc3MmNpeENyZFI2QUMxeFZBV29hTmtHc1Y3MnFRNjU2Mnl2d2hMNkVPWEJGeUh1a3JobWdZTWpZaGROVDdTSDVDWExBOE04bnN1Qkx5LVJXNmFxcnFRTkNzaGp5NEpDaFNCRXg4RVdTbEV4NE9YR2FpUEN5ZWpsV04xRGdfdThkcndqTWdoM2F6VWZvcGtCQmxwbEM2cVl3dmZjaWd1UzllV00?oc=5\" target=\"_blank\">From Simcoe County to Rwanda: local support backs farming training and hunger relief</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">OrilliaMatters.com</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "OrilliaMatters.com",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcm15aWp3V1FUcmJkQWNxREN6WDV2YnVqNXRIMlBnU3VHdkJvSGc3MmNpeENyZFI2QUMxeFZBV29hTmtHc1Y3MnFRNjU2Mnl2d2hMNkVPWEJGeUh1a3JobWdZTWpZaGROVDdTSDVDWExBOE04bnN1Qkx5LVJXNmFxcnFRTkNzaGp5NEpDaFNCRXg4RVdTbEV4NE9YR2FpUEN5ZWpsV04xRGdfdThkcndqTWdoM2F6VWZvcGtCQmxwbEM2cVl3dmZjaWd1UzllV00?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-01T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "8ac693cef225c65e4a55f1db",
-      "title": "Call for Applications: Capacity Strengthening Support for Refugee-Led Organisations (Uganda) - fundsforNGOs - Grants and Resources for Sustainability",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcUF0RjN6dzRVazZtekdueVNScndPUVhyeERuMlVoVHlwMm9Na2NkSEtMNE5aR1ozV3UzdmJPSTNUdWJkRTg3TUJ5UWxhNFZ4QlM1X3hmSlIzbmFTd0NiZi1zd0N5bWkzcWdhZUNkZzhxVkRsUmgxOEd5d1J5Ni11SG4wcHk5TzFTS1FESGxMMnp1RG9tckRMMmczS256SkEzbUtaTDNGTDhPMW1YVlRmZm5tVXAzYzFw0gG-AUFVX3lxTE5xOEZ4eUtWcWUtanpFenJmMDJ3WVpVdEdqUk85REVoYUtIT1JOSzBNVlppVVlhMVR5ME95QjNUQk4xTGY1T1lHbVF0cnd2Wm9PRERNZXV0TjZ1MGVLWmwzenhpM1ozS0xDZmtEU3lvRHlaMXh4MGtOaFFSV2FPeVMxNGY4SFBnUXJ4N2lFbWRuX3JhSTQxTXVTdVdIcnNGdGI3YnR3ak5DODUyQ2dBNjdmTkJJR2lsRW5DUkI2T0E?oc=5\" target=\"_blank\">Call for Applications: Capacity Strengthening Support for Refugee-Led Organisations (Uganda)</a>&nbsp;&nbsp;<font color=",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs - Grants and Resources for Sustainability",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcUF0RjN6dzRVazZtekdueVNScndPUVhyeERuMlVoVHlwMm9Na2NkSEtMNE5aR1ozV3UzdmJPSTNUdWJkRTg3TUJ5UWxhNFZ4QlM1X3hmSlIzbmFTd0NiZi1zd0N5bWkzcWdhZUNkZzhxVkRsUmgxOEd5d1J5Ni11SG4wcHk5TzFTS1FESGxMMnp1RG9tckRMMmczS256SkEzbUtaTDNGTDhPMW1YVlRmZm5tVXAzYzFw0gG-AUFVX3lxTE5xOEZ4eUtWcWUtanpFenJmMDJ3WVpVdEdqUk85REVoYUtIT1JOSzBNVlppVVlhMVR5ME95QjNUQk4xTGY1T1lHbVF0cnd2Wm9PRERNZXV0TjZ1MGVLWmwzenhpM1ozS0xDZmtEU3lvRHlaMXh4MGtOaFFSV2FPeVMxNGY4SFBnUXJ4N2lFbWRuX3JhSTQxTXVTdVdIcnNGdGI3YnR3ak5DODUyQ2dBNjdmTkJJR2lsRW5DUkI2T0E?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-30T05:45:05.000Z",
-      "topics": [
-        "applications and calls"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "bf9a0eaf2501bac86fc13081",
-      "title": "Rwanda hosts 30 at Kigali para-athletics training camp - KarloBag.eu",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxNZW92bmY5NS1fWWRDVTFhLXJBeFdDMUVZeVpxekV1NjBpanktdFoxRWhyeDkzMzdhcHd3LTI1M2s0ckUxZnEwZjd0ZjNuMl9wYnpLZVJkY05PZ0phSWNXNzA3NV9ubU9lOHdHMDR0MWJramIzd1FLS3hLQUQtXzg2bXNFaFFlRF9sUkp4MmRvUnZRV1BHMUFaS0dabnlmcHJMNmcyRWhhLVJVbWd5NHlnSnFKNTM3cEE?oc=5\" target=\"_blank\">Rwanda hosts 30 at Kigali para-athletics training camp</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">KarloBag.eu</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "KarloBag.eu",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZW92bmY5NS1fWWRDVTFhLXJBeFdDMUVZeVpxekV1NjBpanktdFoxRWhyeDkzMzdhcHd3LTI1M2s0ckUxZnEwZjd0ZjNuMl9wYnpLZVJkY05PZ0phSWNXNzA3NV9ubU9lOHdHMDR0MWJramIzd1FLS3hLQUQtXzg2bXNFaFFlRF9sUkp4MmRvUnZRV1BHMUFaS0dabnlmcHJMNmcyRWhhLVJVbWd5NHlnSnFKNTM3cEE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-30T01:44:06.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "5ec291c593918d3c97126137",
-      "title": "Rwanda: Ambassador Attends Closing Ceremony of Women’s Empowerment Training Program at Agaseke Center - pan african visions",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNTAtVWlTZlp4S2tUUkhYbXhMS1ZOQUJKbXoxdDljTENKZ2tOS3pROG1MdjlnWjhFR3ZBMkJhQzJfZG43RG55MW82VFBmZFJjVzhydC1GZ09HQ0lNYjhDUjJFVmxLNElxN3FSWmh2NS1yQmRoSUlLR1pUR05hSnFwbVN1bkoxcWxISWVVb3J1Rm5qTFBtZlRobnVmS3hnM0dqVGhxc3JlM3ZPYW9hWUhRRlhBb3M5WHRlemttU0FOb1hPZk9YY1RuLUF3akJuc1Q1RFJSNg?oc=5\" target=\"_blank\">Rwanda: Ambassador Attends Closing Ceremony of Women’s Empowerment Training Program at Agaseke Center</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">pan african visions</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "pan african visions",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNTAtVWlTZlp4S2tUUkhYbXhMS1ZOQUJKbXoxdDljTENKZ2tOS3pROG1MdjlnWjhFR3ZBMkJhQzJfZG43RG55MW82VFBmZFJjVzhydC1GZ09HQ0lNYjhDUjJFVmxLNElxN3FSWmh2NS1yQmRoSUlLR1pUR05hSnFwbVN1bkoxcWxISWVVb3J1Rm5qTFBtZlRobnVmS3hnM0dqVGhxc3JlM3ZPYW9hWUhRRlhBb3M5WHRlemttU0FOb1hPZk9YY1RuLUF3akJuc1Q1RFJSNg?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-29T11:15:13.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "c22c8c7963fa7b53ac500601",
-      "title": "MTN Uganda opens digital training centre for teachers - The Independent Uganda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxOZGRmTHBuVHZWQmxXc1NwS3FxOFVrMXY2YmFQU05PSDh5Y08xWjFxMFVoSkZqeHhfTkVoc3o5eWV3VnJ6UEJ3eVlXMmJoNTBwa3FZSHFrVDBJTnkteXdTcUhJaUhiaF9SdDh6NmM2Y2pGZ2YwWWxod0ZZemFHYVljeEFyX09BQnpKTVhHeQ?oc=5\" target=\"_blank\">MTN Uganda opens digital training centre for teachers</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Independent Uganda</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Independent Uganda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZGRmTHBuVHZWQmxXc1NwS3FxOFVrMXY2YmFQU05PSDh5Y08xWjFxMFVoSkZqeHhfTkVoc3o5eWV3VnJ6UEJ3eVlXMmJoNTBwa3FZSHFrVDBJTnkteXdTcUhJaUhiaF9SdDh6NmM2Y2pGZ2YwWWxod0ZZemFHYVljeEFyX09BQnpKTVhHeQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-28T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "b958dbddb6f0ac703c1ca94a",
-      "title": "Spiro launches electric motorcycle training for women in Rwanda - Capital FM Africa",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxNbUd1cW94aFh1Ym0xU2VqZjR3SUEtdDlHbXpuczI0c09HeHhNSUUxaXFEUmN4NlVMdDc4bUdVUW8xbF9oM0pVNFA1ZGdhWFFwOW1hbDBjemJaSGVrX3VYZnVJMlNJTlBLSDNPOWVsSjJZc29RYzdsTFE4Q1dvZ3hrYkFCVC1kYmJhbUh0Sm8yeHlMQUE?oc=5\" target=\"_blank\">Spiro launches electric motorcycle training for women in Rwanda</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Capital FM Africa</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Capital FM Africa",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbUd1cW94aFh1Ym0xU2VqZjR3SUEtdDlHbXpuczI0c09HeHhNSUUxaXFEUmN4NlVMdDc4bUdVUW8xbF9oM0pVNFA1ZGdhWFFwOW1hbDBjemJaSGVrX3VYZnVJMlNJTlBLSDNPOWVsSjJZc29RYzdsTFE4Q1dvZ3hrYkFCVC1kYmJhbUh0Sm8yeHlMQUE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-28T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "f5c6fac6757c7c5704edf541",
-      "title": "Uganda Bets on Local Cuisines to Grow Tourism as Culinary Training Kicks Off in Mukono - SoftPower News",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxPMmt5R01maG1lSGcxb2s0SU4xbDFsTXI2RHMwSEcxZWdYWmFJYmpRTmUya2pXM3lXTnNMY2lhWDlrd1FveU8xZzF1QUpQbFZrY3BtT293RUstbXctQWJqT2xWdTZyUkw4dG81NW9pOUgzNkN1bEtLcEhQRU5kRUF5NVNvSVl0a090WU5uNU5qS0s4UFdQUUM5ZEFKMUVUbmpzWXctSG1mUGFtQW93?oc=5\" target=\"_blank\">Uganda Bets on Local Cuisines to Grow Tourism as Culinary Training Kicks Off in Mukono</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SoftPower News</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "SoftPower News",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMmt5R01maG1lSGcxb2s0SU4xbDFsTXI2RHMwSEcxZWdYWmFJYmpRTmUya2pXM3lXTnNMY2lhWDlrd1FveU8xZzF1QUpQbFZrY3BtT293RUstbXctQWJqT2xWdTZyUkw4dG81NW9pOUgzNkN1bEtLcEhQRU5kRUF5NVNvSVl0a090WU5uNU5qS0s4UFdQUUM5ZEFKMUVUbmpzWXctSG1mUGFtQW93?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-27T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "c6a6c25e005213be870c0b93",
-      "title": "Equity Bank supports financial literacy training for Uganda returnees from South Africa - The Independent Uganda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxQNDQtNnA1QzNHUlg4aGxkaXI5b3lmaXppNXdUS244aWhVek9GRGZxZWlyLVEzMnczSVdGWTlHYXR6dVFrNWp4NmVVMU5JVHViM2h1djFnZUlPS0N5cDNpeXZDQ3ViemhwT05jRXVfTEd3WlJma0NSNXJKZjZfbFNtdFlQNzBQNTZ1NnBLOGVkUFR3SWN1RlBhN2phMm5OU04wRUlyLU5yVHJhclNFUHBNcUFud3pHd3Vxb2c?oc=5\" target=\"_blank\">Equity Bank supports financial literacy training for Uganda returnees from South Africa</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Independent Uganda</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Independent Uganda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNDQtNnA1QzNHUlg4aGxkaXI5b3lmaXppNXdUS244aWhVek9GRGZxZWlyLVEzMnczSVdGWTlHYXR6dVFrNWp4NmVVMU5JVHViM2h1djFnZUlPS0N5cDNpeXZDQ3ViemhwT05jRXVfTEd3WlJma0NSNXJKZjZfbFNtdFlQNzBQNTZ1NnBLOGVkUFR3SWN1RlBhN2phMm5OU04wRUlyLU5yVHJhclNFUHBNcUFud3pHd3Vxb2c?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-27T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "232b59d10e23f6507c00f61b",
-      "title": "Efekta expands Rwanda AI teacher training program to more than 90,000 participants - EdTech Innovation Hub",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxOaDNuWXEwUmk1U1dZWGl0WEY1SE53TEZyN0xmakUzNWh4bHpwZHJaZTFjSm8tTk1BREpEOE1nSDlrZEVZQkZyT2IzMkpoSHNpaXRPLWtMWHZZeW9SeWViNXZFazhhd1MxRklieWZSMTJ3dklyMFdKYjNxc19wYko2VzNwS1MtSWFTa2JVQVNnUzJjXy1WVjJIN3dGSkllQi04TzZ4ZksyY2FSWUtXSnJndG9tNnJZS3ZxUm5SVmtVSQ?oc=5\" target=\"_blank\">Efekta expands Rwanda AI teacher training program to more than 90,000 participants</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">EdTech Innovation Hub</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "EdTech Innovation Hub",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOaDNuWXEwUmk1U1dZWGl0WEY1SE53TEZyN0xmakUzNWh4bHpwZHJaZTFjSm8tTk1BREpEOE1nSDlrZEVZQkZyT2IzMkpoSHNpaXRPLWtMWHZZeW9SeWViNXZFazhhd1MxRklieWZSMTJ3dklyMFdKYjNxc19wYko2VzNwS1MtSWFTa2JVQVNnUzJjXy1WVjJIN3dGSkllQi04TzZ4ZksyY2FSWUtXSnJndG9tNnJZS3ZxUm5SVmtVSQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-27T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "055367dc4e0d909ad995adcd",
-      "title": "Youth Employment in East Africa: Beyond Skills Training - World Vision Canada",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMizwFBVV95cUxNOHNsOTRJU01GZDJIYk9lRG1ISXplZ1R3azBNNUZ5WTcya0Z0U3U5YzVCWG14WHN3bzVPX1MtOWFwMDBBa3gzZHI4LUd4NjNGMjhpa1k0d1FoUm8wU3hZWEN1SHRKdHFMTWFDZVNuM3ctQV9sNGozNDNhM3hMeEVKTTlrOGJjWmpkRmxjeWxDTWV5aDZMZ1lFUURmSHBYaXN4NkpYdElaWVRHY09TQmtVQ3N0eXdPNFVlZllOVjNzYlkxTWtnOVJUa0psRUJyYVE?oc=5\" target=\"_blank\">Youth Employment in East Africa: Beyond Skills Training</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">World Vision Canada</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "World Vision Canada",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNOHNsOTRJU01GZDJIYk9lRG1ISXplZ1R3azBNNUZ5WTcya0Z0U3U5YzVCWG14WHN3bzVPX1MtOWFwMDBBa3gzZHI4LUd4NjNGMjhpa1k0d1FoUm8wU3hZWEN1SHRKdHFMTWFDZVNuM3ctQV9sNGozNDNhM3hMeEVKTTlrOGJjWmpkRmxjeWxDTWV5aDZMZ1lFUURmSHBYaXN4NkpYdElaWVRHY09TQmtVQ3N0eXdPNFVlZllOVjNzYlkxTWtnOVJUa0psRUJyYVE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-27T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "51d6f2a34823adbd2b8c506b",
-      "title": "Uganda’s TVET: From Skills Training to Meaningful Livelihood - SoftPower News",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxPX3RGSVJuZ0QydkV3ckJYRVhRZi13cXdpTEZhQTdCQ2JFSGZiTG1OUkhkTnNlWDZ1SVphODFHbW4tU1JzaGZleTl0Z0RURE4wNE5fVG8xNWFxQnkwdi02U3Bkd0hUM1dnLUtibXNXOUUtYWlnQUM5X2dVQzBWX2ZuS2tVc2VIQW8?oc=5\" target=\"_blank\">Uganda’s TVET: From Skills Training to Meaningful Livelihood</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SoftPower News</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "SoftPower News",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPX3RGSVJuZ0QydkV3ckJYRVhRZi13cXdpTEZhQTdCQ2JFSGZiTG1OUkhkTnNlWDZ1SVphODFHbW4tU1JzaGZleTl0Z0RURE4wNE5fVG8xNWFxQnkwdi02U3Bkd0hUM1dnLUtibXNXOUUtYWlnQUM5X2dVQzBWX2ZuS2tVc2VIQW8?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-26T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "3d0ad49424ca7a015054b448",
-      "title": "MTN Uganda expands digital training for teachers - The Independent Uganda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMihgFBVV95cUxNdEZacVZVTElNZG9JT1BQejNPRHhhVWRUVnM4czh2Xy1CU1hwVVZHUHdUWVd6UWZzWmhTZEpoS01ncFFmbHNEckdCUEJEZ0JtS0tzWi1MVHhBM25aVFoxeEdQWDkxVDdGb1pVMmRKVlVUcE1ScmZKRFllZU1PRTZJQjBqODFJZw?oc=5\" target=\"_blank\">MTN Uganda expands digital training for teachers</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Independent Uganda</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Independent Uganda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdEZacVZVTElNZG9JT1BQejNPRHhhVWRUVnM4czh2Xy1CU1hwVVZHUHdUWVd6UWZzWmhTZEpoS01ncFFmbHNEckdCUEJEZ0JtS0tzWi1MVHhBM25aVFoxeEdQWDkxVDdGb1pVMmRKVlVUcE1ScmZKRFllZU1PRTZJQjBqODFJZw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-26T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "d7bcd202b22c6442907feaee",
-      "title": "Government asks development partners to back youth skills training with start-up capital - Daily Monitor",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxPU19fTHFmeXdqa1JhQlczTno1Zk5CSk15SFR2ZVdUc0VDWGYxVWV4dHB2emRzcGF3dTc1eVZZVVlsbkduZmpKLXpVbk5lc014RVBDWEYybU00M1UtdXhZXzZqYWtoNk5rSkwxZ05tcktOMGZyU3dERlJFQWVpVlBDSGlKb3JXXzhPQmozMDNsVE1wa2xvMjVROTY2M2FXM0lDcWRJU01zdGJsUmttLXhMMzdZemtZNXl2aXZUZExDLWpNU3lEcmVxaEpFMEZQZExkWnpXaTlkNVhwNWc?oc=5\" target=\"_blank\">Government asks development partners to back youth skills training with start-up capital</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily Monitor</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Daily Monitor",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPU19fTHFmeXdqa1JhQlczTno1Zk5CSk15SFR2ZVdUc0VDWGYxVWV4dHB2emRzcGF3dTc1eVZZVVlsbkduZmpKLXpVbk5lc014RVBDWEYybU00M1UtdXhZXzZqYWtoNk5rSkwxZ05tcktOMGZyU3dERlJFQWVpVlBDSGlKb3JXXzhPQmozMDNsVE1wa2xvMjVROTY2M2FXM0lDcWRJU01zdGJsUmttLXhMMzdZemtZNXl2aXZUZExDLWpNU3lEcmVxaEpFMEZQZExkWnpXaTlkNVhwNWc?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-25T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "1741f455964308becb6ead8d",
-      "title": "Airtel Rwanda to provide career training under MoU with National Cyber Security Authority - Telecompaper",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMizAFBVV95cUxQOXBqZ21ySUxBLWpRWEJUbTM4dTl5cWFyS2ZhLXBtR1ZVU0IzbURRYTZtOU51dU5Sb3RlY3Awa0NxNGV4Zzhlb19uZWdGQ0lVQXZINVV4YUZySjY0Z1NOSHROem9HUFJvTDRXQmRVdHZQNXpUX3dOOXlaWDdLVDJYaGp5bnJUYVVlZ0taRXE3M05QbFYxU0dIU1R2VEpDcHFRTWpnMWpUZms0ZkhmMjE2TDFiaGw3RGlmcXZSbFB2MjFBcHR3SWNjUWVRVUg?oc=5\" target=\"_blank\">Airtel Rwanda to provide career training under MoU with National Cyber Security Authority</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Telecompaper</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Telecompaper",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQOXBqZ21ySUxBLWpRWEJUbTM4dTl5cWFyS2ZhLXBtR1ZVU0IzbURRYTZtOU51dU5Sb3RlY3Awa0NxNGV4Zzhlb19uZWdGQ0lVQXZINVV4YUZySjY0Z1NOSHROem9HUFJvTDRXQmRVdHZQNXpUX3dOOXlaWDdLVDJYaGp5bnJUYVVlZ0taRXE3M05QbFYxU0dIU1R2VEpDcHFRTWpnMWpUZms0ZkhmMjE2TDFiaGw3RGlmcXZSbFB2MjFBcHR3SWNjUWVRVUg?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-23T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "d001e5d0de9b8c4fa76c0371",
-      "title": "Efekta expands AI teacher training programme in Rwanda - Africa Business Communities",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxOWnhMUENSMWZna1FsR08xRUppemVfWE0yX2VvWF9SWG8wUDVzeVYxa0s5RHhFMmZtUEhNLUtCM2YxQzlfYS1IZ05oYUlLZ3l6RV9Za00ySVREMXFsNGphTDZUYTR2QngyNEQwT1FyeGx4MktIWWNsZmk1TGktLUhEZzZ2VXJ2Q2pLMHZBUUJTTEs5dGF3QzVsd09IMVcyc0NLNEtR?oc=5\" target=\"_blank\">Efekta expands AI teacher training programme in Rwanda</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Africa Business Communities</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Africa Business Communities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOWnhMUENSMWZna1FsR08xRUppemVfWE0yX2VvWF9SWG8wUDVzeVYxa0s5RHhFMmZtUEhNLUtCM2YxQzlfYS1IZ05oYUlLZ3l6RV9Za00ySVREMXFsNGphTDZUYTR2QngyNEQwT1FyeGx4MktIWWNsZmk1TGktLUhEZzZ2VXJ2Q2pLMHZBUUJTTEs5dGF3QzVsd09IMVcyc0NLNEtR?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-23T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "0fc9107a1133e1ea2d7e220e",
-      "title": "NCSA Rwanda: MTN, Airtel Partner on Cybersecurity Training - Wansom AI",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxPd3dkVEZfaVFMV1VSTms5RWF2YVBpdzFscHZYdEVEX0tPLUNXUVJQLWNuYnRLVm1FQWp6ZXNVM2syU2RCS3p5ajVjX1BWS0hIblNMT2dneDZoWG9IeERrTEhwQjJQQWk2ZzU5OWVWUFpWOHIzdFZiTDlyRjRkTDdJbkRyQzRHZVFMUkFSQWlNRFlUSjNTbnh5aUlEbExPYmRmYk5JaHNhYVo1MzdkVVNYa216Nlc0ZlI4VW0wWVNn?oc=5\" target=\"_blank\">NCSA Rwanda: MTN, Airtel Partner on Cybersecurity Training</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Wansom AI</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Wansom AI",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPd3dkVEZfaVFMV1VSTms5RWF2YVBpdzFscHZYdEVEX0tPLUNXUVJQLWNuYnRLVm1FQWp6ZXNVM2syU2RCS3p5ajVjX1BWS0hIblNMT2dneDZoWG9IeERrTEhwQjJQQWk2ZzU5OWVWUFpWOHIzdFZiTDlyRjRkTDdJbkRyQzRHZVFMUkFSQWlNRFlUSjNTbnh5aUlEbExPYmRmYk5JaHNhYVo1MzdkVVNYa216Nlc0ZlI4VW0wWVNn?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-23T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "d0dd7c5522a8a0beebc21789",
-      "title": "COAS Shaibu Seeks Military Training Partnership With Rwanda - Real Broadcasting Network",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMilgFBVV95cUxQMTVLT3dDUVoxVERLM2V1eWJLSmZpQmVfY3U2RUxkbnBrb0dFYkNvbk9hU2RMTkRmM1FENjl3djA3MXJ2WVdrMDE1eHdBb3BJRUItLXpxVkRDUy1zV0txVWZtb1FoNmlDVDdIaHkyQWEzb1ZEZ2dCQWd3eEthSjh3SWF4RWdqVy1mZFc4M1NVRlVicVg4UkE?oc=5\" target=\"_blank\">COAS Shaibu Seeks Military Training Partnership With Rwanda</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Real Broadcasting Network</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Real Broadcasting Network",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMTVLT3dDUVoxVERLM2V1eWJLSmZpQmVfY3U2RUxkbnBrb0dFYkNvbk9hU2RMTkRmM1FENjl3djA3MXJ2WVdrMDE1eHdBb3BJRUItLXpxVkRDUy1zV0txVWZtb1FoNmlDVDdIaHkyQWEzb1ZEZ2dCQWd3eEthSjh3SWF4RWdqVy1mZFc4M1NVRlVicVg4UkE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-21T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "a11d0d4cdc718747f78b8780",
-      "title": "COAS Shaibu Pushes Modern Military Training, Cadet Exchange With Rwanda - ZAgazola",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxOZnhNclVsakZlRVptd3FUdjRlNXpsOVgyTDVJUVFSX0xfNVpVSVZKc2lKR2hONTZ5dnVBTGc2YkNQRU1XNFNDaHloX2w2ZzlVTFJTbjcyM3NFdGd6SXZTWU4tZXlzUU1MRHo0UWk1aDdwNF9ZTlhMX1V4REkzUnVvdzRWRUVkSTkzelBmb2E4cmU0dEJBYV90OFBXNmhxdWM2TEhXUDhQVXVqU01vY2txSmVmQS1ndw?oc=5\" target=\"_blank\">COAS Shaibu Pushes Modern Military Training, Cadet Exchange With Rwanda</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">ZAgazola</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "ZAgazola",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZnhNclVsakZlRVptd3FUdjRlNXpsOVgyTDVJUVFSX0xfNVpVSVZKc2lKR2hONTZ5dnVBTGc2YkNQRU1XNFNDaHloX2w2ZzlVTFJTbjcyM3NFdGd6SXZTWU4tZXlzUU1MRHo0UWk1aDdwNF9ZTlhMX1V4REkzUnVvdzRWRUVkSTkzelBmb2E4cmU0dEJBYV90OFBXNmhxdWM2TEhXUDhQVXVqU01vY2txSmVmQS1ndw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-21T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "ed776743f28b24b320be8651",
-      "title": "COAS Shaibu pushes for modern military training, cadet exchange with Rwanda - شبكة تواصل الإخبارية",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiU0FVX3lxTE1QUm5NODBpM1hDUkhXaDQyYms2R3AwMUN5N2xiWEZKTnp6cHZab1lZbjRYd2xsSmduenkwRFNjMjczZnlBWDNjTXFsQ0liQ1pXNHQ0?oc=5\" target=\"_blank\">COAS Shaibu pushes for modern military training, cadet exchange with Rwanda</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">شبكة تواصل الإخبارية</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "شبكة تواصل الإخبارية",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1QUm5NODBpM1hDUkhXaDQyYms2R3AwMUN5N2xiWEZKTnp6cHZab1lZbjRYd2xsSmduenkwRFNjMjczZnlBWDNjTXFsQ0liQ1pXNHQ0?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-21T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "6054126a26d72ff6ea0d003a",
-      "title": "COAS Shaibu Pushes Nigeria-Rwanda Military Training, Cadet Exchange Partnership - PRNigeria News",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTE1VRDVVWXhxeGxmYjdTNFJBNk00ZmN3bWxtTzNIVjhLM2syM1B4c2NyNHdxN1BGTHNqd0pKaVRlVXhrbVp3WGUzdWtPX2Z0WHkyQzRpdDhvckp1SDJUaHFUS3ZrZGVQcUZ4NmRBeQ?oc=5\" target=\"_blank\">COAS Shaibu Pushes Nigeria-Rwanda Military Training, Cadet Exchange Partnership</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">PRNigeria News</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "PRNigeria News",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1VRDVVWXhxeGxmYjdTNFJBNk00ZmN3bWxtTzNIVjhLM2syM1B4c2NyNHdxN1BGTHNqd0pKaVRlVXhrbVp3WGUzdWtPX2Z0WHkyQzRpdDhvckp1SDJUaHFUS3ZrZGVQcUZ4NmRBeQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-20T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "44b0e7adfe45925aaa21e026",
-      "title": "Rwanda plans to use firefighting drones and expand fire safety training - Umunota.com",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxPT01IZVhkYzdRY3VhQ1JQNlRGbkJueFNJc0ZpZElFQWNNYWoxNEhCSkdQMWVyQlQ5b2VER0lhbC1OSlZNZzhLdGlUY3pURERFTi1nRVF6ZzNKZVNYWjBtSG85Z1Z6Z1lnMkVoMHVRdXlFcWlfUDlDM2Z0S21HbWtzZXRSRFozajZMM0gybXZGaUxzQ21YeTFBU1ZFcw?oc=5\" target=\"_blank\">Rwanda plans to use firefighting drones and expand fire safety training</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Umunota.com</font>",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Umunota.com",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPT01IZVhkYzdRY3VhQ1JQNlRGbkJueFNJc0ZpZElFQWNNYWoxNEhCSkdQMWVyQlQ5b2VER0lhbC1OSlZNZzhLdGlUY3pURERFTi1nRVF6ZzNKZVNYWjBtSG85Z1Z6Z1lnMkVoMHVRdXlFcWlfUDlDM2Z0S21HbWtzZXRSRFozajZMM0gybXZGaUxzQ21YeTFBU1ZFcw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-20T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "b5194cfc3ee0d39fe837e008",
-      "title": "HOAX: This is not a genuine Uganda Wildlife Authority recruitment portal - PesaCheck",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxNOXJwcnBRcXczamd6aWNBeHVOdDRHQXdaWmptVUFJRGtRWGZKZkJhY24xZXdVX2hEYmVYdHY0SlhFanVaZ0ZLNVZNSXJyRlF5ajVUR01QcU0yVXQzbFo1Z0o3RDJoNFhsMFdNSVFvaFQyNEhwNS15aVVIYXVod2o0STFzUkVmTkVYVWlwYlhVcG9fbjdtQ0FYMXpZN2k?oc=5\" target=\"_blank\">HOAX: This is not a genuine Uganda Wildlife Authority recruitment portal</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">PesaCheck</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "PesaCheck",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOXJwcnBRcXczamd6aWNBeHVOdDRHQXdaWmptVUFJRGtRWGZKZkJhY24xZXdVX2hEYmVYdHY0SlhFanVaZ0ZLNVZNSXJyRlF5ajVUR01QcU0yVXQzbFo1Z0o3RDJoNFhsMFdNSVFvaFQyNEhwNS15aVVIYXVod2o0STFzUkVmTkVYVWlwYlhVcG9fbjdtQ0FYMXpZN2k?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-09T07:00:00.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -1431,25 +215,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "655740c626c30ad73a0bacf8",
-      "title": "Apply Now: 90th Know India Programme – KIP (Tanzania) - fundsforNGOs",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMilAFBVV95cUxPOU81cHViZGdmaDFhbG5wVTMtQkhSdVRWd1BVRTBGMkVtOXQ3dUdqME9NdTZvWHpsa3lNVHVQMHVsSUZrbXlONmt0SWtOZTNTd1BqSGdSVl95OGZjRzNFRTJtM1RkVUhCU0xYM25FMC1BcGE0UmpueTloTGt3WmVmTldnTEc3NHV2bUEwVTNub2hURVJO0gGaAUFVX3lxTFBpOWFqUHRYM2RaQXBnd3VyTWpHZjVLMV9vZ0ZDTXNLQkJTUWsydzd4ZkZmOHVYNjdrQVA0amxieTBfVFpjLWxMSnNaeVhSNXozcXFPYVBIX3ZMU3k2eXgtWThwQWlKcmJvOUQ3cnFQaWN6TDlQXzlJT2JlcTFjclBCeFdPWjZ0eGFKQmEwSzNrMGhzVXpiNXFtekE?oc=5\" target=\"_blank\">Apply Now: 90th Know India Programme – KIP (Tanzania)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">fundsforNGOs</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-tz",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOU81cHViZGdmaDFhbG5wVTMtQkhSdVRWd1BVRTBGMkVtOXQ3dUdqME9NdTZvWHpsa3lNVHVQMHVsSUZrbXlONmt0SWtOZTNTd1BqSGdSVl95OGZjRzNFRTJtM1RkVUhCU0xYM25FMC1BcGE0UmpueTloTGt3WmVmTldnTEc3NHV2bUEwVTNub2hURVJO0gGaAUFVX3lxTFBpOWFqUHRYM2RaQXBnd3VyTWpHZjVLMV9vZ0ZDTXNLQkJTUWsydzd4ZkZmOHVYNjdrQVA0amxieTBfVFpjLWxMSnNaeVhSNXozcXFPYVBIX3ZMU3k2eXgtWThwQWlKcmJvOUQ3cnFQaWN6TDlQXzlJT2JlcTFjclBCeFdPWjZ0eGFKQmEwSzNrMGhzVXpiNXFtekE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-09-28T07:00:00.000Z",
-      "topics": [
-        "applications and calls"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "d60d00912687cf3b2b192f64",
       "title": "Protecting Children Before Recruitment Begins: Lessons from South Sudan and Somalia - Save the Children",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSFZXN3RFT2Z5dFhqUERZczJCTmc5ZElteHpHeGxyaXZkRWVjSVlSRnlRcXhnbEhDRlhfcXlkbTliY3ZnUWlzVEpYaFB6TnlmanN0SW1pNjB6UE1lWVdmdGtYSFI4ektmcjlkcVNMYWxhVkxVQ0Y0dUZvUXdPQ2lieXQwRjZhcXVyTnRiXy1mRS0waUkyRXlLcXQ0TG8zYVJVZzB4ZTJoQzVDdDVnTldWLV9UajNVbUtXejdF?oc=5\" target=\"_blank\">Protecting Children Before Recruitment Begins: Lessons from South Sudan and Somalia</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Save the Children</font>",
@@ -1462,101 +227,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSFZXN3RFT2Z5dFhqUERZczJCTmc5ZElteHpHeGxyaXZkRWVjSVlSRnlRcXhnbEhDRlhfcXlkbTliY3ZnUWlzVEpYaFB6TnlmanN0SW1pNjB6UE1lWVdmdGtYSFI4ektmcjlkcVNMYWxhVkxVQ0Y0dUZvUXdPQ2lieXQwRjZhcXVyTnRiXy1mRS0waUkyRXlLcXQ0TG8zYVJVZzB4ZTJoQzVDdDVnTldWLV9UajNVbUtXejdF?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-09-21T07:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "7272736ddc7b17c6542dbeca",
-      "title": "Govt considers taking over recruitment of health workers from districts - Daily Monitor",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxPMWMwRFhucmlVUjJNQlhnYW55MEw4aGJKYVlQU2QyTjVvdEFDRjBFOEVvTWZkcll5WTZWa3JDcUV1QWc3RHBQV3RRdThGT2NOU3RQRzBuSXp2MnF1bXE1Q2IzOF9IS19UU01ha1Bzb0xWTG56elE4SlowWVREN2hMbnI4dFBkSDluMkVYTzRyNUllR016OEdZOVR6a3NYNmxrLXhab05OZ0MwcklKOFBFVUJPdENUMEctbF9kcU56cEJGMkN4?oc=5\" target=\"_blank\">Govt considers taking over recruitment of health workers from districts</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily Monitor</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Daily Monitor",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMWMwRFhucmlVUjJNQlhnYW55MEw4aGJKYVlQU2QyTjVvdEFDRjBFOEVvTWZkcll5WTZWa3JDcUV1QWc3RHBQV3RRdThGT2NOU3RQRzBuSXp2MnF1bXE1Q2IzOF9IS19UU01ha1Bzb0xWTG56elE4SlowWVREN2hMbnI4dFBkSDluMkVYTzRyNUllR016OEdZOVR6a3NYNmxrLXhab05OZ0MwcklKOFBFVUJPdENUMEctbF9kcU56cEJGMkN4?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-09-20T07:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "1ef62dd8f059ca5f811e3e79",
-      "title": "Artificial Intelligence in Recruitment: Navigating Tanzania’s Regulatory Landscape - Clyde & Co",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiigFBVV95cUxNZGpZZlFsQzlyYW51cTNJaE80WFdsSnpzSXhZNWtGTmJUNzluWFBhVVd1aDRlZkhQVTc3dDRwR0t2aG9kcTgxaXBfOVNRYjRzbWZMQUVWVUxMdGRnd3FaaEExQXVsbm1QMC1zYm9TTUh3N2c3MTdvQUdkY0dVLXpVakR2U3N5OTBYbUE?oc=5\" target=\"_blank\">Artificial Intelligence in Recruitment: Navigating Tanzania’s Regulatory Landscape</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Clyde & Co</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-tz",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Clyde & Co",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNZGpZZlFsQzlyYW51cTNJaE80WFdsSnpzSXhZNWtGTmJUNzluWFBhVVd1aDRlZkhQVTc3dDRwR0t2aG9kcTgxaXBfOVNRYjRzbWZMQUVWVUxMdGRnd3FaaEExQXVsbm1QMC1zYm9TTUh3N2c3MTdvQUdkY0dVLXpVakR2U3N5OTBYbUE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-09-15T07:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "30e2c6e9f6fe3e89266bc28d",
-      "title": "Tanzania to review civil service recruitment model - Daily News",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMigAFBVV95cUxPTWN2T0dlUkV6WU5GUGFneHpjTXNNcjAxTDF1NVhxbk9UR2JvUk5uem4zWkplUDM2ZC1tM0Y2azlLY1dheWZ5WDBuNm4zenRzYnlTRDhac1p6bldZYTRNVFBOYU5RRjlkeVFzQ2ZyMVRfa3hlZ1AxSFZHTmNRckdQNw?oc=5\" target=\"_blank\">Tanzania to review civil service recruitment model</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily News</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-tz",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Daily News",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTWN2T0dlUkV6WU5GUGFneHpjTXNNcjAxTDF1NVhxbk9UR2JvUk5uem4zWkplUDM2ZC1tM0Y2azlLY1dheWZ5WDBuNm4zenRzYnlTRDhac1p6bldZYTRNVFBOYU5RRjlkeVFzQ2ZyMVRfa3hlZ1AxSFZHTmNRckdQNw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-09-02T07:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "13f44742137b7841e616e294",
-      "title": "Applications Open for REACT Grants for Women’s Climate Action in Rwanda - fundsforNGOs - Grants and Resources for Sustainability",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxQYkJfYzVqZmJxbEdDWk85UjZQRFY1YVVTbklhLVJRMFhQQXdzVjdFRkROYUs4M3R4WHdTTnowc0QwckVZaU8xLVhGS0ZfTzY0TTBkMGNxNDFyb2pVTHg4em1hVUdMREhzb3hRVHFlSThmVnRjNDk3Z0E5SWxHaFVrRjlmVGVLWVVIWFdqNnl6RTlZWEdrbngzc25aZWE1c2c4dms0UEh6aVlXTEN4bkxfUWlCdVI4QdIBuwFBVV95cUxNM3hDRXQycVJqdHBWZGtueUZISTlOTkR0QVVQY0dhSjJieDJsR0hiTG9nNFBRaDZrSXloYmh0OFNVaVNrSXY0N0h2b0xUeGhCZXZDRU41YmdNelUxZC00d3p3VTVib01CcUUyUk5UUV9POV9Fd1BfcUJyRHlPdmNqTXRiM0JfRVd1RWFmbUJyUGdDN280MG1tbVk1dHRQRUw0R1ZkVGt3RWtGeS1UWmhCUUtBZ0pkUHlOcmxV?oc=5\" target=\"_blank\">Applications Open for REACT Grants for Women’s Climate Action in Rwanda</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">fundsforNGOs - Gra",
-      "deadlineAt": null,
-      "sourceId": "google-news-rw",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs - Grants and Resources for Sustainability",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQYkJfYzVqZmJxbEdDWk85UjZQRFY1YVVTbklhLVJRMFhQQXdzVjdFRkROYUs4M3R4WHdTTnowc0QwckVZaU8xLVhGS0ZfTzY0TTBkMGNxNDFyb2pVTHg4em1hVUdMREhzb3hRVHFlSThmVnRjNDk3Z0E5SWxHaFVrRjlmVGVLWVVIWFdqNnl6RTlZWEdrbngzc25aZWE1c2c4dms0UEh6aVlXTEN4bkxfUWlCdVI4QdIBuwFBVV95cUxNM3hDRXQycVJqdHBWZGtueUZISTlOTkR0QVVQY0dhSjJieDJsR0hiTG9nNFBRaDZrSXloYmh0OFNVaVNrSXY0N0h2b0xUeGhCZXZDRU41YmdNelUxZC00d3p3VTVib01CcUUyUk5UUV9POV9Fd1BfcUJyRHlPdmNqTXRiM0JfRVd1RWFmbUJyUGdDN280MG1tbVk1dHRQRUw0R1ZkVGt3RWtGeS1UWmhCUUtBZ0pkUHlOcmxV?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-28T07:00:00.000Z",
-      "topics": [
-        "applications and calls"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "5b15414ee05a2251aa49add0",
-      "title": "Police arrest socialite 'Don Chris' as victims in Shs5b fraudulent recruitment scheme top 500 - Daily Monitor",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi3wFBVV95cUxNMl9CcWRCeDRxNTR3VWVFb0NwWVNSY19BRG45b3YtX1JaQWxzc0d1c1JiaWRoTG9ZVU5uczJ1VVJ1OG5DUHJpTFpVWURrWi01SHJucXJ5OTlPTXhNbGtEa3pPaHlyOVVVUkd1dG1QYzloRnkzSjZYanV5eVlxR3ZQbk45eXBqR0hmM1ZYc1RIRnQ1SkoxWkVneU1Xc1FROFQzenZ5bzdHbGFZMm1rY01EdTNoZ21DcUgwTGVDSTdSbERqV1k0b2VJQkdicmpnd2JoMDJ3RHVoQkxSekE5bnc4?oc=5\" target=\"_blank\">Police arrest socialite 'Don Chris' as victims in Shs5b fraudulent recruitment scheme top 500</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily Monitor</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Daily Monitor",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNMl9CcWRCeDRxNTR3VWVFb0NwWVNSY19BRG45b3YtX1JaQWxzc0d1c1JiaWRoTG9ZVU5uczJ1VVJ1OG5DUHJpTFpVWURrWi01SHJucXJ5OTlPTXhNbGtEa3pPaHlyOVVVUkd1dG1QYzloRnkzSjZYanV5eVlxR3ZQbk45eXBqR0hmM1ZYc1RIRnQ1SkoxWkVneU1Xc1FROFQzenZ5bzdHbGFZMm1rY01EdTNoZ21DcUgwTGVDSTdSbERqV1k0b2VJQkdicmpnd2JoMDJ3RHVoQkxSekE5bnc4?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-27T07:00:00.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -1583,25 +253,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "72e5612a7b114f74d7580be9",
-      "title": "Hundreds Turn Up As UPDF Recruitment Exercise Enters Final Day - UPDF",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMinwFBVV95cUxQc0UwWkFianpsMzFfM0pwWjFzZWI1cVhzcDk0RVlDVFVBT2lYVDZPLUxxQUp3eHZRTk96UUFPNzFqMGNPYnlKMTE3Yjh1TlprS1hXMHJLakNaVmEyVzFYNk5CSHRyZXJ6ZTJrcm9TUWVBeTFPaG9KaVg0QWJGN0p3VlR1bS1KenhJNzY5WUpYSkFyaFZKNHFjX1FpQ3loTEHSAaQBQVVfeXFMUGpqRkdyelZ6bGdhWlFDV3hleUNZVzdvb1R6TXlGMzFMYzdjYnVSUkpSWDVtT1hDa2pzY28tZGVENWNoSFctaW9BcTBXRUt2LV9PeG5ONll3T1NfWGt4UkVoSV9rVlJYUFQtRFdqSS1obEVLdkNQX3pMR0ZraWxWVjhKX2d3SmM4cmhLT0hFLVFta0pOOWszckVody1Xd1VkZEoydzE?oc=5\" target=\"_blank\">Hundreds Turn Up As UPDF Recruitment Exercise Enters Final Day</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">UPDF</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "UPDF",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQc0UwWkFianpsMzFfM0pwWjFzZWI1cVhzcDk0RVlDVFVBT2lYVDZPLUxxQUp3eHZRTk96UUFPNzFqMGNPYnlKMTE3Yjh1TlprS1hXMHJLakNaVmEyVzFYNk5CSHRyZXJ6ZTJrcm9TUWVBeTFPaG9KaVg0QWJGN0p3VlR1bS1KenhJNzY5WUpYSkFyaFZKNHFjX1FpQ3loTEHSAaQBQVVfeXFMUGpqRkdyelZ6bGdhWlFDV3hleUNZVzdvb1R6TXlGMzFMYzdjYnVSUkpSWDVtT1hDa2pzY28tZGVENWNoSFctaW9BcTBXRUt2LV9PeG5ONll3T1NfWGt4UkVoSV9rVlJYUFQtRFdqSS1obEVLdkNQX3pMR0ZraWxWVjhKX2d3SmM4cmhLT0hFLVFta0pOOWszckVody1Xd1VkZEoydzE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-25T07:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "1e0e9136e87814cbca730106",
       "title": "Ugandan students get 35 scholarship slots for UK universities - Pulse Uganda",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxQbnNQWERvVlJVZmQwR25BTThzLTR5N0FxWEZ6NkFZQWJTcDZZaGc0LWs3NVhrMy1FRUNQRkJoQlVqbTBielNTZTBBbUsxaWlWOGx4WDhPMnltamttV2NtWWpSd0NXakNGQlc2dS1VQ3pTSzJDUkRBUW1TYkJVYTRYSzV2TmdzVy1LWUNaLXZObFNYREVCeGFPTF83dw?oc=5\" target=\"_blank\">Ugandan students get 35 scholarship slots for UK universities</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Pulse Uganda</font>",
@@ -1616,82 +267,6 @@
       "publishedAt": "2026-08-24T07:00:00.000Z",
       "topics": [
         "scholarships and education"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "a8efea56809d480570b1eaa1",
-      "title": "Huawei Uganda targets young ICT talent in Kyambogo recruitment drive - The Independent Uganda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMioAFBVV95cUxPdUhzMzNiMlE3V1ZWcWZFbFJoZGNXbGpXY2Z0MzRKaVZYZkRNUkE0RlZJTXVwbUxYLXJqTkNYWWdiWm1wNHBxUHJWbUcycWV1RWRac1B2eXpvb2FtdEFiZTdjYlI3NWlDd1E5dVM1R1J4dzBSeGVHa1lyYVBLVmRVUGFwUHJTVFdSX3VScHh0OEs5NW9PMmpiOU9BRFVGYUts?oc=5\" target=\"_blank\">Huawei Uganda targets young ICT talent in Kyambogo recruitment drive</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Independent Uganda</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Independent Uganda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdUhzMzNiMlE3V1ZWcWZFbFJoZGNXbGpXY2Z0MzRKaVZYZkRNUkE0RlZJTXVwbUxYLXJqTkNYWWdiWm1wNHBxUHJWbUcycWV1RWRac1B2eXpvb2FtdEFiZTdjYlI3NWlDd1E5dVM1R1J4dzBSeGVHa1lyYVBLVmRVUGFwUHJTVFdSX3VScHh0OEs5NW9PMmpiOU9BRFVGYUts?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-18T07:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "bfe21fe2687fc575aa2996fc",
-      "title": "Apply Now: Local Partnerships for Global Health Security (Uganda) - fundsforNGOs",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYjVfTU5PX0pGMmphNG40aWlqOEtHRGdPbHJFWHJWLUhiZWFoZUYxczVUcHBlRXZ2a1liYS1UZFY2a095aUVIdWxHelRDVE9aeUtGR2Q5aFpoS3ZPTWZwVHBjdXR0RXNCODdzQ0tTY0t2TGc1RHF4MFktZ0RYZHRQeEFrSlBBUDhrVS1SaVNlSzBWUmlSSHhscks1bTBBcHB0aUdwY0N0NUbSAa4BQVVfeXFMTzcyWjYyV3BUMHJMck9HMlZfLW9TS2RqTWVXWHBUUWcwVU5FTWJxUFcwSW1HdndNN05NLTRIaklUelpuVjk2OUxIOXBrT2w5NEZTMXBmak5JaTkwVDU4VWRjdFhaNGp2MTRjdTdxOEQtelktR2ltZ2F6R1VXRGpyS2RjcUxUbHMxWEQtRGg4Tm9RUmp1SjFvRXRzcWowWlFHTHJUVUJONUhtMnRGRmFn?oc=5\" target=\"_blank\">Apply Now: Local Partnerships for Global Health Security (Uganda)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">fundsforNGOs</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYjVfTU5PX0pGMmphNG40aWlqOEtHRGdPbHJFWHJWLUhiZWFoZUYxczVUcHBlRXZ2a1liYS1UZFY2a095aUVIdWxHelRDVE9aeUtGR2Q5aFpoS3ZPTWZwVHBjdXR0RXNCODdzQ0tTY0t2TGc1RHF4MFktZ0RYZHRQeEFrSlBBUDhrVS1SaVNlSzBWUmlSSHhscks1bTBBcHB0aUdwY0N0NUbSAa4BQVVfeXFMTzcyWjYyV3BUMHJMck9HMlZfLW9TS2RqTWVXWHBUUWcwVU5FTWJxUFcwSW1HdndNN05NLTRIaklUelpuVjk2OUxIOXBrT2w5NEZTMXBmak5JaTkwVDU4VWRjdFhaNGp2MTRjdTdxOEQtelktR2ltZ2F6R1VXRGpyS2RjcUxUbHMxWEQtRGg4Tm9RUmp1SjFvRXRzcWowWlFHTHJUVUJONUhtMnRGRmFn?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-14T07:00:00.000Z",
-      "topics": [
-        "applications and calls"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "1da977912c7e8c09b8983942",
-      "title": "13 arrested over forged documents during UPDF recruitment in Jinja - Daily Monitor",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxQcjdmWEhoTWhwUHZVRnJUenBNWHB5eEYxNlZFZ1VCUGlzZWFXUmV6Umx1YVgtS2pGWnB4d0xqMkhXb1VIdFNVblZGWjluRzJHc0JCZFZqVHNwaVBiXzdVWDhVX1g4THlYT0Q4djk1RDFGemFPMUEwTWVPLTljemczMWJDZVJuTmtUODdTbkxESDhOQkFpOGNfcmZHa2hLcjRTMkdDeG1vSnh0WGVtVEVyLWh5OUtaTEdlZU1KVXFn?oc=5\" target=\"_blank\">13 arrested over forged documents during UPDF recruitment in Jinja</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily Monitor</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Daily Monitor",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcjdmWEhoTWhwUHZVRnJUenBNWHB5eEYxNlZFZ1VCUGlzZWFXUmV6Umx1YVgtS2pGWnB4d0xqMkhXb1VIdFNVblZGWjluRzJHc0JCZFZqVHNwaVBiXzdVWDhVX1g4THlYT0Q4djk1RDFGemFPMUEwTWVPLTljemczMWJDZVJuTmtUODdTbkxESDhOQkFpOGNfcmZHa2hLcjRTMkdDeG1vSnh0WGVtVEVyLWh5OUtaTEdlZU1KVXFn?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-11T07:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "f789f3caeb3d1cc3e19151ac",
-      "title": "Over 50 rejected in Kabale as UPDF recruitment starts - Daily Monitor",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxQTW5tMERBNEx6Z3lwZ2tBeWdraUtvSzFzRGxRdFpLRGNfcS1FbDNJRUZKbUwySmMyU3FWTW9fR1gtRE9SNEZrZy1GeUVkU2NyMzNCc0pMM3A0Z0hPYTYzcGRWelJhSW56NXAzQjRhR19rczVxR2JoTzlQYWNXOV93OGF5OWs3MGJ0bXFkdmh0dm5nbVNyNGNhVlRXUkdrVDVJVThFRHp6Y0hVUXJv?oc=5\" target=\"_blank\">Over 50 rejected in Kabale as UPDF recruitment starts</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily Monitor</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Daily Monitor",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTW5tMERBNEx6Z3lwZ2tBeWdraUtvSzFzRGxRdFpLRGNfcS1FbDNJRUZKbUwySmMyU3FWTW9fR1gtRE9SNEZrZy1GeUVkU2NyMzNCc0pMM3A0Z0hPYTYzcGRWelJhSW56NXAzQjRhR19rczVxR2JoTzlQYWNXOV93OGF5OWs3MGJ0bXFkdmh0dm5nbVNyNGNhVlRXUkdrVDVJVThFRHp6Y0hVUXJv?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-11T07:00:00.000Z",
-      "topics": [
-        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -1716,18 +291,18 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "283e0414a64fbb1ce8fb218d",
-      "title": "ULGA opposes recentralisation of public service recruitment - Daily Monitor",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxOVXRoejAyQTllX0djYVJmSUREdk1YWW14NklFMERJOWRIZ3FuR1kwZy1uZl84QjAydWR0YV9SRWkxVElxSm1MV3NwM2xGVWtJa0dWTjYzWXZwaFNDVm1wcDM1SG5oM0ZRbG42ZlBzU3EzWlVZeHFqOXRJd2Q4X2FKM2dGZVNfRm0xYlpHTm5RWGlQbjdYR0lyd3dMbUNOcWJWNUlJLTlnbm5KZVBGLXNyVENhNl8?oc=5\" target=\"_blank\">ULGA opposes recentralisation of public service recruitment</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily Monitor</font>",
+      "id": "834cb6035cc73d7c6927bb45",
+      "title": "UPDF GENERAL RECRUITMENT EXERCISE 2026 – SHORTLIST OF SUCCESSFUL APPLICANTS - UPDF",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxPcE1oSUZBU0Z3U0pnbzVaYnB1VmxHa3VHZjMxSGtBSUJNck1YdTV1MUJlWkVQT3NYLWpPMU1VTWRhcWZXU0RJd25nYWg1N2dBTmxYY21lNVhvSEM4dFVtS3JNaFYySUowbnhpVVE5cldHRjZVVmZqY1FjM29Bb0pOQWxjWDZwRXpQUmQyVklXTFB4N2c3d05vczJxODFIUkNvZzVNb1Izb2ZadlI4dVYtQ9IBtgFBVV95cUxNX1lZaW9QeGhzaWFlR1A5WVdWOUZuV3E1SEtaNnIycW9vQWFrWlZTaGtNaFBTbVI4LXVLSFZxV2R4REdvekFhM01VVUNoWlRXRjFPQUVIN1NkTTdGbmJpN2xENTM1SHRZOXhWOUJ2eVFVV05KQ2VnOVRpYVdObGpsbExNdmI5Q3ZJcEpjbkJadXBaaWU3UVdBamx0aVYwREp5N1pRbUhMT1pXRDY1cnI5eTNFSV9IQQ?oc=5\" target=\"_blank\">UPDF GENERAL RECRUITMENT EXERCISE 2026 – SHORTLIST OF SUCCESSFUL APPLICANTS</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">UPDF</font>",
       "deadlineAt": null,
       "sourceId": "google-news-ug",
       "sourceName": "Google News keyword radar",
-      "publisherName": "Daily Monitor",
+      "publisherName": "UPDF",
       "sourceType": "News search feed — independent aggregator",
       "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVXRoejAyQTllX0djYVJmSUREdk1YWW14NklFMERJOWRIZ3FuR1kwZy1uZl84QjAydWR0YV9SRWkxVElxSm1MV3NwM2xGVWtJa0dWTjYzWXZwaFNDVm1wcDM1SG5oM0ZRbG42ZlBzU3EzWlVZeHFqOXRJd2Q4X2FKM2dGZVNfRm0xYlpHTm5RWGlQbjdYR0lyd3dMbUNOcWJWNUlJLTlnbm5KZVBGLXNyVENhNl8?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcE1oSUZBU0Z3U0pnbzVaYnB1VmxHa3VHZjMxSGtBSUJNck1YdTV1MUJlWkVQT3NYLWpPMU1VTWRhcWZXU0RJd25nYWg1N2dBTmxYY21lNVhvSEM4dFVtS3JNaFYySUowbnhpVVE5cldHRjZVVmZqY1FjM29Bb0pOQWxjWDZwRXpQUmQyVklXTFB4N2c3d05vczJxODFIUkNvZzVNb1Izb2ZadlI4dVYtQ9IBtgFBVV95cUxNX1lZaW9QeGhzaWFlR1A5WVdWOUZuV3E1SEtaNnIycW9vQWFrWlZTaGtNaFBTbVI4LXVLSFZxV2R4REdvekFhM01VVUNoWlRXRjFPQUVIN1NkTTdGbmJpN2xENTM1SHRZOXhWOUJ2eVFVV05KQ2VnOVRpYVdObGpsbExNdmI5Q3ZJcEpjbkJadXBaaWU3UVdBamx0aVYwREp5N1pRbUhMT1pXRDY1cnI5eTNFSV9IQQ?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-04T07:00:00.000Z",
+      "publishedAt": "2026-07-07T07:00:00.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -1735,37 +310,18 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "b02dc7914cd859d6f5ef1abc",
-      "title": "Call for Applications: SAFEStart+ Project Small Grants 2026 (Uganda) - fundsforNGOs",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxOcHNvVTBsMk5PWUlwTEJqV21YbmxGYXBTQ2labnBnWG9qb1hSOXlaSFRUalVIbFhhclNkN3hEZENEb01ieUsydmphWld4Q3hoeGxya3E2WnNMdXJ6Q0hFVUc2alBHVlYta3BKZkg3MF9mZHBuSmFrSzJTcFVxLXJNSlZCNVhmalpCcm01MmZaVC1QcUVuUkpYMUVuSmV1T1M3dEJSUm1vd9IBrAFBVV95cUxOMFVIZFJ2TWF3RWVkZzUxMi1tVE1IN3huQWJ2d3FELU5FMERfTHE2RFpYbXVNVl92S0U0VWpUQnpkaDNVbGJ2MjNqSDkzYW5PQ2d6eEdmSjkzc24xU2s2Q1VhU0RBdVRPczZvTTBEYzNvTU1MSzJmSDNJUVA4aDBHcUdQeFdaaXJfM3lXTTV6OVRiOVQ1V0RKVTNZaTJqMnlDWXFseEJ2cXFCRFc2?oc=5\" target=\"_blank\">Call for Applications: SAFEStart+ Project Small Grants 2026 (Uganda)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">fundsforNGOs</font>",
+      "id": "d46c5b032833d33d311f22ca",
+      "title": "UPDF GENERAL RECRUITMENT EXERCISE 2026 - UPDF",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxORU5tNDFTbUFual92N0ZvankyODVIM1E5bjZfN0IyMzJVNWtFMVplS2R1X0dxbGVPYnFBV0Y5Nm9pYk9lQmFoWmZnUE9PVDNHMjVnenhTSTdjcXlLdTZGV2Zpa1Bmd0xWLXY4QlZRWDFtSml1UnJuMHVMYXNySVdhOERR0gGHAUFVX3lxTE84anUtbTNyaUxZSWtRYTZLREt5RVJJWkpjUGZxUWdGVUxVM3ZMYXJaN1gteURSS0F2MTAxRzBSOEQzTURUOFotOGRDQkY1bUUyb3NzdExPd0tCREVFNFhjT3lMSFFEWjZWT0V6NGlwc1F3N2g3cF9SeWRtaFBBZ29Ka19WaGVPWQ?oc=5\" target=\"_blank\">UPDF GENERAL RECRUITMENT EXERCISE 2026</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">UPDF</font>",
       "deadlineAt": null,
       "sourceId": "google-news-ug",
       "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs",
+      "publisherName": "UPDF",
       "sourceType": "News search feed — independent aggregator",
       "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcHNvVTBsMk5PWUlwTEJqV21YbmxGYXBTQ2labnBnWG9qb1hSOXlaSFRUalVIbFhhclNkN3hEZENEb01ieUsydmphWld4Q3hoeGxya3E2WnNMdXJ6Q0hFVUc2alBHVlYta3BKZkg3MF9mZHBuSmFrSzJTcFVxLXJNSlZCNVhmalpCcm01MmZaVC1QcUVuUkpYMUVuSmV1T1M3dEJSUm1vd9IBrAFBVV95cUxOMFVIZFJ2TWF3RWVkZzUxMi1tVE1IN3huQWJ2d3FELU5FMERfTHE2RFpYbXVNVl92S0U0VWpUQnpkaDNVbGJ2MjNqSDkzYW5PQ2d6eEdmSjkzc24xU2s2Q1VhU0RBdVRPczZvTTBEYzNvTU1MSzJmSDNJUVA4aDBHcUdQeFdaaXJfM3lXTTV6OVRiOVQ1V0RKVTNZaTJqMnlDWXFseEJ2cXFCRFc2?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORU5tNDFTbUFual92N0ZvankyODVIM1E5bjZfN0IyMzJVNWtFMVplS2R1X0dxbGVPYnFBV0Y5Nm9pYk9lQmFoWmZnUE9PVDNHMjVnenhTSTdjcXlLdTZGV2Zpa1Bmd0xWLXY4QlZRWDFtSml1UnJuMHVMYXNySVdhOERR0gGHAUFVX3lxTE84anUtbTNyaUxZSWtRYTZLREt5RVJJWkpjUGZxUWdGVUxVM3ZMYXJaN1gteURSS0F2MTAxRzBSOEQzTURUOFotOGRDQkY1bUUyb3NzdExPd0tCREVFNFhjT3lMSFFEWjZWT0V6NGlwc1F3N2g3cF9SeWRtaFBBZ29Ka19WaGVPWQ?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-06-30T07:00:00.000Z",
-      "topics": [
-        "applications and calls"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "36fe02b4fcb29f2bdbc815cd",
-      "title": "Two die during UPDF recruitment - Daily Monitor",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxQd2ZIejFhRFlZVkliWWF6alBBNmQtZUxtTUhzZUppaFQtM1UxX1dham4zR29PM3hDbTR3d1BTRmFZWGdtdHpPSVQzamdCQTJJTW9ZbWNNeDJQcHpXbEZIOEVwNFF4QjRNQ0NZRFlQeExHSFh6clVyMXFhSjA5VTFBdVhiZVpLRkxqeWFQZjgxTQ?oc=5\" target=\"_blank\">Two die during UPDF recruitment</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Daily Monitor</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Daily Monitor",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQd2ZIejFhRFlZVkliWWF6alBBNmQtZUxtTUhzZUppaFQtM1UxX1dham4zR29PM3hDbTR3d1BTRmFZWGdtdHpPSVQzamdCQTJJTW9ZbWNNeDJQcHpXbEZIOEVwNFF4QjRNQ0NZRFlQeExHSFh6clVyMXFhSjA5VTFBdVhiZVpLRkxqeWFQZjgxTQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-06-04T07:00:00.000Z",
+      "publishedAt": "2026-06-05T07:00:00.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -1773,39 +329,39 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "008c0835a1e72becfb678f3b",
-      "title": "Apply now for Climate Justice Small Grants (Uganda) - fundsforNGOs - Grants and Resources for Sustainability",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxPSXBTSXRYdndLZ1pIYnh1bUd3U0lieVZJbkNkZzBfQjVVYkdQUGViYmhRbEZoY3U4cU85eUlhM1Y5WkxnaFlBcTVZcXN6aktIeFh1V3pWZFdzVWdWT0duOFloLVlrTHRxQzFla09OVFgycHdsWmpuSlRPWGNoekIwajc5Z1ZxeHVOM2hfUVNVMzJiN0ZBMmhBZHZ4clROZlpMZVNTTklRUdIBrAFBVV95cUxPYkRkWHpPN3huVFhHX29LdFlvQ3d4XzJFaUwzeVkwdzJlTnRlSUpmVk93c1F2Qm94VHRmRmNvc3VkelVISmZBa3FSVzczd3JJSURBT2E4NE1aLURtMk1CbUJlSGRocjVWdmpWandFYzBoOFByTHJyT3BCSjdYT2JCcU9tTDB4djhGY1RpYXAzeWlmZEN3azk2empZNjdIclpFdFB1WnBFMTF0ZWdy?oc=5\" target=\"_blank\">Apply now for Climate Justice Small Grants (Uganda)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">fundsforNGOs - Grants and Resources for Sustainability</font>",
+      "id": "59a7deedebd13c4c75347d9a",
+      "title": "Uganda’s internship reform of medical education questioned - University World News",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTE5tSnpQektPdEphLWRac1Z3MmtMMEh2TXJOa3JNQ2h1OTRsWnBZdV9STnA2Z2VwT0o4cVNDRDdKSHExS21qMUNFNUt3U0JBZnRySEZuT2I3ZVRhZ3NxTDlwWU85OFVyN01yTnJQNjVuQlBXSU82cnR3?oc=5\" target=\"_blank\">Uganda’s internship reform of medical education questioned</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">University World News</font>",
       "deadlineAt": null,
       "sourceId": "google-news-ug",
       "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs - Grants and Resources for Sustainability",
+      "publisherName": "University World News",
       "sourceType": "News search feed — independent aggregator",
       "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSXBTSXRYdndLZ1pIYnh1bUd3U0lieVZJbkNkZzBfQjVVYkdQUGViYmhRbEZoY3U4cU85eUlhM1Y5WkxnaFlBcTVZcXN6aktIeFh1V3pWZFdzVWdWT0duOFloLVlrTHRxQzFla09OVFgycHdsWmpuSlRPWGNoekIwajc5Z1ZxeHVOM2hfUVNVMzJiN0ZBMmhBZHZ4clROZlpMZVNTTklRUdIBrAFBVV95cUxPYkRkWHpPN3huVFhHX29LdFlvQ3d4XzJFaUwzeVkwdzJlTnRlSUpmVk93c1F2Qm94VHRmRmNvc3VkelVISmZBa3FSVzczd3JJSURBT2E4NE1aLURtMk1CbUJlSGRocjVWdmpWandFYzBoOFByTHJyT3BCSjdYT2JCcU9tTDB4djhGY1RpYXAzeWlmZEN3azk2empZNjdIclpFdFB1WnBFMTF0ZWdy?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5tSnpQektPdEphLWRac1Z3MmtMMEh2TXJOa3JNQ2h1OTRsWnBZdV9STnA2Z2VwT0o4cVNDRDdKSHExS21qMUNFNUt3U0JBZnRySEZuT2I3ZVRhZ3NxTDlwWU85OFVyN01yTnJQNjVuQlBXSU82cnR3?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-04-24T05:36:27.000Z",
+      "publishedAt": "2026-05-14T07:00:00.000Z",
       "topics": [
-        "applications and calls"
+        "internships and apprenticeships"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "f8e9e5d9ef9d7e4717369c58",
-      "title": "A College Scholarship Opens New Doors for a Refugee Scholar in Rwanda - USA for UNHCR",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxOM1REeDZZSVB1R3VtMnBQZ1hvUThmWjhaN3pVdEc2eEFNcDhXdVFkYWp5OTVUMUtHT2FnR1RFTC1MUzgta0xkX0tRV2s3TmVscWtCWm1PNDl6bllvN3FfTGttams3eUhQTlgxMjVSRWxXcTl1MjBCM2hRTzNrYXNBbFFzYTh4RHg0bVF4MHJSbTI0NEh1OHQwQ0cxM1EyQjZGX1FCY05WM3lBT2JvUkE?oc=5\" target=\"_blank\">A College Scholarship Opens New Doors for a Refugee Scholar in Rwanda</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">USA for UNHCR</font>",
+      "id": "1c4d644c355a632195c1c9cb",
+      "title": "From Bureaucracy to Bytes: Digitalization Reshaping Tanzania's Procurement Future for Economic Growth - World Bank Group",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi6AFBVV95cUxNMkNQS2tpTGotejJoS0F3WGtQelFLVmk3WkQ1UlB1YklKbDkxZU8xZy1zRDRGYktHRTBWRnhjVkZjeHdqZ2ZsYmNkOHNCT0RFal9hbTBsLTk1dlp5UF85ZWI2ZVdpU0d6cUpQb3hsSWtWZ2tRYWYtbDJvdkZ3N1ZrOW1NUnlseFNOWFZ3ZV9GclYyRnZYWGZLbGRpdEFOVlBrTXhoYzhnbkN0NG9iVE10ZkphSE1qdHNwdmRSMWlCbkl1a1NieWlzY3Vsemh2UWlxU0l1RXRPWXRaeW9VX3FPZzFQc3FUSWxR?oc=5\" target=\"_blank\">From Bureaucracy to Bytes: Digitalization Reshaping Tanzania's Procurement Future for Economic Growth</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">World Bank Group</font>",
       "deadlineAt": null,
-      "sourceId": "google-news-rw",
+      "sourceId": "google-news-tz",
       "sourceName": "Google News keyword radar",
-      "publisherName": "USA for UNHCR",
+      "publisherName": "World Bank Group",
       "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOM1REeDZZSVB1R3VtMnBQZ1hvUThmWjhaN3pVdEc2eEFNcDhXdVFkYWp5OTVUMUtHT2FnR1RFTC1MUzgta0xkX0tRV2s3TmVscWtCWm1PNDl6bllvN3FfTGttams3eUhQTlgxMjVSRWxXcTl1MjBCM2hRTzNrYXNBbFFzYTh4RHg0bVF4MHJSbTI0NEh1OHQwQ0cxM1EyQjZGX1FCY05WM3lBT2JvUkE?oc=5",
+      "country": "TZ",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNMkNQS2tpTGotejJoS0F3WGtQelFLVmk3WkQ1UlB1YklKbDkxZU8xZy1zRDRGYktHRTBWRnhjVkZjeHdqZ2ZsYmNkOHNCT0RFal9hbTBsLTk1dlp5UF85ZWI2ZVdpU0d6cUpQb3hsSWtWZ2tRYWYtbDJvdkZ3N1ZrOW1NUnlseFNOWFZ3ZV9GclYyRnZYWGZLbGRpdEFOVlBrTXhoYzhnbkN0NG9iVE10ZkphSE1qdHNwdmRSMWlCbkl1a1NieWlzY3Vsemh2UWlxU0l1RXRPWXRaeW9VX3FPZzFQc3FUSWxR?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-03-13T07:00:00.000Z",
+      "publishedAt": "2026-05-11T07:00:00.000Z",
       "topics": [
-        "scholarships and education"
+        "tenders and procurement"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -1845,6 +401,44 @@
       "publishedAt": "2026-03-07T08:00:00.000Z",
       "topics": [
         "tenders and procurement"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "6e43c6820660e09587babc5c",
+      "title": "Open Call for Expression of Interest for the Learning and Skilling Programme (Uganda) - fundsforNGOs - Grants and Resources for Sustainability",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxNY1ExU08zb2R1eVJCbGlWbU5xTUdBOE1CbXU0UnFjaDk2dUx1RURHelIxc3IzUU81OUxlRDViUGJqYnVCQnNoZmhQczVCNFEzU2xmQjRyYlgxLTlXVkMybkdQRl9CMklmbFBRdm9DU3RYVldreERvOXFVUWtNZ1NlcWV5c09wSzZLVEVjbzdsTGZveWFFeVhkd0hIS3haQTlaUWlrWHNTRUZibmlkMW03ZjA2czlKaVF3LU1yTXZLUFfSAcYBQVVfeXFMUEtENmU0Ynd2YlJaZERwUnY1SHdvT0FzREZfSDZLSmNvaUtpX2hIQm9PRXotM2xvS2MwLW5BOVFvdGJrel8xcmRFQkhrdTNKaDNDekptRURub2Rsc0tGcHdmdjFMbTlkb3k2SmpESWJEejhuVWJXRjltY2t0cjFEWUFMNHo0b1ZwTy1yWTRfYjlIbGNwZFFZVmhHT21NYi10em50bjgwX2JiazFvS3FlTDVGcFpYXzdKOWV0a1BuVzJCUzQxeE1n?oc=5\" target=\"_blank\">Open Call for Expression of Interest for the Learning and Skilling Programme (Uganda)</a>&nbsp;&nbs",
+      "deadlineAt": null,
+      "sourceId": "google-news-ug",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "fundsforNGOs - Grants and Resources for Sustainability",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNY1ExU08zb2R1eVJCbGlWbU5xTUdBOE1CbXU0UnFjaDk2dUx1RURHelIxc3IzUU81OUxlRDViUGJqYnVCQnNoZmhQczVCNFEzU2xmQjRyYlgxLTlXVkMybkdQRl9CMklmbFBRdm9DU3RYVldreERvOXFVUWtNZ1NlcWV5c09wSzZLVEVjbzdsTGZveWFFeVhkd0hIS3haQTlaUWlrWHNTRUZibmlkMW03ZjA2czlKaVF3LU1yTXZLUFfSAcYBQVVfeXFMUEtENmU0Ynd2YlJaZERwUnY1SHdvT0FzREZfSDZLSmNvaUtpX2hIQm9PRXotM2xvS2MwLW5BOVFvdGJrel8xcmRFQkhrdTNKaDNDekptRURub2Rsc0tGcHdmdjFMbTlkb3k2SmpESWJEejhuVWJXRjltY2t0cjFEWUFMNHo0b1ZwTy1yWTRfYjlIbGNwZFFZVmhHT21NYi10em50bjgwX2JiazFvS3FlTDVGcFpYXzdKOWV0a1BuVzJCUzQxeE1n?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-02-13T08:00:00.000Z",
+      "topics": [
+        "tenders and procurement"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "a1fe2c4e05a5fd344ba65715",
+      "title": "Government lifts suspension on public service recruitment - NTV Uganda",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxOdDN3WDlCMHB5ekV2RFdGcVpleU5tWFl3MlBTRE9Nck9pQ3hIQ2NnWUo2RlVYemZaMU1tOG5oUG50LVdaZ1poUzVBUi1UM0I4QTVqak1aWHUtdWZnbEt5N3hEcExwVjBLNERablVvVVZnbHpkX0ZkY0NKbVBzeWNNUEJzcVpwdzFCOGl3STkzVFNwZFdnNmNxb0ZB?oc=5\" target=\"_blank\">Government lifts suspension on public service recruitment</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">NTV Uganda</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-ug",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "NTV Uganda",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdDN3WDlCMHB5ekV2RFdGcVpleU5tWFl3MlBTRE9Nck9pQ3hIQ2NnWUo2RlVYemZaMU1tOG5oUG50LVdaZ1poUzVBUi1UM0I4QTVqak1aWHUtdWZnbEt5N3hEcExwVjBLNERablVvVVZnbHpkX0ZkY0NKbVBzeWNNUEJzcVpwdzFCOGl3STkzVFNwZFdnNmNxb0ZB?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2025-11-11T08:00:00.000Z",
+      "topics": [
+        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -1907,6 +501,63 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
+      "id": "6f3288385e812cc88b92329a",
+      "title": "UJ strengthens international student recruitment in Tanzania - UJ News",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMikgFBVV95cUxOcTNhRl9hd0diODhTUFV6Y2NsYUtCbF8yc05Wam5mYms2Mzg4b0JpaVBLSVdCZFluczh3YTJXUGxsWU1hRGJIVTRndmgtVlhzM0xVak9RcE11b0VBWDRkdmVzSmt6SE5EeHRlWGl2Q0VGOGJIRDdXZUpxdjIxNzNjV2J0bFkxcl9CeWpRdnItNzNvUQ?oc=5\" target=\"_blank\">UJ strengthens international student recruitment in Tanzania</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">UJ News</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-tz",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "UJ News",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "TZ",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcTNhRl9hd0diODhTUFV6Y2NsYUtCbF8yc05Wam5mYms2Mzg4b0JpaVBLSVdCZFluczh3YTJXUGxsWU1hRGJIVTRndmgtVlhzM0xVak9RcE11b0VBWDRkdmVzSmt6SE5EeHRlWGl2Q0VGOGJIRDdXZUpxdjIxNzNjV2J0bFkxcl9CeWpRdnItNzNvUQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2025-09-19T07:00:00.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "92c55b8b094c02590882355b",
+      "title": "Changes In Recruitment Schedule For Selected Districts In Eastern Uganda - UPDF",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxOQ0hqcFlvaUNGdFZ0bWw2aExmcXhJR3lhQmRCdDc4V3ppTlY1a3BoTG16T2VqRlYzNWJwUWh6QXdLbFR3UkxsUGk4RzRjbGxoN2Fka0dISFRKOVk2bzhmaG1xR1BsazhMNTBWa1JnX2dEUU4xVFJLb3JiaW5Yc0tRRDB6OGhEckl4Yk9mZ21ITE5kakRYaXZjSE4wbzdZeXp5QmFFSkVZUDBPSk9mNWow0gG0AUFVX3lxTE1zbDQxUG1fOENwVVVaODFCOGZEaGlrbVBLUmxqWDFzTVR2cHh1Q1FZT1lQeVl3d2x3ZDRhS2llUUJHS2p2bHkybG5UOVh3YWItSWk0MnpaNXYyY1ZOMEFHQXdQRktSR05fTER6WEpPYWQzZHNrMEtXV2VwZ25FYldMWWtLSXIxV215dWZvX2V5UHdTM2ZKYkk5Rll1YkxZSmtBbm9SeGZQd1F0VFZHWExIS2RHcQ?oc=5\" target=\"_blank\">Changes In Recruitment Schedule For Selected Districts In Eastern Uganda</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">UPDF</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-ug",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "UPDF",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOQ0hqcFlvaUNGdFZ0bWw2aExmcXhJR3lhQmRCdDc4V3ppTlY1a3BoTG16T2VqRlYzNWJwUWh6QXdLbFR3UkxsUGk4RzRjbGxoN2Fka0dISFRKOVk2bzhmaG1xR1BsazhMNTBWa1JnX2dEUU4xVFJLb3JiaW5Yc0tRRDB6OGhEckl4Yk9mZ21ITE5kakRYaXZjSE4wbzdZeXp5QmFFSkVZUDBPSk9mNWow0gG0AUFVX3lxTE1zbDQxUG1fOENwVVVaODFCOGZEaGlrbVBLUmxqWDFzTVR2cHh1Q1FZT1lQeVl3d2x3ZDRhS2llUUJHS2p2bHkybG5UOVh3YWItSWk0MnpaNXYyY1ZOMEFHQXdQRktSR05fTER6WEpPYWQzZHNrMEtXV2VwZ25FYldMWWtLSXIxV215dWZvX2V5UHdTM2ZKYkk5Rll1YkxZSmtBbm9SeGZQd1F0VFZHWExIS2RHcQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2025-08-06T07:00:00.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "f9a6f12f63881bd4ea1129fa",
+      "title": "UPDF Recruitment Exercise Begins In Northern Uganda and Karamoja - UPDF",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxQUTVBSEZTam1rUXFmSWVWMXQtaWQyWF9YQ1lRSVQ5dUFjQjFNMkgzUzBkUWxUcnRIZXlSOGdyM01ac0dlZWxDbU9kcXZ1aldYZ3lEbm5iNHNhUE1DallpcXQxQ1Nqd0prYnl6MVlqM1lUV1RLMXNtZmNhUlM0ZzBQQkZ6UElsQVdxNFZyWFNFOEJpLVBYTV9TcEtkanYxYVpPOEHSAacBQVVfeXFMTVk3aDBYVjJQbjI4OW8wS3VaTWt0aWxIS0tla3JGM1M2UG1JWkhDZVR5VXBUbV91b0pFWUprdFpXaTB0TDBYd0JPVDFIeWRqNzVfc3VGc3kwYWRILVcySkJ5M0lnR2tMelNJdTlabjVhNjRxTUNxcGJWX2NvMXhDb25kU1ppaFlvbC0xMFI4UHc2MzB6UWlrVVlDb2lUYWtuUDBGdUtaWUE?oc=5\" target=\"_blank\">UPDF Recruitment Exercise Begins In Northern Uganda and Karamoja</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">UPDF</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-ug",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "UPDF",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUTVBSEZTam1rUXFmSWVWMXQtaWQyWF9YQ1lRSVQ5dUFjQjFNMkgzUzBkUWxUcnRIZXlSOGdyM01ac0dlZWxDbU9kcXZ1aldYZ3lEbm5iNHNhUE1DallpcXQxQ1Nqd0prYnl6MVlqM1lUV1RLMXNtZmNhUlM0ZzBQQkZ6UElsQVdxNFZyWFNFOEJpLVBYTV9TcEtkanYxYVpPOEHSAacBQVVfeXFMTVk3aDBYVjJQbjI4OW8wS3VaTWt0aWxIS0tla3JGM1M2UG1JWkhDZVR5VXBUbV91b0pFWUprdFpXaTB0TDBYd0JPVDFIeWRqNzVfc3VGc3kwYWRILVcySkJ5M0lnR2tMelNJdTlabjVhNjRxTUNxcGJWX2NvMXhDb25kU1ppaFlvbC0xMFI4UHc2MzB6UWlrVVlDb2lUYWtuUDBGdUtaWUE?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2025-08-05T07:00:00.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
       "id": "658717e86d1be816ac6f6ea6",
       "title": "The European Union Delegation to Kenya embarks on massive recruitment drive for Kenyan students to study in Europe - European External Action Service (EEAS)",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMi4gFBVV95cUxOVnB5Z1FxWjgzTmpxTmpfdDk3cVNIdVpmYTBidWtKaWV5QjI2SkJFc0djNy0xRENRTmtLWkRrMkRxeDNqeld3OFIwTnM4TFI1N0luU3dDWGhmVFAta3ZQWTVLUnR0VTRONTBjZV9mS0k4TjdJS010SEFfRXFNS0pOR2Y2Nm1JeWE3eXgzd3pUa3hsNGd0NG1Ncnh4MjloT0FnaVFyWk5lSEJ2Q3ZGRlE5TjFvUXdQQXJoUHIzNkZ1cWlzMDBKQXVtMmdWVG9LN2pWeENaQ3JEMm9xb2dYMTJCNmJ3?oc=5\" target=\"_blank\">The European Union Delegation to Kenya embarks on massive recruitment drive for Kenyan students to study in Europe</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">European External Action Service (EEAS)</font>",
@@ -1921,6 +572,25 @@
       "publishedAt": "2025-04-08T07:00:00.000Z",
       "topics": [
         "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "9b54648c3de7319b0eb1c9fa",
+      "title": "Mastercard Foundation Scholarship programme – Makerere University (Uganda) - UNHCR - The UN Refugee Agency",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxOZUk5bFZySUpMbXVRcHNldGNqaTY1UVNHZWZfSWs4NzFBc19sbGU0NkxlR0lZSEVfVzVaX3BCQmFuWXBQVFk2Q1FkZkM2cVQzdlFKcmFJZTdiY0dneHByUUc0TFdmMzhQWWxIdlAtTlktZW9qeUxra0dnd2tXSlc3SEFWWlpjY2l5cmd6LXJlNlNtTkhmUUNqMm5PYTZld3ZMZENESE9Lemk0RkF1OW5lenFR?oc=5\" target=\"_blank\">Mastercard Foundation Scholarship programme – Makerere University (Uganda)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">UNHCR - The UN Refugee Agency</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-ug",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "UNHCR - The UN Refugee Agency",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZUk5bFZySUpMbXVRcHNldGNqaTY1UVNHZWZfSWs4NzFBc19sbGU0NkxlR0lZSEVfVzVaX3BCQmFuWXBQVFk2Q1FkZkM2cVQzdlFKcmFJZTdiY0dneHByUUc0TFdmMzhQWWxIdlAtTlktZW9qeUxra0dnd2tXSlc3SEFWWlpjY2l5cmd6LXJlNlNtTkhmUUNqMm5PYTZld3ZMZENESE9Lemk0RkF1OW5lenFR?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2025-03-28T07:00:00.000Z",
+      "topics": [
+        "scholarships and education"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -1957,6 +627,25 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSS1wV0syNlIyWFBqYXNYN28yRGtkRk5kMDVrN3N2ZkhuM09FNWJCdkZQanhmQ0wzaFBiMTBRZWNoNVBWX0RmWkZNV2pWTEc0X2lkN3dfcXdzZFlZTWxhTlVZOTJtVDRaZ2xQaFhKS2VLU3g0bUdsZl9PZk9jMVNid3lZeGVjamdwci1GOQ?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2024-08-19T07:00:00.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "208b44b8f209e28fe012697a",
+      "title": "RECRUITMENT FRAUD NOTICE - World Vision International (WVI)",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTFBYZlNXLTZpVE05QTlYZV9ST2FvY1dScUVBTmdYMS1URWNpWU9rN1pOTUd4OXpZZTM4WFZoaEJLVXpXQm1xR084dmE1ZFlBZ0MwdGJ5MElUUkFGU002RWc5cHh5cDdGLVN4ZkNmZw?oc=5\" target=\"_blank\">RECRUITMENT FRAUD NOTICE</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">World Vision International (WVI)</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-ug",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "World Vision International (WVI)",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBYZlNXLTZpVE05QTlYZV9ST2FvY1dScUVBTmdYMS1URWNpWU9rN1pOTUd4OXpZZTM4WFZoaEJLVXpXQm1xR084dmE1ZFlBZ0MwdGJ5MElUUkFGU002RWc5cHh5cDdGLVN4ZkNmZw?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2024-05-26T07:00:00.000Z",
       "topics": [
         "government recruitment"
       ],
