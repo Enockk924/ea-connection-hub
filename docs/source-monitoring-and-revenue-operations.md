@@ -39,7 +39,9 @@
 - Every imported opportunity must show the source institution, original link, country, publication date when known, last-checked date and application deadline when stated.
 - Never invent a deadline, salary, eligibility requirement, grant amount, vacancy count or application link.
 - Distinguish grants from loans and other credit products.
-- Never charge job seekers to browse or apply for jobs. Never sell candidate data or charge for access to public government announcements.
+- Keep the Official Source Directory, Opportunity Radar, public opportunity discovery, basic job search and job applications free to the public.
+- Never charge job seekers to browse or apply for jobs. Never charge to unlock public government announcements, scholarships, grants or youth programmes, and never take a percentage of a public grant or scholarship award.
+- Never sell candidate data. Revenue must come from optional business services such as employer packages, agency tools, clearly labelled promotions, business advertising and separately agreed commercial facilitation fees.
 - Sponsored placements must be labelled and cannot purchase verification or editorial approval.
 - Report, correction and removal routes must be available before scaled public publishing.
 
