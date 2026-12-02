@@ -195,6 +195,7 @@ async function main() {
   const items = [...byUrl.values()]
     .filter(item => !item.deadlineAt || Date.parse(item.deadlineAt) >= Date.now())
     .filter(item => !/^(facebook|x|twitter|instagram|tiktok|youtube|threads|reddit)$/i.test((item.publisherName || "").trim()))
+    .map(item => ({ ...item, id: createHash("sha256").update(item.sourceUrl).digest("hex").slice(0, 24) }))
     .sort((a, b) => (Date.parse(b.publishedAt || "") || 0) - (Date.parse(a.publishedAt || "") || 0))
     .slice(0, MAX_ITEMS);
   await mkdir("data", { recursive: true });
