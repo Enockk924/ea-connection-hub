@@ -34,13 +34,13 @@ const FEEDS = [
 ];
 
 const KEYWORDS = [
-  ["government recruitment", /\b(public service|government recruitment|vacan(?:cy|cies)|recruitment|job openings?|jobs?)\b/i],
-  ["internships and apprenticeships", /\b(internship|interns|apprenticeship|apprentice)\b/i],
-  ["scholarships and education", /\b(scholarship|bursary|fellowship|education grant)\b/i],
-  ["tenders and procurement", /\b(tender|procurement|expression of interest|request for proposals?)\b/i],
-  ["funding and enterprise", /\b(grant|funding|fund|enterprise support|business support|loan programme)\b/i],
-  ["youth and skills", /\b(youth|training|skills development|recognition of prior learning|NYOTA|Hustler Fund)\b/i],
-  ["applications and calls", /\b(call for applications|applications open|apply now|application deadline)\b/i]
+  ["government recruitment", /\b(public service|government recruitment|vacan(?:cy|cies)|recruitment|job openings?|jobs?|emploi|recrutement|poste à pourvoir)\b/i],
+  ["internships and apprenticeships", /\b(internship|interns|apprenticeship|apprentice|stage|apprentissage)\b/i],
+  ["scholarships and education", /\b(scholarship|bursary|fellowship|education grant|bourse|bourses)\b/i],
+  ["tenders and procurement", /\b(tender|procurement|expression of interest|request for proposals?|appel d.?offres|marché public)\b/i],
+  ["funding and enterprise", /\b(grant|funding|fund|enterprise support|business support|loan programme|subvention|financement)\b/i],
+  ["youth and skills", /\b(youth|training|skills development|recognition of prior learning|NYOTA|Hustler Fund|formation|compétences|jeunesse)\b/i],
+  ["applications and calls", /\b(call for applications|applications open|apply now|application deadline|appel à candidatures|candidatures)\b/i]
 ];
 
 function decodeXml(value = "") {
