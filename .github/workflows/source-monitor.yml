@@ -43,6 +43,8 @@ jobs:
             echo "No feed changes to commit."
           else
             git commit -m "Update automated opportunity discovery feed"
+            git fetch origin main
+            git rebase origin/main
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
