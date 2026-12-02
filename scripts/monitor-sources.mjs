@@ -104,7 +104,7 @@ function tag(block, name) {
   return match ? decodeXml(match[1]) : "";
 }
 
-const STRONG_OPPORTUNITY_SIGNAL = /\b(vacanc(?:y|ies)|recruitment|job opening|internship|apprenticeship|scholarship|bursar(?:y|ies)|fellowship|tender|procurement|expression of interest|request for proposals?|request for quotations?|call for applications|call for proposals|applications open|apply now|application deadline|registration open|grant opportunity|funding opportunity|consultant opportunit(?:y|ies)|consultancy opportunit(?:y|ies))\b/i;
+const STRONG_OPPORTUNITY_SIGNAL = /\b(vacanc(?:y|ies)|recruitment|job opening|internship|apprenticeship|scholarship|bursar(?:y|ies)|fellowship|tender|procurement|expression of interest|request for proposals?|request for quotations?|call for applications|call for proposals|applications open|apply now|application deadline|registration open|grant opportunity|funding opportunity|consultant opportunit(?:y|ies)|consultancy opportunit(?:y|ies)|appel d.?offres|avis de manifestation d.?intérêt|appel à candidatures|emploi|recrutement|bourse|avis de vacance)\b/i;
 
 function classify(text) {
   return KEYWORDS.filter(([, pattern]) => pattern.test(text)).map(([label]) => label);
