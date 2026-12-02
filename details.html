@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Public listing details on EA Connection Hub."><meta name="theme-color" content="#102b25"><title>Listing Details | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f6f7f1;--line:#e3e9e2}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}a{color:var(--green);font-weight:750;text-decoration:none}.wrap{width:min(820px,calc(100% - 32px));margin:auto}header{background:#102b25;color:white;padding:17px 0}.brand{font-weight:850}.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#c9d9ce}main{padding:36px 0 64px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,34px)}.tag{color:var(--green);font-size:11px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}.panel h1{font-size:clamp(28px,5vw,42px);line-height:1.12;letter-spacing:-1px;margin:10px 0}.summary{color:var(--muted);white-space:pre-line}.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.fact{background:#f1f5ef;border-radius:12px;padding:12px}.fact b{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}.fact span{font-size:14px;overflow-wrap:anywhere}.body{white-space:pre-wrap;overflow-wrap:anywhere}.notice{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}.status{color:var(--muted)}.error{color:#9b3030}@media(max-width:520px){.facts{grid-template-columns:1fr}}
+</style></head>
+<body><header><div class="wrap"><a class="brand" href="./index.html" style="color:white">EA CONNECTION HUB<small>OPPORTUNITY HAS NO BORDERS</small></a></div></header>
+<main class="wrap"><p><a href="./browse.html">← Back to public directory</a></p><article class="panel" id="listing"><p class="status" id="status" role="status" aria-live="polite">Loading public listing…</p></article><aside class="notice"><strong>Safety reminder:</strong> A published listing is not a guarantee. Verify organisations and terms independently. Never share passwords, PINs or one-time codes, and never pay someone who promises employment.</aside></main>
+<script type="module">
+import {db} from "./firebase.js";
+import {doc,getDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const types={
+ jobs:{collection:"jobs",name:"Jobs & Recruitment",title:"title",description:"description",fields:["employmentType","workMode","sector","locationLabel","country","applicationDeadline","salaryMin","salaryMax","salaryCurrency","salaryPeriod","skills"]},
+ talent:{collection:"talentProfiles",name:"Talent & Work",title:"displayName",description:"summary",fields:["headline","experienceYears","availability","preferredCountries","skills","sectors"]},
+ vehicles:{collection:"vehicles",name:"Car Hire & Rentals",title:"make",description:"termsSummary",fields:["model","year","vehicleType","transmission","seats","locationLabel","country","pricingAmount","pricingCurrency","pricingUnit","availabilitySummary"]},
+ campaigns:{collection:"vehicleCampaigns",name:"Brand on Wheels",title:"campaignTitle",description:"vehicleRequirements",fields:["country","targetAreas","startDate","endDate","compensationAmount","compensationCurrency","compensationBasis"]},
+ businesses:{collection:"businesses",name:"Business Marketplace",title:"displayName",description:"description",fields:["category","services","productsSummary","locationLabel","country","websiteUrl"]},
+ opportunities:{collection:"opportunities",name:"Opportunities & Learning",title:"title",description:"description",fields:["type","providerName","countryScope","eligibilitySummary","deadline","lastCheckedAt","sourceUrl"]},
+ news:{collection:"newsArticles",name:"News & Insights",title:"title",description:"body",fields:["summary","authorName","publishedAt","updatedAt","sponsored","sponsorDisclosure","sourceLinks"]}
+};
+const params=new URLSearchParams(location.search), type=params.get("type"), id=params.get("id");
+const listing=document.querySelector("#listing"),status=document.querySelector("#status");
+function value(v){if(v===null||v===undefined)return "";if(Array.isArray(v))return v.map(value).filter(Boolean).join(", ");if(v&&typeof v.toDate==="function")return v.toDate().toLocaleDateString();if(typeof v==="string"||typeof v==="number"||typeof v==="boolean")return String(v);return ""}
+function text(tag,cls,content,parent=listing){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=content;parent.append(el);return el}
+function safeUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.href:""}catch{return ""}}
+async function load(){
+ const schema=types[type];
+ if(!schema||!id||id.length>150){throw new Error("This listing link is incomplete or invalid.");}
+ const snap=await getDoc(doc(db,schema.collection,id));
+ if(!snap.exists())throw new Error("This public listing is unavailable or may have been removed.");
+ const data=snap.data();
+ if(data.status!=="published"||(type==="talent"?!data.publicProfile:data.visibility!=="public"))throw new Error("This listing is not currently public.");
+ const expiry=data.expiresAt;
+ if(expiry&&typeof expiry.toDate==="function"&&expiry.toDate().getTime()<Date.now())throw new Error("This listing has expired and is no longer displayed.");
+ const title=type==="vehicles"?[value(data.make),value(data.model)].filter(Boolean).join(" "):value(data[schema.title]);
+ listing.replaceChildren();
+ text("div","tag",schema.name);
+ text("h1","",title||"Public listing");
+ if(type==="news"&&data.sponsored===true)text("p","notice","Sponsored content"+(value(data.sponsorDisclosure)?": "+value(data.sponsorDisclosure):""));
+ if(type!=="news"&&value(data[schema.description]))text("p","summary",value(data[schema.description]));
+ const facts=document.createElement("div");facts.className="facts";
+ for(const field of schema.fields){
+   const raw=data[field];const val=value(raw);if(!val)continue;
+   if(field==="description"||field==="body"||field==="summary"||field==="sourceLinks")continue;
+   const box=document.createElement("div");box.className="fact";
+   const label=document.createElement("b");label.textContent=field.replace(/([A-Z])/g," $1").replace(/^./,s=>s.toUpperCase());
+   const span=document.createElement("span");span.textContent=val;box.append(label,span);facts.append(box);
+ }
+ if(facts.children.length)listing.append(facts);
+ if(type==="news"&&value(data.body))text("div","body",value(data.body));
+ const url=safeUrl(data.websiteUrl)||safeUrl(data.sourceUrl);
+ if(url){const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=type==="opportunities"?"Visit original opportunity source":"Visit official website";listing.append(link);}
+ if(type==="opportunities"&&value(data.lastCheckedAt))text("p","status","Source last checked: "+value(data.lastCheckedAt));
+ text("p","notice","Published records can change or expire. Contact, application, booking and payment workflows are not enabled by this page.");
+}
+load().catch(error=>{console.error(error);status.className="status error";status.textContent=error.message||"Unable to load this listing.";});
+</script></body></html>
