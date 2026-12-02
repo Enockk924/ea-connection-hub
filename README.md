@@ -41,6 +41,8 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Firestore emulator allow/deny tests and GitHub Actions test workflow.
 - [x] Firebase Hosting deployment workflow.
 - [x] Dedicated recruitment-agency introduction section on the homepage.
+- [x] Production blueprint, owner revenue plan and staged release gates.
+- [x] Detailed Firestore schema contracts for all divisions, agency mandates and financial records.
 
 ### Not yet production features
 
@@ -60,9 +62,13 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 
 **Important:** A successful website deployment means the website files were published; it does not mean all business workflows are operational. Planned features must remain clearly labelled until implemented, tested and verified in the live environment. Do not treat sample data as real listings.
 
-## Complete production and revenue blueprint
+## Product, data and revenue blueprints
 
-See [docs/production-blueprint-and-revenue-plan.md](docs/production-blueprint-and-revenue-plan.md). It covers all divisions, role-based workspaces, recruitment-agency partnerships, AI assistant stages, security, payments, owner income streams, financial reporting, operational readiness and release gates.
+- [Production blueprint and revenue plan](docs/production-blueprint-and-revenue-plan.md)
+- [Firestore schema contracts](docs/firestore-schema-contracts.md)
+- [Role and data model baseline](docs/role-and-data-model.md)
+
+These documents describe the intended system; they do not mean the planned features are already active.
 
 ## Repository and live website
 
@@ -72,7 +78,6 @@ See [docs/production-blueprint-and-revenue-plan.md](docs/production-blueprint-an
 
 ## Development and security
 
-- Role and data model: [docs/role-and-data-model.md](docs/role-and-data-model.md)
 - Security rules: `firestore.rules`
 - Rules tests: `tests/firestore.rules.test.js`
 - CI workflows: `.github/workflows/`
