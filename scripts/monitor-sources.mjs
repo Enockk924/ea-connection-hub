@@ -110,6 +110,33 @@ function classify(text) {
   return KEYWORDS.filter(([, pattern]) => pattern.test(text)).map(([label]) => label);
 }
 
+// Only assign a closing deadline when the source explicitly labels one.
+// Date-only deadlines remain active through the end of that calendar day.
+function extractDeadline(text) {
+  const cue = /(?:deadline|closing date|closes? on|applications? close|submit(?:ting)? by|submission deadline|date limite|date de clôture|clôture le)\\s*[:：-]?\\s*([^.;|]{3,45})/i;
+  const match = String(text || "").match(cue);
+  if (!match) return null;
+  const value = match[1].trim();
+  let year, month, day, parsed;
+  let iso = value.match(/\\b(20\\d{2})-(\\d{1,2})-(\\d{1,2})\\b/);
+  let numeric = value.match(/\\b(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](20\\d{2})\\b/);
+  if (iso) {
+    year = Number(iso[1]); month = Number(iso[2]); day = Number(iso[3]);
+  } else if (numeric) {
+    day = Number(numeric[1]); month = Number(numeric[2]); year = Number(numeric[3]);
+  } else {
+    parsed = Date.parse(value);
+    if (!Number.isNaN(parsed)) {
+      const d = new Date(parsed);
+      year = d.getUTCFullYear(); month = d.getUTCMonth() + 1; day = d.getUTCDate();
+    }
+  }
+  if (!year || !month || !day) return null;
+  const date = new Date(Date.UTC(year, month - 1, day, 23, 59, 59));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() + 1 !== month || date.getUTCDate() !== day) return null;
+  return date.toISOString();
+}
+
 async function fetchFeed(source) {
   const response = await fetch(source.feedUrl, {
     headers: {
@@ -173,9 +200,15 @@ async function main() {
       // vacancy, application, procurement, scholarship or funding signal.
       if (!matchedTopics.length || !STRONG_OPPORTUNITY_SIGNAL.test(searchableText)) continue;
       const publishedAt = Number.isNaN(Date.parse(publishedRaw)) ? null : new Date(publishedRaw).toISOString();
+      const deadlineAt = extractDeadline(searchableText);
+      // Remove notices automatically once a clearly stated closing deadline has passed.
+      if (deadlineAt && Date.parse(deadlineAt) < Date.now()) {
+        byUrl.delete(sourceUrl);
+        continue;
+      }
       const id = Buffer.from(sourceUrl).toString("base64url").slice(0, 48);
       byUrl.set(sourceUrl, {
-        id, title: title.slice(0, 240), summary: description.slice(0, 700),
+        id, title: title.slice(0, 240), summary: description.slice(0, 700), deadlineAt,
         sourceName: source.name, publisherName: publisherName.slice(0, 120),
         sourceType: source.sourceType, country: source.country,
         sourceUrl, sourceSiteUrl: source.siteUrl, publishedAt,
@@ -190,6 +223,7 @@ async function main() {
   }
 
   const items = [...byUrl.values()]
+    .filter(item => !item.deadlineAt || Date.parse(item.deadlineAt) >= Date.now())
     .filter(item => !/^(facebook|x|twitter|instagram|tiktok|youtube|threads|reddit)$/i.test((item.publisherName || "").trim()))
     .sort((a, b) => (Date.parse(b.publishedAt || "") || 0) - (Date.parse(a.publishedAt || "") || 0))
     .slice(0, MAX_ITEMS);
@@ -200,7 +234,7 @@ async function main() {
     successfulFeeds,
     feedCount: FEEDS.length,
     sourceErrors,
-    monitoringMode: "RSS keyword discovery; human verification required before opportunity publication",
+    monitoringMode: "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
     items
   }, null, 2) + "\n");
   console.log("Monitored " + successfulFeeds + " of " + FEEDS.length + " feed(s); retained " + items.length + " discovery leads.");
