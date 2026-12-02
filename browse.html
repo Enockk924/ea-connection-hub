@@ -63,7 +63,7 @@
     {key:"campaigns",name:"Brand on Wheels",collection:"vehicleCampaigns",title:"campaignTitle",description:"vehicleRequirements",country:"country",location:null,extra:["compensationCurrency","compensationAmount","compensationBasis"]},
     {key:"businesses",name:"Business Marketplace",collection:"businesses",title:"displayName",description:"description",country:"country",location:"locationLabel",extra:["category"]},
     {key:"opportunities",name:"Opportunities & Learning",collection:"opportunities",title:"title",description:"eligibilitySummary",country:null,location:null,extra:["type","providerName"]},
-    {key:"news",name:"News & Insights",collection:"newsArticles",title:"title",description:"summary",country:null,location:null,extra:["authorName"]}
+    {key:"news",name:"News & Insights",collection:"newsArticles",title:"title",description:"summary",country:"country",location:null,extra:["authorName"]}
   ];
   const params = new URLSearchParams(location.search);
   const searchInput = document.querySelector("#search");
@@ -125,7 +125,7 @@
     const country = countryInput.value;
     const filtered = records.filter(record => {
       if (category !== "all" && record.category !== category) return false;
-      if (country !== "all" && record.country !== country && !(record.preferredCountries || []).includes(country) && !(record.countryScope || []).includes(country)) return false;
+      if (country !== "all" && record.country !== country && !(record.preferredCountries || []).includes(country) && !(record.countryScope || []).includes(country) && !(record.category === "news" && !record.country)) return false;
       if (term && !record.searchText.includes(term)) return false;
       if (record.expiresAt && record.expiresAt < Date.now()) return false;
       if (record.deadline && record.deadline < Date.now()) return false;
@@ -173,7 +173,7 @@
           const locationLabel = clean(data[source.location]);
           const description = clean(data[source.description]);
           const searchable = [title,description,locationLabel,countryCode,...extras,clean(data.headline),clean(data.skills),clean(data.sectors),clean(data.providerName)].join(" ").toLowerCase();
-          return {id:document.id,category:source.key,categoryName:source.name,title,description,country:countryCode,countryName:countryMap[countryCode] || "",preferredCountries:Array.isArray(data.preferredCountries)?data.preferredCountries:[],countryScope:Array.isArray(data.countryScope)?data.countryScope:[],location:locationLabel,extras,searchText:searchable,publishedAt:timestamp(data.publishedAt),expiresAt:timestamp(data.expiresAt),deadline:timestamp(data.applicationDeadline||data.deadline)};
+          return {id:document.id,category:source.key,categoryName:source.name,title,description,country:countryCode,countryName:countryMap[countryCode] || (source.key === "news" && !countryCode ? "East Africa" : ""),preferredCountries:Array.isArray(data.preferredCountries)?data.preferredCountries:[],countryScope:Array.isArray(data.countryScope)?data.countryScope:[],location:locationLabel,extras,searchText:searchable,publishedAt:timestamp(data.publishedAt),expiresAt:timestamp(data.expiresAt),deadline:timestamp(data.applicationDeadline||data.deadline)};
         });
       } catch (error) {
         console.warn("Public directory source unavailable:",source.collection,error);
