@@ -5,7 +5,7 @@
 ## 1. What is implemented
 
 - GitHub Actions scheduled monitor runs every six hours and can also be started manually.
-- The monitor reads a public RSS feed from Kenya News Agency over HTTPS.
+- The monitor reads Google News keyword RSS search feeds for all six launch countries over HTTPS and also attempts the Kenya News Agency public RSS endpoint.
 - It extracts headline, short summary, publisher, source URL and publication date.
 - Keyword matching identifies possible jobs, internships, scholarships, tenders, funding, youth and training stories.
 - Duplicate source URLs are collapsed; the newest 80 matching leads are retained.
@@ -15,12 +15,12 @@
 
 ## 2. Current limitations
 
-- The first scheduled feed is Kenya-only. It does not yet monitor all six countries or all official institutions.
+- The six-country coverage currently comes from a news-search aggregator, not direct feeds from each government. The Kenya News Agency endpoint timed out in the first test run. Direct institution feeds and documented APIs still need to be added and verified.
 - A public RSS feed may include general news and may omit opportunities. Keyword matching can create false positives and miss relevant stories.
 - The monitor does not log in, bypass CAPTCHA, scrape protected portals, or write to Firestore.
 - No announcement is automatically represented as an approved job, grant, tender or scholarship listing.
 - A human editor must open the original source, confirm the issuer, eligibility, deadline and application route, and then publish a properly sourced opportunity through a trusted moderation workflow.
-- The initial RSS endpoint should be periodically checked for availability and source terms. Add a feed only after its owner, URL, terms and reliability are reviewed.
+- Each endpoint should be periodically checked for availability and source terms. Add a direct institutional feed only after its owner, URL, terms and reliability are reviewed.
 - The pipeline is a scheduled discovery aid, not a guarantee of instant or exhaustive coverage.
 
 ## 3. Safe expansion plan
@@ -69,7 +69,7 @@ Build revenue around organisations and optional business services:
 
 ## 7. Technical deployment
 
-The monitor runs on GitHub Actions and commits only the public discovery JSON. A separate Firebase Hosting workflow publishes the radar page and JSON. No Firebase service-account key is stored in source code. The current monitor has no Firestore write credentials and cannot approve or publish Firestore records.
+The monitor runs on GitHub Actions and commits only the public discovery JSON. When the feed changes, the monitor workflow deploys the refreshed radar data and page to Firebase Hosting. No Firebase service-account key is stored in source code. The current monitor has no Firestore write credentials and cannot approve or publish Firestore records.
 
 ## 8. Release gates
 
