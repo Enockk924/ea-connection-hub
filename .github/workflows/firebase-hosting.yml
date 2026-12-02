@@ -8,6 +8,8 @@ on:
       - "browse.html"
       - "details.html"
       - "sources.html"
+      - "radar.html"
+      - "data/**"
       - "auth.html"
       - "firebase.js"
       - "assets/**"
