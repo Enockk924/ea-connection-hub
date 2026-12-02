@@ -1,9 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T22:57:46.719Z",
+  "generatedAt": "2026-12-02T23:23:19.774Z",
   "successfulFeeds": 7,
-  "feedCount": 7,
-  "sourceErrors": [],
+  "feedCount": 11,
+  "sourceErrors": [
+    {
+      "source": "afdb-vacancies",
+      "message": "HTTP 403"
+    },
+    {
+      "source": "afdb-consultants",
+      "message": "HTTP 403"
+    },
+    {
+      "source": "afdb-project-procurement",
+      "message": "HTTP 403"
+    },
+    {
+      "source": "afdb-corporate-procurement",
+      "message": "HTTP 403"
+    }
+  ],
   "monitoringMode": "RSS keyword discovery; human verification required before opportunity publication",
   "items": [
     {
