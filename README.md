@@ -2,16 +2,11 @@
 
 **Opportunity has no borders.**
 
-EA Connection Hub is a planned regional platform connecting people, employers, agencies, vehicle owners, advertisers and businesses across East Africa.
+EA Connection Hub is being built as a regional platform connecting people, employers, recruitment agencies, vehicle owners, advertisers and businesses across East Africa.
 
 ## Initial regional scope
 
-- Kenya
-- Uganda
-- Tanzania
-- Rwanda
-- Burundi
-- South Sudan
+Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 
 ## Platform divisions
 
@@ -23,90 +18,80 @@ EA Connection Hub is a planned regional platform connecting people, employers, a
 6. **EA Opportunities & Learning** — tenders, scholarships, training, funding and other opportunities.
 7. **EA Connect News & Insights** — original regional reporting and practical explainers, with clear sourcing and sponsored-content labelling.
 
-## Development principles
+## Product principles
 
 - Public browsing should not require registration.
-- Registration is required for actions such as applying, publishing listings, managing rentals or running campaigns.
+- Registration is required for account actions such as applying, publishing listings, managing rentals or running campaigns.
 - Role-based accounts and dashboards.
-- Recruitment agencies can manage vacancies for multiple client companies.
-- Job seeker access remains free as the baseline.
-- Verification, reporting, moderation and transparent charges are core requirements.
-- Never publish fabricated listings, testimonials, news or partner claims.
-- Do not activate payments or commissions until the legal, tax, consumer-protection and data-protection requirements for the relevant countries have been reviewed.
+- Recruitment agencies can work for multiple employers only through explicit, scoped authorisation.
+- Job-seeker access and applying should remain free as the baseline.
+- Verification, reporting, moderation, privacy and transparent charges are core requirements.
+- Never publish fabricated listings, testimonials, news, income claims or partner claims.
+- Do not activate payments or commissions until provider onboarding and legal, tax, consumer-protection and data-protection requirements have been reviewed in the relevant countries.
 
-## Current status
+## Current implementation status
 
-### Completed foundations
+### Existing foundations
 
-- [x] Dedicated public GitHub repository created.
-- [x] Initial responsive homepage committed, including three advertisement placeholders.
-- [x] Firebase project, Cloud Firestore database and Email/Password authentication provider configured.
-- [x] Firebase web app registered and client initialization committed to the repository.
-- [x] Account access page committed at `auth.html`.
-- [x] Initial role and data model documented.
-- [x] Secure role-request pathway added to the proposed Firestore rules, with automated allow/deny tests.
-- [x] Latest GitHub Actions Firestore emulator test run passed on 1 December 2026.
+- [x] Public GitHub repository and responsive homepage.
+- [x] Firebase project and web app configuration.
+- [x] Firebase Authentication account-access page with email/password flows.
+- [x] Role-request flow; requested roles do not grant privileges automatically.
+- [x] Firestore role/data baseline and deny-by-default security approach.
+- [x] Firestore emulator allow/deny tests and GitHub Actions test workflow.
+- [x] Firebase Hosting deployment workflow.
+- [x] Dedicated recruitment-agency introduction section on the homepage.
 
-### Still to build and verify
+### Not yet production features
 
-- [ ] Complete role-specific permissions for all approved user workflows.
-- [ ] Role-based profiles and dashboards.
-- [ ] Jobs, talent, car hire, advertising and marketplace workflows.
-- [ ] News publishing and editorial controls.
-- [ ] Moderation, reporting, verification and privacy controls.
-- [ ] Full security review and live deployment.
-- [ ] Live-browser testing of registration, sign-in, email verification and password reset.
-- [ ] Custom domain and AdSense readiness review.
+- [ ] Public live listing search and detail pages.
+- [ ] Complete role-specific dashboards and profile workflows.
+- [ ] Employer vacancy publishing and applicant tracking.
+- [ ] Agency approval, public directory, agency workspace and employer mandates.
+- [ ] Talent discovery with private-data protections.
+- [ ] Vehicle listings, rental enquiries and confirmed booking workflow.
+- [ ] Vehicle advertising campaign workflow.
+- [ ] Business directory and marketplace enquiries.
+- [ ] Reviewed opportunities directory and editorial publishing.
+- [ ] Moderation, reporting, verification and support operations.
+- [ ] Professional AI assistant connected to approved knowledge and real public listings.
+- [ ] Payment provider onboarding, subscriptions, checkout, refunds and owner finance dashboard.
+- [ ] End-to-end production security, privacy, accessibility and operational review.
 
-**Important:** The current homepage is an early public-facing project shell. Accounts, live listings, applications, rentals, payments and news publishing are not yet operational. Do not treat it as a production service.
+**Important:** A successful website deployment means the website files were published; it does not mean all business workflows are operational. Planned features must remain clearly labelled until implemented, tested and verified in the live environment. Do not treat sample data as real listings.
 
-## Repository
+## Complete production and revenue blueprint
 
-https://github.com/Enockk924/ea-connection-hub
+See [docs/production-blueprint-and-revenue-plan.md](docs/production-blueprint-and-revenue-plan.md). It covers all divisions, role-based workspaces, recruitment-agency partnerships, AI assistant stages, security, payments, owner income streams, financial reporting, operational readiness and release gates.
 
-## Account access
+## Repository and live website
 
-- The account access page is committed at `auth.html`.
-- The homepage links to the sign-in and registration page.
-- The page is designed for Firebase Authentication email/password registration, sign-in, email verification and password reset.
-- The page has not yet been deployed or tested in a live browser.
-- Role-specific profiles and dashboards are not active.
-- Do not treat this early account page as evidence that job applications, employer listings, rentals or payments are operational.
+- Repository: https://github.com/Enockk924/ea-connection-hub
+- Website: https://ea-connection-hub.web.app
+- Account access page: https://ea-connection-hub.web.app/auth.html
 
-## Firestore security baseline
+## Development and security
 
-- A conservative `firestore.rules` file is committed for review and later deployment.
-- Public discovery reads are limited to explicitly published/public records in the named listing collections.
-- User account records are private to the signed-in owner and trusted admins.
-- Application and rental-enquiry records are not publicly readable; client writes remain disabled until their schemas and validation are implemented.
-- Listing writes and administrative access require a trusted server-side Firebase Authentication custom claim.
-- A signed-in user can submit a limited role request for their own account; users cannot approve their own requests or grant themselves admin access.
-- Unlisted collections are denied by default.
-- These proposed rules have **not** been published to Firebase or tested in the Firebase Rules Playground. The live Firebase database should remain on its existing deny-all rules until the complete permission model is reviewed and approved.
+- Role and data model: [docs/role-and-data-model.md](docs/role-and-data-model.md)
+- Security rules: `firestore.rules`
+- Rules tests: `tests/firestore.rules.test.js`
+- CI workflows: `.github/workflows/`
 
-## Local Firestore rules tests
+The current rules and tests are a security foundation, not proof that every proposed workflow has been implemented. Every new collection and user action must have a written schema, least-privilege rules, positive and negative tests, and a reviewed deployment before it is exposed to real users.
 
-- [x] Added Firebase Emulator configuration in `firebase.json`.
-- [x] Added isolated Node test dependencies and scripts in `package.json`.
-- [x] Added automated allow/deny tests in `tests/firestore.rules.test.js`.
-- [x] Added tests for the restricted role-request creation and protection against unauthorized changes.
-- [x] GitHub Actions Firestore emulator test run passed on 1 December 2026, including the role-request tests.
-
-Run locally with Node.js installed:
+Run the Firestore rules suite locally with Node.js installed:
 
 ```sh
 npm install
 npm run test:rules
 ```
 
-The test command targets the isolated emulator project ID `ea-connection-hub-rules-test`, not the live Firebase project. The emulator uses the repository's `firestore.rules` file. The passing automated suite is an important development check, but it does not mean all role-specific workflows are implemented or that the proposed rules are ready for production. Extend the tests as each workflow is built. Do not publish the proposed rules to the live Firebase project until the complete permission model is implemented and reviewed.
+The test command targets an isolated emulator project ID, not the live production database.
 
-## Role and data model
+## Revenue policy
 
-- The first role and data model specification is documented in [docs/role-and-data-model.md](docs/role-and-data-model.md).
-- It defines the account approval lifecycle, listing ownership, moderation, private workflow collections and release gates.
-- This is a design baseline; full role-specific permissions and dashboards are not yet enabled.
+Potential platform income includes optional agency subscriptions, featured vacancies, employer packages, premium business profiles, vehicle-campaign service fees, rental service fees, clearly labelled advertising and disclosed partnerships. These are planned revenue models, not currently active income. Do not charge job seekers to apply or promise jobs or earnings. Do not call gross sales profit. The owner finance dashboard must reconcile provider transactions, refunds, fees, taxes, settlements and payouts.
 
-## Advertising placement preparation
+## Advertising
 
-Three responsive advertisement spaces have been added to the homepage layout. They are reserved placeholders only: no advertising network script, live ads, tracking code or AdSense account approval is implied. AdSense code should only be added after the site is deployed, the required pages and original content are ready, and the site has been reviewed for policy compliance.
+Three responsive advertisement spaces are reserved in the homepage layout. They are placeholders only; no advertising network script, live ads or AdSense approval is implied. Advertising should be enabled only after original content, policy pages, traffic quality and applicable platform requirements have been reviewed.
