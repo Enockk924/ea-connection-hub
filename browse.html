@@ -15,7 +15,7 @@
     .filters{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;align-items:end;box-shadow:0 8px 28px #142b2508}
     label{display:block;font-size:12px;font-weight:800;margin:0 0 6px}input,select{width:100%;min-height:46px;border:1px solid #cbd7ce;border-radius:10px;padding:10px 12px;font:inherit;background:white;color:var(--ink)}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #146b5040;outline-offset:2px}
     button,.btn{border:0;border-radius:999px;background:var(--green);color:white;font-weight:800;padding:12px 18px;min-height:46px;font:inherit;cursor:pointer}.btn.secondary{background:#edf5e8;color:var(--ink)}
-    .meta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 14px;color:var(--muted);font-size:13px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-height:220px}.tag{font-size:10px;font-weight:850;letter-spacing:1px;text-transform:uppercase;color:var(--green)}.card h2{font-size:18px;line-height:1.25;margin:10px 0 7px}.card p{font-size:13px;color:var(--muted);margin:0 0 12px;white-space:pre-line}.details{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:10px}.pill{background:#f0f4ee;color:#41554a;border-radius:99px;padding:5px 9px;font-size:11px}.empty,.notice{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;text-align:center;color:var(--muted)}.empty h2{color:var(--ink);margin:0 0 8px}.empty p{margin:0 auto 15px;max-width:560px;font-size:14px}.notice{margin-top:16px;font-size:13px;text-align:left}.status{font-size:13px;color:var(--muted);min-height:22px}.status.error{color:var(--red)}.status.ok{color:var(--green)}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 14px;color:var(--muted);font-size:13px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-height:220px}.tag{font-size:10px;font-weight:850;letter-spacing:1px;text-transform:uppercase;color:var(--green)}.card h2{font-size:18px;line-height:1.25;margin:10px 0 7px}.card .open{display:inline-block;margin-top:12px;font-size:13px;color:var(--green);font-weight:850}.card p{font-size:13px;color:var(--muted);margin:0 0 12px;white-space:pre-line}.details{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:10px}.pill{background:#f0f4ee;color:#41554a;border-radius:99px;padding:5px 9px;font-size:11px}.empty,.notice{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;text-align:center;color:var(--muted)}.empty h2{color:var(--ink);margin:0 0 8px}.empty p{margin:0 auto 15px;max-width:560px;font-size:14px}.notice{margin-top:16px;font-size:13px;text-align:left}.status{font-size:13px;color:var(--muted);min-height:22px}.status.error{color:var(--red)}.status.ok{color:var(--green)}
     footer{background:#102b25;color:#dbe7de;padding:24px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     @media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters .wide{grid-column:1/-1}.results{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:520px){.head{align-items:flex-start}.nav{gap:4px}.nav a{padding:8px;font-size:12px}.filters,.results{grid-template-columns:1fr}.filters .wide{grid-column:auto}.meta{align-items:flex-start;flex-direction:column}.card{min-height:0}}
@@ -92,6 +92,8 @@
       if (category !== "all" && record.category !== category) return false;
       if (country !== "all" && record.country !== country && !(record.preferredCountries || []).includes(country) && !(record.countryScope || []).includes(country)) return false;
       if (term && !record.searchText.includes(term)) return false;
+      if (record.expiresAt && record.expiresAt < Date.now()) return false;
+      if (record.deadline && record.deadline < Date.now()) return false;
       return true;
     });
     resultsNode.replaceChildren();
@@ -109,6 +111,11 @@
       if (record.countryName) addText(details,"span","pill",record.countryName);
       for (const item of record.extras.slice(0,3)) addText(details,"span","pill",item);
       card.append(details);
+      const open = document.createElement("a");
+      open.className = "open";
+      open.href = "./details.html?type=" + encodeURIComponent(record.category) + "&id=" + encodeURIComponent(record.id);
+      open.textContent = "View listing details →";
+      card.append(open);
       resultsNode.append(card);
     }
   }
@@ -131,7 +138,7 @@
           const locationLabel = clean(data[source.location]);
           const description = clean(data[source.description]);
           const searchable = [title,description,locationLabel,countryCode,...extras,clean(data.headline),clean(data.skills),clean(data.sectors),clean(data.providerName)].join(" ").toLowerCase();
-          return {category:source.key,categoryName:source.name,title,description,country:countryCode,countryName:countryMap[countryCode] || "",preferredCountries:Array.isArray(data.preferredCountries)?data.preferredCountries:[],countryScope:Array.isArray(data.countryScope)?data.countryScope:[],location:locationLabel,extras,searchText:searchable,publishedAt:timestamp(data.publishedAt)};
+          return {id:document.id,category:source.key,categoryName:source.name,title,description,country:countryCode,countryName:countryMap[countryCode] || "",preferredCountries:Array.isArray(data.preferredCountries)?data.preferredCountries:[],countryScope:Array.isArray(data.countryScope)?data.countryScope:[],location:locationLabel,extras,searchText:searchable,publishedAt:timestamp(data.publishedAt),expiresAt:timestamp(data.expiresAt),deadline:timestamp(data.applicationDeadline||data.deadline)};
         });
       } catch (error) {
         console.warn("Public directory source unavailable:",source.collection,error);
