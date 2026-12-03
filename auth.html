@@ -319,7 +319,16 @@
       }
     });
 
-    setMode("signin");
+    const requestedRole = new URLSearchParams(window.location.search).get("role");
+    const allowedRoles = new Set(["employer", "recruitmentAgency", "business", "vehicleOwner", "advertiser", "jobSeeker", "customer"]);
+    if (requestedRole && allowedRoles.has(requestedRole)) {
+      setMode("signup");
+      accountRole.value = requestedRole;
+      const roleLabels = { employer: "employer", recruitmentAgency: "recruitment agency", business: "business", vehicleOwner: "vehicle owner", advertiser: "advertiser", jobSeeker: "job seeker", customer: "customer" };
+      intro.textContent = "Create your " + roleLabels[requestedRole] + " account. Your request will be reviewed before any role permissions are granted.";
+    } else {
+      setMode("signin");
+    }
   </script>
 </body>
 </html>
