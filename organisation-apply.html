@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Apply to register your organisation on EA Connection Hub.">
+<meta name="theme-color" content="#102b25"><title>Organisation Application | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--lime:#c9ef78;--cream:#f4f7f1;--line:#e1e9e1}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.top{background:#102b25;color:white;padding:18px max(20px,calc((100% - 900px)/2));display:flex;justify-content:space-between;gap:16px}.top a{color:#e7f1e8;text-decoration:none;font-size:13px;font-weight:800}.wrap{max-width:900px;margin:auto;padding:32px 20px 60px}.eyebrow{color:var(--green);font-size:11px;font-weight:900;letter-spacing:1.7px}.hero h1{font-size:clamp(28px,5vw,40px);letter-spacing:-1px;margin:8px 0}.muted{color:var(--muted);font-size:13px;line-height:1.65}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px;box-shadow:0 8px 24px #163d2910}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:800}input,select,textarea{width:100%;border:1px solid #d8e2d9;border-radius:10px;padding:12px;font:inherit;font-size:14px;color:var(--ink);background:white}textarea{min-height:110px;resize:vertical}.hint{font-size:11px;color:var(--muted);line-height:1.5}.btn{border:0;border-radius:999px;padding:12px 18px;background:var(--green);color:white;font-weight:850;font-size:13px;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.notice{padding:14px;border-radius:12px;background:#f3f7ed;border:1px solid var(--line);font-size:13px;line-height:1.6;margin-top:16px}.error{background:#fff1ef;color:#8b3028}.hidden{display:none!important}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}@media(max-width:650px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:18px}.wrap{padding-top:24px}}
+</style>
+</head>
+<body>
+<header class="top"><a href="./index.html">EA CONNECTION HUB</a><a href="./account.html">My Account ↗</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">ORGANISATION ONBOARDING · PILOT</div><h1>Bring your organisation into the Hub.</h1><p class="muted">Submit your organisation details for review. This is an application only: it does not create a public profile, approve your organisation, or grant employer, agency, advertising or provider permissions.</p></section>
+<div id="signed-out" class="card hidden"><h2>Sign in first</h2><p class="muted">Organisation applications are connected to a verified EA Connection Hub account.</p><a class="btn" href="./auth.html">Sign in / Register</a></div>
+<div id="unverified" class="card hidden"><h2>Verify your email to continue</h2><p class="muted">Please verify the email address on your EA Connection Hub account, then return here and refresh this page.</p><a class="btn" href="./account.html">Go to my account</a></div>
+<div id="application-card" class="card hidden">
+<div id="existing" class="hidden"><div class="eyebrow">APPLICATION RECEIVED</div><h2>Your organisation request is on record.</h2><p class="muted" id="existing-detail">Your application is awaiting review.</p><div class="notice">Your request remains private while it is reviewed. Do not submit another application from this account. Approval is performed by the platform review team.</div><div class="actions"><a class="btn" href="./account.html">Return to account centre</a></div></div>
+<form id="org-form">
+<div class="eyebrow">ORGANISATION DETAILS</div><h2>Application form</h2><p class="muted">Use accurate information. Do not upload identity documents or confidential registration files here; evidence collection will be handled separately if required.</p>
+<div class="grid">
+<div class="field"><label for="organisationType">Organisation type</label><select id="organisationType" required><option value="">Choose type</option><option value="employer">Employer / company hiring staff</option><option value="recruitmentAgency">Recruitment agency</option><option value="rentalProvider">Car hire / mobility provider</option><option value="advertiser">Fleet media / advertiser</option><option value="business">Business / service provider</option></select></div>
+<div class="field"><label for="country">Country of operation</label><select id="country" required><option value="">Choose country</option><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select></div>
+<div class="field"><label for="legalName">Registered / legal name</label><input id="legalName" maxlength="120" required placeholder="Name as officially registered"></div>
+<div class="field"><label for="displayName">Public-facing name</label><input id="displayName" maxlength="80" required placeholder="Name customers know"></div>
+<div class="field"><label for="city">Main city / town</label><input id="city" maxlength="80" required placeholder="e.g. Nairobi"></div>
+<div class="field"><label for="websiteUrl">Website (optional)</label><input id="websiteUrl" type="url" maxlength="200" placeholder="https://example.com"><span class="hint">Use a secure https:// link.</span></div>
+<div class="field full"><label for="contactEmail">Business contact email</label><input id="contactEmail" type="email" maxlength="160" required placeholder="name@organisation.com"></div>
+<div class="field full"><label for="description">What does your organisation do?</label><textarea id="description" minlength="20" maxlength="600" required placeholder="Briefly describe your services, sector and the opportunities you want to use EA Connection Hub for."></textarea><span class="hint">20–600 characters. Do not include passwords, payment details or sensitive personal information.</span></div>
+</div>
+<div class="notice">Privacy and trust: these details are submitted privately for review. They are not automatically published. Public visibility and any account permissions require a separate approval process.</div>
+<div id="message" class="notice hidden" role="status"></div>
+<div class="actions"><button class="btn" id="submit" type="submit">Submit organisation for review</button><a class="btn" style="background:#edf3ec;color:#146b50;text-decoration:none" href="./account.html">Cancel</a></div>
+</form>
+</div>
+</main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+const $=id=>document.getElementById(id);
+const form=$("org-form");
+function message(text,error=false){$("message").textContent=text;$("message").classList.remove("hidden");$("message").classList.toggle("error",error);}
+onAuthStateChanged(auth,async user=>{
+ if(!user){$("signed-out").classList.remove("hidden");return;}
+ if(!user.emailVerified){$("unverified").classList.remove("hidden");return;}
+ $("application-card").classList.remove("hidden");
+ $("contactEmail").value=user.email||"";
+ try{
+  const snap=await getDoc(doc(db,"organisationRequests",user.uid));
+  if(snap.exists()){
+   const data=snap.data();form.classList.add("hidden");$("existing").classList.remove("hidden");
+   const states={pending:"Your application is awaiting review.",approved:"Your organisation request has been approved. The next setup steps will be communicated separately.",rejected:"Your application was reviewed and requires changes. Please contact the Hub team for guidance."};
+   $("existing-detail").textContent=(states[data.status]||"Your application status is "+String(data.status||"under review")+".")+" Organisation: "+(data.displayName||data.legalName||"Not specified")+".";
+  }
+ }catch(error){console.error(error);message("We couldn't check your application status. Refresh and try again before submitting.",true);$("submit").disabled=true;}
+});
+form.addEventListener("submit",async event=>{
+ event.preventDefault();const user=auth.currentUser;if(!user||!user.emailVerified){message("Please sign in with a verified email address before submitting.",true);return;}
+ const button=$("submit");button.disabled=true;button.textContent="Submitting securely…";
+ const value=id=>$(id).value.trim();
+ const data={uid:user.uid,organisationType:value("organisationType"),legalName:value("legalName"),displayName:value("displayName"),country:value("country"),city:value("city"),websiteUrl:value("websiteUrl"),contactEmail:value("contactEmail"),description:value("description"),status:"pending",createdAt:serverTimestamp()};
+ try{
+  await setDoc(doc(db,"organisationRequests",user.uid),data);
+  form.classList.add("hidden");$("existing").classList.remove("hidden");
+  $("existing-detail").textContent="Your application for "+data.displayName+" has been received and is awaiting review. It is not yet an approved public organisation.";
+ }catch(error){console.error(error);message("We couldn't submit your application. Check your details and try again. If the request was already submitted, return to your account centre.",true);button.disabled=false;button.textContent="Submit organisation for review";}
+});
+</script>
+</body></html>
