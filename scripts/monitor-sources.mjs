@@ -31,6 +31,18 @@ const FEEDS = [
     sourceType: "Public news RSS feed",
     allowedHosts: ["www.kenyanews.go.ke", "kenyanews.go.ke"],
     note: "Public RSS endpoint; matching stories are discovery leads, not confirmed open opportunities."
+  },
+  {
+    id: "afdb-east-africa-vacancies",
+    name: "African Development Bank — vacancies",
+    country: "REGIONAL",
+    feedUrl: "https://www.afdb.org/en/vacancies/news-and-events/rss",
+    siteUrl: "https://www.afdb.org/en/about-us/careers/current-vacancies",
+    sourceType: "Official institutional vacancies feed",
+    allowedHosts: ["www.afdb.org"],
+    requireStrongSignal: false,
+    regionPattern: /\\b(Kenya|Uganda|Tanzania|Rwanda|Burundi|South Sudan|East Africa|Nairobi|Kampala|Dar es Salaam|Kigali|Bujumbura|Juba)\\b/i,
+    note: "Official AfDB vacancies feed; retain only notices whose indexed text identifies an East African location."
   }
 ];
 
@@ -192,7 +204,9 @@ async function main() {
       // The headline itself must carry a clear action signal. This avoids
       // turning general reporting about jobs, training or recruitment into
       // apparent opportunities merely because those words appear in a story.
-      if (!matchedTopics.length || !STRONG_OPPORTUNITY_SIGNAL.test(title)) continue;
+      if (!matchedTopics.length) continue;
+      if (source.requireStrongSignal !== false && !STRONG_OPPORTUNITY_SIGNAL.test(title)) continue;
+      if (source.regionPattern && !source.regionPattern.test(searchableText)) continue;
       eligibleSourceUrls.add(sourceUrl);
       const publishedAt = Number.isNaN(Date.parse(publishedRaw)) ? null : new Date(publishedRaw).toISOString();
       const deadlineAt = extractDeadline(searchableText);
