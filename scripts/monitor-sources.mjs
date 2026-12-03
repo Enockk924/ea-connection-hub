@@ -71,6 +71,16 @@ function classify(text) {
   return KEYWORDS.filter(([, pattern]) => pattern.test(text)).map(([label]) => label);
 }
 
+const MAX_DISCOVERY_AGE_DAYS = 30;
+
+function isFreshLead(item) {
+  const deadline = item.deadlineAt ? Date.parse(item.deadlineAt) : NaN;
+  if (!Number.isNaN(deadline) && deadline >= Date.now()) return true;
+  const published = item.publishedAt ? Date.parse(item.publishedAt) : NaN;
+  if (Number.isNaN(published)) return false;
+  return Date.now() - published <= MAX_DISCOVERY_AGE_DAYS * 24 * 60 * 60 * 1000;
+}
+
 // Only assign a closing deadline when the source explicitly labels one.
 // Date-only deadlines remain active through the end of that calendar day.
 function extractDeadline(text) {
@@ -192,13 +202,22 @@ async function main() {
         continue;
       }
       const id = createHash("sha256").update(sourceUrl).digest("hex").slice(0, 24);
-      byUrl.set(sourceUrl, {
+      const candidate = {
         id, title: title.slice(0, 240), summary: description.slice(0, 700), deadlineAt,
         sourceId: source.id, sourceName: source.name, publisherName: publisherName.slice(0, 120),
         sourceType: source.sourceType, country: source.country,
         sourceUrl, sourceSiteUrl: source.siteUrl, publishedAt,
         topics: matchedTopics, discoveryStatus: "lead-needs-review",
         disclaimer: "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+      };
+      // Do not keep undated or older-than-30-day discovery leads unless
+      // the source explicitly states a future closing deadline.
+      if (!isFreshLead(candidate)) {
+        byUrl.delete(sourceUrl);
+        continue;
+      }
+      byUrl.set(sourceUrl, {
+        ...candidate
       });
     }
 
@@ -217,6 +236,7 @@ async function main() {
   }
 
   const items = [...byUrl.values()]
+    .filter(isFreshLead)
     .filter(item => !item.deadlineAt || Date.parse(item.deadlineAt) >= Date.now())
     .filter(item => !/^(facebook|x|twitter|instagram|tiktok|youtube|threads|reddit)$/i.test((item.publisherName || "").trim()))
     .map(item => ({ ...item, id: createHash("sha256").update(item.sourceUrl).digest("hex").slice(0, 24) }))
