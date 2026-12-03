@@ -241,6 +241,40 @@ describe("Firestore security rules", () => {
     }));
   });
 
+
+  it("allows verified users to submit and read only their own organisation request", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    const request = {
+      uid: "user-a", organisationType: "employer", legalName: "Example Limited",
+      displayName: "Example", country: "KE", city: "Nairobi", websiteUrl: "https://example.com",
+      contactEmail: "hello@example.com", description: "A real organisation applying to join the regional hub.",
+      status: "pending", createdAt: serverTimestamp()
+    };
+    await assertSucceeds(setDoc(doc(ownerDb, "organisationRequests/user-a"), request));
+    await assertSucceeds(getDoc(doc(ownerDb, "organisationRequests/user-a")));
+    await assertFails(getDoc(doc(otherDb, "organisationRequests/user-a")));
+    await assertFails(setDoc(doc(ownerDb, "organisationRequests/user-b"), { ...request, uid: "user-b" }));
+    await assertFails(setDoc(doc(ownerDb, "organisationRequests/user-a"), request));
+  });
+
+  it("rejects unverified, unsafe, malformed or self-approved organisation requests", async () => {
+    const unverifiedDb = testEnv.authenticatedContext("user-a", { email_verified: false }).firestore();
+    const verifiedDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const base = {
+      uid: "user-a", organisationType: "employer", legalName: "Example Limited",
+      displayName: "Example", country: "KE", city: "Nairobi", websiteUrl: "",
+      contactEmail: "hello@example.com", description: "A real organisation applying to join the regional hub.",
+      status: "pending", createdAt: serverTimestamp()
+    };
+    await assertFails(setDoc(doc(unverifiedDb, "organisationRequests/user-a"), base));
+    await assertFails(setDoc(doc(verifiedDb, "organisationRequests/user-a"), { ...base, status: "approved" }));
+    await assertFails(setDoc(doc(verifiedDb, "organisationRequests/user-a"), { ...base, organisationType: "admin" }));
+    await assertFails(setDoc(doc(verifiedDb, "organisationRequests/user-a"), { ...base, country: "XX" }));
+    await assertFails(setDoc(doc(verifiedDb, "organisationRequests/user-a"), { ...base, websiteUrl: "javascript:alert(1)" }));
+    await assertFails(setDoc(doc(verifiedDb, "organisationRequests/user-a"), { ...base, admin: true }));
+  });
+
   it("allows a trusted admin claim to manage protected records", async () => {
     const adminDb = testEnv.authenticatedContext("admin-user", {
       admin: true
