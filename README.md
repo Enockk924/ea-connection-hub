@@ -10,13 +10,14 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 
 ## Platform divisions
 
-1. **EA Jobs & Recruitment** — direct employers, recruitment agencies, companies and household employers.
-2. **EA Talent & Work** — worker profiles, skills, availability, freelance and temporary work.
-3. **EA Car Hire & Rentals** — rental companies and private vehicle owners, with location, vehicle and date discovery.
-4. **EA Brand on Wheels** — vehicle advertising opportunities connecting brands with eligible vehicle owners and fleets.
-5. **EA Business Marketplace** — business profiles, products, services and commercial opportunities.
-6. **EA Opportunities & Learning** — tenders, scholarships, training, funding and other opportunities.
-7. **EA Connect News & Insights** — original regional reporting and practical explainers, with clear sourcing and sponsored-content labelling.
+1. **EA Jobs & Recruitment** — direct employers, household employers where lawful, recruitment agencies and vacancy workflows.
+2. **EA Talent & Work** — worker profiles, skills, professional discovery, freelance and temporary work.
+3. **EA Auto Marketplace** — new and used vehicle discovery, dealers, private sellers and buyer enquiries.
+4. **EA Mobility & Car Hire Network** — self-drive, chauffeur-driven, corporate transport, rentals and fleet providers.
+5. **EA Fleet Media** — consent-based vehicle advertising campaigns connecting brands, agencies and participating fleets.
+6. **EA Business Marketplace** — business profiles, products, services, suppliers and commercial enquiries.
+7. **EA Opportunities & Learning** — tenders, scholarships, training, funding and public programmes.
+8. **EA Connect News & Insights** — sourced regional updates and practical explainers, with clear sourcing and sponsored-content labelling.
 
 ## Product principles
 
