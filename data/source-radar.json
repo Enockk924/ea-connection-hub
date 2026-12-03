@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T10:43:33.623Z",
+  "generatedAt": "2026-12-03T10:46:31.047Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -43,6 +43,25 @@
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
+    {
+      "id": "5f5bf2bdb0f094062a27c612",
+      "title": "DCI Announces Next Regions in Nationwide Recruitment Drive - Kenyans.co.ke",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxNcFBOZ0ZxVlBRNFJEX3lKR3V6R0hEd00xUXFqb2FfM1d3RzlBeHVPcXdSYmZ5OC1MSElNbWNRdU9RYUo0eUhjelpvekFFTUJPMW1RZkFHdjNHM0VqWFBydUE4bmVOdEg2ejFURlg0ekp5OHV2eDRYcVI4bHZmcVRNNE03NFlUX3lkcEpnUHk2clZTUEpNaVJRUQ?oc=5\" target=\"_blank\">DCI Announces Next Regions in Nationwide Recruitment Drive</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Kenyans.co.ke</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Kenyans.co.ke",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcFBOZ0ZxVlBRNFJEX3lKR3V6R0hEd00xUXFqb2FfM1d3RzlBeHVPcXdSYmZ5OC1MSElNbWNRdU9RYUo0eUhjelpvekFFTUJPMW1RZkFHdjNHM0VqWFBydUE4bmVOdEg2ejFURlg0ekp5OHV2eDRYcVI4bHZmcVRNNE03NFlUX3lkcEpnUHk2clZTUEpNaVJRUQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-03T10:05:08.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
     {
       "id": "76dde0aa20415bdf779effd8",
       "title": "KDF announces additional vacancies for medical professionals - Bizna Kenya",
@@ -154,120 +173,6 @@
       "topics": [
         "tenders and procurement",
         "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "8ac693cef225c65e4a55f1db",
-      "title": "Call for Applications: Capacity Strengthening Support for Refugee-Led Organisations (Uganda) - fundsforNGOs - Grants and Resources for Sustainability",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcUF0RjN6dzRVazZtekdueVNScndPUVhyeERuMlVoVHlwMm9Na2NkSEtMNE5aR1ozV3UzdmJPSTNUdWJkRTg3TUJ5UWxhNFZ4QlM1X3hmSlIzbmFTd0NiZi1zd0N5bWkzcWdhZUNkZzhxVkRsUmgxOEd5d1J5Ni11SG4wcHk5TzFTS1FESGxMMnp1RG9tckRMMmczS256SkEzbUtaTDNGTDhPMW1YVlRmZm5tVXAzYzFw0gG-AUFVX3lxTE5xOEZ4eUtWcWUtanpFenJmMDJ3WVpVdEdqUk85REVoYUtIT1JOSzBNVlppVVlhMVR5ME95QjNUQk4xTGY1T1lHbVF0cnd2Wm9PRERNZXV0TjZ1MGVLWmwzenhpM1ozS0xDZmtEU3lvRHlaMXh4MGtOaFFSV2FPeVMxNGY4SFBnUXJ4N2lFbWRuX3JhSTQxTXVTdVdIcnNGdGI3YnR3ak5DODUyQ2dBNjdmTkJJR2lsRW5DUkI2T0E?oc=5\" target=\"_blank\">Call for Applications: Capacity Strengthening Support for Refugee-Led Organisations (Uganda)</a>&nbsp;&nbsp;<font color=",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs - Grants and Resources for Sustainability",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcUF0RjN6dzRVazZtekdueVNScndPUVhyeERuMlVoVHlwMm9Na2NkSEtMNE5aR1ozV3UzdmJPSTNUdWJkRTg3TUJ5UWxhNFZ4QlM1X3hmSlIzbmFTd0NiZi1zd0N5bWkzcWdhZUNkZzhxVkRsUmgxOEd5d1J5Ni11SG4wcHk5TzFTS1FESGxMMnp1RG9tckRMMmczS256SkEzbUtaTDNGTDhPMW1YVlRmZm5tVXAzYzFw0gG-AUFVX3lxTE5xOEZ4eUtWcWUtanpFenJmMDJ3WVpVdEdqUk85REVoYUtIT1JOSzBNVlppVVlhMVR5ME95QjNUQk4xTGY1T1lHbVF0cnd2Wm9PRERNZXV0TjZ1MGVLWmwzenhpM1ozS0xDZmtEU3lvRHlaMXh4MGtOaFFSV2FPeVMxNGY4SFBnUXJ4N2lFbWRuX3JhSTQxTXVTdVdIcnNGdGI3YnR3ak5DODUyQ2dBNjdmTkJJR2lsRW5DUkI2T0E?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-10-30T05:45:05.000Z",
-      "topics": [
-        "applications and calls"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "642e33393fb5d88ab7ab299d",
-      "title": "Call for Proposals: Small Grants to Support the Youth Action For Peace Challenge to Advance Peace and Development - United Nations Development Programme",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxOYlEzeFJuSkVhSThhWGkwM1E3elM3dG54THJLVVJCSGlaSXpoaC1RcXlEUXlZR041VS1YaEF2TzhPbXlkYVBCZzR5NHF1WUk5QXRXbExubVFHbUNGNDVtMng0dmRVanBIQi13TnNNTGNoZl9EX2ZVSFE1MXBtczFRdGpjNFdNZ0l3aWNKYVFYSnU4OFpKcE5fZnFFWC03UXpvNldBQkNNQXhJQkU5bVd3Vk5fZzZVZjFXZ1RvUndIYWNHZ3BPVEo5LQ?oc=5\" target=\"_blank\">Call for Proposals: Small Grants to Support the Youth Action For Peace Challenge to Advance Peace and Development</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">United Nations Development Programme</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-tz",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "United Nations Development Programme",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOYlEzeFJuSkVhSThhWGkwM1E3elM3dG54THJLVVJCSGlaSXpoaC1RcXlEUXlZR041VS1YaEF2TzhPbXlkYVBCZzR5NHF1WUk5QXRXbExubVFHbUNGNDVtMng0dmRVanBIQi13TnNNTGNoZl9EX2ZVSFE1MXBtczFRdGpjNFdNZ0l3aWNKYVFYSnU4OFpKcE5fZnFFWC03UXpvNldBQkNNQXhJQkU5bVd3Vk5fZzZVZjFXZ1RvUndIYWNHZ3BPVEo5LQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-27T07:00:00.000Z",
-      "topics": [
-        "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "72e5612a7b114f74d7580be9",
-      "title": "Hundreds Turn Up As UPDF Recruitment Exercise Enters Final Day - UPDF",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMinwFBVV95cUxQc0UwWkFianpsMzFfM0pwWjFzZWI1cVhzcDk0RVlDVFVBT2lYVDZPLUxxQUp3eHZRTk96UUFPNzFqMGNPYnlKMTE3Yjh1TlprS1hXMHJLakNaVmEyVzFYNk5CSHRyZXJ6ZTJrcm9TUWVBeTFPaG9KaVg0QWJGN0p3VlR1bS1KenhJNzY5WUpYSkFyaFZKNHFjX1FpQ3loTEHSAaQBQVVfeXFMUGpqRkdyelZ6bGdhWlFDV3hleUNZVzdvb1R6TXlGMzFMYzdjYnVSUkpSWDVtT1hDa2pzY28tZGVENWNoSFctaW9BcTBXRUt2LV9PeG5ONll3T1NfWGt4UkVoSV9rVlJYUFQtRFdqSS1obEVLdkNQX3pMR0ZraWxWVjhKX2d3SmM4cmhLT0hFLVFta0pOOWszckVody1Xd1VkZEoydzE?oc=5\" target=\"_blank\">Hundreds Turn Up As UPDF Recruitment Exercise Enters Final Day</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">UPDF</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "UPDF",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQc0UwWkFianpsMzFfM0pwWjFzZWI1cVhzcDk0RVlDVFVBT2lYVDZPLUxxQUp3eHZRTk96UUFPNzFqMGNPYnlKMTE3Yjh1TlprS1hXMHJLakNaVmEyVzFYNk5CSHRyZXJ6ZTJrcm9TUWVBeTFPaG9KaVg0QWJGN0p3VlR1bS1KenhJNzY5WUpYSkFyaFZKNHFjX1FpQ3loTEHSAaQBQVVfeXFMUGpqRkdyelZ6bGdhWlFDV3hleUNZVzdvb1R6TXlGMzFMYzdjYnVSUkpSWDVtT1hDa2pzY28tZGVENWNoSFctaW9BcTBXRUt2LV9PeG5ONll3T1NfWGt4UkVoSV9rVlJYUFQtRFdqSS1obEVLdkNQX3pMR0ZraWxWVjhKX2d3SmM4cmhLT0hFLVFta0pOOWszckVody1Xd1VkZEoydzE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-25T07:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "1e0e9136e87814cbca730106",
-      "title": "Ugandan students get 35 scholarship slots for UK universities - Pulse Uganda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxQbnNQWERvVlJVZmQwR25BTThzLTR5N0FxWEZ6NkFZQWJTcDZZaGc0LWs3NVhrMy1FRUNQRkJoQlVqbTBielNTZTBBbUsxaWlWOGx4WDhPMnltamttV2NtWWpSd0NXakNGQlc2dS1VQ3pTSzJDUkRBUW1TYkJVYTRYSzV2TmdzVy1LWUNaLXZObFNYREVCeGFPTF83dw?oc=5\" target=\"_blank\">Ugandan students get 35 scholarship slots for UK universities</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Pulse Uganda</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Pulse Uganda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbnNQWERvVlJVZmQwR25BTThzLTR5N0FxWEZ6NkFZQWJTcDZZaGc0LWs3NVhrMy1FRUNQRkJoQlVqbTBielNTZTBBbUsxaWlWOGx4WDhPMnltamttV2NtWWpSd0NXakNGQlc2dS1VQ3pTSzJDUkRBUW1TYkJVYTRYSzV2TmdzVy1LWUNaLXZObFNYREVCeGFPTF83dw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-24T07:00:00.000Z",
-      "topics": [
-        "scholarships and education"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "de3ff58167280beb60882c58",
-      "title": "Huawei Uganda launches Makerere ICT recruitment drive - The Independent Uganda",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxPM1JaRmFOeEVjUXhfR2d1TlpvbExJMWpTbE9NREhFX2xrNXh6SGw0bk03VXZuSnVOUHVoMENmYkxvVklpaVdCNU93Y2FQS2tFc01XNFNIbmRqTFkxbnFmR1dlelBFMlNjeG5MS1E0SXZQQloybzZhOUJoZnFSSWpSQWxRa1hrUmZmV0hMZg?oc=5\" target=\"_blank\">Huawei Uganda launches Makerere ICT recruitment drive</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Independent Uganda</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Independent Uganda",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPM1JaRmFOeEVjUXhfR2d1TlpvbExJMWpTbE9NREhFX2xrNXh6SGw0bk03VXZuSnVOUHVoMENmYkxvVklpaVdCNU93Y2FQS2tFc01XNFNIbmRqTFkxbnFmR1dlelBFMlNjeG5MS1E0SXZQQloybzZhOUJoZnFSSWpSQWxRa1hrUmZmV0hMZg?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-08-05T07:00:00.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "1a099b4d60543193cd3ef2f8",
-      "title": "Call for Expression of Interest: Building Brighter Futures in South Sudan - fundsforNGOs",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxPOXRoekVyQlRpMXM1MV9QWnpoc0ZTR0JlSy12S3hiZTNuLVBGcG85T0xlaGszLWRxdHI2ZUVTSm9LMU5id05iU2NLTXEyN0V4QnUtSWZ0Q2kzOVl0d3FjeTNqN3d0YmE1MlQ3RThJUHNraUtEblhtNzI3Z2FQZVFCdGx0eGF0R3IxSEVCbTVwUHlVS2lrb0UyR1ExR3NHZklJakFwSW5VS2Izd0xvX3FGTkp30gG3AUFVX3lxTE1LS09lelRrU0NDWTVocmEzVFRILXk3TS13NUpoZFNLeG9yQzBoUzRPa1NZcEs5ZzJaLWFnMkhLZEZlNG5Rek1xcWdpOW5rUGN2endzS25CSDBzNVlJUVRFNHNVNGcxLVVRTHV1VkE3ZnpkUTBUSDRVQ1QxSDdmTlZGcDJ0ZFlvZzhkM2dzVThmMUM3SmZRak54UWR6N3h5aEJ3OGJ6RWhpbHo5eEgwenJUQ2hkNjV5cw?oc=5\" target=\"_blank\">Call for Expression of Interest: Building Brighter Futures in South Sudan</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">fundsforNGOs</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ss",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "SS",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOXRoekVyQlRpMXM1MV9QWnpoc0ZTR0JlSy12S3hiZTNuLVBGcG85T0xlaGszLWRxdHI2ZUVTSm9LMU5id05iU2NLTXEyN0V4QnUtSWZ0Q2kzOVl0d3FjeTNqN3d0YmE1MlQ3RThJUHNraUtEblhtNzI3Z2FQZVFCdGx0eGF0R3IxSEVCbTVwUHlVS2lrb0UyR1ExR3NHZklJakFwSW5VS2Izd0xvX3FGTkp30gG3AUFVX3lxTE1LS09lelRrU0NDWTVocmEzVFRILXk3TS13NUpoZFNLeG9yQzBoUzRPa1NZcEs5ZzJaLWFnMkhLZEZlNG5Rek1xcWdpOW5rUGN2endzS25CSDBzNVlJUVRFNHNVNGcxLVVRTHV1VkE3ZnpkUTBUSDRVQ1QxSDdmTlZGcDJ0ZFlvZzhkM2dzVThmMUM3SmZRak54UWR6N3h5aEJ3OGJ6RWhpbHo5eEgwenJUQ2hkNjV5cw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-03-07T08:00:00.000Z",
-      "topics": [
-        "tenders and procurement"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
