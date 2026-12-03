@@ -69,6 +69,8 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 
 ## Product, data and revenue blueprints
 
+- [Master product charter and operating standard](docs/master-product-charter-and-operating-standard.md)
+
 - [Production blueprint and revenue plan](docs/production-blueprint-and-revenue-plan.md)
 - [Source monitoring and revenue operations](docs/source-monitoring-and-revenue-operations.md)
 - [Firestore schema contracts](docs/firestore-schema-contracts.md)
