@@ -83,3 +83,21 @@ The monitor runs on GitHub Actions and commits only the public discovery JSON. W
 - Confirm source attribution and last-run timestamp are visible.
 - Expand only to reviewed official feeds or permitted APIs.
 - Implement moderation, security rules, tests, privacy and operational review before converting discovery leads into live opportunity listings.
+
+## 9. Structured source registry (3 December 2026)
+
+The canonical source register is `data/source-registry.json`. It records a stable source ID, publisher, country or regional scope, opportunity categories, official source URL, access URL, retrieval method, automation status, and verification notes.
+
+Status meanings:
+- `active-automated-discovery`: the scheduled monitor currently reads this source, but the result is only a lead.
+- `directory-only`: an official destination is provided for people to check; it is not automatically monitored.
+- `candidate-for-direct-monitoring`: the official source is identified and worth testing, but no automation claim is made until a stable, permitted endpoint passes a technical test.
+- `active-official-monitoring`: reserved for a source whose official endpoint, terms, extraction, freshness and expiry behaviour have all passed validation.
+- `temporarily-unavailable` and `retired`: used for failed or withdrawn integrations; failures must remain visible rather than being silently described as healthy.
+
+Priority direct-source candidates:
+1. **East African Community employment page and e-recruitment portal** — official public vacancy destination confirmed. The page and applicant guide describe the official application route and no-fee recruitment rule. A reliable page extraction, vacancy identifier and deadline parser still need technical validation before activation.
+2. **Kenya PPIP / OCDS** — official procurement portal and structured OCDS data are discoverable. The Open Contracting Data Registry reports daily updates and downloadable structured data, but notes that the publisher has not declared a data licence. Treat it as a candidate only; clarify reuse permission before bulk ingestion or republication.
+3. **Uganda e-GP** — official government procurement portal listed; public endpoints and permitted automation method still need validation.
+
+The registry is a control record, not proof that every listed website is online at this moment. The monitor must not read a candidate or directory-only source as an active feed merely because its record exists.
