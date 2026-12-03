@@ -238,7 +238,7 @@
           const credential = await signInWithEmailAndPassword(auth, email.value.trim(), password.value);
           currentUser = credential.user;
           if (credential.user.emailVerified) {
-            showMessage("You are signed in successfully. Your account dashboard will be added in the next development stage.", "success");
+            showMessage("You are signed in successfully. Opening your private account centre…", "success");\n            window.location.href = "./account.html";
           } else {
             showMessage("You are signed in, but your email is not verified yet. Check your inbox for the verification link.", "info");
           }
