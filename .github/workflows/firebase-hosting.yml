@@ -11,6 +11,7 @@ on:
       - "radar.html"
       - "data/**"
       - "auth.html"
+      - "account.html"
       - "brand-on-wheels.html"
       - "mobility.html"
       - "auto-marketplace.html"
