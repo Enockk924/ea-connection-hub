@@ -100,20 +100,33 @@ function extractDeadline(text) {
 
 async function fetchFeed(source) {
   let response;
+  let lastError;
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    response = await fetch(source.feedUrl, {
-      headers: {
-        "user-agent": "EAConnectionHub-SourceRadar/1.0 (+https://ea-connection-hub.web.app/sources.html)",
-        accept: "application/rss+xml, application/atom+xml, application/xml, text/xml"
-      },
-      signal: AbortSignal.timeout(25000)
-    });
-    if (response.ok) break;
-    if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 2) {
-      throw new Error("HTTP " + response.status);
+    try {
+      response = await fetch(source.feedUrl, {
+        headers: {
+          "user-agent": "EAConnectionHub-SourceRadar/1.0 (+https://ea-connection-hub.web.app/sources.html)",
+          accept: "application/rss+xml, application/atom+xml, application/xml, text/xml"
+        },
+        signal: AbortSignal.timeout(25000)
+      });
+      if (!response.ok) {
+        const retryable = [408, 425, 429, 500, 502, 503, 504].includes(response.status);
+        if (!retryable || attempt === 2) throw new Error("HTTP " + response.status);
+        lastError = new Error("HTTP " + response.status);
+      } else {
+        break;
+      }
+    } catch (error) {
+      lastError = error;
+      if (attempt === 2) throw lastError;
     }
-    await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+    // Network failures and timeouts are isolated to this feed. Continue
+    // retrying this source, then let the caller record its failure and
+    // continue monitoring the remaining sources.
+    await new Promise(resolve => setTimeout(resolve, 1500 * (attempt + 1)));
   }
+  if (!response || !response.ok) throw lastError || new Error("Feed request failed");
   const xml = await response.text();
   if (!/<(rss|feed)(\s|>)/i.test(xml)) throw new Error("Response was not RSS or Atom XML");
   const rss = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => match[1]);
