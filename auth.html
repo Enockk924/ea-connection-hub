@@ -24,7 +24,7 @@
       <p class="intro" id="intro">Sign in to continue to your account, or create a new account to get started.</p>
       <div class="tabs" role="tablist" aria-label="Account access">
         <button id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button>
-        <button id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button>
+        <a id="signup-tab" role="tab" aria-selected="false" href="?mode=signup" style="display:grid;place-items:center;border-radius:9px;padding:11px;background:transparent;color:var(--muted);font-weight:750;font-size:14px">Create account</a>
       </div>
       <div id="message" class="message" role="status" aria-live="polite"></div>
       <form id="account-form" novalidate>
@@ -330,13 +330,17 @@
       }
     });
 
-    const requestedRole = new URLSearchParams(window.location.search).get("role");
+    const searchParams = new URLSearchParams(window.location.search);
+    const requestedRole = searchParams.get("role");
+    const requestedMode = searchParams.get("mode");
     const allowedRoles = new Set(["employer", "recruitmentAgency", "business", "vehicleOwner", "advertiser", "jobSeeker", "customer"]);
-    if (requestedRole && allowedRoles.has(requestedRole)) {
+    if ((requestedRole && allowedRoles.has(requestedRole)) || requestedMode === "signup") {
       setMode("signup");
-      accountRole.value = requestedRole;
-      const roleLabels = { employer: "employer", recruitmentAgency: "recruitment agency", business: "business", vehicleOwner: "vehicle owner", advertiser: "advertiser", jobSeeker: "job seeker", customer: "customer" };
-      intro.textContent = "Create your " + roleLabels[requestedRole] + " account. Your request will be reviewed before any role permissions are granted.";
+      if (requestedRole && allowedRoles.has(requestedRole)) {
+        accountRole.value = requestedRole;
+        const roleLabels = { employer: "employer", recruitmentAgency: "recruitment agency", business: "business", vehicleOwner: "vehicle owner", advertiser: "advertiser", jobSeeker: "job seeker", customer: "customer" };
+        intro.textContent = "Create your " + roleLabels[requestedRole] + " account. Your request will be reviewed before any role permissions are granted.";
+      }
     } else {
       setMode("signin");
     }
