@@ -21,6 +21,10 @@
 ### roleRequests/{uid} — private
 Existing baseline: `uid`, `requestedRole`, `country`, `status=pending`, `createdAt`. Only trusted reviewers can approve/reject. One pending request per account until a reviewed update process is implemented.
 
+### organisationRequests/{uid} — private onboarding request
+
+Client may create one request at its own UID after Firebase email verification. Fields: `uid`, `organisationType` (employer, recruitmentAgency, rentalProvider, advertiser, business), `legalName`, `displayName`, `country`, `city`, optional `websiteUrl`, `contactEmail`, `description`, `status=pending`, `createdAt`. The owner and trusted admins can read; only trusted admins can update or delete. A request is not an organisation record, public listing, approval or permission grant. Do not collect identity or registration evidence in this initial form.
+
 ### organisations/{orgId} — restricted
 `ownerUid`, `type` (`employer`, `agency`, `rentalProvider`, `advertiser`, `business`), `legalName`, `displayName`, `country`, `status`, `createdAt`, `updatedAt`. Sensitive registration documents stored separately in a restricted evidence service/collection with narrow access and retention.
 
