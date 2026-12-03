@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Your private EA Connection Hub account centre.">
+<meta name="theme-color" content="#102b25"><title>My Account | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--lime:#c9ef78;--cream:#f4f7f1;--line:#e1e9e1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.top{background:#102b25;color:white;padding:18px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;letter-spacing:.2px}.brand small{display:block;color:#c9d9ce;font-size:10px;letter-spacing:1.5px;margin-top:4px}.top a{color:#e7f1e8;text-decoration:none;font-size:13px;font-weight:700}.wrap{max-width:1080px;margin:auto;padding:32px 20px 60px}.eyebrow{color:var(--green);font-size:11px;font-weight:900;letter-spacing:1.8px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.hero h1{font-size:clamp(28px,5vw,42px);letter-spacing:-1.5px;margin:8px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.6;margin:0}.status{background:#e8f3df;border:1px solid #d3e5c4;color:#315a34;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;white-space:nowrap}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px #163d2910}.card h2{font-size:18px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.identity{display:flex;gap:14px;align-items:center;margin:20px 0}.avatar{width:48px;height:48px;border-radius:15px;background:var(--lime);display:grid;place-items:center;font-weight:950;font-size:20px}.identity strong{display:block;font-size:15px}.identity span{display:block;color:var(--muted);font-size:12px;margin-top:4px;overflow-wrap:anywhere}.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#eef3ee;color:#355548;font-size:11px;font-weight:850}.line{height:1px;background:var(--line);margin:18px 0}.steps{display:grid;gap:13px;margin-top:17px}.step{display:flex;gap:12px;align-items:flex-start}.num{width:26px;height:26px;flex:0 0 26px;border-radius:9px;background:#edf4e9;color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:900}.step b{font-size:13px}.step p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.5}.divisions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.division{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;font-weight:750}.division small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:4px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn{border:0;border-radius:999px;padding:11px 16px;background:var(--green);color:white;font-weight:800;font-size:12px;cursor:pointer;text-decoration:none}.btn.secondary{background:#edf3ec;color:var(--green)}.notice{margin:18px 0 0;padding:13px 14px;border-radius:12px;background:#f5f7ef;border:1px solid var(--line);font-size:12px;line-height:1.55;color:#56645d}.error{background:#fff1ef;color:#8b3028}.hidden{display:none!important}
+@media(max-width:760px){.hero{display:block}.status{display:inline-block;margin-top:15px}.grid{grid-template-columns:1fr}.wrap{padding-top:25px}.divisions{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="./index.html" style="color:white;text-decoration:none">EA CONNECTION HUB<small>OPPORTUNITY HAS NO BORDERS</small></a><a href="./index.html">Explore the Hub ↗</a></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">YOUR REGIONAL ACCOUNT CENTRE</div><h1>Welcome to your Hub.</h1><p>One account for opportunities, work, mobility and business connections across East Africa. Your private account information stays separate from public listings.</p></div><span class="status" id="account-state">Checking your account…</span></section>
+<div id="signed-out" class="card hidden"><h2>Sign in to continue</h2><p class="muted">Your account centre is private. Please sign in to view your account and request status.</p><a class="btn" href="./auth.html">Sign in / Register</a></div>
+<div id="account-content" class="grid hidden">
+<section class="card">
+<div class="eyebrow">ACCOUNT PROFILE</div><h2>Your identity and access</h2><div class="identity"><div class="avatar" id="avatar">EA</div><div><strong id="display-name">Member</strong><span id="email-address"></span></div></div>
+<div class="line"></div><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><b style="font-size:13px">Email verification</b><span class="pill" id="email-status">Checking</span></div>
+<p class="muted" id="verification-help">Email verification helps protect account access.</p>
+<div class="line"></div><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><b style="font-size:13px">Account-type request</b><span class="pill" id="request-status">Checking</span></div>
+<p class="muted" id="request-detail">Loading your request status.</p>
+<div class="notice" id="access-note">A requested account type is not an approved role. Access to employer, agency, business and provider tools is enabled only after a trusted review.</div>
+<div class="actions"><a class="btn secondary" href="./index.html">Browse opportunities</a><button class="btn" id="signout" type="button">Sign out</button></div>
+<div id="load-error" class="notice error hidden">We couldn't load your account status. Your sign-in is still active. Please refresh and try again.</div>
+</section>
+<section class="card">
+<div class="eyebrow">ONE REGIONAL NETWORK</div><h2>Eight connected divisions</h2><p class="muted">Your account is the starting point. Each division is being released in stages with its own safety, approval and business workflows.</p>
+<div class="divisions">
+<div class="division">EA Jobs & Recruitment<small>Vacancies and hiring</small></div>
+<div class="division">EA Talent & Work<small>Skills and professional profiles</small></div>
+<div class="division">EA Auto Marketplace<small>Vehicle discovery</small></div>
+<div class="division">EA Mobility Network<small>Car hire and transport</small></div>
+<div class="division">EA Fleet Media<small>Brand campaigns on vehicles</small></div>
+<div class="division">EA Business Marketplace<small>Businesses and services</small></div>
+<div class="division">EA Opportunities & Learning<small>Scholarships, grants and tenders</small></div>
+<div class="division">EA Connect News & Insights<small>Regional updates</small></div>
+</div>
+<div class="notice"><b>Fair access promise:</b> Public job and opportunity discovery remains free. Paid business services will be clearly labelled and will never guarantee a job, contract, booking or income.</div>
+</section>
+<section class="card" style="grid-column:1/-1">
+<div class="eyebrow">YOUR NEXT STEPS</div><h2>Build a trusted regional presence</h2>
+<div class="steps">
+<div class="step"><span class="num">1</span><div><b>Verify your email</b><p>Use the verification link sent to your inbox. If it is missing, check spam or sign in again to see the latest status.</p></div></div>
+<div class="step"><span class="num">2</span><div><b>Wait for account-type review</b><p>Business, employer, recruitment and provider permissions must be approved. A selection during registration does not grant access.</p></div></div>
+<div class="step"><span class="num">3</span><div><b>Use the public Hub while tools are released</b><p>Browse public listings and official sources. Organisation workspaces, applications and transactions will be introduced only after their security checks pass.</p></div></div>
+</div>
+</section>
+</div>
+<p class="muted" style="text-align:center;margin:24px 0 0">EA Connection Hub · Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan</p>
+</main>
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+const el=id=>document.getElementById(id);
+const labels={jobSeeker:"Job seeker",employer:"Employer",recruitmentAgency:"Recruitment agency",vehicleOwner:"Vehicle owner / mobility provider",advertiser:"Advertiser / fleet media",business:"Business",customer:"Customer"};
+onAuthStateChanged(auth,async user=>{
+ if(!user){el("signed-out").classList.remove("hidden");el("account-state").textContent="Sign-in required";return;}
+ el("account-content").classList.remove("hidden");el("account-state").textContent="Signed in";
+ const name=user.displayName||"EA Connection Hub member";el("display-name").textContent=name;el("email-address").textContent=user.email||"Email not available";el("avatar").textContent=(name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("")||"EA").toUpperCase();
+ el("email-status").textContent=user.emailVerified?"Verified":"Not verified";el("verification-help").textContent=user.emailVerified?"Your email address is verified.":"Please open the verification link sent to your email address.";
+ try{
+  const [requestSnap,userSnap]=await Promise.all([getDoc(doc(db,"roleRequests",user.uid)),getDoc(doc(db,"users",user.uid))]);
+  if(requestSnap.exists()){
+   const request=requestSnap.data();const status=String(request.status||"pending");
+   el("request-status").textContent=status==="pending"?"Pending review":status.charAt(0).toUpperCase()+status.slice(1);
+   el("request-detail").textContent="Requested: "+(labels[request.requestedRole]||"Account type")+". Country: "+(request.country||"Not recorded")+". This request does not itself grant permissions.";
+  }else{el("request-status").textContent="Not submitted";el("request-detail").textContent="No account-type request is recorded yet. Contact support if you need help completing registration.";}
+  if(userSnap.exists()){
+   const profile=userSnap.data();const roles=Array.isArray(profile.approvedRoles)?profile.approvedRoles:[];
+   if(roles.length){el("access-note").textContent="Approved account access on record: "+roles.map(x=>labels[x]||x).join(", ")+". Individual tools may still require organisation approval and setup.";}
+  }
+ }catch(error){console.warn("Account status read failed",error);el("load-error").classList.remove("hidden");}
+});
+el("signout").addEventListener("click",async()=>{await signOut(auth);location.href="./index.html";});
+</script>
+</body></html>
