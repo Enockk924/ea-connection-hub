@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T10:52:40.320Z",
+  "generatedAt": "2026-12-03T11:09:45.697Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -44,6 +44,44 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
+      "id": "5f5bf2bdb0f094062a27c612",
+      "title": "DCI Announces Next Regions in Nationwide Recruitment Drive - Kenyans.co.ke",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxNcFBOZ0ZxVlBRNFJEX3lKR3V6R0hEd00xUXFqb2FfM1d3RzlBeHVPcXdSYmZ5OC1MSElNbWNRdU9RYUo0eUhjelpvekFFTUJPMW1RZkFHdjNHM0VqWFBydUE4bmVOdEg2ejFURlg0ekp5OHV2eDRYcVI4bHZmcVRNNE03NFlUX3lkcEpnUHk2clZTUEpNaVJRUQ?oc=5\" target=\"_blank\">DCI Announces Next Regions in Nationwide Recruitment Drive</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Kenyans.co.ke</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Kenyans.co.ke",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcFBOZ0ZxVlBRNFJEX3lKR3V6R0hEd00xUXFqb2FfM1d3RzlBeHVPcXdSYmZ5OC1MSElNbWNRdU9RYUo0eUhjelpvekFFTUJPMW1RZkFHdjNHM0VqWFBydUE4bmVOdEg2ejFURlg0ekp5OHV2eDRYcVI4bHZmcVRNNE03NFlUX3lkcEpnUHk2clZTUEpNaVJRUQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-03T10:05:08.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "22407aacab8102fb45ad8902",
+      "title": "World Vision Posts Top Job Vacancies in Kenya With Urgent Deadlines in December 2026 - Tuko News",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxPaFpMRkdTdzRfVEttYVZwWlhpN2N5LWVEeDFxTXpsdE5zRWZiOWpUZUNwNHZXWXVQT2RWUXpKdTlvVGtZTm9GN1VjeXBOaElWRkpETUw2RG5YZ2V1b1VjUmlfbFQyWkh4bGxJblhjM2daUXFnM19BX2hMa0pHYk9EOGU2MkdoSHN5d1ZKYm5MSU5vckZwS2xkUnpPTDcwbDl2MVhINjdleThCaEtoLU5Sa0xEZk0xUQ?oc=5\" target=\"_blank\">World Vision Posts Top Job Vacancies in Kenya With Urgent Deadlines in December 2026</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Tuko News</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Tuko News",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaFpMRkdTdzRfVEttYVZwWlhpN2N5LWVEeDFxTXpsdE5zRWZiOWpUZUNwNHZXWXVQT2RWUXpKdTlvVGtZTm9GN1VjeXBOaElWRkpETUw2RG5YZ2V1b1VjUmlfbFQyWkh4bGxJblhjM2daUXFnM19BX2hMa0pHYk9EOGU2MkdoSHN5d1ZKYm5MSU5vckZwS2xkUnpPTDcwbDl2MVhINjdleThCaEtoLU5Sa0xEZk0xUQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-03T07:52:57.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
       "id": "76dde0aa20415bdf779effd8",
       "title": "KDF announces additional vacancies for medical professionals - Bizna Kenya",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMifkFVX3lxTE5MRmNGVzk2U3ZGanhKcVhuSHo0cUw3WTE4aWJBQVZaM25UaGNXSFFxVXMyWUN4cnVtaUdvQlJfaGtwYktoMjRTbktMd3oySE5aaTdBUHhERVEtZ0xfU3lJeWRyQ19HNHVNQnNTTXNZUXFpRE5jc1FEUk1McmRuZw?oc=5\" target=\"_blank\">KDF announces additional vacancies for medical professionals</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bizna Kenya</font>",
@@ -56,6 +94,25 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5MRmNGVzk2U3ZGanhKcVhuSHo0cUw3WTE4aWJBQVZaM25UaGNXSFFxVXMyWUN4cnVtaUdvQlJfaGtwYktoMjRTbktMd3oySE5aaTdBUHhERVEtZ0xfU3lJeWRyQ19HNHVNQnNTTXNZUXFpRE5jc1FEUk1McmRuZw?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-12-03T07:30:01.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "084e7ed5b303425875405992",
+      "title": "KDF announces additional vacancies in 2026 recruitment drive - People Daily",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxOdWFpaDhaZUxnVXNOZGZHbXF6S3pWdmJDTGs0Z2QybHcwVTk1bjRPN0Z3Qy1XMzVIRTlscG9RYmNZcXZDQnZwYm1kYUJwVGItMFZNblpuenZtYXM5V3hvWTVCRzNjQlZOVTBrdTVzT0tmQVVTVE1idFZFeGNvclNzWjAtVWhlak9BVndJUHZ2QS1KLUlfdWFiYw?oc=5\" target=\"_blank\">KDF announces additional vacancies in 2026 recruitment drive</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">People Daily</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "People Daily",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOdWFpaDhaZUxnVXNOZGZHbXF6S3pWdmJDTGs0Z2QybHcwVTk1bjRPN0Z3Qy1XMzVIRTlscG9RYmNZcXZDQnZwYm1kYUJwVGItMFZNblpuenZtYXM5V3hvWTVCRzNjQlZOVTBrdTVzT0tmQVVTVE1idFZFeGNvclNzWjAtVWhlak9BVndJUHZ2QS1KLUlfdWFiYw?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-03T05:06:12.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -134,26 +191,6 @@
       "publishedAt": "2026-12-01T08:16:09.000Z",
       "topics": [
         "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "92e6869fc6422a60f42a013e",
-      "title": "Govt launches free NYOTA digital training to unlock procurement opportunities - Kenya News Agency",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQWdLNllsMGI1WnFIaEkzOHVwYzduOERDLVI4TmtKSjd2WEFLckgyLXFxa2VzMHdQVjRSYjdReUtOdzRGaF9ocW9CN1BZVVdlMkx4WGxMb2taQzBKendOdmxlbldsVVV0dFc4ZUlxQWR4MWMwb3dyYnZkYU5RRUVvczJCVE82c1RxSDJpbFJCRGZCeE1uWkNJRjAwcVJkVUpqbUtoUkhaV0FyZw?oc=5\" target=\"_blank\">Govt launches free NYOTA digital training to unlock procurement opportunities</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Kenya News Agency</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Kenya News Agency",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQWdLNllsMGI1WnFIaEkzOHVwYzduOERDLVI4TmtKSjd2WEFLckgyLXFxa2VzMHdQVjRSYjdReUtOdzRGaF9ocW9CN1BZVVdlMkx4WGxMb2taQzBKendOdmxlbldsVVV0dFc4ZUlxQWR4MWMwb3dyYnZkYU5RRUVvczJCVE82c1RxSDJpbFJCRGZCeE1uWkNJRjAwcVJkVUpqbUtoUkhaV0FyZw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-04T08:00:00.000Z",
-      "topics": [
-        "tenders and procurement",
-        "youth and skills"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
