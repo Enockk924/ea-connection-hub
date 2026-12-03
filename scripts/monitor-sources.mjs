@@ -41,7 +41,7 @@ const FEEDS = [
     sourceType: "Official institutional vacancies feed",
     allowedHosts: ["www.afdb.org"],
     requireStrongSignal: false,
-    regionPattern: /\\b(Kenya|Uganda|Tanzania|Rwanda|Burundi|South Sudan|East Africa|Nairobi|Kampala|Dar es Salaam|Kigali|Bujumbura|Juba)\\b/i,
+    regionPattern: /\b(Kenya|Uganda|Tanzania|Rwanda|Burundi|South Sudan|East Africa|Nairobi|Kampala|Dar es Salaam|Kigali|Bujumbura|Juba)\b/i,
     note: "Official AfDB vacancies feed; retain only notices whose indexed text identifies an East African location."
   }
 ];
