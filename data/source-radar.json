@@ -1,9 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T10:46:31.047Z",
+  "generatedAt": "2026-12-03T10:49:40.706Z",
   "successfulFeeds": 7,
-  "feedCount": 7,
-  "sourceErrors": [],
+  "feedCount": 8,
+  "sourceErrors": [
+    {
+      "source": "afdb-east-africa-vacancies",
+      "message": "HTTP 403"
+    }
+  ],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -56,6 +61,25 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcFBOZ0ZxVlBRNFJEX3lKR3V6R0hEd00xUXFqb2FfM1d3RzlBeHVPcXdSYmZ5OC1MSElNbWNRdU9RYUo0eUhjelpvekFFTUJPMW1RZkFHdjNHM0VqWFBydUE4bmVOdEg2ejFURlg0ekp5OHV2eDRYcVI4bHZmcVRNNE03NFlUX3lkcEpnUHk2clZTUEpNaVJRUQ?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-12-03T10:05:08.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "22407aacab8102fb45ad8902",
+      "title": "World Vision Posts Top Job Vacancies in Kenya With Urgent Deadlines in December 2026 - Tuko News",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxPaFpMRkdTdzRfVEttYVZwWlhpN2N5LWVEeDFxTXpsdE5zRWZiOWpUZUNwNHZXWXVQT2RWUXpKdTlvVGtZTm9GN1VjeXBOaElWRkpETUw2RG5YZ2V1b1VjUmlfbFQyWkh4bGxJblhjM2daUXFnM19BX2hMa0pHYk9EOGU2MkdoSHN5d1ZKYm5MSU5vckZwS2xkUnpPTDcwbDl2MVhINjdleThCaEtoLU5Sa0xEZk0xUQ?oc=5\" target=\"_blank\">World Vision Posts Top Job Vacancies in Kenya With Urgent Deadlines in December 2026</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Tuko News</font>",
+      "deadlineAt": null,
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Tuko News",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaFpMRkdTdzRfVEttYVZwWlhpN2N5LWVEeDFxTXpsdE5zRWZiOWpUZUNwNHZXWXVQT2RWUXpKdTlvVGtZTm9GN1VjeXBOaElWRkpETUw2RG5YZ2V1b1VjUmlfbFQyWkh4bGxJblhjM2daUXFnM19BX2hMa0pHYk9EOGU2MkdoSHN5d1ZKYm5MSU5vckZwS2xkUnpPTDcwbDl2MVhINjdleThCaEtoLU5Sa0xEZk0xUQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-03T07:52:57.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -153,26 +177,6 @@
       "publishedAt": "2026-12-01T08:16:09.000Z",
       "topics": [
         "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "92e6869fc6422a60f42a013e",
-      "title": "Govt launches free NYOTA digital training to unlock procurement opportunities - Kenya News Agency",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQWdLNllsMGI1WnFIaEkzOHVwYzduOERDLVI4TmtKSjd2WEFLckgyLXFxa2VzMHdQVjRSYjdReUtOdzRGaF9ocW9CN1BZVVdlMkx4WGxMb2taQzBKendOdmxlbldsVVV0dFc4ZUlxQWR4MWMwb3dyYnZkYU5RRUVvczJCVE82c1RxSDJpbFJCRGZCeE1uWkNJRjAwcVJkVUpqbUtoUkhaV0FyZw?oc=5\" target=\"_blank\">Govt launches free NYOTA digital training to unlock procurement opportunities</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Kenya News Agency</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Kenya News Agency",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQWdLNllsMGI1WnFIaEkzOHVwYzduOERDLVI4TmtKSjd2WEFLckgyLXFxa2VzMHdQVjRSYjdReUtOdzRGaF9ocW9CN1BZVVdlMkx4WGxMb2taQzBKendOdmxlbldsVVV0dFc4ZUlxQWR4MWMwb3dyYnZkYU5RRUVvczJCVE82c1RxSDJpbFJCRGZCeE1uWkNJRjAwcVJkVUpqbUtoUkhaV0FyZw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-04T08:00:00.000Z",
-      "topics": [
-        "tenders and procurement",
-        "youth and skills"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
