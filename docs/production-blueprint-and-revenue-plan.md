@@ -139,6 +139,55 @@ An owner-only finance dashboard should report gross sales, refunds, payment fees
 
 No revenue forecast is guaranteed. Validate pricing with agencies and employers before setting final rates.
 
+## 6A. Practical revenue engine and launch sequence
+
+The revenue engine is a business-to-business model supported by free public discovery. The platform should first earn trust and attract useful supply; it should not depend on charging job seekers.
+
+### The commercial funnel
+
+1. **Attract public users:** free country pages, jobs, official-source links, Radar leads, learning content and safety information bring people to the platform.
+2. **Convert organisations:** invite employers, recruitment agencies, businesses, vehicle providers and advertisers to create role-appropriate accounts.
+3. **Help them receive value:** support real vacancy publishing, business enquiries, agency workflows and provider/advertiser introductions only when those features are implemented and moderated.
+4. **Offer paid upgrades:** after the organisation has experienced value, offer optional visibility, workflow tools, team seats or service facilitation.
+5. **Retain and measure:** provide clear performance summaries, renewals, support, refunds and cancellation; improve offers based on repeat use rather than pressure selling.
+
+### Revenue offers to validate in order
+
+| Priority | Offer | Who pays | Charging trigger |
+|---|---|---|---|
+| 1 | Employer hiring packages and featured vacancies | Direct employers | A moderated vacancy or hiring campaign is accepted for optional promotion |
+| 2 | Premium business profiles and promoted placement | Approved businesses | Enhanced profile or sponsored visibility is activated |
+| 3 | Recruitment agency team tools | Approved agencies | Agency chooses additional seats, workflow or multi-country tools |
+| 4 | Vehicle advertising facilitation | Advertiser / campaign buyer | Signed campaign is delivered and evidence is reconciled |
+| 5 | Rental facilitation | Provider or renter, as transparently agreed | Confirmed booking after cancellation, refund and dispute controls exist |
+| 6 | Disclosed sponsorships and referrals | Sponsor / partner | A real sponsorship or referral agreement is active |
+
+These are proposed offers, not active products or prices. Do not display invented price lists, fake customer counts, fabricated testimonials or income projections. Test willingness to pay with a small pilot group and publish a fee only after costs, taxes, currency, provider terms and consumer obligations are understood.
+
+### First commercial pilot
+
+- Recruit a small, manually reviewed group of legitimate employers, agencies and businesses across the launch countries.
+- Ask each organisation what problem it needs solved and what outcome it would pay for; do not promise applicants, sales or bookings.
+- Start with one clearly scoped, fixed-duration pilot offer. Explain inclusions, exclusions, start/end dates, currency, taxes, cancellation and refund terms before payment.
+- Record enquiries, qualified organisations, published listings, response times, paid conversions, refunds, repeat use and support issues.
+- Continue only if the pilot delivers measurable value and can be operated safely. Keep basic public access free throughout.
+
+### Owner dashboard metrics
+
+Track these separately by country, division and currency:
+- **Audience:** visits, returning visitors, country/category searches and source-directory clicks.
+- **Supply:** approved active employers, agencies, businesses, vehicles and opportunities.
+- **Trust:** source freshness, moderation time, reports, rejected listings, expired leads and complaints.
+- **Engagement:** enquiry-to-response rate, applications submitted, employer responses and completed service requests.
+- **Sales:** qualified business leads, proposals, paid conversion, recurring revenue, average revenue per paying organisation and renewal rate.
+- **Cash health:** gross receipts, payment fees, taxes, refunds, chargebacks, provider payouts, operating costs and net operating result.
+
+Do not confuse visits, registrations, gross sales or pending payments with profit. Measure actual settled receipts and deduct refunds, taxes, fees, payouts and operating costs.
+
+### What must exist before charging
+
+A real listing or service workflow, clear terms, support and complaints route, verified business identity where required, transparent fee disclosure, cancellation/refund process, country-specific legal/tax review, payment provider onboarding, server-verified payment notifications, receipts, reconciliation and owner-only financial records. Until these are tested end to end, use enquiry and pilot-interest collection—not checkout or claims that payments are active.
+
 ## 7. Payments and finance
 
 Do not hard-code a payment provider or collect card/mobile-money credentials directly. Evaluate providers for each launch country, supported currencies, settlement account eligibility, fees, refunds, recurring billing, webhooks, dispute handling and tax receipts. A payment is complete only after a trusted server verifies the provider's signed webhook. Use idempotency keys, immutable transaction records and reconciliation. Never trust a browser success redirect as proof of payment.
