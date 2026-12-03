@@ -12,6 +12,7 @@ on:
       - "data/**"
       - "auth.html"
       - "account.html"
+      - "organisation-apply.html"
       - "brand-on-wheels.html"
       - "mobility.html"
       - "auto-marketplace.html"
