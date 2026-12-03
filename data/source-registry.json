@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "registryUpdatedAt": "2026-12-03",
+  "operatingRules": {
+    "publicStatuses": [
+      "directory-only",
+      "candidate-for-direct-monitoring",
+      "active-automated-discovery",
+      "active-official-monitoring",
+      "temporarily-unavailable",
+      "retired"
+    ],
+    "publicationRule": "A source appearing in this registry does not mean its notices are automatically monitored or verified. Publish an opportunity only after checking the original official notice, eligibility, closing date and application destination.",
+    "expiryRule": "Remove or mark closed only when the original source explicitly confirms closure, withdrawal or an expired deadline. Do not infer a deadline from a news headline.",
+    "reuseRule": "Respect source terms, robots rules, rate limits and data licences. Do not bulk-republish third-party procurement data where reuse permission is unclear."
+  },
+  "sources": [
+    {
+      "id": "google-news-ke",
+      "publisher": "Google News",
+      "country": "KE",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "internships",
+        "scholarships",
+        "tenders",
+        "grants",
+        "training"
+      ],
+      "sourceUrl": "https://news.google.com/",
+      "accessUrl": "https://news.google.com/rss/search?q=Kenya",
+      "method": "rss",
+      "status": "active-automated-discovery",
+      "officialPublisher": false,
+      "verification": "Original publisher must be checked before publication.",
+      "notes": "Keyword discovery only; not an official government source."
+    },
+    {
+      "id": "google-news-ug",
+      "publisher": "Google News",
+      "country": "UG",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "internships",
+        "scholarships",
+        "tenders",
+        "grants",
+        "training"
+      ],
+      "sourceUrl": "https://news.google.com/",
+      "accessUrl": "https://news.google.com/rss/search?q=Uganda",
+      "method": "rss",
+      "status": "active-automated-discovery",
+      "officialPublisher": false,
+      "verification": "Original publisher must be checked before publication.",
+      "notes": "Keyword discovery only; not an official government source."
+    },
+    {
+      "id": "google-news-tz",
+      "publisher": "Google News",
+      "country": "TZ",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "internships",
+        "scholarships",
+        "tenders",
+        "grants",
+        "training"
+      ],
+      "sourceUrl": "https://news.google.com/",
+      "accessUrl": "https://news.google.com/rss/search?q=Tanzania",
+      "method": "rss",
+      "status": "active-automated-discovery",
+      "officialPublisher": false,
+      "verification": "Original publisher must be checked before publication.",
+      "notes": "Keyword discovery only; not an official government source."
+    },
+    {
+      "id": "google-news-rw",
+      "publisher": "Google News",
+      "country": "RW",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "internships",
+        "scholarships",
+        "tenders",
+        "grants",
+        "training"
+      ],
+      "sourceUrl": "https://news.google.com/",
+      "accessUrl": "https://news.google.com/rss/search?q=Rwanda",
+      "method": "rss",
+      "status": "active-automated-discovery",
+      "officialPublisher": false,
+      "verification": "Original publisher must be checked before publication.",
+      "notes": "Keyword discovery only; not an official government source."
+    },
+    {
+      "id": "google-news-bi",
+      "publisher": "Google News",
+      "country": "BI",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "internships",
+        "scholarships",
+        "tenders",
+        "grants",
+        "training"
+      ],
+      "sourceUrl": "https://news.google.com/",
+      "accessUrl": "https://news.google.com/rss/search?q=Burundi",
+      "method": "rss",
+      "status": "active-automated-discovery",
+      "officialPublisher": false,
+      "verification": "Original publisher must be checked before publication.",
+      "notes": "Keyword discovery only; not an official government source."
+    },
+    {
+      "id": "google-news-ss",
+      "publisher": "Google News",
+      "country": "SS",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "internships",
+        "scholarships",
+        "tenders",
+        "grants",
+        "training"
+      ],
+      "sourceUrl": "https://news.google.com/",
+      "accessUrl": "https://news.google.com/rss/search?q=South%20Sudan",
+      "method": "rss",
+      "status": "active-automated-discovery",
+      "officialPublisher": false,
+      "verification": "Original publisher must be checked before publication.",
+      "notes": "Keyword discovery only; not an official government source."
+    },
+    {
+      "id": "kenya-news-agency",
+      "publisher": "Kenya News Agency",
+      "country": "KE",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "training",
+        "grants",
+        "public-programmes"
+      ],
+      "sourceUrl": "https://www.kenyanews.go.ke/",
+      "accessUrl": "https://www.kenyanews.go.ke/feed/",
+      "method": "rss",
+      "status": "active-automated-discovery",
+      "officialPublisher": true,
+      "verification": "News stories are leads; confirm the actual opportunity with the issuing institution.",
+      "notes": "Public news feed, not a complete vacancy or tender feed."
+    },
+    {
+      "id": "ke-psc",
+      "publisher": "Public Service Commission of Kenya",
+      "country": "KE",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "internships"
+      ],
+      "sourceUrl": "https://www.psckjobs.go.ke/ActiveJobsAdverts.aspx",
+      "accessUrl": "https://www.psckjobs.go.ke/ActiveJobsAdverts.aspx",
+      "method": "official-web-page",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Check each active advert and deadline on the official portal."
+    },
+    {
+      "id": "ke-nea",
+      "publisher": "National Employment Authority",
+      "country": "KE",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "employment-services"
+      ],
+      "sourceUrl": "https://nea.go.ke/",
+      "accessUrl": "https://nea.go.ke/",
+      "method": "official-web-page",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Check current notices and agency accreditation."
+    },
+    {
+      "id": "ke-ppip",
+      "publisher": "Public Procurement Regulatory Authority — PPIP",
+      "country": "KE",
+      "region": "national",
+      "categories": [
+        "tenders",
+        "contracts",
+        "procurement-notices"
+      ],
+      "sourceUrl": "https://tenders.go.ke/",
+      "accessUrl": "https://tenders.go.ke/ocds",
+      "method": "official-ocds-data",
+      "status": "candidate-for-direct-monitoring",
+      "officialPublisher": true,
+      "verification": "Confirm each notice, closing date, addendum and cancellation on PPIP. Obtain/confirm reuse permission before republishing bulk OCDS data.",
+      "notes": "OCP Data Registry reports daily updates and JSON/CSV downloads; publisher has not declared a data licence, so reuse rights must be clarified first."
+    },
+    {
+      "id": "ug-egp",
+      "publisher": "Government of Uganda — Electronic Government Procurement",
+      "country": "UG",
+      "region": "national",
+      "categories": [
+        "tenders",
+        "procurement-plans",
+        "contracts"
+      ],
+      "sourceUrl": "https://egp.go.ug/",
+      "accessUrl": "https://egp.go.ug/",
+      "method": "official-portal",
+      "status": "candidate-for-direct-monitoring",
+      "officialPublisher": true,
+      "verification": "Check public bid notices, procurement plans and amendments on the official portal; automation endpoint not yet validated."
+    },
+    {
+      "id": "ug-gpp",
+      "publisher": "Public Procurement and Disposal of Public Assets Authority — Government Procurement Portal",
+      "country": "UG",
+      "region": "national",
+      "categories": [
+        "tenders",
+        "procurement-plans",
+        "contracts"
+      ],
+      "sourceUrl": "https://gpp.ppda.go.ug/",
+      "accessUrl": "https://gpp.ppda.go.ug/public/bid-invitations",
+      "method": "official-web-page",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Confirm notice status and deadline with the issuing entity."
+    },
+    {
+      "id": "tz-psrs",
+      "publisher": "Public Service Recruitment Secretariat — PSRS",
+      "country": "TZ",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "interviews",
+        "placements"
+      ],
+      "sourceUrl": "https://www.ajira.go.tz/",
+      "accessUrl": "https://www.ajira.go.tz/",
+      "method": "official-web-page",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Check vacancy status and closing date on the official portal."
+    },
+    {
+      "id": "tz-ajira",
+      "publisher": "Ajira Portal",
+      "country": "TZ",
+      "region": "national",
+      "categories": [
+        "jobs"
+      ],
+      "sourceUrl": "https://portal.ajira.go.tz/app/dashboard/",
+      "accessUrl": "https://portal.ajira.go.tz/app/dashboard/",
+      "method": "official-web-portal",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Check each vacancy in the official application portal."
+    },
+    {
+      "id": "rw-mifotra",
+      "publisher": "Rwanda Civil Service Recruitment Portal",
+      "country": "RW",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "internships"
+      ],
+      "sourceUrl": "https://www.recruitment.mifotra.gov.rw/",
+      "accessUrl": "https://www.recruitment.mifotra.gov.rw/",
+      "method": "official-web-portal",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Check vacancy status and application deadline on the official portal."
+    },
+    {
+      "id": "bi-ministry-labour",
+      "publisher": "Burundi Ministry of Labour, Public Service and Social Security",
+      "country": "BI",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "public-service",
+        "employment"
+      ],
+      "sourceUrl": "https://minfp.gov.bi/",
+      "accessUrl": "https://minfp.gov.bi/",
+      "method": "official-web-page",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Check original ministry announcements and application instructions."
+    },
+    {
+      "id": "bi-armp",
+      "publisher": "Burundi Public Procurement Regulatory Authority — ARMP",
+      "country": "BI",
+      "region": "national",
+      "categories": [
+        "tenders",
+        "procurement-plans",
+        "recruitment-notices"
+      ],
+      "sourceUrl": "https://armp.gov.bi/",
+      "accessUrl": "https://armp.gov.bi/services",
+      "method": "official-web-page",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Review original French-language notices and submission deadlines."
+    },
+    {
+      "id": "ss-ppdaa",
+      "publisher": "South Sudan Public Procurement and Disposal of Assets Authority",
+      "country": "SS",
+      "region": "national",
+      "categories": [
+        "tenders",
+        "procurement-plans",
+        "contracts"
+      ],
+      "sourceUrl": "https://tenderportal.ppdaa.gov.ss/",
+      "accessUrl": "https://tenderportal.ppdaa.gov.ss/",
+      "method": "official-web-portal",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Check current tender notices and amendments on the official portal."
+    },
+    {
+      "id": "ss-ssuwc",
+      "publisher": "South Sudan Urban Water Corporation",
+      "country": "SS",
+      "region": "national",
+      "categories": [
+        "jobs",
+        "internships"
+      ],
+      "sourceUrl": "https://ssuwc.gov.ss/careers",
+      "accessUrl": "https://ssuwc.gov.ss/careers",
+      "method": "official-web-page",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Check vacancy status and closing date on the official careers page."
+    },
+    {
+      "id": "ss-nbs",
+      "publisher": "South Sudan National Bureau of Statistics",
+      "country": "SS",
+      "region": "national",
+      "categories": [
+        "jobs"
+      ],
+      "sourceUrl": "https://beta.nbs.gov.ss/job_opening/",
+      "accessUrl": "https://beta.nbs.gov.ss/job_opening/",
+      "method": "official-web-page",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Check original vacancy and HR instructions."
+    },
+    {
+      "id": "eac-employment",
+      "publisher": "East African Community — Employment",
+      "country": "EA",
+      "region": "regional",
+      "categories": [
+        "jobs",
+        "internships",
+        "consultancies"
+      ],
+      "sourceUrl": "https://www.eac.int/opportunities/employment",
+      "accessUrl": "https://eac.talentrecruit.com/career-page",
+      "method": "official-web-page-and-recruitment-portal",
+      "status": "candidate-for-direct-monitoring",
+      "officialPublisher": true,
+      "verification": "The EAC says vacancies are advertised on its official employment page and e-recruitment system. Check each job's eligibility and deadline; EAC states recruitment is free.",
+      "notes": "Public vacancy page confirmed. Automated page extraction and stable identifiers still need technical validation."
+    },
+    {
+      "id": "afdb-opportunities",
+      "publisher": "African Development Bank",
+      "country": "EA",
+      "region": "regional",
+      "categories": [
+        "jobs",
+        "consultancies",
+        "tenders",
+        "procurement"
+      ],
+      "sourceUrl": "https://www.afdb.org/en",
+      "accessUrl": "https://www.afdb.org/en/rss-feeds",
+      "method": "official-web-and-rss-directory",
+      "status": "directory-only",
+      "officialPublisher": true,
+      "verification": "Direct links only; RSS endpoint previously returned HTTP 403 to our monitor and is not active."
+    }
+  ]
+}
