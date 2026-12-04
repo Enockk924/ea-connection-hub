@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#102b25"/>
+<circle cx="256" cy="256" r="174" fill="#146b50"/>
+<path d="M91 264c0-93 72-168 165-168 57 0 102 26 131 67l-57 43c-17-23-42-36-74-36-52 0-91 40-91 94s39 94 91 94c33 0 58-14 76-38l57 42c-29 43-76 70-134 70-92 0-164-75-164-168z" fill="#c9ef78"/>
+<path d="M256 177h145v58H256zM256 277h112v58H256z" fill="#ffffff"/>
+<text x="256" y="438" font-family="Arial,sans-serif" font-size="42" font-weight="800" text-anchor="middle" fill="#ffffff">EA HUB</text>
+</svg>
