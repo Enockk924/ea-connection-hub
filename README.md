@@ -46,7 +46,8 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Firestore emulator allow/deny tests and GitHub Actions test workflow.
 - [x] Firebase Hosting deployment workflow.
 - [x] Dedicated recruitment-agency introduction section on the homepage.\n- [x] EA Opportunity Intelligence page with an in-browser pathway planner for work, learning, business and tender goals; the planner does not collect or save answers.
-- [x] Opportunity pathway planner connects selected goals and countries to relevant official publishers in `data/source-registry.json`, with direct source links plus filtered Hub browsing and Opportunity Radar routes; it does not claim live matching or confirmed open notices.\n- [x] Homepage entry point for Opportunity Intelligence and Commons photo credits/licence links.
+- [x] Opportunity pathway planner connects selected goals and countries to relevant official publishers in `data/source-registry.json`, with direct source links plus filtered Hub browsing and Opportunity Radar routes; it does not claim live matching or confirmed open notices.
+- [x] Private Opportunity Passport draft builder with live preview, local JSON export and print/PDF option; no server storage, publication, verification or account linking is claimed.\n- [x] Homepage entry point for Opportunity Intelligence and Commons photo credits/licence links.
 - [x] Production blueprint, owner revenue plan and staged release gates.
 - [x] Detailed Firestore schema contracts for all divisions, agency mandates and financial records.
 
