@@ -120,6 +120,59 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    // Opportunity submissions are private review requests, never public listings.
+    match /opportunitySubmissions/{submissionId} {
+      allow create: if signedIn()
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly([
+          "submitterUid", "organisationName", "contactName", "contactEmail", "country",
+          "category", "title", "summary", "sourceUrl", "applicationUrl",
+          "deadlineDate", "eligibility", "originalNoticeConfirmed", "status", "createdAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "submitterUid", "organisationName", "contactName", "contactEmail", "country",
+          "category", "title", "summary", "sourceUrl", "applicationUrl",
+          "deadlineDate", "eligibility", "originalNoticeConfirmed", "status", "createdAt"
+        ])
+        && request.resource.data.submitterUid == request.auth.uid
+        && request.resource.data.organisationName is string
+        && request.resource.data.organisationName.size() >= 2
+        && request.resource.data.organisationName.size() <= 120
+        && request.resource.data.contactName is string
+        && request.resource.data.contactName.size() >= 2
+        && request.resource.data.contactName.size() <= 80
+        && request.resource.data.contactEmail is string
+        && request.resource.data.contactEmail.size() >= 5
+        && request.resource.data.contactEmail.size() <= 160
+        && request.resource.data.country in ["KE", "UG", "TZ", "RW", "BI", "SS"]
+        && request.resource.data.category in ["jobs", "internships", "scholarships", "training", "grants", "tenders", "business"]
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 8
+        && request.resource.data.title.size() <= 180
+        && request.resource.data.summary is string
+        && request.resource.data.summary.size() >= 30
+        && request.resource.data.summary.size() <= 1200
+        && request.resource.data.sourceUrl is string
+        && request.resource.data.sourceUrl.matches("^https://.{5,500}$")
+        && request.resource.data.applicationUrl is string
+        && request.resource.data.applicationUrl.matches("^https://.{5,500}$")
+        && request.resource.data.deadlineDate is string
+        && request.resource.data.deadlineDate.size() <= 20
+        && request.resource.data.eligibility is string
+        && request.resource.data.eligibility.size() <= 700
+        && request.resource.data.originalNoticeConfirmed == true
+        && request.resource.data.status == "pending"
+        && request.resource.data.createdAt == request.time;
+      allow read: if isAdmin() || (signedIn() && resource.data.submitterUid == request.auth.uid);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "reviewedAt", "reviewNote"])
+        && request.resource.data.status in ["approved-for-publication-review", "declined"]
+        && request.resource.data.reviewedAt == request.time
+        && request.resource.data.reviewNote is string
+        && request.resource.data.reviewNote.size() <= 500;
+      allow delete: if isAdmin();
+    }
+
     // Account records and private workflows remain restricted until their
     // complete role-specific schemas and validation are implemented.
     match /users/{userId} {
