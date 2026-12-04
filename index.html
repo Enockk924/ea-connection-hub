@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="EA Connection Hub brings East Africa together for jobs, talent, car hire, vehicle advertising, business opportunities and learning.">
   <meta name="theme-color" content="#102b25">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EA Connection Hub">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/app-icon.svg">
   <title>EA Connection Hub | Opportunities Across East Africa</title>
   <style>
     :root{--ink:#142b25;--muted:#64736e;--green:#146b50;--lime:#c9ef78;--cream:#f6f7f1;--white:#fff;--line:#e3e9e2;--gold:#f2bd58}
@@ -85,6 +92,14 @@
     <section id="news"><div class="wrap"><div class="newsbox"><div><div class="kicker">EA Connect News & Insights</div><h2>Regional stories. Practical knowledge.</h2><p>Our planned editorial desk will publish original explainers and reporting on work, business, mobility, technology, education and regional opportunities. We will credit sources and distinguish reporting from sponsored content.</p></div><a class="btn light" href="./browse.html?category=news">Explore published insights</a></div></div></section>
   </main>
   <footer><div class="wrap"><div class="foot"><div><a class="brand" href="#home"><span class="mark">EA</span><span>EA CONNECTION HUB<small style="color:#b7c9bd">OPPORTUNITY HAS NO BORDERS</small></span></a><p>A regional connection platform for East Africa. Built to help people, employers and businesses find the right opportunities and connections.</p></div><div class="foot-links"><a href="#divisions">Explore</a><a href="./sources.html">Official sources</a><a href="./safety-centre.html">Trust & Safety</a><a href="./radar.html">Opportunity Radar</a><a href="./opportunity-intelligence.html">Opportunity Intelligence</a><a href="./contact.html">Contact us</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms of use</a><a href="#how">How it works</a><a href="#trust">Trust & safety</a><a href="#news">News</a></div></div><div class="copyright">© 2026 EA Connection Hub. Account registration and sign-in are available. Account roles require review; public listings and transactions are being introduced in stages.</div></div></footer>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js", { scope: "/" })
+          .catch(error => console.warn("EA Connection Hub offline support unavailable:", error));
+      });
+    }
+  </script>
   <script type="module">
     import { app, auth, db, firebaseProjectId } from "./firebase.js";
     document.documentElement.dataset.firebase = "initialized";
