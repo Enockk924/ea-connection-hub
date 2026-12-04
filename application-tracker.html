@@ -21,7 +21,7 @@ button,.btn{border:0;border-radius:999px;background:var(--green);color:white;fon
 <div class="eyebrow">Your private workspace</div><h1>My Application Tracker</h1>
 <p class="intro">Keep the opportunities you are pursuing in one place. Update your progress, note your next step and keep an eye on closing dates.</p>
 <aside class="privacy"><strong>Privacy first:</strong> Your tracker entries and notes are saved only in this browser on this device. They are not uploaded to EA Connection Hub or synced across devices. Anyone with access to this browser profile may be able to see them. Do not store passwords, PINs, identity numbers or confidential documents here. Clearing browser data may erase your tracker.</aside>
-<div class="toolbar"><input id="search" type="search" placeholder="Find a saved opportunity…" aria-label="Search saved opportunities"><select id="filter" aria-label="Filter by progress"><option value="all">All progress stages</option><option>Saved</option><option>Preparing</option><option>Applied</option><option>Interview / Follow-up</option><option>Outcome received</option><option>Closed / No longer pursuing</option></select><a class="btn light" href="./browse.html">+ Browse listings</a></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Find a saved opportunity…" aria-label="Search saved opportunities"><select id="filter" aria-label="Filter by progress"><option value="all">All progress stages</option><option>Saved</option><option>Preparing</option><option>Applied</option><option>Interview / Follow-up</option><option>Outcome received</option><option>Closed / No longer pursuing</option></select><a class="btn light" href="./browse.html">+ Browse listings</a><button class="light" id="export" type="button">Export backup</button><button class="light" id="import" type="button">Import backup</button><input id="backup-file" type="file" accept="application/json,.json" hidden></div>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <section id="items" class="list" aria-label="Saved applications"></section>
 <section id="empty" class="empty" hidden><h2>Your tracker is ready</h2><p>Save a job or opportunity from the public directory and it will appear here.</p><a class="btn" href="./browse.html">Explore public listings</a></section>
@@ -79,6 +79,43 @@ window.addEventListener("message",event=>{
  if(write()){render();statusNode.textContent="Listing saved to your device tracker."}
 });
 searchNode.addEventListener("input",render);filterNode.addEventListener("change",render);
+document.querySelector("#export").addEventListener("click",()=>{
+ const payload={format:"ea-connection-hub-tracker",version:1,exportedAt:new Date().toISOString(),items};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="ea-connection-hub-tracker-backup.json";
+ document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+ statusNode.textContent="Backup exported. Keep the file somewhere private and safe.";
+});
+const backupInput=document.querySelector("#backup-file");
+document.querySelector("#import").addEventListener("click",()=>backupInput.click());
+backupInput.addEventListener("change",async()=>{
+ const file=backupInput.files&&backupInput.files[0];if(!file)return;
+ try{
+  if(file.size>2*1024*1024)throw new Error("Backup file is larger than 2 MB.");
+  const parsed=JSON.parse(await file.text());
+  if(!parsed||parsed.format!=="ea-connection-hub-tracker"||parsed.version!==1||!Array.isArray(parsed.items))throw new Error("This is not a recognised tracker backup.");
+  if(parsed.items.length>1000)throw new Error("Backup contains too many entries.");
+  const allowed=new Set(stages),clean=[];
+  for(const x of parsed.items){
+   if(!x||typeof x.id!=="string"||typeof x.title!=="string"||!x.id||!x.title)continue;
+   clean.push({
+    id:x.id.slice(0,240),category:typeof x.category==="string"?x.category.slice(0,80):"Opportunity",
+    title:x.title.slice(0,300),provider:typeof x.provider==="string"?x.provider.slice(0,200):"",
+    country:typeof x.country==="string"?x.country.slice(0,100):"",
+    deadline:typeof x.deadline==="string"||typeof x.deadline==="number"?x.deadline:null,
+    stage:allowed.has(x.stage)?x.stage:"Saved",notes:typeof x.notes==="string"?x.notes.slice(0,2000):"",
+    detailUrl:safeUrl(x.detailUrl),applicationUrl:safeUrl(x.applicationUrl),
+    savedAt:typeof x.savedAt==="string"?x.savedAt:""
+   });
+  }
+  const merged=new Map(items.map(x=>[x.id,x]));
+  clean.forEach(x=>{if(!merged.has(x.id))merged.set(x.id,x)});
+  items=Array.from(merged.values());
+  if(write()){render();statusNode.textContent="Backup imported. Existing entries were kept; duplicates were skipped."}
+ }catch(error){statusNode.className="status error";statusNode.textContent=error.message||"Could not import this backup."}
+ finally{backupInput.value=""}
+});
 const params=new URLSearchParams(location.search);
 if(params.get("saved")==="1"){statusNode.textContent="To save a listing, return to Browse listings and choose Save to my tracker."}
 render();
