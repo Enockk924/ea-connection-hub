@@ -22,6 +22,7 @@ on:
       - "opportunity-passport.html"
       - "opportunity-submit.html"
       - "opportunity-review.html"
+      - "opportunity-publish.html"
       - "brand-on-wheels.html"
       - "mobility.html"
       - "auto-marketplace.html"
