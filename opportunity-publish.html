@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b25"><title>Publish Opportunities | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f6f7f1;--line:#e3e9e2}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}.top{background:#102b25;color:white;padding:17px max(18px,calc((100% - 1040px)/2))}.top a{color:white;text-decoration:none;font-weight:800}.wrap{width:min(1040px,calc(100% - 32px));margin:34px auto 70px}.eyebrow{font-size:11px;color:var(--green);font-weight:850;letter-spacing:1.5px}h1{font-size:clamp(29px,5vw,42px);margin:8px 0}.muted{color:var(--muted);font-size:13px}.status{padding:13px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:16px 0;font-size:13px}.item{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.item h2{font-size:19px;margin:0 0 7px}.meta{font-size:12px;color:var(--muted)}.item p{font-size:14px;white-space:pre-wrap}.item a{color:var(--green);overflow-wrap:anywhere}.btn{border:0;border-radius:999px;padding:11px 16px;background:var(--green);color:white;font-weight:800;cursor:pointer}.btn:disabled{opacity:.5}.warning{padding:14px;background:#f0f4ee;border-radius:12px;font-size:12px;color:var(--muted)}
+</style></head><body><header class="top"><a href="./index.html">EA CONNECTION HUB · Admin publishing</a></header><main class="wrap"><div class="eyebrow">EDITORIAL PUBLICATION WORKSPACE</div><h1>Publish approved opportunities</h1><p class="muted">Only submissions already approved for editorial publication review appear here. Publishing creates a public directory record with a link to the original notice. Check the source, eligibility, deadline and application destination before publishing.</p><div id="status" class="status">Checking trusted administrator access…</div><div id="queue"></div><p class="warning">Publication is a deliberate administrator action. It does not certify the organisation, guarantee that an opportunity remains open, or replace ongoing expiry checks. The original source must remain accessible.</p></main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,getIdTokenResult} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {collection,getDocs,query,where,doc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const $=id=>document.getElementById(id);
+function link(url,label){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;return a;}
+async function load(){
+ const snap=await getDocs(query(collection(db,"opportunitySubmissions"),where("status","==","approved-for-publication-review")));
+ $("queue").replaceChildren();
+ if(!snap.size){$("queue").textContent="No submissions awaiting publication.";return;}
+ snap.forEach(s=>{
+  const d=s.data(),card=document.createElement("article");card.className="item";
+  const h=document.createElement("h2");h.textContent=d.title||"Untitled opportunity";
+  const meta=document.createElement("div");meta.className="meta";meta.textContent=[d.organisationName,d.country,d.category,d.contactEmail].filter(Boolean).join(" · ");
+  const summary=document.createElement("p");summary.textContent=d.summary||"";
+  const urls=document.createElement("p");urls.append(link(d.sourceUrl,"Original notice"),document.createTextNode(" · "),link(d.applicationUrl,"Application destination"));
+  const eligibility=document.createElement("p");eligibility.textContent="Eligibility: "+(d.eligibility||"Not supplied")+" · Deadline: "+(d.deadlineDate||"Not supplied");
+  const button=document.createElement("button");button.className="btn";button.textContent="Publish to public directory";
+  button.addEventListener("click",async()=>{
+   if(!confirm("Confirm that you checked the original notice, eligibility, closing date and application destination, and want to publish this opportunity publicly?"))return;
+   button.disabled=true;button.textContent="Publishing…";
+   try{
+    const batch=writeBatch(db),listingId=s.id;
+    batch.set(doc(db,"opportunities",listingId),{
+     title:d.title,description:d.summary,eligibilitySummary:d.eligibility||"See the original notice for eligibility details.",
+     type:d.category,providerName:d.organisationName,countryScope:d.country,country:d.country,
+     deadline:d.deadlineDate||"",sourceUrl:d.sourceUrl,applicationUrl:d.applicationUrl,
+     status:"published",visibility:"public",sourceCheckedByAdmin:true,
+     publishedAt:serverTimestamp(),lastCheckedAt:serverTimestamp(),submissionId:s.id
+    });
+    batch.update(doc(db,"opportunitySubmissions",s.id),{
+     status:"published",reviewedAt:serverTimestamp(),reviewNote:"Published to the public opportunity directory after editorial review.",publishedListingId:listingId
+    });
+    await batch.commit();card.remove();$("status").textContent="Opportunity published successfully.";if(!$("queue").children.length)$("queue").textContent="No submissions awaiting publication.";
+   }catch(error){console.error(error);button.disabled=false;button.textContent="Publish to public directory";$("status").textContent="Publication failed. No success is assumed; check permissions and try again.";}
+  });
+  card.append(h,meta,summary,urls,eligibility,button);$("queue").append(card);
+ });
+}
+onAuthStateChanged(auth,async user=>{
+ if(!user){$("status").textContent="Sign in with a trusted admin account to continue.";return;}
+ try{const token=await getIdTokenResult(user,true);if(token.claims.admin!==true){$("status").textContent="Access denied. This account does not have the trusted Firebase admin claim.";return;}$("status").textContent="Trusted admin access confirmed. Approved submissions are shown below.";await load();}
+ catch(error){console.error(error);$("status").textContent="Unable to confirm admin access. No records were loaded.";}
+});
+</script></body></html>
