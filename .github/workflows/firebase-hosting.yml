@@ -63,6 +63,20 @@ jobs:
           echo "Verified homepage at public/index.html"
           find public -maxdepth 2 -type f | sort | head -80
 
+      - name: Verify the live homepage
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if curl --fail --silent --show-error https://ea-connection-hub.web.app/ -o /tmp/ea-homepage.html; then
+              if grep -qi "EA CONNECTION HUB" /tmp/ea-homepage.html; then
+                echo "Verified live homepage content is being served."
+                exit 0
+              fi
+            fi
+            echo "Homepage not ready yet (attempt $attempt); waiting 10 seconds."
+            sleep 10
+          done
+          echo "Live homepage verification failed."
+          exit 1
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0.11.0
         with:
