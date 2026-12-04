@@ -53,6 +53,14 @@
   </main>
   <footer><div class="wrap">© 2026 EA Connection Hub · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms of use</a></div></footer>
   <script>
+    const contactParams = new URLSearchParams(window.location.search);
+    const requestedTopic = contactParams.get("topic");
+    const topicSelect = document.getElementById("topic");
+    if (requestedTopic && Array.from(topicSelect.options).some(option => option.value === requestedTopic || option.textContent === requestedTopic)) {
+      topicSelect.value = requestedTopic;
+    }
+    const prefilledMessage = contactParams.get("message");
+    if (prefilledMessage) document.getElementById("message").value = prefilledMessage.slice(0, 5000);
     document.getElementById("contact-form").addEventListener("submit",function(event){
       event.preventDefault();
       if(!this.reportValidity()) return;
