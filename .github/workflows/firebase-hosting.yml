@@ -13,6 +13,8 @@ on:
       - "auth.html"
       - "account.html"
       - "organisation-apply.html"
+      - "privacy.html"
+      - "terms.html"
       - "brand-on-wheels.html"
       - "mobility.html"
       - "auto-marketplace.html"
