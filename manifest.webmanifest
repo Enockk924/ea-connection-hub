@@ -1,0 +1,29 @@
+{
+  "id": "/",
+  "name": "EA Connection Hub",
+  "short_name": "EA Hub",
+  "description": "Connect with jobs, talent, businesses and opportunities across East Africa.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#f6f7f1",
+  "theme_color": "#102b25",
+  "categories": [
+    "business",
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
