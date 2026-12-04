@@ -53,20 +53,7 @@ jobs:
       - name: Assemble and verify the website files
         run: |
           mkdir -p public
-          rsync -a \\
-            --exclude='.git/' \\
-            --exclude='.github/' \\
-            --exclude='docs/' \\
-            --exclude='tests/' \\
-            --exclude='node_modules/' \\
-            --exclude='public/' \\
-            --exclude='firebase.json' \\
-            --exclude='firestore.rules' \\
-            --exclude='README.md' \\
-            --exclude='package.json' \\
-            --exclude='package-lock.json' \\
-            --exclude='*.log' \\
-            ./ public/
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='docs/' --exclude='tests/' --exclude='node_modules/' --exclude='public/' --exclude='firebase.json' --exclude='firestore.rules' --exclude='README.md' --exclude='package.json' --exclude='package-lock.json' --exclude='*.log' ./ public/
           test -s public/index.html
           echo "Verified homepage at public/index.html"
           find public -maxdepth 2 -type f | sort | head -80
