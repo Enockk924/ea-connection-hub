@@ -51,6 +51,7 @@ async function load(){
  if(type==="news"&&value(data.body))text("div","body",value(data.body));
  const url=safeUrl(data.websiteUrl)||safeUrl(data.sourceUrl);
  if(url){const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=type==="opportunities"?"Visit original opportunity source":"Visit official website";listing.append(link);}
+ if(type==="opportunities"){const applicationUrl=safeUrl(data.applicationUrl);if(applicationUrl){const apply=document.createElement("p");const link=document.createElement("a");link.href=applicationUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Go to application / information page";apply.append(link);listing.append(apply);}}
  if(type==="opportunities"&&value(data.lastCheckedAt))text("p","status","Source last checked: "+value(data.lastCheckedAt));
  text("p","notice","Published records can change or expire. Contact, application, booking and payment workflows are not enabled by this page.");
 }
