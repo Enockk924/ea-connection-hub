@@ -113,7 +113,7 @@
   }
   function timestamp(value) {
     if (value && typeof value.toDate === "function") return value.toDate().getTime();
-    if (typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return new Date(value+"T23:59:59").getTime() || 0;
+    if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) return new Date(value+"T23:59:59").getTime() || 0;
     if (typeof value === "string" || typeof value === "number") return new Date(value).getTime() || 0;
     return 0;
   }
