@@ -53,7 +53,7 @@ onAuthStateChanged(auth,async user=>{
    const states={pending:"Your application is awaiting review.",approved:"Your organisation request has been approved. The next setup steps will be communicated separately.",rejected:"Your application was reviewed and requires changes. Please contact the Hub team for guidance."};
    $("existing-detail").textContent=(states[data.status]||"Your application status is "+String(data.status||"under review")+".")+" Organisation: "+(data.displayName||data.legalName||"Not specified")+".";
   }
- }catch(error){console.error(error);message("We couldn't check your application status. Refresh and try again before submitting.",true);$("submit").disabled=true;}
+ }catch(error){console.error("Organisation application status check failed:",error);message("We couldn't check your application status. You may still try to submit. If an application already exists, the secure database rules will prevent it from being overwritten.",true);}
 });
 form.addEventListener("submit",async event=>{
  event.preventDefault();const user=auth.currentUser;if(!user||!user.emailVerified){message("Please sign in with a verified email address before submitting.",true);return;}
