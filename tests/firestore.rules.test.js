@@ -275,6 +275,57 @@ describe("Firestore security rules", () => {
     await assertFails(setDoc(doc(verifiedDb, "organisationRequests/user-a"), { ...base, admin: true }));
   });
 
+
+  it("allows verified users to submit private opportunity review requests only", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    const submission = {
+      submitterUid: "user-a", organisationName: "Example Organisation", contactName: "A. Contact",
+      contactEmail: "contact@example.org", country: "KE", category: "jobs",
+      title: "Regional Operations Officer", summary: "A genuine vacancy with clear duties and application information.",
+      sourceUrl: "https://example.org/vacancy", applicationUrl: "https://example.org/apply",
+      deadlineDate: "2027-01-15", eligibility: "Applicants should meet the published requirements.",
+      originalNoticeConfirmed: true, status: "pending", createdAt: serverTimestamp()
+    };
+    await assertSucceeds(setDoc(doc(ownerDb, "opportunitySubmissions/submission-a"), submission));
+    await assertSucceeds(getDoc(doc(ownerDb, "opportunitySubmissions/submission-a")));
+    await assertFails(getDoc(doc(otherDb, "opportunitySubmissions/submission-a")));
+    await assertFails(getDoc(doc(testEnv.unauthenticatedContext().firestore(), "opportunitySubmissions/submission-a")));
+  });
+
+  it("rejects unverified, malformed, self-approved and publicly writable submissions", async () => {
+    const verifiedDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const unverifiedDb = testEnv.authenticatedContext("user-a", { email_verified: false }).firestore();
+    const base = {
+      submitterUid: "user-a", organisationName: "Example Organisation", contactName: "A. Contact",
+      contactEmail: "contact@example.org", country: "KE", category: "jobs",
+      title: "Regional Operations Officer", summary: "A genuine vacancy with clear duties and application information.",
+      sourceUrl: "https://example.org/vacancy", applicationUrl: "https://example.org/apply",
+      deadlineDate: "", eligibility: "", originalNoticeConfirmed: true,
+      status: "pending", createdAt: serverTimestamp()
+    };
+    await assertFails(setDoc(doc(unverifiedDb, "opportunitySubmissions/unverified"), base));
+    await assertFails(setDoc(doc(verifiedDb, "opportunitySubmissions/unsafe-url"), { ...base, sourceUrl: "javascript:alert(1)" }));
+    await assertFails(setDoc(doc(verifiedDb, "opportunitySubmissions/self-approved"), { ...base, status: "approved-for-publication-review" }));
+    await assertFails(setDoc(doc(verifiedDb, "opportunitySubmissions/extra-field"), { ...base, isAdmin: true }));
+    await assertFails(setDoc(doc(verifiedDb, "opportunities/public-opportunity"), { status: "published", visibility: "public" }));
+  });
+
+  it("reserves opportunity submission review decisions for trusted admins", async () => {
+    const adminDb = testEnv.authenticatedContext("admin-user", { admin: true }).firestore();
+    const userDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "opportunitySubmissions/pending"), { submitterUid: "user-a", status: "pending" });
+    });
+    await assertFails(setDoc(doc(userDb, "opportunitySubmissions/pending"), {
+      submitterUid: "user-a", status: "approved-for-publication-review"
+    }));
+    await assertSucceeds(setDoc(doc(adminDb, "opportunitySubmissions/pending"), {
+      submitterUid: "user-a", status: "approved-for-publication-review",
+      reviewedAt: serverTimestamp(), reviewNote: "Original notice checked; proceed to editorial review."
+    }));
+  });
+
   it("allows a trusted admin claim to manage protected records", async () => {
     const adminDb = testEnv.authenticatedContext("admin-user", {
       admin: true
