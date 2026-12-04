@@ -165,8 +165,9 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow read: if isAdmin() || (signedIn() && resource.data.submitterUid == request.auth.uid);
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "reviewedAt", "reviewNote"])
-        && request.resource.data.status in ["approved-for-publication-review", "declined"]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "reviewedAt", "reviewNote", "publishedListingId"])
+        && request.resource.data.status in ["approved-for-publication-review", "declined", "published"]
+        && (request.resource.data.status != "published" || (request.resource.data.publishedListingId is string && request.resource.data.publishedListingId == submissionId))
         && request.resource.data.reviewedAt == request.time
         && request.resource.data.reviewNote is string
         && request.resource.data.reviewNote.size() <= 500;
