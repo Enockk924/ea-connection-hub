@@ -1,4 +1,5 @@
 name: Deploy EA Connection Hub to Firebase Hosting
+# Publishes the Opportunity Intelligence and private Passport draft pages.
 
 on:
   push:
