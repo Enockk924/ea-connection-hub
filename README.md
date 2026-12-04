@@ -45,7 +45,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Firestore role/data baseline and deny-by-default security approach.
 - [x] Firestore emulator allow/deny tests and GitHub Actions test workflow.
 - [x] Firebase Hosting deployment workflow.
-- [x] Dedicated recruitment-agency introduction section on the homepage.
+- [x] Dedicated recruitment-agency introduction section on the homepage.\n- [x] EA Opportunity Intelligence page with an in-browser pathway planner for work, learning, business and tender goals; the planner does not collect or save answers.\n- [x] Homepage entry point for Opportunity Intelligence and Commons photo credits/licence links.
 - [x] Production blueprint, owner revenue plan and staged release gates.
 - [x] Detailed Firestore schema contracts for all divisions, agency mandates and financial records.
 
@@ -53,7 +53,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 
 - [x] Initial scheduled RSS keyword monitor and public discovery-lead radar (six-country news-search feeds plus a Kenya News Agency feed attempt; not a verified opportunity importer).
 - [ ] Multi-country official-feed coverage, verified announcement summaries, human moderation queue, expiry checks, search pagination, richer filters, saved searches and authenticated account actions remain in development.
-- [ ] Complete role-specific dashboards and profile workflows.
+- [ ] Opportunity Passport with owner-controlled professional profiles, consent-led sharing and verified credential workflows.\n- [ ] Live opportunity-to-profile matching, evidence-based skills-gap guidance and official country-specific mobility guidance.\n- [ ] Complete role-specific dashboards and profile workflows.
 - [ ] Employer vacancy publishing and applicant tracking.
 - [ ] Agency approval, public directory, agency workspace and employer mandates.
 - [ ] Talent discovery with private-data protections.
