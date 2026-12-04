@@ -1,8 +1,8 @@
 /* EA Connection Hub service worker.
    Cache only the public application shell and same-origin static assets.
    Never cache authenticated API responses, Firebase traffic, POST requests or private account pages. */
-const CACHE_NAME = "ea-hub-shell-v1";
-const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/assets/app-icon.svg"];
+const CACHE_NAME = "ea-hub-shell-v2";
+const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/assets/app-icon.svg", "/assets/app-icon-192.png", "/assets/app-icon-512.png"];
 const PRIVATE_PATHS = new Set([
   "/auth.html", "/account.html", "/opportunity-submit.html",
   "/opportunity-review.html", "/opportunity-publish.html",
