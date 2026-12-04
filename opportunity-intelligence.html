@@ -41,7 +41,10 @@ footer{padding:24px 0;color:#c4d3c9;font-size:12px}footer a{text-decoration:unde
 <div class="result" id="result" aria-live="polite"><h4>Your next steps will appear here</h4><p>Choose your goal and locations, then create a pathway checklist.</p></div></div>
 <div class="notice"><b>Important:</b> This is a general planning aid, not a live job match, legal opinion, immigration decision, tender assessment or guarantee of success. Always confirm eligibility, work authorisation, deadlines and requirements with the official organisation or government source.</div>
 </div></section>
-<section><div class="wrap"><div class="head"><div class="kicker">The bigger system we are building</div><h2>From a profile to a trusted regional network.</h2><p>The Opportunity Passport and intelligence features will be introduced only when the supporting privacy, verification, consent and security systems are ready.</p></div><div class="principle-grid"><div class="principle"><b>Opportunity Passport</b><span>A portable professional profile controlled by its owner, with privacy settings and consent-led sharing.</span></div><div class="principle"><b>Ski<script>
+<section><div class="wrap"><div class="head"><div class="kicker">The bigger system we are building</div><h2>From a profile to a trusted regional network.</h2><p>The Opportunity Passport and intelligence features will be introduced only when the supporting privacy, verification, consent and security systems are ready.</p></div><div class="principle-grid"><div class="principle"><b>Opportunity Passport</b><span>A portable professional profile controlled by its owner, with privacy settings and consent-led sharing.</span></div><div class="principle"><b>Skills gap guidance</b><span>Clear suggestions about skills or documents that may be needed, based on reliable requirements.</span></div><div class="principle"><b>Trusted connections</b><span>Reviewed organisations, source-linked opportunities and clear labels for information that is not yet verified.</span></div></div><p style="margin-top:22px"><a class="run" style="display:inline-flex;text-decoration:none" href="./sources.html">Explore official opportunity sources</a> <a class="run" style="display:inline-flex;text-decoration:none;margin-left:8px" href="./browse.html">Browse the Hub</a> <a class="run" style="display:inline-flex;text-decoration:none;margin-left:8px" href="./opportunity-passport.html">Build a private Passport draft</a></p></div></section>
+</main>
+<footer><div class="wrap">© 2026 EA Connection Hub · <a href="./contact.html">Contact us</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms of use</a></div></footer>
+<script>
 const form=document.getElementById("path-form"),result=document.getElementById("result");
 const countryNames={Kenya:"KE",Uganda:"UG",Tanzania:"TZ",Rwanda:"RW",Burundi:"BI","South Sudan":"SS"};
 const goalPlans={
@@ -61,22 +64,11 @@ function renderSources(registry,goal,home,target){
  selected.sort((a,b)=>(a.country===countryNames[home]?-1:0)-(b.country===countryNames[home]?-1:0));
  const unique=selected.filter((s,i,arr)=>arr.findIndex(x=>x.id===s.id)===i).slice(0,8);
  const list=document.createElement("div");list.className="source-list";
- unique.forEach(source=>{
-  const card=document.createElement("article");card.className="source-card";
-  addText(card,"span",source.country==="EA"?"Regional source":source.country+" · official source");
-  addText(card,"strong",source.publisher);
-  addText(card,"p",source.verification||"Confirm current details on the publisher’s website.");
-  addLink(card,"Visit official source ↗",source.sourceUrl);
-  list.append(card);
- });
+ unique.forEach(source=>{const card=document.createElement("article");card.className="source-card";addText(card,"span",source.country==="EA"?"Regional source":source.country+" · official source");addText(card,"strong",source.publisher);addText(card,"p",source.verification||"Confirm current details on the publisher’s website.");addLink(card,"Visit official source ↗",source.sourceUrl);list.append(card)});
  if(unique.length)section.append(list);else addText(section,"p","No matching official source is recorded for this selection yet. Open the full directory to explore available country sources.");
  const actions=document.createElement("div");actions.className="pathway-actions";
- const countryCode=countryNames[target]||countryNames[home];
- const browseUrl="./browse.html?category="+encodeURIComponent(goalPlans[goal].browse)+(countryCode?"&country="+countryCode:"");
- addLink(actions,"Browse Hub listings →",browseUrl);
- addLink(actions,"Open Opportunity Radar →","./radar.html");
- addLink(actions,"View all official sources →","./sources.html");
- section.append(actions);result.append(section);
+ const countryCode=countryNames[target]||countryNames[home],browseUrl="./browse.html?category="+encodeURIComponent(goalPlans[goal].browse)+(countryCode?"&country="+countryCode:"");
+ addLink(actions,"Browse Hub listings →",browseUrl);addLink(actions,"Open Opportunity Radar →","./radar.html");addLink(actions,"View all official sources →","./sources.html");section.append(actions);result.append(section);
 }
 form.addEventListener("submit",async event=>{
  event.preventDefault();
@@ -85,15 +77,9 @@ form.addEventListener("submit",async event=>{
  if(skills)addText(result,"p","Interest noted: "+skills);
  const list=document.createElement("ol");plan.steps.forEach(step=>addText(list,"li",step));result.append(list);
  const status=addText(result,"p","Loading relevant official sources…");status.className="source-loading";
- try{const response=await fetch("./data/source-registry.json",{cache:"no-store"});if(!response.ok)throw new Error("Source register unavailable");const registry=await response.json();status.remove();renderSources(registry,goal,home,target);}
- catch(error){status.textContent="The source register is temporarily unavailable. You can still open the official sources directory and Opportunity Radar below.";const actions=document.createElement("div");actions.className="pathway-actions";addLink(actions,"Official sources directory →","./sources.html");addLink(actions,"Opportunity Radar →","./radar.html");result.append(actions);}
+ try{const response=await fetch("./data/source-registry.json",{cache:"no-store"});if(!response.ok)throw new Error("Source register unavailable");const registry=await response.json();status.remove();renderSources(registry,goal,home,target)}
+ catch(error){status.textContent="The source register is temporarily unavailable. You can still open the official sources directory and Opportunity Radar below.";const actions=document.createElement("div");actions.className="pathway-actions";addLink(actions,"Official sources directory →","./sources.html");addLink(actions,"Opportunity Radar →","./radar.html");result.append(actions)}
  const disclaimer=addText(result,"p","This planner provides general preparation guidance, not a live match, legal opinion, immigration decision, tender assessment or guarantee. Your answers stay in this browser session and are not sent to EA Connection Hub or saved to an account. Confirm eligibility, deadlines and requirements with the original organisation or government source.");disclaimer.className="disclaimer";
-});
-</script>eligibility, required registrations, documents, submission format and deadline.","Prepare a compliance checklist and realistic budget; never pay an unofficial person to secure an award.","Submit only through the official channel and keep the acknowledgement or reference number."]}
- };
- const plan=plans[goal],list=plan.steps.map(s=>"<li>"+s+"</li>").join("");
- const safeSkills=skills.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
- document.getElementById("result").innerHTML="<h4>"+plan.title+"</h4><p><b>Starting country:</b> "+home+" · <b>Target:</b> "+target+"</p>"+(safeSkills?"<p><b>Interest noted:</b> "+safeSkills+"</p>":"")+"<ol>"+list+"</ol><p><a href='./sources.html'><b>Open official sources directory →</b></a></p><p class='disclaimer'>Your selections are used only to display this checklist in this browser session. They are not sent to EA Connection Hub or saved to an account.</p>";
 });
 </script>
 </body></html>
