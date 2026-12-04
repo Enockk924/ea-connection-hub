@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Privately organise saved jobs and opportunities, application progress and deadlines on your device.">
+<meta name="theme-color" content="#102b25"><title>My Application Tracker | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f6f7f1;--line:#e3e9e2;--red:#9b3030}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:var(--green);font-weight:750;text-decoration:none}.wrap{width:min(980px,calc(100% - 32px));margin:auto}
+header{background:#102b25;color:white;padding:16px 0}.head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{color:white;font-weight:850}.brand small{display:block;color:#c9d9ce;font-size:10px;letter-spacing:1.5px}.nav{display:flex;gap:15px;font-size:13px}.nav a{color:white}
+main{padding:36px 0 65px}.eyebrow{font-size:11px;color:var(--green);font-weight:850;letter-spacing:1.7px;text-transform:uppercase}h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:8px 0}.intro{max-width:720px;color:var(--muted)}
+.privacy{margin:22px 0;background:#edf5e8;border:1px solid #d5e5d3;border-radius:14px;padding:15px;font-size:13px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select,.item select,.item textarea{border:1px solid #cbd7ce;border-radius:10px;padding:11px;font:inherit;background:white;color:var(--ink);min-height:44px}.toolbar input{flex:1;min-width:180px}
+button,.btn{border:0;border-radius:999px;background:var(--green);color:white;font-weight:800;padding:11px 16px;min-height:44px;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.btn.light,button.light{background:#edf5e8;color:var(--ink)}button.danger{background:#fff0ef;color:var(--red)}
+.list{display:grid;gap:13px}.item{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--green);font-weight:850}.item h2{font-size:19px;line-height:1.25;margin:6px 0}.meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin:7px 0 12px}.item label{display:block;font-size:12px;font-weight:800;margin:12px 0 5px}.item select,.item textarea{width:100%}.item textarea{min-height:76px;resize:vertical}.item-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.empty,.status{background:white;border:1px solid var(--line);border-radius:15px;padding:24px;text-align:center;color:var(--muted)}.empty h2{color:var(--ink);margin:0 0 7px}.empty p{margin:0 0 14px}.status{margin:12px 0;font-size:13px}.status.error{color:var(--red)}footer{background:#102b25;color:#dbe7de;padding:24px 0;font-size:12px}
+@media(max-width:520px){.head{align-items:flex-start}.nav{gap:10px}.item-top{display:block}.item-top .tag{display:block}}
+</style></head>
+<body>
+<header><div class="wrap head"><a class="brand" href="./index.html">EA CONNECTION HUB<small>OPPORTUNITY HAS NO BORDERS</small></a><nav class="nav"><a href="./browse.html">Browse listings</a><a href="./radar.html">Opportunity Radar</a><a href="./index.html">Home</a></nav></div></header>
+<main class="wrap">
+<div class="eyebrow">Your private workspace</div><h1>My Application Tracker</h1>
+<p class="intro">Keep the opportunities you are pursuing in one place. Update your progress, note your next step and keep an eye on closing dates.</p>
+<aside class="privacy"><strong>Privacy first:</strong> Your tracker entries and notes are saved only in this browser on this device. They are not uploaded to EA Connection Hub or synced across devices. Anyone with access to this browser profile may be able to see them. Do not store passwords, PINs, identity numbers or confidential documents here. Clearing browser data may erase your tracker.</aside>
+<div class="toolbar"><input id="search" type="search" placeholder="Find a saved opportunity…" aria-label="Search saved opportunities"><select id="filter" aria-label="Filter by progress"><option value="all">All progress stages</option><option>Saved</option><option>Preparing</option><option>Applied</option><option>Interview / Follow-up</option><option>Outcome received</option><option>Closed / No longer pursuing</option></select><a class="btn light" href="./browse.html">+ Browse listings</a></div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<section id="items" class="list" aria-label="Saved applications"></section>
+<section id="empty" class="empty" hidden><h2>Your tracker is ready</h2><p>Save a job or opportunity from the public directory and it will appear here.</p><a class="btn" href="./browse.html">Explore public listings</a></section>
+</main>
+<footer><div class="wrap">© 2026 EA Connection Hub · Private device-only tracker</div></footer>
+<script>
+(function(){
+"use strict";
+const KEY="eaConnectionHub.applicationTracker.v1";
+const stages=["Saved","Preparing","Applied","Interview / Follow-up","Outcome received","Closed / No longer pursuing"];
+const itemsNode=document.querySelector("#items"),emptyNode=document.querySelector("#empty"),statusNode=document.querySelector("#status");
+const searchNode=document.querySelector("#search"),filterNode=document.querySelector("#filter");
+function read(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"):[]}catch{return []}}
+let items=read();
+function write(){try{localStorage.setItem(KEY,JSON.stringify(items));statusNode.className="status";statusNode.textContent="Saved on this device.";return true}catch{statusNode.className="status error";statusNode.textContent="This browser could not save your changes. Check available device storage.";return false}}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function safeUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.href:""}catch{return ""}}
+function render(){
+ const term=searchNode.value.trim().toLowerCase(),stage=filterNode.value;
+ const shown=items.filter(x=>(stage==="all"||x.stage===stage)&&(!term||(x.title+" "+(x.provider||"")+" "+(x.country||"")).toLowerCase().includes(term)));
+ itemsNode.replaceChildren();emptyNode.hidden=shown.length!==0;
+ if(!items.length){emptyNode.hidden=false;return}
+ for(const item of shown){
+  const card=el("article","item"),top=el("div","item-top"),left=el("div","");
+  left.append(el("span","tag",item.category||"Opportunity"),el("h2","",item.title));
+  top.append(left,el("span","tag",item.stage||"Saved"));card.append(top);
+  const meta=el("div","meta");
+  if(item.provider)meta.append(el("span","",item.provider));
+  if(item.country)meta.append(el("span","",item.country));
+  if(item.deadline){const d=new Date(item.deadline);meta.append(el("span","", "Closing: "+(Number.isNaN(d.getTime())?"Date not confirmed":d.toLocaleDateString())));}
+  card.append(meta);
+  const label=el("label","", "Application progress");label.htmlFor="stage-"+item.id;card.append(label);
+  const select=el("select","");select.id="stage-"+item.id;select.setAttribute("aria-label","Application progress for "+item.title);
+  stages.forEach(s=>{const o=el("option","",s);o.value=s;if((item.stage||"Saved")===s)o.selected=true;select.append(o)});
+  select.addEventListener("change",()=>{item.stage=select.value;write();render()});card.append(select);
+  const noteLabel=el("label","","Private notes (saved on this device)");noteLabel.htmlFor="note-"+item.id;card.append(noteLabel);
+  const note=el("textarea","");note.id="note-"+item.id;note.maxLength=2000;note.placeholder="Add your next step, reminder or follow-up date…";note.value=item.notes||"";note.addEventListener("change",()=>{item.notes=note.value;write()});card.append(note);
+  const actions=el("div","item-actions");
+  const detail=safeUrl(item.detailUrl);if(detail){const a=el("a","btn light","View listing");a.href=detail;actions.append(a)}
+  const apply=safeUrl(item.applicationUrl);if(apply){const a=el("a","btn","Application page");a.href=apply;a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
+  const remove=el("button","danger","Remove");remove.type="button";remove.addEventListener("click",()=>{if(!confirm("Remove this item from your device tracker?"))return;items=items.filter(x=>x.id!==item.id);write();render()});actions.append(remove);
+  card.append(actions);itemsNode.append(card);
+ }
+ if(items.length&&shown.length===0){const p=el("p","empty","No saved items match this search or progress filter.");itemsNode.append(p)}
+}
+window.addEventListener("storage",event=>{if(event.key===KEY){items=read();render()}});
+window.addEventListener("message",event=>{
+ if(event.origin!==location.origin||!event.data||event.data.type!=="EA_HUB_SAVE_LISTING")return;
+ const incoming=event.data.item;
+ if(!incoming||typeof incoming.id!=="string"||typeof incoming.title!=="string")return;
+ const key=incoming.category+":"+incoming.id;
+ const existing=items.find(x=>x.id===key);
+ if(existing){statusNode.textContent="This listing is already in your tracker.";return}
+ items.unshift({...incoming,id:key,stage:"Saved",notes:"",savedAt:new Date().toISOString()});
+ if(write()){render();statusNode.textContent="Listing saved to your device tracker."}
+});
+searchNode.addEventListener("input",render);filterNode.addEventListener("change",render);
+const params=new URLSearchParams(location.search);
+if(params.get("saved")==="1"){statusNode.textContent="To save a listing, return to Browse listings and choose Save to my tracker."}
+render();
+})();
+</script></body></html>
