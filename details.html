@@ -33,6 +33,9 @@ async function load(){
  if(data.status!=="published"||(type==="talent"?!data.publicProfile:data.visibility!=="public"))throw new Error("This listing is not currently public.");
  const expiry=data.expiresAt;
  if(expiry&&typeof expiry.toDate==="function"&&expiry.toDate().getTime()<Date.now())throw new Error("This listing has expired and is no longer displayed.");
+ const rawDeadline=data.applicationDeadline||data.deadline;
+ const deadlineDate=rawDeadline&&typeof rawDeadline.toDate==="function"?rawDeadline.toDate().getTime():(typeof rawDeadline==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(rawDeadline)?new Date(rawDeadline+"T23:59:59").getTime():new Date(rawDeadline).getTime());
+ if(rawDeadline&&Number.isFinite(deadlineDate)&&deadlineDate<Date.now())throw new Error("The published closing date has passed. Check the original source for any extension or re-advertisement.");
  const title=type==="vehicles"?[value(data.make),value(data.model)].filter(Boolean).join(" "):value(data[schema.title]);
  listing.replaceChildren();
  text("div","tag",schema.name);
