@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "manifest.webmanifest"
+      - "service-worker.js"
       - "browse.html"
       - "application-tracker.html"
       - "details.html"
