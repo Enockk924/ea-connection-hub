@@ -63,6 +63,14 @@ jobs:
           echo "Verified homepage at public/index.html"
           find public -maxdepth 2 -type f | sort | head -80
 
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0.11.0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_EA_CONNECTION_HUB }}
+          projectId: ea-connection-hub
+          channelId: live
+
       - name: Verify the live homepage
         run: |
           for attempt in 1 2 3 4 5 6; do
@@ -77,10 +85,3 @@ jobs:
           done
           echo "Live homepage verification failed."
           exit 1
-      - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0.11.0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_EA_CONNECTION_HUB }}
-          projectId: ea-connection-hub
-          channelId: live
