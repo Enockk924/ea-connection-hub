@@ -12,14 +12,14 @@
     a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
     header{background:#102b25;color:white;padding:16px 0}.head{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:850;letter-spacing:.2px}.brand small{display:block;color:#c9d9ce;font-size:10px;letter-spacing:1.5px}.nav{display:flex;gap:14px;align-items:center;font-size:13px}.nav a{padding:9px 13px;border-radius:99px}.nav .join{background:var(--lime);color:#173326;font-weight:800}
     main{padding:38px 0 70px}.eyebrow{color:var(--green);font-size:11px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}.intro{max-width:760px}.intro h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-1.8px;margin:9px 0 12px}.intro p{color:var(--muted);margin:0 0 24px}
-    .filters{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;align-items:end;box-shadow:0 8px 28px #142b2508}
+    .filters{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;box-shadow:0 8px 28px #142b2508}
     label{display:block;font-size:12px;font-weight:800;margin:0 0 6px}input,select{width:100%;min-height:46px;border:1px solid #cbd7ce;border-radius:10px;padding:10px 12px;font:inherit;background:white;color:var(--ink)}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #146b5040;outline-offset:2px}
     button,.btn{border:0;border-radius:999px;background:var(--green);color:white;font-weight:800;padding:12px 18px;min-height:46px;font:inherit;cursor:pointer}.btn.secondary{background:#edf5e8;color:var(--ink)}
     .quick-explore{margin:20px 0 24px}.quick-heading h2{font-size:19px;margin:0 0 3px}.quick-heading p{font-size:13px;color:var(--muted);margin:0 0 12px}.quick-links{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.quick-links a{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:5px;min-height:92px;transition:transform .15s,border-color .15s}.quick-links a:hover,.quick-links a:focus-visible{border-color:var(--green);transform:translateY(-2px)}.quick-links a span{font-weight:850;font-size:13px;color:var(--ink)}.quick-links a small{font-size:11px;line-height:1.35;color:var(--muted)}
     .meta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 14px;color:var(--muted);font-size:13px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-height:220px}.tag{font-size:10px;font-weight:850;letter-spacing:1px;text-transform:uppercase;color:var(--green)}.card h2{font-size:18px;line-height:1.25;margin:10px 0 7px}.card .open{display:inline-block;margin-top:12px;font-size:13px;color:var(--green);font-weight:850}.card p{font-size:13px;color:var(--muted);margin:0 0 12px;white-space:pre-line}.details{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:10px}.pill{background:#f0f4ee;color:#41554a;border-radius:99px;padding:5px 9px;font-size:11px}.empty,.notice{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;text-align:center;color:var(--muted)}.empty h2{color:var(--ink);margin:0 0 8px}.empty p{margin:0 auto 15px;max-width:560px;font-size:14px}.notice{margin-top:16px;font-size:13px;text-align:left}.status{font-size:13px;color:var(--muted);min-height:22px}.status.error{color:var(--red)}.status.ok{color:var(--green)}
     footer{background:#102b25;color:#dbe7de;padding:24px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     @media(max-width:900px){.quick-links{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters .wide{grid-column:1/-1}.results{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:900px){.filters{grid-template-columns:repeat(3,1fr)}.filters .wide{grid-column:1/-1}}@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters .wide{grid-column:1/-1}.results{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:520px){.quick-links{grid-template-columns:1fr 1fr}.quick-links a{min-height:82px}.head{align-items:flex-start}.nav{gap:4px}.nav a{padding:8px;font-size:12px}.filters,.results{grid-template-columns:1fr}.filters .wide{grid-column:auto}.meta{align-items:flex-start;flex-direction:column}.card{min-height:0}}
   </style>
 </head>
@@ -33,6 +33,8 @@
       <option value="all">All public listings</option><option value="jobs">Jobs & Recruitment</option><option value="talent">Talent & Work</option><option value="vehicles">Car Hire & Rentals</option><option value="campaigns">Brand on Wheels</option><option value="businesses">Business Marketplace</option><option value="opportunities">Opportunities & Learning</option><option value="news">News & Insights</option>
     </select></div>
     <div><label for="country">Country</label><select id="country"><option value="all">All six countries</option><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select></div>
+    <div><label for="sort">Sort results</label><select id="sort"><option value="newest">Newest first</option><option value="deadline">Closing soonest</option></select></div>
+    <div><label for="deadline-filter">Closing date</label><select id="deadline-filter"><option value="any">Any date</option><option value="7">Closing in 7 days</option><option value="30">Closing in 30 days</option><option value="none">No confirmed date</option></select></div>
     <div><button type="submit">Search</button></div>
   </form>
   <section class="quick-explore" aria-label="Explore by category">
@@ -69,6 +71,8 @@
   const searchInput = document.querySelector("#search");
   const categoryInput = document.querySelector("#category");
   const countryInput = document.querySelector("#country");
+  const sortInput = document.querySelector("#sort");
+  const deadlineFilterInput = document.querySelector("#deadline-filter");
   const resultsNode = document.querySelector("#results");
   const emptyNode = document.querySelector("#empty");
   const statusNode = document.querySelector("#status");
@@ -123,14 +127,20 @@
     const term = searchInput.value.trim().toLowerCase();
     const category = categoryInput.value;
     const country = countryInput.value;
+    const now = Date.now();
+    const horizon = now + 30 * 24 * 60 * 60 * 1000;
     const filtered = records.filter(record => {
       if (category !== "all" && record.category !== category) return false;
       if (country !== "all" && record.country !== country && !(record.preferredCountries || []).includes(country) && !(record.countryScope || []).includes(country) && !(record.category === "news" && !record.country)) return false;
       if (term && !record.searchText.includes(term)) return false;
-      if (record.expiresAt && record.expiresAt < Date.now()) return false;
-      if (record.deadline && record.deadline < Date.now()) return false;
+      if (record.expiresAt && record.expiresAt < now) return false;
+      if (record.deadline && record.deadline < now) return false;
+      if (deadlineFilterInput.value === "none" && record.deadline) return false;
+      if (deadlineFilterInput.value === "7" && (!record.deadline || record.deadline > now + 7*86400000)) return false;
+      if (deadlineFilterInput.value === "30" && (!record.deadline || record.deadline > horizon)) return false;
       return true;
     });
+    filtered.sort((a,b)=>sortInput.value === "deadline" ? ((a.deadline||Number.MAX_SAFE_INTEGER)-(b.deadline||Number.MAX_SAFE_INTEGER)) || b.publishedAt-a.publishedAt : b.publishedAt-a.publishedAt);
     resultsNode.replaceChildren();
     countNode.textContent = filtered.length + (filtered.length === 1 ? " public listing" : " public listings");
     emptyNode.hidden = filtered.length !== 0;
@@ -160,6 +170,9 @@
       if (record.location) addText(details,"span","pill",record.location);
       if (record.countryName) addText(details,"span","pill",record.countryName);
       for (const item of record.extras.slice(0,3)) addText(details,"span","pill",item);
+      if (record.deadline) addText(details,"span","pill","Closes "+new Date(record.deadline).toLocaleDateString());
+      else if (record.category === "opportunities" || record.category === "jobs") addText(details,"span","pill","Closing date not confirmed");
+      if (record.lastCheckedAt) addText(details,"span","pill","Source checked "+new Date(record.lastCheckedAt).toLocaleDateString());
       card.append(details);
       const open = document.createElement("a");
       open.className = "open";
@@ -173,6 +186,7 @@
     statusNode.className = "status";
     statusNode.textContent = "Loading approved public records…";
     countNode.textContent = "Loading…";
+    const failedSources = [];
     const batches = await Promise.all(sources.map(async source => {
       try {
         const constraints = [where("status","==","published")];
@@ -188,21 +202,24 @@
           const locationLabel = clean(data[source.location]);
           const description = clean(data[source.description]);
           const searchable = [title,description,locationLabel,countryCode,...extras,clean(data.headline),clean(data.skills),clean(data.sectors),clean(data.providerName)].join(" ").toLowerCase();
-          return {id:document.id,category:source.key,categoryName:source.name,title,description,country:countryCode,countryName:countryMap[countryCode] || (source.key === "news" && !countryCode ? "East Africa" : ""),preferredCountries:Array.isArray(data.preferredCountries)?data.preferredCountries:[],countryScope:Array.isArray(data.countryScope)?data.countryScope:[],location:locationLabel,extras,searchText:searchable,publishedAt:timestamp(data.publishedAt),expiresAt:timestamp(data.expiresAt),deadline:timestamp(data.applicationDeadline||data.deadline)};
+          return {id:document.id,category:source.key,categoryName:source.name,title,description,country:countryCode,countryName:countryMap[countryCode] || (source.key === "news" && !countryCode ? "East Africa" : ""),preferredCountries:Array.isArray(data.preferredCountries)?data.preferredCountries:[],countryScope:Array.isArray(data.countryScope)?data.countryScope:[],location:locationLabel,extras,searchText:searchable,publishedAt:timestamp(data.publishedAt),lastCheckedAt:timestamp(data.lastCheckedAt),expiresAt:timestamp(data.expiresAt),deadline:timestamp(data.applicationDeadline||data.deadline)};
         });
       } catch (error) {
         console.warn("Public directory source unavailable:",source.collection,error);
+        failedSources.push(source.name);
         return [];
       }
     }));
     records = batches.flat().sort((a,b)=>b.publishedAt-a.publishedAt);
-    statusNode.className = "status ok";
-    statusNode.textContent = "Directory checked. Only records allowed by the public database rules can appear.";
+    statusNode.className = failedSources.length ? "status error" : "status ok";
+    statusNode.textContent = failedSources.length ? "Some listing categories could not be loaded: "+failedSources.join(", ")+". Results may be incomplete; try again later." : "Directory checked. Only records allowed by the public database rules can appear.";
     render();
   }
   form.addEventListener("submit",event=>{event.preventDefault();render();});
   searchInput.addEventListener("input",render);
   categoryInput.addEventListener("change",render);
+  sortInput.addEventListener("change",render);
+  deadlineFilterInput.addEventListener("change",render);
   countryInput.addEventListener("change",()=>{
     const code = countryInput.value;
     updateQuickLinks();
