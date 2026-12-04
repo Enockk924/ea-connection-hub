@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T01:02:45.078Z",
+  "generatedAt": "2026-12-04T14:45:32.416Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -44,115 +44,20 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
-      "id": "853498de01c661b19e4d716b",
-      "title": "Engineers Board of Kenya Announces 36-Month Internship Opportunities [Details] - Nairobi Leo",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxOdko4cEI1Mk40Vm1lRkMxallmd2ZxdnZIMENTSVlXRXNOYjVIS0REUFIxekRBRW9KaXdkLW9QNE9HUkE0enlpZ0hSQzFOekFlSF9GbzhoMUhXWWlpcF9RSFVNRjFteGFrdVMwMkVWTHh0N3lZWFExc1VibDdHWkVkT0tZNXNKQ3RpYTZMTktCUFdwQ29LRHJfZVdKM1ozYTdXd25fMkpfQXVoT1lnNGtnRnNOd3JUVTdaQkFHSg?oc=5\" target=\"_blank\">Engineers Board of Kenya Announces 36-Month Internship Opportunities [Details]</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Nairobi Leo</font>",
+      "id": "4075a44fcb77bc1418196b98",
+      "title": "Call for Applications: Mini Grants for Disability Rights Advocacy (Uganda) - fundsforNGOs - Grants and Resources for Sustainability",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxQd0dBODVPemk3LURSV3dCR3lINFl2M3NrNV80YmdFSVlDc3B2QTZmVEhpZ1dVTUNteWNuWXYyWGxmNzIxd1FZQzl5Szg0YVpJOXlSTzVGTEN0YnduTDlyOFBUektZSS1Sd1lILVFyUHU2TG5xTGs0R2R0dERTaTZTRUR4eC13ajIxeVJHdzIyWlpyWFNCaWZDemJZY29hWDd1NnMzSkxmblYxZW0zejNPOGlURWRJVVFDMlHSAboBQVVfeXFMUHdHQTg1T3ppNy1EUld3Qkd5SDRZdjNzazVfNGJnRUlZQ3NwdkE2ZlRIaWdXVU1DbXljbll2MlhsZjcyMXdRWUM5eUs4NGFaSTl5Uk81RkxDdGJ3bkw5cjhQVHpLWUktUndZSC1RclB1NkxucUxrNEdkdHREU2k2U0VEeHgtd2oyMXlSR3cyMlpaclhTQmlmQ3piWWNvYVg3dTZzM0pMZm5WMWVtM3ozTzhpVEVkSVVRQzJR?oc=5\" target=\"_blank\">Call for Applications: Mini Grants for Disability Rights Advocacy (Uganda)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">fundsforNGO",
       "deadlineAt": null,
-      "sourceId": "google-news-ke",
+      "sourceId": "google-news-ug",
       "sourceName": "Google News keyword radar",
-      "publisherName": "Nairobi Leo",
+      "publisherName": "fundsforNGOs - Grants and Resources for Sustainability",
       "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdko4cEI1Mk40Vm1lRkMxallmd2ZxdnZIMENTSVlXRXNOYjVIS0REUFIxekRBRW9KaXdkLW9QNE9HUkE0enlpZ0hSQzFOekFlSF9GbzhoMUhXWWlpcF9RSFVNRjFteGFrdVMwMkVWTHh0N3lZWFExc1VibDdHWkVkT0tZNXNKQ3RpYTZMTktCUFdwQ29LRHJfZVdKM1ozYTdXd25fMkpfQXVoT1lnNGtnRnNOd3JUVTdaQkFHSg?oc=5",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQd0dBODVPemk3LURSV3dCR3lINFl2M3NrNV80YmdFSVlDc3B2QTZmVEhpZ1dVTUNteWNuWXYyWGxmNzIxd1FZQzl5Szg0YVpJOXlSTzVGTEN0YnduTDlyOFBUektZSS1Sd1lILVFyUHU2TG5xTGs0R2R0dERTaTZTRUR4eC13ajIxeVJHdzIyWlpyWFNCaWZDemJZY29hWDd1NnMzSkxmblYxZW0zejNPOGlURWRJVVFDMlHSAboBQVVfeXFMUHdHQTg1T3ppNy1EUld3Qkd5SDRZdjNzazVfNGJnRUlZQ3NwdkE2ZlRIaWdXVU1DbXljbll2MlhsZjcyMXdRWUM5eUs4NGFaSTl5Uk81RkxDdGJ3bkw5cjhQVHpLWUktUndZSC1RclB1NkxucUxrNEdkdHREU2k2U0VEeHgtd2oyMXlSR3cyMlpaclhTQmlmQ3piWWNvYVg3dTZzM0pMZm5WMWVtM3ozTzhpVEVkSVVRQzJR?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-03T13:04:32.000Z",
+      "publishedAt": "2026-12-04T10:48:44.000Z",
       "topics": [
-        "internships and apprenticeships"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "5f5bf2bdb0f094062a27c612",
-      "title": "DCI Announces Next Regions in Nationwide Recruitment Drive - Kenyans.co.ke",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxNcFBOZ0ZxVlBRNFJEX3lKR3V6R0hEd00xUXFqb2FfM1d3RzlBeHVPcXdSYmZ5OC1MSElNbWNRdU9RYUo0eUhjelpvekFFTUJPMW1RZkFHdjNHM0VqWFBydUE4bmVOdEg2ejFURlg0ekp5OHV2eDRYcVI4bHZmcVRNNE03NFlUX3lkcEpnUHk2clZTUEpNaVJRUQ?oc=5\" target=\"_blank\">DCI Announces Next Regions in Nationwide Recruitment Drive</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Kenyans.co.ke</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Kenyans.co.ke",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcFBOZ0ZxVlBRNFJEX3lKR3V6R0hEd00xUXFqb2FfM1d3RzlBeHVPcXdSYmZ5OC1MSElNbWNRdU9RYUo0eUhjelpvekFFTUJPMW1RZkFHdjNHM0VqWFBydUE4bmVOdEg2ejFURlg0ekp5OHV2eDRYcVI4bHZmcVRNNE03NFlUX3lkcEpnUHk2clZTUEpNaVJRUQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-03T10:05:08.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "7ee663b5bd8d9218597b7d3a",
-      "title": "DCI Conducts Nationwide Recruitment Exercise; Requirements And Who Can Join - The Kenya Times",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxNeHAyRnNud3RqRWZlVXJLNlZNZmRXbHdRSWZWU05QOXZlXzJFMXpKMlV0WGNwNThTZzdwX0RCd0ZCRk5ndWh3anBockh5eFN4X0w0bkt1SFVDVXRTTHp3ODRReWNUazRUeThtY0NHTEZfQmNDaFdNN0UxUTdyX0F6UXplSjdDVVhjMHFNYnktYzVSMDNFRTVCM05uM2pvODlOdXB0LTFSbjk1cmdSV0J2bUVKY2prS3lZcGhYbzdNbHVBYkU?oc=5\" target=\"_blank\">DCI Conducts Nationwide Recruitment Exercise; Requirements And Who Can Join</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Kenya Times</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Kenya Times",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNeHAyRnNud3RqRWZlVXJLNlZNZmRXbHdRSWZWU05QOXZlXzJFMXpKMlV0WGNwNThTZzdwX0RCd0ZCRk5ndWh3anBockh5eFN4X0w0bkt1SFVDVXRTTHp3ODRReWNUazRUeThtY0NHTEZfQmNDaFdNN0UxUTdyX0F6UXplSjdDVVhjMHFNYnktYzVSMDNFRTVCM05uM2pvODlOdXB0LTFSbjk1cmdSV0J2bUVKY2prS3lZcGhYbzdNbHVBYkU?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-03T09:29:23.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "3390a493aa5fab455fa3daf7",
-      "title": "KDF announces additional vacancies in 2026 recruitment drive - The Eastleigh Voice",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxPcE5ueGZfZ21tZGJmaUd4ZkYwOTczbjBzWm9nYzJ3SXdTUmJMVndZc0tiZlRCWE96Q2FBaVlVSGJhai1jYkJMWHRqdnFLY1AwcVdGRXk2Z0pKQzFQSUhDU25aWW52MjE1cTgtem9scC1TUVhoaTJjQmJFSVhTZ0tjS19CS2hlNi1RVTZPUERjb0ZoWUZLY1AzU2ZqeFBFanpUZUc0?oc=5\" target=\"_blank\">KDF announces additional vacancies in 2026 recruitment drive</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Eastleigh Voice</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Eastleigh Voice",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcE5ueGZfZ21tZGJmaUd4ZkYwOTczbjBzWm9nYzJ3SXdTUmJMVndZc0tiZlRCWE96Q2FBaVlVSGJhai1jYkJMWHRqdnFLY1AwcVdGRXk2Z0pKQzFQSUhDU25aWW52MjE1cTgtem9scC1TUVhoaTJjQmJFSVhTZ0tjS19CS2hlNi1RVTZPUERjb0ZoWUZLY1AzU2ZqeFBFanpUZUc0?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-03T07:46:01.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "76dde0aa20415bdf779effd8",
-      "title": "KDF announces additional vacancies for medical professionals - Bizna Kenya",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMifkFVX3lxTE5MRmNGVzk2U3ZGanhKcVhuSHo0cUw3WTE4aWJBQVZaM25UaGNXSFFxVXMyWUN4cnVtaUdvQlJfaGtwYktoMjRTbktMd3oySE5aaTdBUHhERVEtZ0xfU3lJeWRyQ19HNHVNQnNTTXNZUXFpRE5jc1FEUk1McmRuZw?oc=5\" target=\"_blank\">KDF announces additional vacancies for medical professionals</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bizna Kenya</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Bizna Kenya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5MRmNGVzk2U3ZGanhKcVhuSHo0cUw3WTE4aWJBQVZaM25UaGNXSFFxVXMyWUN4cnVtaUdvQlJfaGtwYktoMjRTbktMd3oySE5aaTdBUHhERVEtZ0xfU3lJeWRyQ19HNHVNQnNTTXNZUXFpRE5jc1FEUk1McmRuZw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-03T07:30:01.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "084e7ed5b303425875405992",
-      "title": "KDF announces additional vacancies in 2026 recruitment drive - People Daily",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxOdWFpaDhaZUxnVXNOZGZHbXF6S3pWdmJDTGs0Z2QybHcwVTk1bjRPN0Z3Qy1XMzVIRTlscG9RYmNZcXZDQnZwYm1kYUJwVGItMFZNblpuenZtYXM5V3hvWTVCRzNjQlZOVTBrdTVzT0tmQVVTVE1idFZFeGNvclNzWjAtVWhlak9BVndJUHZ2QS1KLUlfdWFiYw?oc=5\" target=\"_blank\">KDF announces additional vacancies in 2026 recruitment drive</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">People Daily</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "People Daily",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOdWFpaDhaZUxnVXNOZGZHbXF6S3pWdmJDTGs0Z2QybHcwVTk1bjRPN0Z3Qy1XMzVIRTlscG9RYmNZcXZDQnZwYm1kYUJwVGItMFZNblpuenZtYXM5V3hvWTVCRzNjQlZOVTBrdTVzT0tmQVVTVE1idFZFeGNvclNzWjAtVWhlak9BVndJUHZ2QS1KLUlfdWFiYw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-03T05:06:12.000Z",
-      "topics": [
-        "government recruitment"
+        "applications and calls"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -177,25 +82,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "f39f1164ed71f108cca04e9e",
-      "title": "Applications open for the 2026/2027 INTERACT-Africa postgraduate scholarships - HapaKenya -",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQNGg5ZHhVSFpkZ1FZS001VkJqMUpnSXBkMUU4ZW1HU21kQXVQbEZyNTU5WUt0LThXMExsZUttWXJrVVd0WXFldUxWU2w3eWY2QkJJZ2YzY1hkSDZtTXR4eUktbVZMY2M5TzVfMEs0YUIyRTNBdGFSb210WEdsMkpJbENqd3g5YzZyM01mbmg0ZXFwVE9zNkxldG5nNTNpTnNnenZ2ZjNqWHdCN2tNMXVsdw?oc=5\" target=\"_blank\">Applications open for the 2026/2027 INTERACT-Africa postgraduate scholarships</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">HapaKenya -</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "HapaKenya -",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNGg5ZHhVSFpkZ1FZS001VkJqMUpnSXBkMUU4ZW1HU21kQXVQbEZyNTU5WUt0LThXMExsZUttWXJrVVd0WXFldUxWU2w3eWY2QkJJZ2YzY1hkSDZtTXR4eUktbVZMY2M5TzVfMEs0YUIyRTNBdGFSb210WEdsMkpJbENqd3g5YzZyM01mbmg0ZXFwVE9zNkxldG5nNTNpTnNnenZ2ZjNqWHdCN2tNMXVsdw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-02T07:12:22.000Z",
-      "topics": [
-        "applications and calls"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "cdfd50af0874cfcde500ff61",
       "title": "Kazi Majuu: Kenyans Eye Overseas Jobs As Government Announces Three-Day Recruitment Drive at KICC - Techweez",
       "summary": "<a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSWp0amRKVXF1SEk2UFd1QWV5WTNaNVBkSm1IQ2Q0RHdHc1RQWUU2TEQtVEJkM1ZteXI2bVozTzFYM1lMZDVXZ3Fob2tlcENGTUM3NzlQbVZiWnVOSTR1dV9OMExrSzFZR28zZWNWcUJiT291czZveENWd3hDS1Npa0ZaNlQteUZVV05CeTJERTg1LWxzeU94aEFXaldseTl3V1ZLY2djcWZNOU5xT0VKdDczQmRuQzdvUjFSeFVXOV90T0ctNkJkZQ?oc=5\" target=\"_blank\">Kazi Majuu: Kenyans Eye Overseas Jobs As Government Announces Three-Day Recruitment Drive at KICC</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Techweez</font>",
@@ -208,25 +94,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSWp0amRKVXF1SEk2UFd1QWV5WTNaNVBkSm1IQ2Q0RHdHc1RQWUU2TEQtVEJkM1ZteXI2bVozTzFYM1lMZDVXZ3Fob2tlcENGTUM3NzlQbVZiWnVOSTR1dV9OMExrSzFZR28zZWNWcUJiT291czZveENWd3hDS1Npa0ZaNlQteUZVV05CeTJERTg1LWxzeU94aEFXaldseTl3V1ZLY2djcWZNOU5xT0VKdDczQmRuQzdvUjFSeFVXOV90T0ctNkJkZQ?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-12-01T11:15:19.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "f49f141b8324d02faafece55",
-      "title": "KDF Announces Changes to Recruitment Exercise Ahead of December Deadline - Kenyans.co.ke",
-      "summary": "<a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxOdGQ0c1BHcGpRczBWdlNJekNab1h2T3lxbnBtOHVveVJWVlp2TEUxX01xYzlYRUpkYkI2R2pFVUNlQkJhcGxyM3NyRTV3UEt1Y1BjTlpvbjUyX09KSnFocUo2Y3NvQktvd1FFbmF2bHZHbG5zRXhCRHdhT3ZoRVlzdXFyUmR6TVJtRjhIMGFHandqYWRVem5TS1Nnam93c0xXalZmUQ?oc=5\" target=\"_blank\">KDF Announces Changes to Recruitment Exercise Ahead of December Deadline</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Kenyans.co.ke</font>",
-      "deadlineAt": null,
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Kenyans.co.ke",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdGQ0c1BHcGpRczBWdlNJekNab1h2T3lxbnBtOHVveVJWVlp2TEUxX01xYzlYRUpkYkI2R2pFVUNlQkJhcGxyM3NyRTV3UEt1Y1BjTlpvbjUyX09KSnFocUo2Y3NvQktvd1FFbmF2bHZHbG5zRXhCRHdhT3ZoRVlzdXFyUmR6TVJtRjhIMGFHandqYWRVem5TS1Nnam93c0xXalZmUQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-11-19T08:00:00.000Z",
       "topics": [
         "government recruitment"
       ],
