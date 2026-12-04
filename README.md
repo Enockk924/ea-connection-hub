@@ -51,7 +51,8 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Consent-led share-copy builder: users select individual profile fields, preview the exact share copy and explicitly confirm before exporting a separate JSON file. Sharing remains user-controlled and offline; no public profile is created.
 - [x] Six-country regional mobility guide with official starting links for Kenya, Uganda, Tanzania, Rwanda, Burundi and South Sudan; explains the EAC framework and the need to confirm host-country work and residence procedures.
 - [x] Verified-account opportunity submission intake with a strict private Firestore schema; submissions remain pending and are never published automatically.
-- [x] Trusted-admin-only review queue with approval-for-editorial-review or decline decisions; public publishing remains a separate deliberate action.
+- [x] Trusted-admin-only review queue with approval-for-editorial-review or decline decisions.
+- [x] Trusted-admin editorial publication workspace: approved submissions can be atomically converted into public, source-linked opportunity records; the original private submission is marked published in the same batch.
 \n- [x] Homepage entry point for Opportunity Intelligence and Commons photo credits/licence links.
 - [x] Production blueprint, owner revenue plan and staged release gates.
 - [x] Detailed Firestore schema contracts for all divisions, agency mandates and financial records.
