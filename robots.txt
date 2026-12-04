@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ea-connection-hub.web.app/sitemap.xml
