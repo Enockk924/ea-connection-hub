@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "about.html"
       - "manifest.webmanifest"
       - "service-worker.js"
       - "browse.html"
