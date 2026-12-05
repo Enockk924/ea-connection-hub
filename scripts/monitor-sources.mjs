@@ -65,6 +65,14 @@ function tag(block, name) {
   return match ? decodeXml(match[1]) : "";
 }
 
+function cleanSummary(value, title, publisherName) {
+  let summary = decodeXml(value || "");
+  for (const label of [title, publisherName]) {
+    if (label) summary = summary.split(label).join(" ");
+  }
+  return summary.replace(/\\s+/g, " ").replace(/^[\\s|·–—-]+|[\\s|·–—-]+$/g, "").trim().slice(0, 700);
+}
+
 const STRONG_OPPORTUNITY_SIGNAL = /\b(vacanc(?:y|ies)|job opening|jobs recruitment|recruitment (?:drive|exercise|advert|notice)|internship|apprenticeship|scholarship|bursar(?:y|ies)|fellowship|tender|procurement|expression of interest|request for proposals?|request for quotations?|call for applications|call for proposals|applications open|apply now|application deadline|registration open|grant opportunity|funding opportunity|consultant opportunit(?:y|ies)|consultancy opportunit(?:y|ies)|appel d.?offres|avis de manifestation d.?intérêt|appel à candidatures|emploi|recrutement (?:campagne|concours|avis)|bourse|avis de vacance)\b/i;
 
 function classify(text) {
@@ -213,7 +221,7 @@ async function main() {
         if (publisher.protocol === "https:") safePublisherUrl = publisher.href;
       } catch {}
       const candidate = {
-        id, title: title.slice(0, 240), summary: decodeXml(description).slice(0, 700), deadlineAt,
+        id, title: title.slice(0, 240), summary: cleanSummary(description, title, publisherName), deadlineAt,
         publisherUrl: safePublisherUrl,
         sourceId: source.id, sourceName: source.name, publisherName: publisherName.slice(0, 120),
         sourceType: source.sourceType, country: source.country,
