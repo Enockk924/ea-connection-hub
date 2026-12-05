@@ -19,6 +19,7 @@ on:
       - "data/**"
       - "auth.html"
       - "account.html"
+      - "employer-dashboard.html"
       - "organisation-apply.html"
       - "privacy.html"
       - "terms.html"
