@@ -20,6 +20,7 @@ on:
       - "auth.html"
       - "account.html"
       - "employer-dashboard.html"
+      - "jobs-review.html"
       - "organisation-apply.html"
       - "privacy.html"
       - "terms.html"
