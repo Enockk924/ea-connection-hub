@@ -437,7 +437,8 @@ describe("Firestore security rules", () => {
     }));
     const adminRef = doc(adminDb, "organisationRequests/org-owner");
     await assertSucceeds(updateDoc(adminRef, {
-      status: "approved", reviewNote: "Legal identity and contact checked.",
+      status: "approved", organisationId: "verified-org-record-123",
+      reviewNote: "Legal identity and contact checked.",
       reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin"
     }));
     await assertFails(updateDoc(adminRef, {
