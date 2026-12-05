@@ -57,7 +57,7 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {collection,doc,getDoc,getDocs,query,where,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {collection,doc,getDoc,getDocs,query,where,setDoc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const $=id=>document.getElementById(id);
 const countries={KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"};
 let user=null, organisations=[], authCheck=0, saving=false;
@@ -80,8 +80,29 @@ async function loadJobs(expectedUser){
    const card=document.createElement("article");card.className="job";
    card.append(safeText("h3",item.title||"Untitled vacancy"));
    card.append(safeText("p",[item.organisationName,item.city,countries[item.country]||item.country].filter(Boolean).join(" · "),"muted"));
-   card.append(safeText("span",item.status==="draft"?"Private draft":String(item.status||"Private"),"tag"));
+   card.append(safeText("span",item.status==="draft"?"Private draft":item.status==="pending_review"?"Awaiting admin review":item.status==="published"?"Published":String(item.status||"Private"),"tag"));
    card.append(safeText("span",item.employmentType||"Employment type not set","tag"));
+   if(item.status==="draft"){
+    const submit=document.createElement("button");submit.type="button";submit.className="btn";submit.textContent="Submit for review";
+    submit.addEventListener("click",async()=>{
+     if(!confirm("Submit this vacancy to the EA Connection Hub review team? It will remain private until an administrator approves and publishes it."))return;
+     submit.disabled=true;submit.textContent="Submitting…";
+     try{
+      await updateDoc(doc(db,"jobs",item.id),{status:"pending_review",updatedAt:serverTimestamp()});
+      if(user?.uid!==expectedUser.uid)return;
+      status("Vacancy submitted securely. It remains private until the review team approves publication.");
+      await loadJobs(expectedUser);
+     }catch(error){
+      console.error(error);submit.disabled=false;submit.textContent="Submit for review";
+      status("We could not submit this vacancy. Please refresh and try again.",true);
+     }
+    });
+    card.append(submit);
+   }else if(item.status==="pending_review"){
+    card.append(safeText("p","Your vacancy is private and waiting for administrator review.","muted"));
+   }else if(item.status==="published"){
+    card.append(safeText("p","This vacancy has been approved and is publicly visible.","muted"));
+   }
    host.append(card);
   }
  }catch(error){
