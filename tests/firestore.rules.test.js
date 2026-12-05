@@ -11,6 +11,7 @@ import {
   getDocs,
   query,
   setDoc,
+  updateDoc,
   where,
   serverTimestamp
 } from "firebase/firestore";
@@ -315,15 +316,54 @@ describe("Firestore security rules", () => {
     const adminDb = testEnv.authenticatedContext("admin-user", { admin: true }).firestore();
     const userDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
     await testEnv.withSecurityRulesDisabled(async context => {
-      await setDoc(doc(context.firestore(), "opportunitySubmissions/pending"), { submitterUid: "user-a", status: "pending" });
+      await setDoc(doc(context.firestore(), "opportunitySubmissions/pending"), {
+        submitterUid: "user-a", organisationName: "Example Organisation",
+        contactName: "A. Contact", contactEmail: "contact@example.org",
+        country: "KE", category: "jobs", title: "Regional Operations Officer",
+        summary: "A genuine vacancy with clear duties and application information.",
+        sourceUrl: "https://example.org/vacancy", applicationUrl: "https://example.org/apply",
+        deadlineDate: "2027-01-15", eligibility: "Published requirements apply.",
+        originalNoticeConfirmed: true, status: "pending", createdAt: new Date()
+      });
     });
-    await assertFails(setDoc(doc(userDb, "opportunitySubmissions/pending"), {
-      submitterUid: "user-a", status: "approved-for-publication-review"
+    await assertFails(updateDoc(doc(userDb, "opportunitySubmissions/pending"), {
+      status: "approved-for-publication-review",
+      reviewedAt: serverTimestamp(), reviewNote: "Unauthorised decision."
     }));
-    await assertSucceeds(setDoc(doc(adminDb, "opportunitySubmissions/pending"), {
-      submitterUid: "user-a", status: "approved-for-publication-review",
+    await assertSucceeds(updateDoc(doc(adminDb, "opportunitySubmissions/pending"), {
+      status: "approved-for-publication-review",
       reviewedAt: serverTimestamp(), reviewNote: "Original notice checked; proceed to editorial review."
     }));
+  });
+
+  it("keeps opportunity submissions private until an admin publishes a public listing", async () => {
+    const adminDb = testEnv.authenticatedContext("admin-user", { admin: true }).firestore();
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+    const ordinaryDb = testEnv.authenticatedContext("user-b").firestore();
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "opportunitySubmissions/private-pending"), {
+        submitterUid: "user-a", status: "pending"
+      });
+    });
+    await assertFails(getDoc(doc(visitorDb, "opportunitySubmissions/private-pending")));
+    await assertFails(getDoc(doc(visitorDb, "opportunities/private-pending")));
+    await assertFails(setDoc(doc(ordinaryDb, "opportunities/unauthorised"), {
+      title: "Unauthorised listing", status: "published", visibility: "public"
+    }));
+    await assertSucceeds(setDoc(doc(adminDb, "opportunities/public-approved"), {
+      title: "Regional Operations Officer",
+      description: "A genuine vacancy with clear duties and application information.",
+      eligibilitySummary: "Published requirements apply.",
+      type: "jobs", providerName: "Example Organisation",
+      countryScope: "KE", country: "KE", deadline: "2027-01-15",
+      sourceUrl: "https://example.org/vacancy",
+      applicationUrl: "https://example.org/apply",
+      status: "published", visibility: "public",
+      sourceCheckedByAdmin: true, publishedAt: serverTimestamp(),
+      lastCheckedAt: serverTimestamp(), submissionId: "private-pending"
+    }));
+    await assertSucceeds(getDoc(doc(visitorDb, "opportunities/public-approved")));
+    await assertFails(getDoc(doc(visitorDb, "opportunities/unpublished")));
   });
 
   it("allows a trusted admin claim to manage protected records", async () => {
