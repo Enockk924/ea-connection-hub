@@ -17,9 +17,64 @@ service cloud.firestore {
         && resource.data.visibility == "public";
     }
 
+    function ownsApprovedOrganisation(organisationId) {
+      return signedIn()
+        && organisationId is string
+        && exists(/databases/$(database)/documents/organisations/$(organisationId))
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.status == "approved"
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.type in ["employer", "recruitmentAgency"];
+    }
+
+    function validJobDraft() {
+      return request.resource.data.keys().hasOnly([
+        "ownerUid", "organisationId", "organisationName", "title", "description",
+        "country", "city", "employmentType", "workMode", "category",
+        "applicationDeadline", "applicationUrl", "status", "visibility",
+        "createdAt", "updatedAt"
+      ])
+      && request.resource.data.keys().hasAll([
+        "ownerUid", "organisationId", "organisationName", "title", "description",
+        "country", "city", "employmentType", "workMode", "category",
+        "applicationDeadline", "applicationUrl", "status", "visibility",
+        "createdAt", "updatedAt"
+      ])
+      && request.resource.data.ownerUid == request.auth.uid
+      && ownsApprovedOrganisation(request.resource.data.organisationId)
+      && request.resource.data.organisationName is string
+      && request.resource.data.organisationName.size() >= 2
+      && request.resource.data.organisationName.size() <= 120
+      && request.resource.data.title is string
+      && request.resource.data.title.size() >= 5
+      && request.resource.data.title.size() <= 160
+      && request.resource.data.description is string
+      && request.resource.data.description.size() >= 30
+      && request.resource.data.description.size() <= 5000
+      && request.resource.data.country in ["KE", "UG", "TZ", "RW", "BI", "SS"]
+      && request.resource.data.city is string
+      && request.resource.data.city.size() >= 2
+      && request.resource.data.city.size() <= 80
+      && request.resource.data.employmentType in ["full-time", "part-time", "contract", "temporary", "internship", "volunteer"]
+      && request.resource.data.workMode in ["on-site", "hybrid", "remote"]
+      && request.resource.data.category is string
+      && request.resource.data.category.size() >= 2
+      && request.resource.data.category.size() <= 80
+      && request.resource.data.applicationDeadline is string
+      && request.resource.data.applicationDeadline.size() <= 20
+      && request.resource.data.applicationUrl is string
+      && request.resource.data.applicationUrl.size() <= 500
+      && (request.resource.data.applicationUrl == "" || request.resource.data.applicationUrl.matches("^https://.{5,500}$"))
+      && request.resource.data.status == "draft"
+      && request.resource.data.visibility == "private"
+      && request.resource.data.createdAt == request.time
+      && request.resource.data.updatedAt == request.time;
+    }
+
     match /jobs/{listingId} {
-      allow read: if isAdmin() || isPublicListing();
-      allow write: if isAdmin();
+      allow read: if isAdmin() || isPublicListing()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isAdmin() || validJobDraft();
+      allow update, delete: if isAdmin();
     }
 
     match /talentProfiles/{profileId} {
