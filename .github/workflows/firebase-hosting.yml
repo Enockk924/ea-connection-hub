@@ -22,6 +22,7 @@ on:
       - "employer-dashboard.html"
       - "jobs-review.html"
       - "organisation-apply.html"
+      - "organisation-review.html"
       - "privacy.html"
       - "terms.html"
       - "contact.html"
