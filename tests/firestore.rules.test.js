@@ -243,6 +243,43 @@ describe("Firestore security rules", () => {
   });
 
 
+
+  it("allows only trusted admins to provision approved organisation records", async () => {
+    const adminDb = testEnv.authenticatedContext("admin-user", { admin: true }).firestore();
+    const ordinaryDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    await assertFails(setDoc(doc(ordinaryDb, "organisations/forged-org"), {
+      ownerUid: "user-a", type: "employer", status: "approved"
+    }));
+    await assertSucceeds(setDoc(doc(adminDb, "organisations/approved-org-123"), {
+      ownerUid: "user-a", type: "employer", legalName: "Example Limited",
+      displayName: "Example", country: "KE", city: "Nairobi",
+      status: "approved", createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(setDoc(doc(adminDb, "users/user-a"), {
+      approvedRoles: ["employer"], organisationIds: ["approved-org-123"]
+    }));
+  });
+
+  it("requires an organisation reference when an admin approves an organisation request", async () => {
+    const adminDb = testEnv.authenticatedContext("admin-user", { admin: true }).firestore();
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "organisationRequests/user-a"), {
+        uid: "user-a", organisationType: "employer", legalName: "Example Limited",
+        displayName: "Example", country: "KE", city: "Nairobi", websiteUrl: "",
+        contactEmail: "hello@example.com", description: "A genuine organisation applying to join the regional hub.",
+        status: "pending", createdAt: new Date()
+      });
+    });
+    await assertFails(updateDoc(doc(adminDb, "organisationRequests/user-a"), {
+      status: "approved", reviewNote: "Verified.", reviewedBy: "admin-user",
+      reviewedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(doc(adminDb, "organisationRequests/user-a"), {
+      status: "approved", organisationId: "approved-org-123",
+      reviewNote: "Verified.", reviewedBy: "admin-user", reviewedAt: serverTimestamp()
+    }));
+  });
+
   it("allows verified users to submit and read only their own organisation request", async () => {
     const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
     const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
