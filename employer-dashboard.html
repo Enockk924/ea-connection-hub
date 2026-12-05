@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b25">
+<meta name="description" content="Private employer and recruitment agency workspace for managing vacancy drafts on EA Connection Hub.">
+<title>Employer Workspace | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--lime:#c9ef78;--cream:#f6f7f1;--line:#e3e9e2;--red:#8a3028}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:var(--green);font-weight:750;text-decoration:none}.top{background:#102b25;color:white;padding:16px max(18px,calc((100% - 1040px)/2));display:flex;justify-content:space-between;gap:14px;align-items:center}.top a{color:white}
+.wrap{width:min(1040px,calc(100% - 32px));margin:30px auto 70px}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.5px;color:var(--green)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-1px;margin:8px 0}.intro{color:var(--muted);max-width:720px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px;margin-top:22px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(17px,3vw,25px);min-width:0}.card h2{font-size:19px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px}.status{padding:13px 15px;border-radius:12px;background:#edf3ec;color:#345448;font-size:13px;margin:18px 0}.status.error{background:#fff0ef;color:var(--red)}
+form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px;min-width:0}.wide{grid-column:1/-1}label{font-size:12px;font-weight:800}input,select,textarea{width:100%;min-width:0;border:1px solid #cbd7cd;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:white}textarea{min-height:115px;resize:vertical}.hint{font-size:11px;color:var(--muted)}
+.btn{border:0;border-radius:999px;background:var(--green);color:white;font-weight:850;padding:12px 18px;cursor:pointer;display:inline-flex;justify-content:center;align-items:center}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.secondary{background:#edf3ec;color:var(--green)}
+.job{padding:13px 0;border-bottom:1px solid var(--line)}.job:last-child{border-bottom:0}.job h3{font-size:15px;margin:0 0 4px}.tag{display:inline-block;background:#edf3ec;color:#345448;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;margin:3px 4px 3px 0}
+.notice{font-size:12px;color:var(--muted);background:#f3f6ef;padding:13px;border-radius:11px;margin-top:14px}.empty{padding:18px;border:1px dashed #cbd7cd;border-radius:12px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><a href="./index.html">EA CONNECTION HUB</a><a href="./account.html">Account centre</a></header>
+<main class="wrap">
+<div class="eyebrow">EA JOBS & RECRUITMENT · PRIVATE WORKSPACE</div>
+<h1>Employer and agency workspace</h1>
+<p class="intro">Prepare genuine vacancies for review. Your drafts remain private. The Hub team must review and publish a vacancy before it appears in public search.</p>
+<div id="status" class="status" role="status" aria-live="polite">Checking your approved organisation access…</div>
+<div id="workspace" class="grid" hidden>
+<section class="card">
+<h2>Create a vacancy draft</h2>
+<p class="muted">Complete the essential details. You can save a private draft first; nothing is published automatically.</p>
+<form id="job-form">
+<div class="field"><label for="organisation">Organisation</label><select id="organisation" required></select></div>
+<div class="fields">
+<div class="field wide"><label for="title">Job title</label><input id="title" minlength="5" maxlength="160" required placeholder="e.g. Finance and Administration Officer"></div>
+<div class="field wide"><label for="description">Job description and responsibilities</label><textarea id="description" minlength="30" maxlength="5000" required placeholder="Describe the role, responsibilities and essential requirements. Do not include discriminatory criteria."></textarea><span class="hint">30–5,000 characters.</span></div>
+<div class="field"><label for="country">Country</label><select id="country" required><option value="">Choose country</option><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select></div>
+<div class="field"><label for="city">City / town</label><input id="city" maxlength="80" minlength="2" required placeholder="e.g. Nairobi"></div>
+<div class="field"><label for="employment">Employment type</label><select id="employment" required><option value="">Choose type</option><option value="full-time">Full-time</option><option value="part-time">Part-time</option><option value="contract">Contract</option><option value="temporary">Temporary</option><option value="internship">Internship</option><option value="volunteer">Volunteer</option></select></div>
+<div class="field"><label for="workmode">Work arrangement</label><select id="workmode" required><option value="">Choose arrangement</option><option value="on-site">On-site</option><option value="hybrid">Hybrid</option><option value="remote">Remote</option></select></div>
+<div class="field"><label for="category">Job category / sector</label><input id="category" maxlength="80" minlength="2" required placeholder="e.g. Finance"></div>
+<div class="field"><label for="deadline">Application deadline</label><input id="deadline" type="date" required></div>
+<div class="field wide"><label for="applyurl">Application link (optional)</label><input id="applyurl" type="url" maxlength="500" placeholder="https://your-website.example/apply"><span class="hint">Use a secure https:// link. Do not ask applicants to pay to apply.</span></div>
+</div>
+<button class="btn" id="save" type="submit">Save private vacancy draft</button>
+</form>
+<div class="notice"><b>Publication and trust:</b> Saving creates a private draft only. The platform review team controls publication. Never charge job seekers to access or apply for a vacancy through the Hub.</div>
+</section>
+<section class="card">
+<h2>Your vacancy drafts</h2>
+<p class="muted">Only vacancies connected to your signed-in account are shown here.</p>
+<div id="jobs"><div class="empty">Loading your vacancy drafts…</div></div>
+</section>
+</div>
+</main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {collection,doc,getDoc,getDocs,query,where,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const $=id=>document.getElementById(id);
+const countries={KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"};
+let user=null, organisations=[];
+function status(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);}
+function safeText(tag,value,className){const el=document.createElement(tag);el.textContent=value||"";if(className)el.className=className;return el;}
+async function loadJobs(){
+ const host=$("jobs");host.replaceChildren();
+ try{
+  const snap=await getDocs(query(collection(db,"jobs"),where("ownerUid","==",user.uid)));
+  if(snap.empty){host.append(safeText("div","No vacancy drafts yet. Your first saved draft will appear here.","empty"));return;}
+  const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.updatedAt?.seconds||0).localeCompare(String(a.updatedAt?.seconds||0)));
+  for(const item of items){
+   const card=document.createElement("article");card.className="job";
+   card.append(safeText("h3",item.title||"Untitled vacancy"));
+   card.append(safeText("p",[item.organisationName,item.city,countries[item.country]||item.country].filter(Boolean).join(" · "),"muted"));
+   card.append(safeText("span",item.status==="draft"?"Private draft":String(item.status||"Private"),"tag"));
+   card.append(safeText("span",item.employmentType||"Employment type not set","tag"));
+   host.append(card);
+  }
+ }catch(error){console.error(error);host.append(safeText("div","We could not load your drafts. Please refresh. If the problem continues, contact support.","empty"));}
+}
+onAuthStateChanged(auth,async current=>{
+ user=current;
+ if(!current){status("Please sign in to access the employer workspace.",true);return;}
+ if(!current.emailVerified){status("Please verify your email address before using organisation tools.",true);return;}
+ try{
+  const profile=await getDoc(doc(db,"users",current.uid));
+  const ids=profile.exists()&&Array.isArray(profile.data().organisationIds)?profile.data().organisationIds:[];
+  for(const id of ids){const snap=await getDoc(doc(db,"organisations",id));if(snap.exists()){const org=snap.data();if(org.ownerUid===current.uid&&org.status==="approved"&&["employer","recruitmentAgency"].includes(org.type))organisations.push({id,...org});}}
+  if(!organisations.length){status("This account does not yet have an approved employer or recruitment-agency organisation. Apply for an organisation profile from your account centre. No vacancy tools have been enabled.",true);return;}
+  const select=$("organisation");
+  for(const org of organisations){const option=document.createElement("option");option.value=org.id;option.textContent=org.displayName||org.legalName||"Approved organisation";select.append(option);}
+  $("workspace").hidden=false;status("Approved organisation access confirmed. New vacancies are saved privately for review.");await loadJobs();
+ }catch(error){console.error(error);status("We could not confirm your organisation permissions. No vacancy changes were made. Please refresh or contact support.",true);}
+});
+$("job-form").addEventListener("submit",async event=>{
+ event.preventDefault();if(!user||!organisations.length)return;
+ const value=id=>$(id).value.trim(),org=organisations.find(x=>x.id===$("organisation").value);
+ if(!org){status("Choose one of your approved organisations.",true);return;}
+ const deadline=value("deadline"),apply=value("applyurl");
+ if(!deadline){status("Please provide the application deadline.",true);return;}
+ if(apply&&!apply.startsWith("https://")){status("The application link must begin with https://.",true);return;}
+ const button=$("save");button.disabled=true;button.textContent="Saving securely…";
+ try{
+  const ref=doc(collection(db,"jobs"));
+  await setDoc(ref,{ownerUid:user.uid,organisationId:org.id,organisationName:org.displayName||org.legalName,title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,status:"draft",visibility:"private",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  $("job-form").reset();status("Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");await loadJobs();
+ }catch(error){console.error(error);status(error.code==="permission-denied"?"The database did not approve this draft. Please check that your organisation is approved and the details are complete.":"We could not save this draft right now. Please try again.",true);}
+ finally{button.disabled=false;button.textContent="Save private vacancy draft";}
+});
+</script>
+</body>
+</html>
