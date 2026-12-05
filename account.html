@@ -23,7 +23,7 @@
 <div class="line"></div><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><b style="font-size:13px">Account-type request</b><span class="pill" id="request-status">Checking</span></div>
 <p class="muted" id="request-detail">Loading your request status.</p>
 <div class="notice" id="access-note">A requested account type is not an approved role. Access to employer, agency, business and provider tools is enabled only after a trusted review.</div>
-<div class="actions"><a class="btn" href="./organisation-apply.html">Apply for organisation profile</a><a class="btn secondary" href="./index.html">Browse opportunities</a><a class="btn secondary" href="./opportunity-submit.html">Submit an opportunity</a><button class="btn" id="signout" type="button">Sign out</button></div>
+<div class="actions"><a class="btn" href="./organisation-apply.html">Apply for organisation profile</a><a class="btn hidden" id="employer-workspace" href="./employer-dashboard.html">Open employer / agency workspace</a><a class="btn secondary" href="./index.html">Browse opportunities</a><a class="btn secondary" href="./opportunity-submit.html">Submit an opportunity</a><button class="btn" id="signout" type="button">Sign out</button></div>
 <div id="load-error" class="notice error hidden">We couldn't load your account status. Your sign-in is still active. Please refresh and try again.</div>
 </section>
 <section class="card">
@@ -71,6 +71,8 @@ onAuthStateChanged(auth,async user=>{
   }else{el("request-status").textContent="Not submitted";el("request-detail").textContent="No account-type request is recorded yet. Contact support if you need help completing registration.";}
   if(userSnap.exists()){
    const profile=userSnap.data();const roles=Array.isArray(profile.approvedRoles)?profile.approvedRoles:[];
+   const organisationIds=Array.isArray(profile.organisationIds)?profile.organisationIds:[];
+   if(organisationIds.length&&roles.some(role=>["employer","recruitmentAgency"].includes(role)))el("employer-workspace").classList.remove("hidden");
    if(roles.length){el("access-note").textContent="Approved account access on record: "+roles.map(x=>labels[x]||x).join(", ")+". Individual tools may still require organisation approval and setup.";}
   }
  }catch(error){console.warn("Account status read failed",error);el("load-error").classList.remove("hidden");}
