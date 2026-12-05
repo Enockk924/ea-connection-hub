@@ -9,6 +9,8 @@ import {onAuthStateChanged,getIdTokenResult} from "https://www.gstatic.com/fireb
 import {collection,getDocs,query,where,doc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const $=id=>document.getElementById(id);
 function link(url,label){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;return a;}
+function validHttps(raw){try{const u=new URL(raw);return u.protocol==="https:"&&Boolean(u.hostname)&&!u.username&&!u.password;}catch{return false;}}
+function deadlineHasPassed(raw){if(!raw)return false;if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return true;const [y,m,d]=raw.split("-").map(Number);const date=new Date(Date.UTC(y,m-1,d,23,59,59,999));return !Number.isFinite(date.getTime())||date.getTime()<Date.now();}
 async function load(){
  const snap=await getDocs(query(collection(db,"opportunitySubmissions"),where("status","==","approved-for-publication-review")));
  $("queue").replaceChildren();
@@ -20,9 +22,24 @@ async function load(){
   const summary=document.createElement("p");summary.textContent=d.summary||"";
   const urls=document.createElement("p");urls.append(link(d.sourceUrl,"Original notice"),document.createTextNode(" · "),link(d.applicationUrl,"Application destination"));
   const eligibility=document.createElement("p");eligibility.textContent="Eligibility: "+(d.eligibility||"Not supplied")+" · Deadline: "+(d.deadlineDate||"Not supplied");
-  const button=document.createElement("button");button.className="btn";button.textContent="Publish to public directory";
+  const checks=document.createElement("label");checks.style.cssText="display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:12px 0;";
+const confirmCheck=document.createElement("input");confirmCheck.type="checkbox";confirmCheck.required=true;confirmCheck.style.marginTop="4px";
+const confirmText=document.createElement("span");confirmText.textContent="I opened the original notice, confirmed the organisation and opportunity details, checked that applications are still open, and verified the application link.";
+checks.append(confirmCheck,confirmText);
+const button=document.createElement("button");button.className="btn";button.textContent="Publish to public directory";
   button.addEventListener("click",async()=>{
-   if(!confirm("Confirm that you checked the original notice, eligibility, closing date and application destination, and want to publish this opportunity publicly?"))return;
+   const deadline=(d.deadlineDate||"").trim();
+   if(!d.title||d.title.trim().length<8||!d.summary||d.summary.trim().length<30||!d.organisationName||!d.country||!["KE","UG","TZ","RW","BI","SS"].includes(d.country)||!["jobs","internships","scholarships","training","grants","tenders","business"].includes(d.category)){
+    $("status").textContent="This submission is incomplete or contains unsupported country/category values. Do not publish it; return it for correction.";return;
+   }
+   if(!validHttps(d.sourceUrl)||!validHttps(d.applicationUrl)){
+    $("status").textContent="Publication blocked: both the original notice and application destination must be valid HTTPS links.";return;
+   }
+   if(deadline&&deadlineHasPassed(deadline)){
+    $("status").textContent="Publication blocked: the stated closing date has passed or is invalid. Confirm an official extension or new notice before proceeding.";return;
+   }
+   if(!confirmCheck.checked){$("status").textContent="Please confirm that you personally checked the original notice and application destination.";return;}
+   if(!confirm("Confirm publication? The listing will be visible publicly across the East Africa opportunity directory."))return;
    button.disabled=true;button.textContent="Publishing…";
    try{
     const batch=writeBatch(db),listingId=s.id;
@@ -39,7 +56,7 @@ async function load(){
     await batch.commit();card.remove();$("status").textContent="Opportunity published successfully.";if(!$("queue").children.length)$("queue").textContent="No submissions awaiting publication.";
    }catch(error){console.error(error);button.disabled=false;button.textContent="Publish to public directory";$("status").textContent="Publication failed. No success is assumed; check permissions and try again.";}
   });
-  card.append(h,meta,summary,urls,eligibility,button);$("queue").append(card);
+  card.append(h,meta,summary,urls,eligibility,checks,button);$("queue").append(card);
  });
 }
 onAuthStateChanged(auth,async user=>{
