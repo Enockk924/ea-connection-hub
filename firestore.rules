@@ -135,7 +135,11 @@ service cloud.firestore {
     // Organisation records are provisioned only by a trusted administrator.
     // Client-side approval requests cannot create or edit organisation authority.
     match /organisations/{organisationId} {
-      allow read, write: if isAdmin();
+      // Approved organisation owners may view their own private workspace record.
+      // Only trusted admins may create, change or remove organisation authority.
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create, update, delete: if isAdmin();
     }
 
     // Opportunity submissions are private review requests, never public listings.
