@@ -63,6 +63,14 @@ beforeEach(async () => {
     });
     await setDoc(doc(db, "users/user-a"), { displayName: "User A" });
     await setDoc(doc(db, "users/user-b"), { displayName: "User B" });
+    await setDoc(doc(db, "organisations/org-a"), {
+      ownerUid: "user-a", type: "employer", status: "approved",
+      displayName: "Example Employer"
+    });
+    await setDoc(doc(db, "organisations/org-b"), {
+      ownerUid: "user-b", type: "employer", status: "approved",
+      displayName: "Other Employer"
+    });
     await setDoc(doc(db, "applications/app-a"), {
       applicantUid: "user-a",
       jobId: "public-job"
@@ -243,6 +251,16 @@ describe("Firestore security rules", () => {
   });
 
 
+
+  it("lets an approved organisation owner read only their own organisation record", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a").firestore();
+    const otherDb = testEnv.authenticatedContext("user-b").firestore();
+    const adminDb = testEnv.authenticatedContext("admin-user", { admin: true }).firestore();
+    await assertSucceeds(getDoc(doc(ownerDb, "organisations/org-a")));
+    await assertFails(getDoc(doc(ownerDb, "organisations/org-b")));
+    await assertSucceeds(getDoc(doc(adminDb, "organisations/org-a")));
+    await assertFails(getDocs(collection(ownerDb, "organisations")));
+  });
 
   it("allows only trusted admins to provision approved organisation records", async () => {
     const adminDb = testEnv.authenticatedContext("admin-user", { admin: true }).firestore();
