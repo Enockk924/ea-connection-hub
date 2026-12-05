@@ -1,12 +1,37 @@
 /* EA Connection Hub service worker.
-   Cache only the public application shell and same-origin static assets.
+   Cache public pages for a useful offline shell.
    Never cache authenticated API responses, Firebase traffic, POST requests or private account pages. */
-const CACHE_NAME = "ea-hub-shell-v2";
-const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/assets/app-icon.svg", "/assets/app-icon-192.png", "/assets/app-icon-512.png"];
+const CACHE_NAME = "ea-hub-shell-v3";
+const APP_SHELL = [
+  "/",
+  "/index.html",
+  "/about.html",
+  "/browse.html",
+  "/sources.html",
+  "/opportunity-intelligence.html",
+  "/radar.html",
+  "/mobility-guide.html",
+  "/mobility.html",
+  "/auto-marketplace.html",
+  "/brand-on-wheels.html",
+  "/safety-centre.html",
+  "/contact.html",
+  "/privacy.html",
+  "/terms.html",
+  "/manifest.webmanifest",
+  "/assets/app-icon.svg",
+  "/assets/app-icon-192.png",
+  "/assets/app-icon-512.png"
+];
 const PRIVATE_PATHS = new Set([
-  "/auth.html", "/account.html", "/opportunity-submit.html",
-  "/opportunity-review.html", "/opportunity-publish.html",
-  "/application-tracker.html", "/opportunity-passport.html"
+  "/auth.html",
+  "/account.html",
+  "/opportunity-submit.html",
+  "/opportunity-review.html",
+  "/opportunity-publish.html",
+  "/application-tracker.html",
+  "/opportunity-passport.html",
+  "/organisation-apply.html"
 ]);
 
 self.addEventListener("install", event => {
@@ -20,7 +45,10 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(
+        keys.filter(key => key.startsWith("ea-hub-shell-") && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -28,6 +56,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
+
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/__/") || url.pathname.startsWith("/api/")) return;
@@ -49,8 +78,10 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  if (url.pathname.startsWith("/assets/") || url.pathname.endsWith(".css") ||
-      url.pathname.endsWith(".js") || url.pathname === "/manifest.webmanifest") {
+  if (url.pathname.startsWith("/assets/") ||
+      url.pathname.endsWith(".css") ||
+      url.pathname.endsWith(".js") ||
+      url.pathname === "/manifest.webmanifest") {
     event.respondWith(
       caches.match(request).then(cached => {
         const network = fetch(request).then(response => {
