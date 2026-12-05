@@ -2,3 +2,11 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ea-connection-hub.web.app/sitemap.xml
+
+# Private account and administrator workspaces
+Disallow: /auth.html
+Disallow: /account.html
+Disallow: /opportunity-submit.html
+Disallow: /opportunity-review.html
+Disallow: /opportunity-publish.html
+Disallow: /organisation-apply.html
