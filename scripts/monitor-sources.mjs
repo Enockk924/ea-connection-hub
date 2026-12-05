@@ -161,6 +161,7 @@ async function fetchFeed(source) {
     // Google News includes the publisher website in its RSS source element.
     const sourceElement = block.match(/<source\b([^>]*)>/i);
     const publisherUrlMatch = sourceElement ? sourceElement[1].match(/\burl=["']([^"']+)["']/i) : null;
+    const publisherUrl = publisherUrlMatch ? publisherUrlMatch[1] : "";
     const publishedRaw = tag(block, "pubDate") || tag(block, "published") || tag(block, "updated");
     return { title, description, sourceUrl, publisherName, publisherUrl, publishedRaw };
   });
