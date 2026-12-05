@@ -127,6 +127,52 @@ describe("Firestore security rules", () => {
     }));
   });
 
+  it("allows verified approved employers to submit drafts for review but never publish them", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    const draft = {
+      ownerUid: "user-a", organisationId: "org-a", organisationName: "Example Employer",
+      title: "Regional Operations Officer",
+      description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
+      country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
+      category: "Operations", applicationDeadline: "2027-02-28",
+      applicationUrl: "https://example.org/apply", status: "draft", visibility: "private",
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    const jobRef = doc(ownerDb, "jobs/submission-test");
+    await assertSucceeds(setDoc(jobRef, draft));
+    await assertSucceeds(updateDoc(jobRef, {
+      status: "pending_review", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      title: "Changed after submission", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(otherDb, "jobs/submission-test"), {
+      status: "pending_review", updatedAt: serverTimestamp()
+    }));
+  });
+
+  it("reserves vacancy publication and moderation decisions for trusted admins", async () => {
+    const adminDb = testEnv.authenticatedContext("admin-user", { admin: true }).firestore();
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "jobs/pending-admin-review"), {
+        ownerUid: "user-a", organisationId: "org-a", organisationName: "Example Employer",
+        title: "Regional Operations Officer",
+        description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
+        country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
+        category: "Operations", applicationDeadline: "2027-02-28",
+        applicationUrl: "https://example.org/apply", status: "pending_review", visibility: "private"
+      });
+    });
+    await assertSucceeds(updateDoc(doc(adminDb, "jobs/pending-admin-review"), {
+      status: "published", visibility: "public", publishedAt: serverTimestamp(),
+      reviewedAt: serverTimestamp(), reviewedBy: "admin-user"
+    }));
+  });
+
   it("requires public job queries to constrain both visibility fields", async () => {
     const db = testEnv.unauthenticatedContext().firestore();
     const publicJobs = query(
