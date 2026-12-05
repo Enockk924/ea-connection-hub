@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b25"><meta name="robots" content="noindex,nofollow">
+<title>Vacancy Review | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f6f7f1;--line:#e3e9e2}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.top{background:#102b25;color:#fff;padding:17px max(18px,calc((100% - 1040px)/2))}.top a{color:#fff;text-decoration:none;font-weight:800}
+.wrap{width:min(1040px,calc(100% - 32px));margin:34px auto 70px}.eyebrow{font-size:11px;color:var(--green);font-weight:850;letter-spacing:1.5px}
+h1{font-size:clamp(29px,5vw,42px);margin:8px 0}.muted{color:var(--muted);font-size:13px}
+.status{padding:13px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:16px 0;font-size:13px}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.item h2{font-size:19px;margin:0 0 7px}.meta{font-size:12px;color:var(--muted)}
+.item p{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.item a{color:var(--green);overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:999px;padding:11px 16px;background:var(--green);color:#fff;font-weight:800;cursor:pointer}.btn:disabled{opacity:.5}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:14px 0}.warning{padding:14px;background:#f0f4ee;border-radius:12px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><a href="./index.html">EA CONNECTION HUB · Admin</a></header>
+<main class="wrap">
+<div class="eyebrow">RESTRICTED MODERATION WORKSPACE</div>
+<h1>Employer vacancy review</h1>
+<p class="muted">Review submitted vacancies before they become public. Confirm the employer context, job details, deadline and application destination. Approval publishes the listing; an employer cannot publish their own vacancy.</p>
+<div id="status" class="status">Checking trusted administrator access…</div>
+<div id="queue"></div>
+<p class="warning"><b>Safety standard:</b> Never publish a vacancy that asks job seekers to pay a recruitment, application, interview or placement fee. Check for misleading claims, discriminatory requirements, suspicious links and incomplete details. Publication is a platform review, not a government guarantee.</p>
+</main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,getIdTokenResult} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {collection,getDocs,query,where,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const $=id=>document.getElementById(id);
+const countryNames={KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"};
+function text(parent,tag,value){const node=document.createElement(tag);node.textContent=value||"";parent.append(node);return node;}
+function secureLink(raw){if(!raw)return null;try{const u=new URL(raw);return u.protocol==="https:"&&!u.username&&!u.password?u:null;}catch{return null;}}
+function deadlineValid(raw){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(raw||""))return false;
+ const [y,m,d]=raw.split("-").map(Number),dt=new Date(Date.UTC(y,m-1,d));
+ return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d&&raw>=new Date().toISOString().slice(0,10);
+}
+async function loadQueue(){
+ const snap=await getDocs(query(collection(db,"jobs"),where("status","==","pending_review")));
+ $("queue").replaceChildren();
+ if(snap.empty){$("queue").textContent="No employer vacancies are waiting for review.";return;}
+ for(const item of snap.docs){
+  const d=item.data(),card=document.createElement("article");card.className="item";
+  text(card,"h2",d.title||"Untitled vacancy");
+  text(card,"div",[d.organisationName,d.city,countryNames[d.country]||d.country,d.employmentType,d.workMode].filter(Boolean).join(" · ")).className="meta";
+  text(card,"p",d.description||"No description supplied.");
+  text(card,"p","Category: "+(d.category||"Not supplied")+" · Deadline: "+(d.applicationDeadline||"Not supplied"));
+  if(d.applicationUrl){const link=document.createElement("a"),p=document.createElement("p");link.href=d.applicationUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open application destination";p.append(link);card.append(p);}
+  else text(card,"p","Applicants will need to use the Hub application flow (not yet enabled for this vacancy).");
+  const checkLabel=document.createElement("label");checkLabel.className="check";
+  const check=document.createElement("input");check.type="checkbox";
+  const checkText=document.createElement("span");checkText.textContent="I checked the organisation and vacancy details, confirmed the deadline and application route, and found no request for job-seeker payment or misleading/discriminatory content.";
+  checkLabel.append(check,checkText);card.append(checkLabel);
+  const actions=document.createElement("div");actions.className="actions";
+  const publish=document.createElement("button");publish.type="button";publish.className="btn";publish.textContent="Approve and publish";
+  publish.addEventListener("click",async()=>{
+   const orgOk=typeof d.organisationId==="string"&&d.organisationId.length>=5&&typeof d.organisationName==="string"&&d.organisationName.trim().length>=2;
+   const fieldsOk=typeof d.title==="string"&&d.title.trim().length>=5&&typeof d.description==="string"&&d.description.trim().length>=30&&["KE","UG","TZ","RW","BI","SS"].includes(d.country)&&typeof d.city==="string"&&d.city.trim().length>=2&&["full-time","part-time","contract","temporary","internship","volunteer"].includes(d.employmentType)&&["on-site","hybrid","remote"].includes(d.workMode)&&typeof d.category==="string"&&d.category.trim().length>=2;
+   const urlOk=d.applicationUrl===""||Boolean(secureLink(d.applicationUrl));
+   if(!orgOk||!fieldsOk||!urlOk||!deadlineValid(d.applicationDeadline)){
+    $("status").textContent="Publication blocked: one or more required fields, secure links, or the application deadline are invalid. Do not publish until corrected.";return;
+   }
+   if(!check.checked){$("status").textContent="Please complete the independent review confirmation before publishing.";return;}
+   if(!confirm("Approve and publish this vacancy publicly?"))return;
+   publish.disabled=true;publish.textContent="Publishing…";
+   try{
+    await updateDoc(doc(db,"jobs",item.id),{status:"published",visibility:"public",publishedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid,updatedAt:serverTimestamp()});
+    card.remove();$("status").textContent="Vacancy approved and published.";if(!$("queue").children.length)$("queue").textContent="No employer vacancies are waiting for review.";
+   }catch(error){console.error(error);publish.disabled=false;publish.textContent="Approve and publish";$("status").textContent="Publication failed. No success is assumed. Check administrator permissions and try again.";}
+  });
+  const reject=document.createElement("button");reject.type="button";reject.className="btn";reject.style.background="#7b3932";reject.textContent="Reject submission";
+  reject.addEventListener("click",async()=>{
+   const reason=prompt("Enter a clear reason for rejecting this vacancy (required, max 500 characters):");
+   if(!reason||!reason.trim()||reason.trim().length>500){$("status").textContent="A rejection reason of 1–500 characters is required.";return;}
+   if(!confirm("Reject this vacancy submission? It will remain private."))return;
+   reject.disabled=true;reject.textContent="Saving…";
+   try{
+    await updateDoc(doc(db,"jobs",item.id),{status:"rejected",reviewNote:reason.trim(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid,updatedAt:serverTimestamp()});
+    card.remove();$("status").textContent="Vacancy rejected and kept private.";if(!$("queue").children.length)$("queue").textContent="No employer vacancies are waiting for review.";
+   }catch(error){console.error(error);reject.disabled=false;reject.textContent="Reject submission";$("status").textContent="The rejection could not be saved. No success is assumed.";}
+  });
+  actions.append(publish,reject);card.append(actions);$("queue").append(card);
+ }
+}
+onAuthStateChanged(auth,async user=>{
+ if(!user){$("status").textContent="Sign in with a trusted administrator account to continue.";return;}
+ try{
+  const token=await getIdTokenResult(user,true);
+  if(token.claims.admin!==true){$("status").textContent="Access denied. This account does not have the trusted Firebase admin claim. No vacancies were loaded.";return;}
+  $("status").textContent="Trusted administrator confirmed. Submitted vacancies are shown below.";await loadQueue();
+ }catch(error){console.error(error);$("status").textContent="Unable to confirm administrator access. No vacancy records were loaded.";}
+});
+</script>
+</body></html>
