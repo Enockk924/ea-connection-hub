@@ -48,6 +48,14 @@ jobs:
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Assemble website files for Hosting
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          mkdir -p public
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='docs/' --exclude='tests/' --exclude='node_modules/' --exclude='public/' --exclude='firebase.json' --exclude='firestore.rules' --exclude='README.md' --exclude='package.json' --exclude='package-lock.json' --exclude='*.log' ./ public/
+          test -s public/index.html
+          test -s public/data/source-radar.json
+          echo "Verified homepage and refreshed opportunity radar data."
       - name: Publish updated radar to Firebase Hosting
         if: steps.commit.outputs.changed == 'true'
         uses: FirebaseExtended/action-hosting-deploy@v0.11.0
