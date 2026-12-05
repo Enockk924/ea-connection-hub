@@ -46,7 +46,8 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Firestore emulator allow/deny tests and GitHub Actions test workflow.
 - [x] Firebase Hosting deployment workflow.
 - [x] Dedicated recruitment-agency introduction section on the homepage.
-- [x] Trust & Safety Centre with practical scam-prevention guidance and an email-based report route from public listing details; in-platform moderation case management is not yet active.\n- [x] EA Opportunity Intelligence page with an in-browser pathway planner for work, learning, business and tender goals; the planner does not collect or save answers.
+- [x] Trust & Safety Centre with practical scam-prevention guidance and an email-based report route from public listing details; in-platform moderation case management is not yet active.
+- [x] EA Opportunity Intelligence page with an in-browser pathway planner for work, learning, business and tender goals; the planner does not collect or save answers.
 - [x] Opportunity pathway planner connects selected goals and countries to relevant official publishers in `data/source-registry.json`, with direct source links plus filtered Hub browsing and Opportunity Radar routes; it does not claim live matching or confirmed open notices.
 - [x] Private Opportunity Passport draft builder with live preview, local JSON export and print/PDF option; no server storage, publication, verification or account linking is claimed.
 - [x] Consent-led share-copy builder: users select individual profile fields, preview the exact share copy and explicitly confirm before exporting a separate JSON file. Sharing remains user-controlled and offline; no public profile is created.
@@ -54,15 +55,18 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Verified-account opportunity submission intake with a strict private Firestore schema; submissions remain pending and are never published automatically.
 - [x] Trusted-admin-only review queue with approval-for-editorial-review or decline decisions.
 - [x] Trusted-admin editorial publication workspace: approved submissions can be atomically converted into public, source-linked opportunity records; the original private submission is marked published in the same batch.
-\n- [x] Homepage entry point for Opportunity Intelligence and Commons photo credits/licence links.
+
+- [x] Homepage entry point for Opportunity Intelligence and Commons photo credits/licence links.
 - [x] Production blueprint, owner revenue plan and staged release gates.
 - [x] Detailed Firestore schema contracts for all divisions, agency mandates and financial records.
 
-### Not yet production features
+### Limited components and features still in development
 
-- [x] Initial scheduled RSS keyword monitor and public discovery-lead radar (six-country news-search feeds plus a Kenya News Agency feed attempt; not a verified opportunity importer).
+- [x] Initial scheduled RSS keyword monitor and public discovery-lead radar (six-country news-search feeds plus a Kenya News Agency feed attempt). This is a discovery aid only: feed coverage is incomplete, results are unverified leads, and it is not a production-grade opportunity importer.
 - [ ] Multi-country official-feed coverage, verified announcement summaries, human moderation queue, expiry checks, search pagination, richer filters, saved searches and authenticated account actions remain in development.
-- [ ] Opportunity Passport with owner-controlled professional profiles, consent-led sharing and verified credential workflows.\n- [ ] Live opportunity-to-profile matching and evidence-based skills-gap guidance.\n- [ ] Complete role-specific dashboards and profile workflows.
+- [ ] Opportunity Passport with owner-controlled professional profiles, consent-led sharing and verified credential workflows.
+- [ ] Live opportunity-to-profile matching and evidence-based skills-gap guidance.
+- [ ] Complete role-specific dashboards and profile workflows.
 - [ ] Employer vacancy publishing and applicant tracking.
 - [ ] Agency approval, public directory, agency workspace and employer mandates.
 - [ ] Talent discovery with private-data protections.
