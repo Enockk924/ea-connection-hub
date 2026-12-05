@@ -10,3 +10,4 @@ Disallow: /opportunity-submit.html
 Disallow: /opportunity-review.html
 Disallow: /opportunity-publish.html
 Disallow: /organisation-apply.html
+Disallow: /organisation-review.html

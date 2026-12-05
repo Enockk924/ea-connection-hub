@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b25">
+<meta name="robots" content="noindex,nofollow">
+<title>Organisation Verification | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f6f7f1;--line:#e3e9e2}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}.top{background:#102b25;color:white;padding:17px max(18px,calc((100% - 1040px)/2)}.top a{color:white;text-decoration:none;font-weight:800}.wrap{width:min(1040px,calc(100% - 32px));margin:34px auto 70px}.eyebrow{font-size:11px;color:var(--green);font-weight:850;letter-spacing:1.5px}h1{font-size:clamp(29px,5vw,42px);margin:8px 0}.muted{color:var(--muted);font-size:13px}.status{padding:13px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:16px 0;font-size:13px}.item{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.item h2{font-size:19px;margin:0 0 7px}.meta{font-size:12px;color:var(--muted)}.item p{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.item a{color:var(--green);overflow-wrap:anywhere}.checks{display:grid;gap:8px;margin:14px 0;font-size:13px}.checks label{display:flex;gap:9px;align-items:flex-start}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:999px;padding:10px 15px;background:var(--green);color:white;font-weight:800;cursor:pointer}.btn.secondary{background:#f1e9e8;color:#8a3028}.btn:disabled{opacity:.5}.note{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+</style>
+</head>
+<body>
+<header class="top"><a href="./index.html">EA CONNECTION HUB · Admin</a></header>
+<main class="wrap">
+<div class="eyebrow">RESTRICTED REVIEW WORKSPACE</div>
+<h1>Organisation verification queue</h1>
+<p><a href="./opportunity-review.html" style="color:#146b50;font-weight:800">Open opportunity review queue →</a></p>
+<p class="muted">Review each organisation independently. Approval records a platform review only; it is not government certification and does not automatically grant account roles, publishing rights or other permissions.</p>
+<div id="status" class="status">Checking trusted administrator access…</div>
+<div id="queue"></div>
+</main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,getIdTokenResult} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {collection,getDocs,query,where,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const $=id=>document.getElementById(id);
+function addText(parent,tag,value){const el=document.createElement(tag);el.textContent=value||"";parent.append(el);return el;}
+function addLink(parent,url,label){try{const parsed=new URL(url);if(parsed.protocol!=="https:")return;const a=document.createElement("a");a.href=parsed.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;parent.append(a);}catch(e){addText(parent,"span","No valid secure website supplied.");}}
+async function loadQueue(){
+ const snap=await getDocs(query(collection(db,"organisationRequests"),where("status","==","pending")));
+ $("queue").replaceChildren();
+ if(snap.empty){$("queue").textContent="There are no pending organisation applications.";return;}
+ snap.forEach(item=>{
+  const d=item.data(),card=document.createElement("article");card.className="item";
+  addText(card,"h2",d.displayName||d.legalName||"Organisation application");
+  addText(card,"div",[d.legalName,d.organisationType,d.country,d.city,d.contactEmail].filter(Boolean).join(" · ")).className="meta";
+  addText(card,"p","Description: "+(d.description||"Not supplied"));
+  const website=document.createElement("p");website.append(document.createTextNode("Website: "));addLink(website,d.websiteUrl,"Open official website");card.append(website);
+  addText(card,"p","Applicant account: "+(d.uid||item.id));
+  const checks=document.createElement("div");checks.className="checks";
+  const labels=["I independently checked the organisation legal identity or registration details.","I checked the official website or reliable registry information.","I checked that the business contact details are credible."];
+  const inputs=labels.map(label=>{const wrap=document.createElement("label"),box=document.createElement("input");box.type="checkbox";wrap.append(box,document.createTextNode(label));checks.append(wrap);return box;});
+  const note=document.createElement("textarea");note.className="note";note.maxLength=500;note.placeholder="Review note (required; max 500 characters)";
+  const actions=document.createElement("div");actions.className="actions";
+  for(const [label,status,cls] of [["Approve organisation","approved","btn"],["Decline application","rejected","btn secondary"]]){
+   const button=document.createElement("button");button.type="button";button.className=cls;button.textContent=label;
+   button.addEventListener("click",async()=>{
+    if(inputs.some(input=>!input.checked)){alert("Complete all three independent verification checks before recording a decision.");return;}
+    if(!note.value.trim()){alert("Please enter a short review note.");note.focus();return;}
+    if(!confirm("Record this organisation as "+status+"? This does not grant account permissions."))return;
+    button.disabled=true;
+    try{await updateDoc(doc(db,"organisationRequests",item.id),{status,reviewNote:note.value.trim(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});card.remove();if(!$("queue").children.length)$("queue").textContent="No pending organisation applications remain.";}
+    catch(error){console.error(error);$("status").textContent="The decision could not be saved. Confirm your admin permissions and try again.";button.disabled=false;}
+   });actions.append(button);
+  }
+  card.append(checks,note,actions);$("queue").append(card);
+ });
+}
+onAuthStateChanged(auth,async user=>{
+ if(!user){$("status").textContent="Sign in with a trusted administrator account to continue.";return;}
+ try{const token=await getIdTokenResult(user,true);if(token.claims.admin!==true){$("status").textContent="Access denied. This account does not have the trusted Firebase admin claim. No applications were loaded.";return;}
+ $("status").textContent="Trusted administrator confirmed. Pending applications are shown below.";await loadQueue();}
+ catch(error){console.error(error);$("status").textContent="Unable to confirm administrator access. No applications were loaded.";}
+});
+</script>
+</body>
+</html>

@@ -377,4 +377,37 @@ describe("Firestore security rules", () => {
       visibility: "public"
     }));
   });
+
+  it("reserves organisation review decisions for trusted admins and protects application details", async () => {
+    const ownerDb = testEnv.authenticatedContext("org-owner", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("other-user", { email_verified: true }).firestore();
+    const adminDb = testEnv.authenticatedContext("trusted-admin", { admin: true }).firestore();
+    const request = {
+      uid: "org-owner", organisationType: "employer", legalName: "Example Limited",
+      displayName: "Example", country: "KE", city: "Nairobi", websiteUrl: "https://example.com",
+      contactEmail: "hello@example.com", description: "A real organisation applying to join the regional hub.",
+      status: "pending", createdAt: serverTimestamp()
+    };
+    const ownerRef = doc(ownerDb, "organisationRequests/org-owner");
+    await assertSucceeds(setDoc(ownerRef, request));
+    const ownerDecision = {
+      status: "approved", reviewNote: "Checks completed.",
+      reviewedAt: serverTimestamp(), reviewedBy: "org-owner"
+    };
+    await assertFails(updateDoc(ownerRef, ownerDecision));
+    await assertFails(updateDoc(doc(otherDb, "organisationRequests/org-owner"), {
+      ...ownerDecision, reviewedBy: "other-user"
+    }));
+    const adminRef = doc(adminDb, "organisationRequests/org-owner");
+    await assertSucceeds(updateDoc(adminRef, {
+      status: "approved", reviewNote: "Legal identity and contact checked.",
+      reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin"
+    }));
+    await assertFails(updateDoc(adminRef, {
+      status: "rejected", reviewNote: "Changed legal name.",
+      reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin",
+      legalName: "Different Company Limited"
+    }));
+  });
+
 });
