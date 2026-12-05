@@ -278,8 +278,8 @@ describe("Firestore security rules", () => {
 
 
   it("allows verified users to submit private opportunity review requests only", async () => {
-    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
-    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true, email: "contact@example.org" }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true, email: "other@example.org" }).firestore();
     const submission = {
       submitterUid: "user-a", organisationName: "Example Organisation", contactName: "A. Contact",
       contactEmail: "contact@example.org", country: "KE", category: "jobs",
@@ -295,8 +295,8 @@ describe("Firestore security rules", () => {
   });
 
   it("rejects unverified, malformed, self-approved and publicly writable submissions", async () => {
-    const verifiedDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
-    const unverifiedDb = testEnv.authenticatedContext("user-a", { email_verified: false }).firestore();
+    const verifiedDb = testEnv.authenticatedContext("user-a", { email_verified: true, email: "contact@example.org" }).firestore();
+    const unverifiedDb = testEnv.authenticatedContext("user-a", { email_verified: false, email: "contact@example.org" }).firestore();
     const base = {
       submitterUid: "user-a", organisationName: "Example Organisation", contactName: "A. Contact",
       contactEmail: "contact@example.org", country: "KE", category: "jobs",
@@ -307,6 +307,7 @@ describe("Firestore security rules", () => {
     };
     await assertFails(setDoc(doc(unverifiedDb, "opportunitySubmissions/unverified"), base));
     await assertFails(setDoc(doc(verifiedDb, "opportunitySubmissions/unsafe-url"), { ...base, sourceUrl: "javascript:alert(1)" }));
+    await assertFails(setDoc(doc(verifiedDb, "opportunitySubmissions/spoofed-email"), { ...base, contactEmail: "someone-else@example.org" }));
     await assertFails(setDoc(doc(verifiedDb, "opportunitySubmissions/self-approved"), { ...base, status: "approved-for-publication-review" }));
     await assertFails(setDoc(doc(verifiedDb, "opportunitySubmissions/extra-field"), { ...base, isAdmin: true }));
     await assertFails(setDoc(doc(verifiedDb, "opportunities/public-opportunity"), { status: "published", visibility: "public" }));

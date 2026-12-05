@@ -144,6 +144,7 @@ service cloud.firestore {
         && request.resource.data.contactEmail is string
         && request.resource.data.contactEmail.size() >= 5
         && request.resource.data.contactEmail.size() <= 160
+        && request.resource.data.contactEmail == request.auth.token.email
         && request.resource.data.country in ["KE", "UG", "TZ", "RW", "BI", "SS"]
         && request.resource.data.category in ["jobs", "internships", "scholarships", "training", "grants", "tenders", "business"]
         && request.resource.data.title is string
