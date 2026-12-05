@@ -19,11 +19,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Grant the fixed, verified owner account admin claim
+      - name: Grant the verified website administrator account admin claim
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_EA_CONNECTION_HUB }}
           FIREBASE_PROJECT_ID: ea-connection-hub
-          ADMIN_EMAIL: eaconnectionhub@gmail.com
+          ADMIN_EMAIL: enockjuma.office@gmail.com
         run: |
           set -euo pipefail
           test -n "$FIREBASE_SERVICE_ACCOUNT_JSON" || { echo "Firebase service-account secret is missing."; exit 1; }
