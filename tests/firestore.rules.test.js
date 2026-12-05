@@ -92,6 +92,41 @@ describe("Firestore security rules", () => {
     await assertFails(getDoc(doc(db, "jobs/private-job")));
   });
 
+  it("allows only approved organisation owners to create private job drafts", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a").firestore();
+    const otherDb = testEnv.authenticatedContext("user-b").firestore();
+    const unapprovedDb = testEnv.authenticatedContext("user-c").firestore();
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "organisations/org-pending"), {
+        ownerUid: "user-c", type: "employer", status: "pending", displayName: "Pending Employer"
+      });
+    });
+    const draft = {
+      ownerUid: "user-a", organisationId: "org-a", organisationName: "Example Employer",
+      title: "Regional Operations Officer",
+      description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
+      country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
+      category: "Operations", applicationDeadline: "2027-02-28",
+      applicationUrl: "https://example.org/apply", status: "draft", visibility: "private",
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    await assertSucceeds(setDoc(doc(ownerDb, "jobs/owner-draft"), draft));
+    await assertSucceeds(getDoc(doc(ownerDb, "jobs/owner-draft")));
+    await assertFails(setDoc(doc(otherDb, "jobs/other-org-draft"), { ...draft, ownerUid: "user-b" }));
+    await assertFails(setDoc(doc(unapprovedDb, "jobs/pending-org-draft"), {
+      ...draft, ownerUid: "user-c", organisationId: "org-pending"
+    }));
+    await assertFails(setDoc(doc(ownerDb, "jobs/self-published"), {
+      ...draft, status: "published", visibility: "public"
+    }));
+    await assertFails(setDoc(doc(ownerDb, "jobs/wrong-owner"), {
+      ...draft, ownerUid: "user-b"
+    }));
+    await assertFails(setDoc(doc(ownerDb, "jobs/extra-field"), {
+      ...draft, featured: true
+    }));
+  });
+
   it("requires public job queries to constrain both visibility fields", async () => {
     const db = testEnv.unauthenticatedContext().firestore();
     const publicJobs = query(
