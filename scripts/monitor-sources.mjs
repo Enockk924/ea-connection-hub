@@ -150,8 +150,11 @@ async function fetchFeed(source) {
       sourceUrl = href ? href[1] : "";
     }
     const publisherName = tag(block, "source");
+    const sourceElement = block.match(/<source\\b([^>]*)>/i);
+    const publisherUrlMatch = sourceElement ? sourceElement[1].match(/\\burl=["']([^"']+)["']/i) : null;
+    const publisherUrl = publisherUrlMatch ? publisherUrlMatch[1] : "";
     const publishedRaw = tag(block, "pubDate") || tag(block, "published") || tag(block, "updated");
-    return { title, description, sourceUrl, publisherName, publishedRaw };
+    return { title, description, sourceUrl, publisherName, publisherUrl, publishedRaw };
   });
 }
 
@@ -181,7 +184,7 @@ async function main() {
 
     const eligibleSourceUrls = new Set();
     for (const entry of entries) {
-      const { title, description, sourceUrl, publisherName, publishedRaw } = entry;
+      const { title, description, sourceUrl, publisherName, publisherUrl, publishedRaw } = entry;
       if (!title || !sourceUrl) continue;
       if (/^(facebook|x|twitter|instagram|tiktok|youtube|threads|reddit)$/i.test(publisherName.trim())) continue;
       let parsedUrl;
@@ -204,8 +207,14 @@ async function main() {
         continue;
       }
       const id = createHash("sha256").update(sourceUrl).digest("hex").slice(0, 24);
+      let safePublisherUrl = null;
+      try {
+        const publisher = new URL(publisherUrl);
+        if (publisher.protocol === "https:") safePublisherUrl = publisher.href;
+      } catch {}
       const candidate = {
-        id, title: title.slice(0, 240), summary: description.slice(0, 700), deadlineAt,
+        id, title: title.slice(0, 240), summary: decodeXml(description).slice(0, 700), deadlineAt,
+        publisherUrl: safePublisherUrl,
         sourceId: source.id, sourceName: source.name, publisherName: publisherName.slice(0, 120),
         sourceType: source.sourceType, country: source.country,
         sourceUrl, sourceSiteUrl: source.siteUrl, publishedAt,
