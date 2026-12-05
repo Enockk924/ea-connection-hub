@@ -29,7 +29,8 @@ jobs:
           test -n "$FIREBASE_SERVICE_ACCOUNT_JSON" || { echo "Firebase service-account secret is missing."; exit 1; }
           npm install --no-save firebase-admin
           node <<'NODE'
-          const admin = require('firebase-admin');
+          const { initializeApp, cert } = require('firebase-admin/app');
+          const { getAuth } = require('firebase-admin/auth');
 
           async function main() {
             const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
@@ -37,12 +38,12 @@ jobs:
               throw new Error('The configured service account is for a different Firebase project.');
             }
 
-            admin.initializeApp({
-              credential: admin.credential.cert(serviceAccount),
+            initializeApp({
+              credential: cert(serviceAccount),
               projectId: process.env.FIREBASE_PROJECT_ID
             });
 
-            const auth = admin.auth();
+            const auth = getAuth();
             const user = await auth.getUserByEmail(process.env.ADMIN_EMAIL);
 
             if (!user.emailVerified) {
