@@ -23,7 +23,7 @@
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged,getIdTokenResult} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {collection,getDocs,query,where,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {collection,getDocs,query,where,doc,updateDoc,serverTimestamp,writeBatch,arrayUnion} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const $=id=>document.getElementById(id);
 function addText(parent,tag,value){const el=document.createElement(tag);el.textContent=value||"";parent.append(el);return el;}
 function addLink(parent,url,label){try{const parsed=new URL(url);if(parsed.protocol!=="https:")return;const a=document.createElement("a");a.href=parsed.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;parent.append(a);}catch(e){addText(parent,"span","No valid secure website supplied.");}}
@@ -50,8 +50,31 @@ async function loadQueue(){
     if(!note.value.trim()){alert("Please enter a short review note.");note.focus();return;}
     if(!confirm("Record this organisation as "+status+"? This does not grant account permissions."))return;
     button.disabled=true;
-    try{await updateDoc(doc(db,"organisationRequests",item.id),{status,reviewNote:note.value.trim(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});card.remove();if(!$("queue").children.length)$("queue").textContent="No pending organisation applications remain.";}
-    catch(error){console.error(error);$("status").textContent="The decision could not be saved. Confirm your admin permissions and try again.";button.disabled=false;}
+    try{
+     if(status==="approved"){
+      const organisationRef=doc(collection(db,"organisations"));
+      const batch=writeBatch(db);
+      batch.set(organisationRef,{
+       ownerUid:item.id,type:d.organisationType,legalName:d.legalName,displayName:d.displayName,
+       country:d.country,city:d.city,websiteUrl:d.websiteUrl||"",contactEmail:d.contactEmail,
+       description:d.description,status:"approved",createdAt:serverTimestamp(),updatedAt:serverTimestamp()
+      });
+      batch.update(doc(db,"organisationRequests",item.id),{
+       status:"approved",organisationId:organisationRef.id,reviewNote:note.value.trim(),
+       reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid
+      });
+      batch.set(doc(db,"users",item.id),{
+       approvedRoles:arrayUnion(d.organisationType),organisationIds:arrayUnion(organisationRef.id),
+       updatedAt:serverTimestamp()
+      },{merge:true});
+      await batch.commit();
+     }else{
+      await updateDoc(doc(db,"organisationRequests",item.id),{
+       status:"rejected",reviewNote:note.value.trim(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid
+      });
+     }
+     card.remove();if(!$("queue").children.length)$("queue").textContent="No pending organisation applications remain.";
+    }catch(error){console.error(error);$("status").textContent="The decision could not be saved. No partial approval was applied. Confirm your admin permissions and try again.";button.disabled=false;}
    });actions.append(button);
   }
   card.append(checks,note,actions);$("queue").append(card);
