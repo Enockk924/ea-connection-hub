@@ -173,7 +173,10 @@
       for (const item of record.extras.slice(0,3)) addText(details,"span","pill",item);
       if (record.deadline) addText(details,"span","pill","Closes "+new Date(record.deadline).toLocaleDateString());
       else if (record.category === "opportunities" || record.category === "jobs") addText(details,"span","pill","Closing date not confirmed");
-      if (record.lastCheckedAt) {\n        addText(details,"span","pill","Last checked "+new Date(record.lastCheckedAt).toLocaleDateString());\n        if (Date.now() - record.lastCheckedAt > 7 * 24 * 60 * 60 * 1000) addText(details,"span","pill","Recheck recommended");\n      }
+      if (record.lastCheckedAt) {
+        addText(details,"span","pill","Last checked "+new Date(record.lastCheckedAt).toLocaleDateString());
+        if (Date.now() - record.lastCheckedAt > 7 * 24 * 60 * 60 * 1000) addText(details,"span","pill","Recheck recommended");
+      }
       card.append(details);
       const open = document.createElement("a");
       open.className = "open";
