@@ -60,15 +60,22 @@ import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/fire
 import {collection,doc,getDoc,getDocs,query,where,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const $=id=>document.getElementById(id);
 const countries={KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"};
-let user=null, organisations=[];
+let user=null, organisations=[], authCheck=0, saving=false;
 function status(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);}
 function safeText(tag,value,className){const el=document.createElement(tag);el.textContent=value||"";if(className)el.className=className;return el;}
-async function loadJobs(){
+function validCalendarDate(value){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+ const [year,month,day]=value.split("-").map(Number);
+ const date=new Date(Date.UTC(year,month-1,day));
+ return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day;
+}
+async function loadJobs(expectedUser){
  const host=$("jobs");host.replaceChildren();
  try{
-  const snap=await getDocs(query(collection(db,"jobs"),where("ownerUid","==",user.uid)));
+  const snap=await getDocs(query(collection(db,"jobs"),where("ownerUid","==",expectedUser.uid)));
+  if(user?.uid!==expectedUser.uid)return;
   if(snap.empty){host.append(safeText("div","No vacancy drafts yet. Your first saved draft will appear here.","empty"));return;}
-  const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.updatedAt?.seconds||0).localeCompare(String(a.updatedAt?.seconds||0)));
+  const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt?.seconds||0)-(a.updatedAt?.seconds||0));
   for(const item of items){
    const card=document.createElement("article");card.className="job";
    card.append(safeText("h3",item.title||"Untitled vacancy"));
@@ -77,36 +84,71 @@ async function loadJobs(){
    card.append(safeText("span",item.employmentType||"Employment type not set","tag"));
    host.append(card);
   }
- }catch(error){console.error(error);host.append(safeText("div","We could not load your drafts. Please refresh. If the problem continues, contact support.","empty"));}
+ }catch(error){
+  console.error(error);
+  if(user?.uid===expectedUser.uid)host.append(safeText("div","We could not load your drafts. Please refresh. If the problem continues, contact support.","empty"));
+ }
 }
 onAuthStateChanged(auth,async current=>{
- user=current;
+ const check=++authCheck;
+ user=current;organisations=[];
+ $("workspace").hidden=true;
+ $("organisation").replaceChildren();
+ $("jobs").replaceChildren(safeText("div","Loading your vacancy drafts…","empty"));
  if(!current){status("Please sign in to access the employer workspace.",true);return;}
  if(!current.emailVerified){status("Please verify your email address before using organisation tools.",true);return;}
  try{
   const profile=await getDoc(doc(db,"users",current.uid));
+  if(check!==authCheck||user?.uid!==current.uid)return;
   const ids=profile.exists()&&Array.isArray(profile.data().organisationIds)?profile.data().organisationIds:[];
-  for(const id of ids){const snap=await getDoc(doc(db,"organisations",id));if(snap.exists()){const org=snap.data();if(org.ownerUid===current.uid&&org.status==="approved"&&["employer","recruitmentAgency"].includes(org.type))organisations.push({id,...org});}}
+  for(const id of ids){
+   const snap=await getDoc(doc(db,"organisations",id));
+   if(check!==authCheck||user?.uid!==current.uid)return;
+   if(snap.exists()){
+    const org=snap.data();
+    if(org.ownerUid===current.uid&&org.status==="approved"&&["employer","recruitmentAgency"].includes(org.type))organisations.push({id,...org});
+   }
+  }
   if(!organisations.length){status("This account does not yet have an approved employer or recruitment-agency organisation. Apply for an organisation profile from your account centre. No vacancy tools have been enabled.",true);return;}
   const select=$("organisation");
-  for(const org of organisations){const option=document.createElement("option");option.value=org.id;option.textContent=org.displayName||org.legalName||"Approved organisation";select.append(option);}
-  $("workspace").hidden=false;status("Approved organisation access confirmed. New vacancies are saved privately for review.");await loadJobs();
- }catch(error){console.error(error);status("We could not confirm your organisation permissions. No vacancy changes were made. Please refresh or contact support.",true);}
+  for(const org of organisations){
+   const option=document.createElement("option");option.value=org.id;option.textContent=org.displayName||org.legalName||"Approved organisation";select.append(option);
+  }
+  $("workspace").hidden=false;
+  status("Approved organisation access confirmed. New vacancies are saved privately for review.");
+  await loadJobs(current);
+ }catch(error){
+  console.error(error);
+  if(check===authCheck)status("We could not confirm your organisation permissions. No vacancy changes were made. Please refresh or contact support.",true);
+ }
 });
 $("job-form").addEventListener("submit",async event=>{
- event.preventDefault();if(!user||!organisations.length)return;
+ event.preventDefault();
+ if(saving||!user||!organisations.length)return;
+ const currentUser=user;
  const value=id=>$(id).value.trim(),org=organisations.find(x=>x.id===$("organisation").value);
  if(!org){status("Choose one of your approved organisations.",true);return;}
  const deadline=value("deadline"),apply=value("applyurl");
- if(!deadline){status("Please provide the application deadline.",true);return;}
- if(apply&&!apply.startsWith("https://")){status("The application link must begin with https://.",true);return;}
- const button=$("save");button.disabled=true;button.textContent="Saving securely…";
+ if(!validCalendarDate(deadline)){status("Please enter a valid application deadline.",true);return;}
+ if(deadline<new Date().toISOString().slice(0,10)){status("The application deadline cannot be in the past.",true);return;}
+ if(apply){
+  try{const parsed=new URL(apply);if(parsed.protocol!=="https:"){status("The application link must use a secure https:// address.",true);return;}}
+  catch{status("Please enter a valid application link, or leave the field empty.",true);return;}
+ }
+ const button=$("save");saving=true;button.disabled=true;button.textContent="Saving securely…";
  try{
   const ref=doc(collection(db,"jobs"));
-  await setDoc(ref,{ownerUid:user.uid,organisationId:org.id,organisationName:org.displayName||org.legalName,title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,status:"draft",visibility:"private",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-  $("job-form").reset();status("Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");await loadJobs();
- }catch(error){console.error(error);status(error.code==="permission-denied"?"The database did not approve this draft. Please check that your organisation is approved and the details are complete.":"We could not save this draft right now. Please try again.",true);}
- finally{button.disabled=false;button.textContent="Save private vacancy draft";}
+  await setDoc(ref,{ownerUid:currentUser.uid,organisationId:org.id,organisationName:org.displayName||org.legalName,title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,status:"draft",visibility:"private",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  if(user?.uid!==currentUser.uid)return;
+  $("job-form").reset();
+  status("Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
+  await loadJobs(currentUser);
+ }catch(error){
+  console.error(error);
+  if(user?.uid===currentUser.uid)status(error.code==="permission-denied"?"The database did not approve this draft. Please check that your organisation is approved and the details are complete.":"We could not save this draft right now. Please try again.",true);
+ }finally{
+  saving=false;button.disabled=false;button.textContent="Save private vacancy draft";
+ }
 });
 </script>
 </body>
