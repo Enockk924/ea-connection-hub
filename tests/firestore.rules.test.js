@@ -209,6 +209,31 @@ describe("Firestore security rules", () => {
     await assertFails(getDoc(doc(db, "users/user-b")));
   });
 
+  it("allows applicants to manage only their own private profile", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    const profile = {
+      displayName: "Applicant Example",
+      headline: "Accounts Assistant with experience",
+      summary: "I have experience supporting finance teams, maintaining accurate records and communicating with customers.",
+      experienceYears: 3,
+      availability: "immediately",
+      skills: ["Bookkeeping", "Excel"],
+      education: "Diploma in Business Management",
+      preferredCountries: ["KE", "UG"],
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    await assertSucceeds(setDoc(doc(ownerDb, "privateProfiles/user-a"), profile));
+    await assertSucceeds(getDoc(doc(ownerDb, "privateProfiles/user-a")));
+    await assertFails(getDoc(doc(otherDb, "privateProfiles/user-a")));
+    await assertFails(setDoc(doc(otherDb, "privateProfiles/user-b"), profile));
+    await assertFails(setDoc(doc(ownerDb, "privateProfiles/user-a"), { ...profile, publicProfile: true }));
+    await assertFails(updateDoc(doc(ownerDb, "privateProfiles/user-a"), {
+      preferredCountries: ["KE", "INVALID"], updatedAt: serverTimestamp()
+    }));
+  });
+
   it("limits application reads to the applicant", async () => {
     const ownerDb = testEnv.authenticatedContext("user-a").firestore();
     const otherDb = testEnv.authenticatedContext("user-b").firestore();
