@@ -41,6 +41,13 @@ beforeEach(async () => {
       status: "published",
       visibility: "public"
     });
+    await setDoc(doc(db, "jobs/apply-job"), {
+      title: "Finance Officer",
+      organisationId: "org-a",
+      applicationUrl: "",
+      status: "published",
+      visibility: "public"
+    });
     await setDoc(doc(db, "jobs/draft-job"), {
       title: "Sample draft job",
       status: "draft",
@@ -212,6 +219,78 @@ describe("Firestore security rules", () => {
       where("applicantUid", "==", "user-a")
     );
     await assertSucceeds(getDocs(ownerQuery));
+  });
+
+  it("allows verified applicants to submit one application to an open internal job", async () => {
+    const applicantDb = testEnv.authenticatedContext("user-b", {
+      email: "applicant@example.com", email_verified: true
+    }).firestore();
+    const application = {
+      jobId: "apply-job",
+      jobTitle: "Finance Officer",
+      applicantUid: "user-b",
+      applicantName: "Applicant Example",
+      applicantEmail: "applicant@example.com",
+      employerOrgId: "org-a",
+      coverLetter: "I have relevant finance experience and would welcome consideration.",
+      status: "submitted",
+      submittedAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    const applicationRef = doc(applicantDb, "applications/user-b_apply-job");
+    await assertSucceeds(setDoc(applicationRef, application));
+    await assertSucceeds(getDoc(applicationRef));
+    await assertFails(setDoc(applicationRef, application));
+    await assertFails(updateDoc(applicationRef, { status: "shortlisted", updatedAt: serverTimestamp() }));
+  });
+
+  it("lets only the approved hiring employer read and update its applications", async () => {
+    const applicantDb = testEnv.authenticatedContext("user-b", {
+      email: "applicant@example.com", email_verified: true
+    }).firestore();
+    const employerDb = testEnv.authenticatedContext("user-a").firestore();
+    const unrelatedDb = testEnv.authenticatedContext("user-c").firestore();
+    await setDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      jobId: "apply-job", jobTitle: "Finance Officer", applicantUid: "user-b",
+      applicantName: "Applicant Example", applicantEmail: "applicant@example.com",
+      employerOrgId: "org-a", coverLetter: "", status: "submitted",
+      submittedAt: serverTimestamp(), updatedAt: serverTimestamp()
+    });
+    await assertSucceeds(getDoc(doc(employerDb, "applications/user-b_apply-job")));
+    await assertFails(getDoc(doc(unrelatedDb, "applications/user-b_apply-job")));
+    const employerQuery = query(
+      collection(employerDb, "applications"),
+      where("employerOrgId", "==", "org-a")
+    );
+    await assertSucceeds(getDocs(employerQuery));
+    await assertSucceeds(updateDoc(doc(employerDb, "applications/user-b_apply-job"), {
+      status: "shortlisted", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      status: "shortlisted", updatedAt: serverTimestamp()
+    }));
+  });
+
+  it("rejects unverified applicants, private jobs, external application routes and forged fields", async () => {
+    const unverifiedDb = testEnv.authenticatedContext("user-b", {
+      email: "applicant@example.com", email_verified: false
+    }).firestore();
+    const verifiedDb = testEnv.authenticatedContext("user-b", {
+      email: "applicant@example.com", email_verified: true
+    }).firestore();
+    const base = {
+      jobId: "apply-job", jobTitle: "Finance Officer", applicantUid: "user-b",
+      applicantName: "Applicant Example", applicantEmail: "applicant@example.com",
+      employerOrgId: "org-a", coverLetter: "", status: "submitted",
+      submittedAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    await assertFails(setDoc(doc(unverifiedDb, "applications/user-b_apply-job"), base));
+    await assertFails(setDoc(doc(verifiedDb, "applications/wrong-id"), base));
+    await assertFails(setDoc(doc(verifiedDb, "applications/forged"), { ...base, admin: true }));
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await updateDoc(doc(context.firestore(), "jobs/apply-job"), { applicationUrl: "https://example.org/apply" });
+    });
+    await assertFails(setDoc(doc(verifiedDb, "applications/user-b_apply-job"), base));
   });
 
   it("limits rental enquiry reads to the requester", async () => {
