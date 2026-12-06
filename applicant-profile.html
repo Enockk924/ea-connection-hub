@@ -10,17 +10,23 @@
 <body><header class="top"><a href="./account.html">EA CONNECTION HUB · ACCOUNT CENTRE</a></header>
 <main class="wrap"><p><a href="./account.html">← Back to account</a></p><section class="card">
 <div class="eyebrow">PRIVATE JOB-SEEKER WORKSPACE</div><h1>Your applicant profile</h1>
-<p class="muted">Save your career information once. It stays private in your account and is not published as a public talent profile.</p>
+<p class="muted">Start with a few basic details. You do not need a CV, professional English, qualifications or a long career profile to use EA Connection Hub.</p>
 <div id="status" class="status" role="status" aria-live="polite">Checking your sign-in…</div>
 <form id="profile-form" class="hidden">
 <div class="grid">
 <div class="field wide"><label for="name">Full name</label><input id="name" maxlength="100" minlength="2" required autocomplete="name"></div>
-<div class="field wide"><label for="headline">Professional headline</label><input id="headline" maxlength="100" minlength="5" placeholder="e.g. Accounts Assistant | 3 years' experience" required></div>
-<div class="field wide"><label for="summary">Professional summary</label><textarea id="summary" maxlength="1200" minlength="50" required placeholder="Briefly describe your experience, strengths and the work you are seeking."></textarea><span class="muted">50–1,200 characters.</span></div>
-<div class="field"><label for="experience">Years of experience</label><input id="experience" type="number" min="0" max="50" step="1" value="0" required></div>
-<div class="field"><label for="availability">Availability</label><select id="availability" required><option value="immediately">Available immediately</option><option value="within-1-month">Within one month</option><option value="within-3-months">Within three months</option><option value="not-looking">Not currently looking</option></select></div>
-<div class="field wide"><label for="skills">Skills (separate with commas)</label><input id="skills" maxlength="800" placeholder="Bookkeeping, Excel, customer service"></div>
-<div class="field wide"><label for="education">Education and qualifications (optional)</label><textarea id="education" maxlength="500" placeholder="Add relevant education or professional qualifications."></textarea></div>
+<div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" maxlength="30" minlength="7" required autocomplete="tel" placeholder="+254 7xx xxx xxx"></div>
+<div class="field"><label for="country">Country</label><select id="country" required><option value="">Choose country</option><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select></div>
+<div class="field"><label for="town">Town / location</label><input id="town" maxlength="80" minlength="2" required placeholder="e.g. Nairobi"></div>
+<div class="field"><label for="workTypes">Type of work you are looking for</label><input id="workTypes" maxlength="120" required placeholder="e.g. House helper, cleaner, driver"></div>
+<div class="field wide"><label for="experienceNote">Experience (optional)</label><textarea id="experienceNote" maxlength="800" placeholder="Tell employers a little about any work you have done. This is optional."></textarea></div>
+<details class="field wide"><summary><b>Optional professional details</b> — only if relevant to you</summary>
+<div class="field"><label for="headline">Professional headline (optional)</label><input id="headline" maxlength="100" placeholder="e.g. Accounts Assistant"></div>
+<div class="field"><label for="summary">Professional summary (optional)</label><textarea id="summary" maxlength="1200" placeholder="Briefly describe your professional experience and strengths."></textarea></div>
+<div class="field"><label for="experience">Years of experience (optional)</label><input id="experience" type="number" min="0" max="50" step="1" value="0"></div>
+<div class="field"><label for="availability">Availability (optional)</label><select id="availability"><option value="immediately">Available immediately</option><option value="within-1-month">Within one month</option><option value="within-3-months">Within three months</option><option value="not-looking">Not currently looking</option></select></div>
+<div class="field wide"><label for="skills">Skills (optional, separate with commas)</label><input id="skills" maxlength="800" placeholder="Cleaning, cooking, bookkeeping, Excel"></div>
+<div class="field wide"><label for="education">Education and qualifications (optional)</label><textarea id="education" maxlength="500" placeholder="Add relevant education or professional qualifications."></textarea></div></details>
 <div class="field wide"><label for="countries">Countries where you are willing to work</label><select id="countries" multiple size="6" aria-describedby="country-help"><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select><span id="country-help" class="muted">On a phone, tap to select one or more countries.</span></div>
 </div>
 <button class="btn" id="save" type="submit">Save applicant profile</button>
@@ -35,8 +41,8 @@ const $=id=>document.getElementById(id), form=$("profile-form");
 let user=null,loading=false,saving=false;
 const countrySelect=$("countries");
 function show(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);}
-function values(){return {displayName:$("name").value.trim(),headline:$("headline").value.trim(),summary:$("summary").value.trim(),experienceYears:Number($("experience").value),availability:$("availability").value,skills:$("skills").value.split(",").map(x=>x.trim()).filter(Boolean),education:$("education").value.trim(),preferredCountries:Array.from(countrySelect.selectedOptions).map(x=>x.value)};}
-function fill(data){$("name").value=data.displayName||user?.displayName||"";$("headline").value=data.headline||"";$("summary").value=data.summary||"";$("experience").value=String(data.experienceYears??0);$("availability").value=data.availability||"immediately";$("skills").value=Array.isArray(data.skills)?data.skills.join(", "):"";$("education").value=data.education||"";const selected=new Set(data.preferredCountries||[]);Array.from(countrySelect.options).forEach(x=>x.selected=selected.has(x.value));}
+function values(){return {displayName:$("name").value.trim(),phone:$("phone").value.trim(),country:$("country").value,town:$("town").value.trim(),workTypes:$("workTypes").value.trim(),experienceNote:$("experienceNote").value.trim(),headline:$("headline").value.trim(),summary:$("summary").value.trim(),experienceYears:Number($("experience").value||0),availability:$("availability").value||"immediately",skills:$("skills").value.split(",").map(x=>x.trim()).filter(Boolean),education:$("education").value.trim(),preferredCountries:Array.from(countrySelect.selectedOptions).map(x=>x.value)};}
+function fill(data){$("name").value=data.displayName||user?.displayName||"";$("phone").value=data.phone||"";$("country").value=data.country||"";$("town").value=data.town||"";$("workTypes").value=data.workTypes||"";$("experienceNote").value=data.experienceNote||"";$("headline").value=data.headline||"";$("summary").value=data.summary||"";$("experience").value=String(data.experienceYears??0);$("availability").value=data.availability||"immediately";$("skills").value=Array.isArray(data.skills)?data.skills.join(", "):"";$("education").value=data.education||"";const selected=new Set(data.preferredCountries||[]);Array.from(countrySelect.options).forEach(x=>x.selected=selected.has(x.value));}
 onAuthStateChanged(auth,async current=>{
  user=current||null;
  if(!user){show("Please sign in to create your private applicant profile. Open the account sign-in page.");return;}
@@ -48,6 +54,7 @@ onAuthStateChanged(auth,async current=>{
 form.addEventListener("submit",async event=>{
  event.preventDefault();if(!user||!user.emailVerified||saving)return;
  const data=values();
+ if(data.displayName.length<2||data.phone.length<7||data.phone.length>30||!/^[+0-9() .-]+$/.test(data.phone)||!data.country||data.town.length<2||data.workTypes.length<2||data.experienceNote.length>800){show("Please complete your name, phone, country, town and type of work. Experience is optional.",true);return;}
  if(data.skills.length>20||data.skills.some(x=>x.length<2||x.length>40)){show("Please enter no more than 20 skills. Each skill must be 2–40 characters.",true);return;}
  if(data.preferredCountries.length>6){show("Choose up to six countries.",true);return;}
  saving=true;$("save").disabled=true;$("save").textContent="Saving securely…";
