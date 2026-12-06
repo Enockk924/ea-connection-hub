@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b25"><meta name="description" content="Apply for a published job on EA Connection Hub.">
+<title>Apply for a Job | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f6f7f1;--line:#e3e9e2;--red:#91372f}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}a{color:var(--green);font-weight:750;text-decoration:none}
+.top{background:#102b25;color:white;padding:16px max(18px,calc((100% - 820px)/2))}.top a{color:white}.wrap{width:min(820px,calc(100% - 32px));margin:30px auto 65px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(18px,4vw,28px)}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.5px;color:var(--green)}h1{font-size:clamp(27px,5vw,38px);line-height:1.12;margin:8px 0}.muted{color:var(--muted);font-size:13px}.status{padding:13px 14px;border-radius:11px;background:#edf3ec;margin:16px 0;font-size:13px}.status.error{background:#fff0ef;color:var(--red)}.field{display:grid;gap:6px;margin:14px 0}label{font-size:12px;font-weight:800}input,textarea{width:100%;border:1px solid #cbd7ce;border-radius:10px;padding:12px;font:inherit;color:var(--ink)}textarea{min-height:150px;resize:vertical}.btn{border:0;border-radius:999px;background:var(--green);color:white;padding:12px 18px;font:inherit;font-weight:850;cursor:pointer;display:inline-flex;min-height:46px;align-items:center}.btn:disabled{opacity:.55;cursor:not-allowed}.notice{padding:13px;background:#f3f6ef;border-radius:11px;color:var(--muted);font-size:12px;margin:16px 0}.hidden{display:none!important}
+</style></head>
+<body><header class="top"><a href="./index.html">EA CONNECTION HUB · OPPORTUNITY HAS NO BORDERS</a></header>
+<main class="wrap"><p><a href="./browse.html">← Back to jobs</a></p><section class="card">
+<div class="eyebrow">EA JOBS & RECRUITMENT</div><h1 id="job-title">Apply for this vacancy</h1><p class="muted" id="job-meta">Loading verified public job details…</p>
+<div id="status" class="status" role="status" aria-live="polite">Loading vacancy…</div>
+<div id="sign-in" class="hidden"><p class="muted">Sign in to your EA Connection Hub account, then return to this vacancy to submit your application.</p><a class="btn" id="sign-in-link" href="./auth.html">Sign in / Register</a></div>
+<form id="application-form" class="hidden">
+<div class="field"><label for="applicant-name">Your full name</label><input id="applicant-name" maxlength="100" minlength="2" required autocomplete="name"></div>
+<div class="field"><label for="applicant-email">Account email</label><input id="applicant-email" type="email" readonly></div>
+<div class="field"><label for="cover-letter">Short application message (optional)</label><textarea id="cover-letter" maxlength="3000" placeholder="Briefly explain your interest and the relevant experience or skills you bring."></textarea><span class="muted">Maximum 3,000 characters. Do not include passwords, PINs or identity numbers.</span></div>
+<button class="btn" id="submit" type="submit">Submit application</button>
+</form>
+<div class="notice"><b>Free application promise:</b> EA Connection Hub does not charge job seekers to apply. Never pay recruitment, application, interview or placement fees. Your application details are shared only with the hiring organisation responsible for this vacancy and authorised reviewers.</div>
+</section></main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const $=id=>document.getElementById(id), params=new URLSearchParams(location.search),jobId=params.get("id");
+let user=null,job=null,ready=false,busy=false;
+function show(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);}
+function safeDate(raw){if(!raw)return null;if(typeof raw.toDate==="function")return raw.toDate();if(/^\d{4}-\d{2}-\d{2}$/.test(raw))return new Date(raw+"T23:59:59");const d=new Date(raw);return Number.isNaN(d.getTime())?null:d;}
+function validHttps(raw){try{const u=new URL(raw);return u.protocol==="https:"&&!u.username&&!u.password?u.href:"";}catch{return "";}}
+async function loadJob(){
+ if(!jobId||jobId.length>150)throw new Error("This job link is incomplete or invalid.");
+ const snap=await getDoc(doc(db,"jobs",jobId));if(!snap.exists())throw new Error("This vacancy is unavailable.");
+ job=snap.data();if(job.status!=="published"||job.visibility!=="public")throw new Error("This vacancy is not currently open to the public.");
+ const deadline=safeDate(job.applicationDeadline);if(deadline&&deadline.getTime()<Date.now())throw new Error("The application deadline has passed. This vacancy is no longer accepting applications through the Hub.");
+ if(validHttps(job.applicationUrl||""))throw new Error("This employer uses an external application route. Use the official application link on the vacancy details page.");
+ if(job.applicationUrl!=="")throw new Error("This vacancy does not have a valid internal application route yet.");
+ if(!job.organisationId)throw new Error("This vacancy is missing its approved hiring-organisation reference.");
+ $("job-title").textContent=job.title||"Job application";
+ $("job-meta").textContent=[job.organisationName,job.city,job.country,job.employmentType].filter(Boolean).join(" · ");
+ ready=true;show("Vacancy confirmed. Sign in with a verified email address to apply.");
+}
+onAuthStateChanged(auth,async current=>{
+ user=current||null;
+ if(!ready){try{await loadJob();}catch(error){show(error.message||"Unable to load this vacancy.",true);return;}}
+ if(!user){$("sign-in").classList.remove("hidden");$("application-form").classList.add("hidden");return;}
+ if(!user.emailVerified){show("Please verify your email address before submitting an application. Open the verification link sent to your account email.",true);$("sign-in").classList.remove("hidden");$("sign-in-link").textContent="Open account sign-in";return;}
+ $("sign-in").classList.add("hidden");$("application-form").classList.remove("hidden");
+ $("applicant-name").value=user.displayName||"";$("applicant-email").value=user.email||"";
+ const existing=await getDoc(doc(db,"applications",user.uid+"_"+jobId));
+ if(existing.exists()){show("You have already submitted an application for this vacancy. You can view its status in My Applications.");$("application-form").classList.add("hidden");return;}
+ show("You are signed in with a verified email. Your application will be sent securely to the hiring organisation.");
+});
+$("application-form").addEventListener("submit",async event=>{
+ event.preventDefault();if(busy||!user||!ready)return;
+ const name=$("applicant-name").value.trim(),cover=$("cover-letter").value.trim();
+ if(name.length<2||name.length>100){show("Enter your full name (2–100 characters).",true);return;}
+ busy=true;$("submit").disabled=true;$("submit").textContent="Submitting…";
+ try{
+  const ref=doc(db,"applications",user.uid+"_"+jobId);
+  await setDoc(ref,{jobId,applicantUid:user.uid,applicantName:name,applicantEmail:user.email,employerOrgId:job.organisationId,coverLetter:cover,status:"submitted",submittedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  show("Application submitted successfully. You can follow its status from My Applications.");
+  $("application-form").classList.add("hidden");
+  const link=document.createElement("p"),a=document.createElement("a");a.href="./my-applications.html";a.textContent="View My Applications";link.append(a);$("status").after(link);
+ }catch(error){console.error("Application submission failed",error);show("We could not submit your application. Your details remain on this page. Please try again. If the problem continues, contact support.",true);$("submit").disabled=false;$("submit").textContent="Try again";busy=false;}
+});
+const signInUrl=new URL("./auth.html",location.href);$("sign-in-link").href=signInUrl.href;
+</script></body></html>
