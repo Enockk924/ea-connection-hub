@@ -280,7 +280,7 @@ service cloud.firestore {
       return signedIn()
         && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly([
-          "jobId", "applicantUid", "applicantName", "applicantEmail",
+          "jobId", "jobTitle", "applicantUid", "applicantName", "applicantEmail",
           "employerOrgId", "coverLetter", "status", "submittedAt", "updatedAt"
         ])
         && request.resource.data.keys().hasAll([
@@ -288,6 +288,8 @@ service cloud.firestore {
           "employerOrgId", "coverLetter", "status", "submittedAt", "updatedAt"
         ])
         && request.resource.data.applicantUid == request.auth.uid
+        && request.resource.data.jobTitle is string
+        && request.resource.data.jobTitle == job.title
         && request.resource.data.applicantEmail == request.auth.token.email
         && request.resource.data.applicantName is string
         && request.resource.data.applicantName.size() >= 2
