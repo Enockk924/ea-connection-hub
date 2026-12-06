@@ -88,6 +88,10 @@ async function loadApplications(expectedUser){
    card.append(safeText("h3",item.jobTitle||"Job application"));
    card.append(safeText("p",item.applicantName||"Applicant","muted"));
    card.append(safeText("p",item.applicantEmail||"Email not available","muted"));
+   if(item.applicantPhone)card.append(safeText("p","Phone: "+item.applicantPhone,"muted"));
+   if(item.applicantCity||item.applicantCountry)card.append(safeText("p","Location: "+[item.applicantCity,({KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"})[item.applicantCountry]||item.applicantCountry].filter(Boolean).join(", "),"muted"));
+   if(item.workCategory)card.append(safeText("p","Work sought: "+item.workCategory,"muted"));
+   if(item.experienceNote)card.append(safeText("p","Experience: "+item.experienceNote,"muted"));
    if(item.coverLetter)card.append(safeText("p",item.coverLetter,"muted"));
    card.append(safeText("span",({submitted:"Submitted",reviewing:"Under review",shortlisted:"Shortlisted",interview:"Interview stage",not_selected:"Not selected"})[item.status]||"Submitted","tag"));
    const row=document.createElement("div");row.style.display="flex";row.style.gap="9px";row.style.flexWrap="wrap";row.style.alignItems="center";
