@@ -272,10 +272,70 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    function validApplicationSubmission(applicationId) {
+      let jobPath = /databases/$(database)/documents/jobs/$(request.resource.data.jobId);
+      let job = get(jobPath).data;
+      let organisationPath = /databases/$(database)/documents/organisations/$(request.resource.data.employerOrgId);
+      let organisation = get(organisationPath).data;
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly([
+          "jobId", "applicantUid", "applicantName", "applicantEmail",
+          "employerOrgId", "coverLetter", "status", "submittedAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "jobId", "applicantUid", "applicantName", "applicantEmail",
+          "employerOrgId", "coverLetter", "status", "submittedAt", "updatedAt"
+        ])
+        && request.resource.data.applicantUid == request.auth.uid
+        && request.resource.data.applicantEmail == request.auth.token.email
+        && request.resource.data.applicantName is string
+        && request.resource.data.applicantName.size() >= 2
+        && request.resource.data.applicantName.size() <= 100
+        && request.resource.data.jobId is string
+        && request.resource.data.jobId.size() >= 1
+        && request.resource.data.jobId.size() <= 150
+        && applicationId == request.auth.uid + "_" + request.resource.data.jobId
+        && request.resource.data.employerOrgId is string
+        && request.resource.data.coverLetter is string
+        && request.resource.data.coverLetter.size() <= 3000
+        && request.resource.data.status == "submitted"
+        && request.resource.data.submittedAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && !exists(/databases/$(database)/documents/applications/$(applicationId))
+        && exists(jobPath)
+        && job.status == "published"
+        && job.visibility == "public"
+        && job.applicationUrl == ""
+        && job.organisationId == request.resource.data.employerOrgId
+        && exists(organisationPath)
+        && organisation.ownerUid is string
+        && organisation.status == "approved"
+        && organisation.type in ["employer", "recruitmentAgency"];
+    }
+
+    function ownsApplicationOrganisation() {
+      return signedIn()
+        && resource.data.employerOrgId is string
+        && exists(/databases/$(database)/documents/organisations/$(resource.data.employerOrgId))
+        && get(/databases/$(database)/documents/organisations/$(resource.data.employerOrgId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/organisations/$(resource.data.employerOrgId)).data.status == "approved";
+    }
+
+    function validEmployerApplicationUpdate() {
+      return ownsApplicationOrganisation()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
+        && request.resource.data.status in ["reviewing", "shortlisted", "interview", "not_selected"]
+        && request.resource.data.updatedAt == request.time;
+    }
+
     match /applications/{applicationId} {
       allow read: if isAdmin()
-        || (signedIn() && resource.data.applicantUid == request.auth.uid);
-      allow write: if isAdmin();
+        || (signedIn() && resource.data.applicantUid == request.auth.uid)
+        || ownsApplicationOrganisation();
+      allow create: if validApplicationSubmission(applicationId);
+      allow update: if isAdmin() || validEmployerApplicationUpdate();
+      allow delete: if isAdmin();
     }
 
     match /rentalEnquiries/{enquiryId} {
