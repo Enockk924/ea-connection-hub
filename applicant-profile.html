@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b25"><meta name="description" content="Create and manage your private EA Connection Hub applicant profile.">
+<title>Applicant Profile | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f6f7f1;--line:#e3e9e2;--red:#91372f}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}a{color:var(--green);font-weight:750;text-decoration:none}.top{background:#102b25;color:white;padding:16px max(18px,calc((100% - 850px)/2))}.top a{color:white}.wrap{width:min(850px,calc(100% - 32px));margin:28px auto 60px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(18px,4vw,28px)}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.5px;color:var(--green)}h1{font-size:clamp(27px,5vw,38px);line-height:1.12;margin:8px 0}.muted{color:var(--muted);font-size:13px}.status{padding:13px 14px;border-radius:11px;background:#edf3ec;margin:16px 0;font-size:13px}.status.error{background:#fff0ef;color:var(--red)}.field{display:grid;gap:6px;margin:14px 0}label{font-size:12px;font-weight:800}input,textarea,select{width:100%;border:1px solid #cbd7ce;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:white}textarea{min-height:115px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wide{grid-column:1/-1}.btn{border:0;border-radius:999px;background:var(--green);color:white;padding:12px 18px;font:inherit;font-weight:850;cursor:pointer;min-height:46px}.btn:disabled{opacity:.55;cursor:not-allowed}.notice{padding:13px;background:#f3f6ef;border-radius:11px;color:var(--muted);font-size:12px;margin:16px 0}.hidden{display:none!important}@media(max-width:600px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style></head>
+<body><header class="top"><a href="./account.html">EA CONNECTION HUB · ACCOUNT CENTRE</a></header>
+<main class="wrap"><p><a href="./account.html">← Back to account</a></p><section class="card">
+<div class="eyebrow">PRIVATE JOB-SEEKER WORKSPACE</div><h1>Your applicant profile</h1>
+<p class="muted">Save your career information once. It stays private in your account and is not published as a public talent profile.</p>
+<div id="status" class="status" role="status" aria-live="polite">Checking your sign-in…</div>
+<form id="profile-form" class="hidden">
+<div class="grid">
+<div class="field wide"><label for="name">Full name</label><input id="name" maxlength="100" minlength="2" required autocomplete="name"></div>
+<div class="field wide"><label for="headline">Professional headline</label><input id="headline" maxlength="100" minlength="5" placeholder="e.g. Accounts Assistant | 3 years' experience" required></div>
+<div class="field wide"><label for="summary">Professional summary</label><textarea id="summary" maxlength="1200" minlength="50" required placeholder="Briefly describe your experience, strengths and the work you are seeking."></textarea><span class="muted">50–1,200 characters.</span></div>
+<div class="field"><label for="experience">Years of experience</label><input id="experience" type="number" min="0" max="50" step="1" value="0" required></div>
+<div class="field"><label for="availability">Availability</label><select id="availability" required><option value="immediately">Available immediately</option><option value="within-1-month">Within one month</option><option value="within-3-months">Within three months</option><option value="not-looking">Not currently looking</option></select></div>
+<div class="field wide"><label for="skills">Skills (separate with commas)</label><input id="skills" maxlength="800" placeholder="Bookkeeping, Excel, customer service"></div>
+<div class="field wide"><label for="education">Education and qualifications (optional)</label><textarea id="education" maxlength="500" placeholder="Add relevant education or professional qualifications."></textarea></div>
+<div class="field wide"><label for="countries">Countries where you are willing to work</label><select id="countries" multiple size="6" aria-describedby="country-help"><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select><span id="country-help" class="muted">On a phone, tap to select one or more countries.</span></div>
+</div>
+<button class="btn" id="save" type="submit">Save applicant profile</button>
+</form>
+<div class="notice"><b>Your privacy:</b> This profile is private to your account. Employers cannot browse it. Your application details are shared only when you apply for a vacancy. Public talent profiles and CV uploads will be separate, optional features with their own consent and access controls. Never enter passwords, PINs or identity numbers here.</div>
+</section></main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const $=id=>document.getElementById(id), form=$("profile-form");
+let user=null,loading=false,saving=false;
+const countrySelect=$("countries");
+function show(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);}
+function values(){return {displayName:$("name").value.trim(),headline:$("headline").value.trim(),summary:$("summary").value.trim(),experienceYears:Number($("experience").value),availability:$("availability").value,skills:$("skills").value.split(",").map(x=>x.trim()).filter(Boolean),education:$("education").value.trim(),preferredCountries:Array.from(countrySelect.selectedOptions).map(x=>x.value)};}
+function fill(data){$("name").value=data.displayName||user?.displayName||"";$("headline").value=data.headline||"";$("summary").value=data.summary||"";$("experience").value=String(data.experienceYears??0);$("availability").value=data.availability||"immediately";$("skills").value=Array.isArray(data.skills)?data.skills.join(", "):"";$("education").value=data.education||"";const selected=new Set(data.preferredCountries||[]);Array.from(countrySelect.options).forEach(x=>x.selected=selected.has(x.value));}
+onAuthStateChanged(auth,async current=>{
+ user=current||null;
+ if(!user){show("Please sign in to create your private applicant profile. Open the account sign-in page.");return;}
+ if(!user.emailVerified){show("Please verify your email address before saving an applicant profile.",true);return;}
+ show("Loading your saved profile…");
+ try{const snap=await getDoc(doc(db,"privateProfiles",user.uid));fill(snap.exists()?snap.data():{});form.classList.remove("hidden");show(snap.exists()?"Your saved profile is ready. You can update it below.":"Create your private applicant profile below.");}
+ catch(error){console.error(error);show("We could not load your profile. Please refresh and try again.",true);}
+});
+form.addEventListener("submit",async event=>{
+ event.preventDefault();if(!user||!user.emailVerified||saving)return;
+ const data=values();
+ if(data.skills.length>20||data.skills.some(x=>x.length<2||x.length>40)){show("Please enter no more than 20 skills. Each skill must be 2–40 characters.",true);return;}
+ if(data.preferredCountries.length>6){show("Choose up to six countries.",true);return;}
+ saving=true;$("save").disabled=true;$("save").textContent="Saving securely…";
+ try{
+  const ref=doc(db,"privateProfiles",user.uid),existing=await getDoc(ref);
+  await setDoc(ref,{...data,createdAt:existing.exists()?existing.data().createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  show("Your private applicant profile has been saved.");
+ }catch(error){console.error(error);show("We could not save your profile. Please check your details and try again.",true);}
+ finally{saving=false;$("save").disabled=false;$("save").textContent="Save applicant profile";}
+});
+</script></body></html>
