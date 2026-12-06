@@ -82,19 +82,23 @@ async function loadApplications(expectedUser){
   const snap=await getDocs(query(collection(db,"applications"),where("employerOrgId","==",org.id)));
   if(user?.uid!==expectedUser.uid)return;
   if(snap.empty){host.append(safeText("div","No applications have been submitted for this organisation's vacancies yet.","empty"));return;}
-  const statuses=[["submitted","Submitted"],["reviewing","Under review"],["shortlisted","Shortlisted"],["interview","Interview stage"],["not_selected","Not selected"]];
+  const statuses=[["reviewing","Under review"],["shortlisted","Shortlisted"],["interview","Interview stage"],["not_selected","Not selected"]];
   for(const docSnap of snap.docs){
    const item={id:docSnap.id,...docSnap.data()},card=document.createElement("article");card.className="job";
    card.append(safeText("h3",item.jobTitle||"Job application"));
    card.append(safeText("p",item.applicantName||"Applicant","muted"));
    card.append(safeText("p",item.applicantEmail||"Email not available","muted"));
    if(item.coverLetter)card.append(safeText("p",item.coverLetter,"muted"));
+   card.append(safeText("span",({submitted:"Submitted",reviewing:"Under review",shortlisted:"Shortlisted",interview:"Interview stage",not_selected:"Not selected"})[item.status]||"Submitted","tag"));
    const row=document.createElement("div");row.style.display="flex";row.style.gap="9px";row.style.flexWrap="wrap";row.style.alignItems="center";
    const select=document.createElement("select");select.setAttribute("aria-label","Application status for "+(item.applicantName||"applicant"));
+   const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Change application status…";placeholder.disabled=true;select.append(placeholder);
    for(const [value,label] of statuses){const option=document.createElement("option");option.value=value;option.textContent=label;select.append(option);}
-   select.value=statuses.some(x=>x[0]===item.status)?item.status:"submitted";
-   const save=document.createElement("button");save.type="button";save.className="btn";save.textContent="Update status";
+   select.value=statuses.some(x=>x[0]===item.status)?item.status:"";
+   const save=document.createElement("button");save.type="button";save.className="btn";save.textContent="Update status";save.disabled=!select.value;
+   select.addEventListener("change",()=>{save.disabled=!select.value;});
    save.addEventListener("click",async()=>{
+    if(!select.value)return;
     save.disabled=true;save.textContent="Saving…";
     try{await updateDoc(doc(db,"applications",item.id),{status:select.value,updatedAt:serverTimestamp()});status("Application status updated.");}
     catch(error){console.error(error);status("We could not update this application. Please try again.",true);}
