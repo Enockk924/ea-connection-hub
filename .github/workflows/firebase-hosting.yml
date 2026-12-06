@@ -22,6 +22,7 @@ on:
       - "data/**"
       - "auth.html"
       - "account.html"
+      - "applicant-profile.html"
       - "employer-dashboard.html"
       - "jobs-review.html"
       - "organisation-apply.html"
