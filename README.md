@@ -67,7 +67,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [ ] Opportunity Passport with owner-controlled professional profiles, consent-led sharing and verified credential workflows.
 - [ ] Live opportunity-to-profile matching and evidence-based skills-gap guidance.
 - [ ] Complete role-specific dashboards and profile workflows.
-- [ ] Employer vacancy publishing and applicant tracking.
+- [ ] Applicant workflow first implementation added: public job detail routing, verified one-per-job applications, private applicant tracker and employer-only review statuses. Security tests have been added; deployment and end-to-end verification are still pending.
 - [ ] Agency approval, public directory, agency workspace and employer mandates.
 - [ ] Talent discovery with private-data protections.
 - [ ] Vehicle listings, rental enquiries and confirmed booking workflow.
