@@ -213,16 +213,9 @@ describe("Firestore security rules", () => {
     const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
     const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
     const profile = {
-      displayName: "Applicant Example",
-      headline: "Accounts Assistant with experience",
-      summary: "I have experience supporting finance teams, maintaining accurate records and communicating with customers.",
-      experienceYears: 3,
-      availability: "immediately",
-      skills: ["Bookkeeping", "Excel"],
-      education: "Diploma in Business Management",
-      preferredCountries: ["KE", "UG"],
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp()
+      displayName: "Applicant Example", phone: "+254700000000", country: "KE",
+      town: "Nairobi", workTypes: "House helper, cleaner", experienceNote: "",
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     };
     await assertSucceeds(setDoc(doc(ownerDb, "privateProfiles/user-a"), profile));
     await assertSucceeds(getDoc(doc(ownerDb, "privateProfiles/user-a")));
@@ -256,8 +249,13 @@ describe("Firestore security rules", () => {
       applicantUid: "user-b",
       applicantName: "Applicant Example",
       applicantEmail: "applicant@example.com",
+      applicantPhone: "+254700000000",
+      applicantCountry: "KE",
+      applicantCity: "Nairobi",
+      workCategory: "House helper",
+      experienceNote: "",
       employerOrgId: "org-a",
-      coverLetter: "I have relevant finance experience and would welcome consideration.",
+      coverLetter: "",
       status: "submitted",
       submittedAt: serverTimestamp(),
       updatedAt: serverTimestamp()
@@ -278,6 +276,8 @@ describe("Firestore security rules", () => {
     await setDoc(doc(applicantDb, "applications/user-b_apply-job"), {
       jobId: "apply-job", jobTitle: "Finance Officer", applicantUid: "user-b",
       applicantName: "Applicant Example", applicantEmail: "applicant@example.com",
+      applicantPhone: "+254700000000", applicantCountry: "KE", applicantCity: "Nairobi",
+      workCategory: "House helper", experienceNote: "",
       employerOrgId: "org-a", coverLetter: "", status: "submitted",
       submittedAt: serverTimestamp(), updatedAt: serverTimestamp()
     });
