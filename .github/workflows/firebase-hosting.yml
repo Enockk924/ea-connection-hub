@@ -13,6 +13,8 @@ on:
       - "service-worker.js"
       - "browse.html"
       - "application-tracker.html"
+      - "apply.html"
+      - "my-applications.html"
       - "details.html"
       - "sources.html"
       - "radar.html"
