@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T00:00:20.184Z",
+  "generatedAt": "2026-12-06T07:26:12.552Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -43,66 +43,6 @@
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
-    {
-      "id": "4f709b0633119928d750ddf5",
-      "title": "Save the Children International Jobs December 2026: 76 Vacancies Worldwide - Global South Opportunities",
-      "summary": "Save the Children International Jobs December 2026: 76 Vacancies Worldwide",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-tz",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBQaWtROHpod0VnbW9IeWJPWnBkOGhCNm9SekJBYkRIa2lOMS1ScENmVWZ5TkxRR3dKZ3oyOG1KRWVrclFPTXVweU41SG44TVZycDBRbFFOR2hibUVBeWhaN1VadU0yRkZaOU80?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-05T01:14:49.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "e7cfd572b3b6faf6b80a9825",
-      "title": "Uganda Govt strengthens oversight of apprenticeship pr - NewVision.co.ug",
-      "summary": "Uganda Govt strengthens oversight of apprenticeship pr",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.newvision.co.ug/",
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "NewVision.co.ug",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWlBCMXhUMGswdXdrVjhjWjU0ZS1iUWpxZll1d3RINFl3YXB3ZG1vM1M2THFPZ1EtWG5JX05ycU1iMW1jN21rdEdyeVhUbzhwUlp4ak1iQU9IX25lVExZbXhxVklEbDhIN3A5TmsxMnNtR3M3U1FFRElGZEplMl9hTGlBSUdYUzhzckVoOWM2X0RoVUxRYmdNQ3pnUjBybWJ3ekZsYWlMbw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-04T22:00:05.000Z",
-      "topics": [
-        "internships and apprenticeships"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "ef307b15fd3807a66dc25459",
-      "title": "Internship in Africa 2027: The Voice of Africa Opens Kenya to the World's Top University Students - The Voice of Africa",
-      "summary": "Internship in Africa 2027: Opens Kenya to the World's Top University Students",
-      "deadlineAt": null,
-      "publisherUrl": "https://thevoiceofafrica.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Voice of Africa",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNlFDa2NzSnZIWFRhRGF1M2tQejFIX1lLcEk3b1hMRlVHZ0xEdVBsT3BjLTRrTTQ3dVo2Y2hCRUxUdExtZkI2RkItQUNQODZzTk80STBhOXYteEtqejFYZFdmN3dFa1hiblNPMTZsRzJjMWt1OGhaazZnTlIwX2dOT3otdjNKN0k1a1QzRkZmRGdBdWUyem1adUN6R3Rtd3YtSTVDMUFDam1uNXB1WklMSFZJMG1LUHNKYzdQSmVfSXN0VzJITGZQSHV0WU9aaEExUVE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-04T18:28:06.000Z",
-      "topics": [
-        "internships and apprenticeships"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
     {
       "id": "4075a44fcb77bc1418196b98",
       "title": "Call for Applications: Mini Grants for Disability Rights Advocacy (Uganda) - fundsforNGOs - Grants and Resources for Sustainability",
