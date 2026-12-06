@@ -52,6 +52,11 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 <p class="muted">Only vacancies connected to your signed-in account are shown here.</p>
 <div id="jobs"><div class="empty">Loading your vacancy drafts…</div></div>
 </section>
+<section class="card" style="grid-column:1/-1">
+<h2>Applications received</h2>
+<p class="muted">Private candidate details for vacancies owned by your selected approved employer organisation. Recruitment-agency access will require a separate employer mandate.</p>
+<div id="applications"><div class="empty">Select an employer organisation to view its applications.</div></div>
+</section>
 </div>
 </main>
 <script type="module">
@@ -68,6 +73,36 @@ function validCalendarDate(value){
  const [year,month,day]=value.split("-").map(Number);
  const date=new Date(Date.UTC(year,month-1,day));
  return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day;
+}
+async function loadApplications(expectedUser){
+ const host=$("applications");host.replaceChildren();
+ const org=organisations.find(x=>x.id===$("organisation").value);
+ if(!org||org.type!=="employer"){host.append(safeText("div","Applicant access is enabled only for the approved hiring employer. Recruitment-agency access requires a separate, scoped employer mandate.","empty"));return;}
+ try{
+  const snap=await getDocs(query(collection(db,"applications"),where("employerOrgId","==",org.id)));
+  if(user?.uid!==expectedUser.uid)return;
+  if(snap.empty){host.append(safeText("div","No applications have been submitted for this organisation's vacancies yet.","empty"));return;}
+  const statuses=[["submitted","Submitted"],["reviewing","Under review"],["shortlisted","Shortlisted"],["interview","Interview stage"],["not_selected","Not selected"]];
+  for(const docSnap of snap.docs){
+   const item={id:docSnap.id,...docSnap.data()},card=document.createElement("article");card.className="job";
+   card.append(safeText("h3",item.jobTitle||"Job application"));
+   card.append(safeText("p",item.applicantName||"Applicant","muted"));
+   card.append(safeText("p",item.applicantEmail||"Email not available","muted"));
+   if(item.coverLetter)card.append(safeText("p",item.coverLetter,"muted"));
+   const row=document.createElement("div");row.style.display="flex";row.style.gap="9px";row.style.flexWrap="wrap";row.style.alignItems="center";
+   const select=document.createElement("select");select.setAttribute("aria-label","Application status for "+(item.applicantName||"applicant"));
+   for(const [value,label] of statuses){const option=document.createElement("option");option.value=value;option.textContent=label;select.append(option);}
+   select.value=statuses.some(x=>x[0]===item.status)?item.status:"submitted";
+   const save=document.createElement("button");save.type="button";save.className="btn";save.textContent="Update status";
+   save.addEventListener("click",async()=>{
+    save.disabled=true;save.textContent="Saving…";
+    try{await updateDoc(doc(db,"applications",item.id),{status:select.value,updatedAt:serverTimestamp()});status("Application status updated.");}
+    catch(error){console.error(error);status("We could not update this application. Please try again.",true);}
+    finally{save.disabled=false;save.textContent="Update status";}
+   });
+   row.append(select,save);card.append(row);host.append(card);
+  }
+ }catch(error){console.error(error);host.append(safeText("div","Applications could not be loaded. Check that this is an approved employer organisation and refresh the page.","empty"));}
 }
 async function loadJobs(expectedUser){
  const host=$("jobs");host.replaceChildren();
@@ -138,11 +173,13 @@ onAuthStateChanged(auth,async current=>{
   $("workspace").hidden=false;
   status("Approved organisation access confirmed. New vacancies are saved privately for review.");
   await loadJobs(current);
+  await loadApplications(current);
  }catch(error){
   console.error(error);
   if(check===authCheck)status("We could not confirm your organisation permissions. No vacancy changes were made. Please refresh or contact support.",true);
  }
 });
+$("organisation").addEventListener("change",()=>{if(user)loadApplications(user);});
 $("job-form").addEventListener("submit",async event=>{
  event.preventDefault();
  if(saving||!user||!organisations.length)return;
