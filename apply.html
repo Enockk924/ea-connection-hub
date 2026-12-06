@@ -16,8 +16,12 @@
 <div id="sign-in" class="hidden"><p class="muted">Sign in to your EA Connection Hub account, then return to this vacancy to submit your application.</p><a class="btn" id="sign-in-link" href="./auth.html">Sign in / Register</a></div>
 <form id="application-form" class="hidden">
 <div class="field"><label for="applicant-name">Your full name</label><input id="applicant-name" maxlength="100" minlength="2" required autocomplete="name"></div>
+<div class="field"><label for="applicant-phone">Phone number</label><input id="applicant-phone" type="tel" maxlength="30" minlength="7" required autocomplete="tel" placeholder="+254 7xx xxx xxx"></div>
+<div class="field"><label for="applicant-country">Country</label><select id="applicant-country" required><option value="">Choose country</option><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select></div>
+<div class="field"><label for="applicant-city">Town / location</label><input id="applicant-city" maxlength="80" minlength="2" required autocomplete="address-level2" placeholder="e.g. Nairobi"></div>
+<div class="field"><label for="work-category">Type of work you are applying for</label><input id="work-category" maxlength="80" minlength="2" required placeholder="e.g. House helper, cleaner, driver, accounts assistant"></div>
+<div class="field"><label for="experience-note">Relevant experience (optional)</label><textarea id="experience-note" maxlength="800" placeholder="A few words about any experience. You do not need a CV or cover letter."></textarea></div>
 <div class="field"><label for="applicant-email">Account email</label><input id="applicant-email" type="email" readonly></div>
-<div class="field"><label for="cover-letter">Short application message (optional)</label><textarea id="cover-letter" maxlength="3000" placeholder="Briefly explain your interest and the relevant experience or skills you bring."></textarea><span class="muted">Maximum 3,000 characters. Do not include passwords, PINs or identity numbers.</span></div>
 <button class="btn" id="submit" type="submit">Submit application</button>
 </form>
 <div class="notice"><b>Free application promise:</b> EA Connection Hub does not charge job seekers to apply. Never pay recruitment, application, interview or placement fees. Your application details are shared only with the hiring organisation responsible for this vacancy and authorised reviewers.</div>
@@ -56,12 +60,14 @@ onAuthStateChanged(auth,async current=>{
 });
 $("application-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!user||!ready)return;
- const name=$("applicant-name").value.trim(),cover=$("cover-letter").value.trim();
+ const name=$("applicant-name").value.trim(),phone=$("applicant-phone").value.trim(),country=$("applicant-country").value,city=$("applicant-city").value.trim(),workCategory=$("work-category").value.trim(),experienceNote=$("experience-note").value.trim();
  if(name.length<2||name.length>100){show("Enter your full name (2–100 characters).",true);return;}
+ if(phone.length<7||phone.length>30||!/^[+0-9() .-]+$/.test(phone)){show("Enter a valid phone number, including your country code if possible.",true);return;}
+ if(!["KE","UG","TZ","RW","BI","SS"].includes(country)||city.length<2||city.length>80||workCategory.length<2||workCategory.length>80||experienceNote.length>800){show("Please check your country, town and type of work.",true);return;}
  busy=true;$("submit").disabled=true;$("submit").textContent="Submitting…";
  try{
   const ref=doc(db,"applications",user.uid+"_"+jobId);
-  await setDoc(ref,{jobId,jobTitle:job.title,applicantUid:user.uid,applicantName:name,applicantEmail:user.email,employerOrgId:job.organisationId,coverLetter:cover,status:"submitted",submittedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  await setDoc(ref,{jobId,jobTitle:job.title,applicantUid:user.uid,applicantName:name,applicantEmail:user.email,applicantPhone:phone,applicantCountry:country,applicantCity:city,workCategory,experienceNote,employerOrgId:job.organisationId,coverLetter:"",status:"submitted",submittedAt:serverTimestamp(),updatedAt:serverTimestamp()});
   show("Application submitted successfully. You can follow its status from My Applications.");
   $("application-form").classList.add("hidden");
   const link=document.createElement("p"),a=document.createElement("a");a.href="./my-applications.html";a.textContent="View My Applications";link.append(a);$("status").after(link);
