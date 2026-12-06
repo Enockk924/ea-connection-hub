@@ -1,5 +1,6 @@
 name: Deploy EA Connection Hub to Firebase Hosting
 # Publishes Opportunity Intelligence, Passport drafts and the private opportunity intake/review workflow.
+# The root-file assembly includes the verified applicant submission and private application-tracker pages.
 
 on:
   push:
