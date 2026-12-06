@@ -220,7 +220,7 @@ describe("Firestore security rules", () => {
     await assertSucceeds(setDoc(doc(ownerDb, "privateProfiles/user-a"), profile));
     await assertSucceeds(getDoc(doc(ownerDb, "privateProfiles/user-a")));
     await assertFails(getDoc(doc(otherDb, "privateProfiles/user-a")));
-    await assertFails(setDoc(doc(otherDb, "privateProfiles/user-b"), profile));
+    await assertFails(setDoc(doc(otherDb, "privateProfiles/user-a"), profile));
     await assertFails(setDoc(doc(ownerDb, "privateProfiles/user-a"), { ...profile, publicProfile: true }));
     await assertFails(updateDoc(doc(ownerDb, "privateProfiles/user-a"), {
       preferredCountries: ["KE", "INVALID"], updatedAt: serverTimestamp()
