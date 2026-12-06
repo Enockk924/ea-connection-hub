@@ -332,6 +332,53 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    // Private applicant profiles: only the verified owner and trusted admins can read.
+    function validPrivateApplicantProfile(userId) {
+      return signedIn()
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly([
+          "displayName", "headline", "summary", "experienceYears", "availability",
+          "skills", "education", "preferredCountries", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "displayName", "headline", "summary", "experienceYears", "availability",
+          "skills", "education", "preferredCountries", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.headline is string
+        && request.resource.data.headline.size() >= 5
+        && request.resource.data.headline.size() <= 100
+        && request.resource.data.summary is string
+        && request.resource.data.summary.size() >= 50
+        && request.resource.data.summary.size() <= 1200
+        && request.resource.data.experienceYears is int
+        && request.resource.data.experienceYears >= 0
+        && request.resource.data.experienceYears <= 50
+        && request.resource.data.availability in ["immediately", "within-1-month", "within-3-months", "not-looking"]
+        && request.resource.data.skills is list
+        && request.resource.data.skills.size() <= 20
+        && request.resource.data.education is string
+        && request.resource.data.education.size() <= 500
+        && request.resource.data.preferredCountries is list
+        && request.resource.data.preferredCountries.size() <= 6
+        && request.resource.data.preferredCountries.toSet().size() == request.resource.data.preferredCountries.size()
+        && request.resource.data.preferredCountries.toSet().hasOnly(["KE", "UG", "TZ", "RW", "BI", "SS"])
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /privateProfiles/{userId} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == userId);
+      allow create: if validPrivateApplicantProfile(userId)
+        && request.resource.data.createdAt == request.time;
+      allow update: if validPrivateApplicantProfile(userId)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
     match /applications/{applicationId} {
       allow read: if isAdmin()
         || (signedIn() && resource.data.applicantUid == request.auth.uid)
