@@ -281,10 +281,12 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly([
           "jobId", "jobTitle", "applicantUid", "applicantName", "applicantEmail",
+          "applicantPhone", "applicantCountry", "applicantCity", "workCategory", "experienceNote",
           "employerOrgId", "coverLetter", "status", "submittedAt", "updatedAt"
         ])
         && request.resource.data.keys().hasAll([
           "jobId", "jobTitle", "applicantUid", "applicantName", "applicantEmail",
+          "applicantPhone", "applicantCountry", "applicantCity", "workCategory", "experienceNote",
           "employerOrgId", "coverLetter", "status", "submittedAt", "updatedAt"
         ])
         && request.resource.data.applicantUid == request.auth.uid
@@ -299,6 +301,19 @@ service cloud.firestore {
         && request.resource.data.jobId.size() <= 150
         && applicationId == request.auth.uid + "_" + request.resource.data.jobId
         && request.resource.data.employerOrgId is string
+        && request.resource.data.applicantPhone is string
+        && request.resource.data.applicantPhone.size() >= 7
+        && request.resource.data.applicantPhone.size() <= 30
+        && request.resource.data.applicantPhone.matches("^[+0-9() .-]+$")
+        && request.resource.data.applicantCountry in ["KE", "UG", "TZ", "RW", "BI", "SS"]
+        && request.resource.data.applicantCity is string
+        && request.resource.data.applicantCity.size() >= 2
+        && request.resource.data.applicantCity.size() <= 80
+        && request.resource.data.workCategory is string
+        && request.resource.data.workCategory.size() >= 2
+        && request.resource.data.workCategory.size() <= 80
+        && request.resource.data.experienceNote is string
+        && request.resource.data.experienceNote.size() <= 800
         && request.resource.data.coverLetter is string
         && request.resource.data.coverLetter.size() <= 3000
         && request.resource.data.status == "submitted"
@@ -338,34 +353,37 @@ service cloud.firestore {
         && request.auth.uid == userId
         && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly([
-          "displayName", "headline", "summary", "experienceYears", "availability",
-          "skills", "education", "preferredCountries", "createdAt", "updatedAt"
+          "displayName", "phone", "country", "town", "workTypes", "experienceNote",
+          "headline", "summary", "experienceYears", "availability", "skills",
+          "education", "preferredCountries", "createdAt", "updatedAt"
         ])
         && request.resource.data.keys().hasAll([
-          "displayName", "headline", "summary", "experienceYears", "availability",
-          "skills", "education", "preferredCountries", "createdAt", "updatedAt"
+          "displayName", "phone", "country", "town", "workTypes",
+          "experienceNote", "createdAt", "updatedAt"
         ])
         && request.resource.data.displayName is string
         && request.resource.data.displayName.size() >= 2
         && request.resource.data.displayName.size() <= 100
-        && request.resource.data.headline is string
-        && request.resource.data.headline.size() >= 5
-        && request.resource.data.headline.size() <= 100
-        && request.resource.data.summary is string
-        && request.resource.data.summary.size() >= 50
-        && request.resource.data.summary.size() <= 1200
-        && request.resource.data.experienceYears is int
-        && request.resource.data.experienceYears >= 0
-        && request.resource.data.experienceYears <= 50
-        && request.resource.data.availability in ["immediately", "within-1-month", "within-3-months", "not-looking"]
-        && request.resource.data.skills is list
-        && request.resource.data.skills.size() <= 20
-        && request.resource.data.education is string
-        && request.resource.data.education.size() <= 500
-        && request.resource.data.preferredCountries is list
-        && request.resource.data.preferredCountries.size() <= 6
-        && request.resource.data.preferredCountries.toSet().size() == request.resource.data.preferredCountries.size()
-        && request.resource.data.preferredCountries.toSet().hasOnly(["KE", "UG", "TZ", "RW", "BI", "SS"])
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+        && request.resource.data.phone.size() <= 30
+        && request.resource.data.phone.matches("^[+0-9() .-]+$")
+        && request.resource.data.country in ["KE", "UG", "TZ", "RW", "BI", "SS"]
+        && request.resource.data.town is string
+        && request.resource.data.town.size() >= 2
+        && request.resource.data.town.size() <= 80
+        && request.resource.data.workTypes is string
+        && request.resource.data.workTypes.size() >= 2
+        && request.resource.data.workTypes.size() <= 120
+        && request.resource.data.experienceNote is string
+        && request.resource.data.experienceNote.size() <= 800
+        && (!("headline" in request.resource.data) || (request.resource.data.headline is string && request.resource.data.headline.size() <= 100))
+        && (!("summary" in request.resource.data) || (request.resource.data.summary is string && request.resource.data.summary.size() <= 1200))
+        && (!("experienceYears" in request.resource.data) || (request.resource.data.experienceYears is int && request.resource.data.experienceYears >= 0 && request.resource.data.experienceYears <= 50))
+        && (!("availability" in request.resource.data) || request.resource.data.availability in ["immediately", "within-1-month", "within-3-months", "not-looking"])
+        && (!("skills" in request.resource.data) || (request.resource.data.skills is list && request.resource.data.skills.size() <= 20))
+        && (!("education" in request.resource.data) || (request.resource.data.education is string && request.resource.data.education.size() <= 500))
+        && (!("preferredCountries" in request.resource.data) || (request.resource.data.preferredCountries is list && request.resource.data.preferredCountries.size() <= 6 && request.resource.data.preferredCountries.toSet().size() == request.resource.data.preferredCountries.size() && request.resource.data.preferredCountries.toSet().hasOnly(["KE", "UG", "TZ", "RW", "BI", "SS"])))
         && request.resource.data.createdAt is timestamp
         && request.resource.data.updatedAt == request.time;
     }
