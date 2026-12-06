@@ -284,7 +284,7 @@ service cloud.firestore {
           "employerOrgId", "coverLetter", "status", "submittedAt", "updatedAt"
         ])
         && request.resource.data.keys().hasAll([
-          "jobId", "applicantUid", "applicantName", "applicantEmail",
+          "jobId", "jobTitle", "applicantUid", "applicantName", "applicantEmail",
           "employerOrgId", "coverLetter", "status", "submittedAt", "updatedAt"
         ])
         && request.resource.data.applicantUid == request.auth.uid
@@ -313,7 +313,7 @@ service cloud.firestore {
         && exists(organisationPath)
         && organisation.ownerUid is string
         && organisation.status == "approved"
-        && organisation.type in ["employer", "recruitmentAgency"];
+        && organisation.type == "employer";
     }
 
     function ownsApplicationOrganisation() {
@@ -321,7 +321,8 @@ service cloud.firestore {
         && resource.data.employerOrgId is string
         && exists(/databases/$(database)/documents/organisations/$(resource.data.employerOrgId))
         && get(/databases/$(database)/documents/organisations/$(resource.data.employerOrgId)).data.ownerUid == request.auth.uid
-        && get(/databases/$(database)/documents/organisations/$(resource.data.employerOrgId)).data.status == "approved";
+        && get(/databases/$(database)/documents/organisations/$(resource.data.employerOrgId)).data.status == "approved"
+        && get(/databases/$(database)/documents/organisations/$(resource.data.employerOrgId)).data.type == "employer";
     }
 
     function validEmployerApplicationUpdate() {
