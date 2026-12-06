@@ -61,7 +61,7 @@ $("application-form").addEventListener("submit",async event=>{
  busy=true;$("submit").disabled=true;$("submit").textContent="Submitting…";
  try{
   const ref=doc(db,"applications",user.uid+"_"+jobId);
-  await setDoc(ref,{jobId,applicantUid:user.uid,applicantName:name,applicantEmail:user.email,employerOrgId:job.organisationId,coverLetter:cover,status:"submitted",submittedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  await setDoc(ref,{jobId,jobTitle:job.title,applicantUid:user.uid,applicantName:name,applicantEmail:user.email,employerOrgId:job.organisationId,coverLetter:cover,status:"submitted",submittedAt:serverTimestamp(),updatedAt:serverTimestamp()});
   show("Application submitted successfully. You can follow its status from My Applications.");
   $("application-form").classList.add("hidden");
   const link=document.createElement("p"),a=document.createElement("a");a.href="./my-applications.html";a.textContent="View My Applications";link.append(a);$("status").after(link);
