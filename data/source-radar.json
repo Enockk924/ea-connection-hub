@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:00:03.270Z",
+  "generatedAt": "2026-12-08T01:56:26.688Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -42,5 +42,107 @@
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
-  "items": []
+  "items": [
+    {
+      "id": "93f57bd55f6e47677a1466ff",
+      "title": "EACC warns KDF procurement officers over defence tenders - 5050 Markets",
+      "summary": "EACC warns KDF procurement officers over defence tenders",
+      "deadlineAt": null,
+      "publisherUrl": "https://5050markets.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "5050 Markets",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1nbmc1LTY4cE5OQnpjZUlHSnJ4bF9YR3pfbjRiLUJBYzJDYmRweTI3TG9xVnBUMjdQbkVxWV9XSGliY2ZrVHdTdW5mYWNYTEp6Y1otR3VfOFNFM1FTcjQySmxfMG9hVmh6amp3SU52UGhIa2wxYlpQMg?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-07T22:45:55.000Z",
+      "topics": [
+        "tenders and procurement"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "ae1269f8560ab34c4809edc6",
+      "title": "EACC trains KDF procurement officers on corruption risks - 5050 Markets",
+      "summary": "EACC trains KDF procurement officers on corruption risks",
+      "deadlineAt": null,
+      "publisherUrl": "https://5050markets.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "5050 Markets",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0zSVNoZUpNaG82dUVuNzJmYXprbC1IQlZZbVNHdUg4aENMUVNPMGNQcnJPejgzN056MlRINjVXSG05R1ZfMGxOcjJNQXdQR1RfNzdENDd0RmhpSk5oSWdYSzdxMG9fNHBITjJUR3hB?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-07T15:54:59.000Z",
+      "topics": [
+        "tenders and procurement"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "3b91f3a9da2040e35e413636",
+      "title": "EACC opens procurement ethics training for KDF officers - 5050 Markets",
+      "summary": "EACC opens procurement ethics training for KDF officers",
+      "deadlineAt": null,
+      "publisherUrl": "https://5050markets.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "5050 Markets",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAweDQzdkVpWVozblF4WW52OUFDUHEza0NBRWVfY2hJVE4zdmFNM1RqUjdkT3pza3dySU5mYzNCbzU1VC1PaWVISUhSaDIxVDFDOXE4MzhrMy1SaGo5QUQ2eGR3UUMwQkdyR2pCWTdZT0ZlSmpMUWZ3?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-07T15:54:17.000Z",
+      "topics": [
+        "tenders and procurement",
+        "youth and skills"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "1d71068daf9027c8ae780ea4",
+      "title": "Kenya: Flawed Army Procurement May Put Soldiers' Lives at Risk - allAfrica.com",
+      "summary": "Kenya: Flawed Army Procurement May Put Soldiers' Lives at Risk",
+      "deadlineAt": null,
+      "publisherUrl": "https://allafrica.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "allAfrica.com",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5zVWlHVG5UdFlPbWZQWEtObUJqMDZMWkR1M3RwOUhhZWprZUNocng3bnZSTkpTRzFtRzd4TzVfa2UtWXQ0V2RYTWRYMzc3dEhMY0k2ZU9hU2VadTA?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-07T13:34:53.000Z",
+      "topics": [
+        "tenders and procurement"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "ef307b15fd3807a66dc25459",
+      "title": "Internship in Africa 2027: The Voice of Africa Opens Kenya to the World's Top University Students - The Voice of Africa",
+      "summary": "Internship in Africa 2027: Opens Kenya to the World's Top University Students",
+      "deadlineAt": null,
+      "publisherUrl": "https://thevoiceofafrica.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "The Voice of Africa",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNlFDa2NzSnZIWFRhRGF1M2tQejFIX1lLcEk3b1hMRlVHZ0xEdVBsT3BjLTRrTTQ3dVo2Y2hCRUxUdExtZkI2RkItQUNQODZzTk80STBhOXYteEtqejFYZFdmN3dFa1hiblNPMTZsRzJjMWt1OGhaazZnTlIwX2dOT3otdjNKN0k1a1QzRkZmRGdBdWUyem1adUN6R3Rtd3YtSTVDMUFDam1uNXB1WklMSFZJMG1LUHNKYzdQSmVfSXN0VzJITGZQSHV0WU9aaEExUVE?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-04T18:28:06.000Z",
+      "topics": [
+        "internships and apprenticeships"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    }
+  ]
 }
