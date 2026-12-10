@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T20:49:46.395Z",
+  "generatedAt": "2026-12-10T14:25:54.296Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -44,6 +44,26 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
+      "id": "20230a68dfcf42b9787f95f1",
+      "title": "National Police Service recruitment exercise underway across Kenya - Radiokaya",
+      "summary": "National Police Service recruitment exercise underway across Kenya",
+      "deadlineAt": null,
+      "publisherUrl": "https://radiokaya.co.ke/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Radiokaya",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZGlHVGJhMlpGdGMwVVdnMlY2bldlTkdueFA1MzZOVVNnV1puWHJJU1BGT3F2aTlNUkdsaEtJS0VfYlVtMHhjSjlJNGotNEcxSHFFdWo2Vk1zN0lSamJlU0hWT3pteGFELUJWeWoxMlF0NnlrWTdod2RwWU4zMWZWck9CZzI4emJjVzlwSTRmT1RPdGtrdWc?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-10T08:58:56.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
       "id": "4ae1c852d3979152e7f3e455",
       "title": "Police change venues for recruitment exercise as IG Kanja warns against bribery - Daily Nation",
       "summary": "Police change venues for recruitment exercise as IG Kanja warns against bribery",
@@ -59,26 +79,6 @@
       "publishedAt": "2026-12-09T14:18:36.000Z",
       "topics": [
         "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "c0139bbbbdf6615cea662366",
-      "title": "AHAIC 2027 Media Scholarship in Rwanda: Opportunity for African Health Journalists to Cover Africa's Leading Health Conference - Global South Opportunities",
-      "summary": "AHAIC 2027 Media Scholarship in Rwanda: Opportunity for African Health Journalists to Cover Africa's Leading Health Conference",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-rw",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBudjR3MTNERFBrTmt0eTNBMUZqVVNqSGhVWEFRdUpqRU80Ukh6Sjl3ZFloN0J6Yk9rV250NjdBWlJtUnZPUEF0bUxRMVplaXRka2EycGxUVHhHMC1UYkRWSlUyUGdMeEMyZGc?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-09T13:11:58.000Z",
-      "topics": [
-        "scholarships and education"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
