@@ -1,9 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T14:25:54.296Z",
-  "successfulFeeds": 7,
+  "generatedAt": "2026-12-11T09:13:28.237Z",
+  "successfulFeeds": 6,
   "feedCount": 7,
-  "sourceErrors": [],
+  "sourceErrors": [
+    {
+      "source": "kenya-news-agency",
+      "message": "fetch failed"
+    }
+  ],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -34,15 +39,50 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
-    },
-    {
-      "source": "kenya-news-agency",
-      "name": "Kenya News Agency",
-      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
+    {
+      "id": "f7a37e3f34e2eecd728738ff",
+      "title": "The Petroleum Authority of Uganda (PAU) Internship Programme 2027 for Ugandan University Students. - Opportunities For Africans",
+      "summary": "The Petroleum Authority of Uganda (PAU) Internship Programme 2027 for Ugandan University Students.",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.opportunitiesforafricans.com/",
+      "sourceId": "google-news-ug",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Opportunities For Africans",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQM3kzOTNGblZILXB3TzNtdjdRalEwV2VnVUkzaDVwLVVaT2gtNldZVV9pTmloYUZ0SHhoUjcwMFFZaGlXOFB0X1dSVGo0UlczbEZMeVRrUnFReHcyTDJpeGRLTTYtT2VpazdWcmZIenF3MWk2U0JvQ3BpbmtDS1BwRVM1VDJMcmtaQTJUQVlIZ1pNc2w2QUxaN205MWczX2p4V2EyMFo0T0c?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-11T06:45:02.000Z",
+      "topics": [
+        "internships and apprenticeships"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "73b03a241fb450a9e63d80a4",
+      "title": "IG Kanja inspects police recruitment exercise in Nairobi, Nakuru - The Star, Kenya",
+      "summary": "IG Kanja inspects police recruitment exercise in Nairobi, Nakuru",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.the-star.co.ke/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "The Star, Kenya",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOb1B0dXBLWG9XOE1lV2VsaklDY2NQa1NROGVORG1qLW02TzVoU19vZUJoOUVoLTcxMjF3ZjY1cUF0ZFpwSnd5bFRmNFYySVRnQi16WmZwWXByS292TjBWUjhiem1zQVVGcG9DVlc4a1Y0UjgyNkNNWjQ4T01YWnNjRmN2YWxDVTF2andZS0h6Ti1QSVlMUXhEV3Nmc1BMVWtxZ1BlMU54ZGpsUQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-10T15:03:00.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
     {
       "id": "20230a68dfcf42b9787f95f1",
       "title": "National Police Service recruitment exercise underway across Kenya - Radiokaya",
@@ -64,6 +104,26 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
+      "id": "111e73d2ecc31f379ea92ed4",
+      "title": "ILRI Recruitment 2026: International Livestock Research Institute Announces Job Vacancies in Kenya, Ethiopia, Nigeria and Senegal - Global South Opportunities",
+      "summary": "ILRI Recruitment 2026: International Livestock Research Institute Announces Job Vacancies in Kenya, Ethiopia, Nigeria and Senegal",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBUTE8tSFN0NGJFZkh5Z1ZUZ2trX3FObVNXOWotVm91Z0I4OElmSTVpelhPY190c2FicC0xcTNYMHdiMUhkN0QzbmNva01OaV8zOHRMN2ZLTnBaLU1WMFlRMlVPREJtN0VJUHI4?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-09T15:16:48.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
       "id": "4ae1c852d3979152e7f3e455",
       "title": "Police change venues for recruitment exercise as IG Kanja warns against bribery - Daily Nation",
       "summary": "Police change venues for recruitment exercise as IG Kanja warns against bribery",
@@ -77,6 +137,47 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaXhUci1JY3VtdDVrbDlWM2hGUm81dGw4X2NmU2tGY1ZSMkp2OUNaNnJ1WlBWa0xHd2VrNG1mZGJqaUt2VjdqWGxLUklWeFFSTENkd3pwd2ZOb0w5NzNHVjctVjBXTEU3U3VTM1dYT2dXRW1lWG5WS3NWeTloSFg0ZnJ0Y1NhSDVLUkk3WWJVNndIT2N6QXhzeXdQTHJYUi1MM042anFIOXRTZElGTi11c0FpUmlva3lDX2RWXzN3?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-12-09T14:18:36.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "baec90d64560352ecec7f98d",
+      "title": "NYOTA Phase II youth applications open for 243,600 beneficiaries - The Star, Kenya",
+      "summary": "NYOTA Phase II youth applications open for 243,600 beneficiaries",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.the-star.co.ke/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "The Star, Kenya",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQzU5blJkSUpLMXJzSTNQQnVJakhRMHZNYkdneVFLTF9takxEMVVZSVpOdjRxSmhxRG11ZjBlTXd6NGZLak1PelRrYmVaenQzYWNwSGlNMFFmWklkVUlPQl9pTVFmU3U3eElUanhZa1pjRWNwX1pDXzU4X0JkNUlDdFVUTHVEVnVOQVV5V09tX0pJbzYxNjJFXzBlNnhmRXZRZmgtNXBfUHE4Zw?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-07T14:38:00.000Z",
+      "topics": [
+        "youth and skills",
+        "applications and calls"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "f49f141b8324d02faafece55",
+      "title": "KDF Announces Changes to Recruitment Exercise Ahead of December Deadline - Kenyans.co.ke",
+      "summary": "KDF Announces Changes to Recruitment Exercise Ahead of December Deadline",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.kenyans.co.ke/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Kenyans.co.ke",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdGQ0c1BHcGpRczBWdlNJekNab1h2T3lxbnBtOHVveVJWVlp2TEUxX01xYzlYRUpkYkI2R2pFVUNlQkJhcGxyM3NyRTV3UEt1Y1BjTlpvbjUyX09KSnFocUo2Y3NvQktvd1FFbmF2bHZHbG5zRXhCRHdhT3ZoRVlzdXFyUmR6TVJtRjhIMGFHandqYWRVem5TS1Nnam93c0xXalZmUQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-11-19T08:00:00.000Z",
       "topics": [
         "government recruitment"
       ],
