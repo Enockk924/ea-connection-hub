@@ -1,14 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T09:13:28.237Z",
-  "successfulFeeds": 6,
+  "generatedAt": "2026-12-12T05:51:43.987Z",
+  "successfulFeeds": 7,
   "feedCount": 7,
-  "sourceErrors": [
-    {
-      "source": "kenya-news-agency",
-      "message": "fetch failed"
-    }
-  ],
+  "sourceErrors": [],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -39,10 +34,55 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
+    },
+    {
+      "source": "kenya-news-agency",
+      "name": "Kenya News Agency",
+      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
+    {
+      "id": "80c199d3a71c06d34652708e",
+      "title": "Kenya Police disqualify 22 hopefuls over tattoos in recruitment drive - GhanaWeb",
+      "summary": "Kenya Police disqualify 22 hopefuls over tattoos in recruitment drive",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.ghanaweb.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "GhanaWeb",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQR0ZBWTl0Tm5LcjBRSm5QcTFQWTNzYkdwdTRiYkxpaWtvSFF5dS1PeTdUcWZ3TEpneXpTQ0hwLU5fMk9kQVRhTEFUSnBMdFRVdHY2VjFLMVFFaGc2WVBSc0UzWGNQM2p4X09vRWIyTlBWZVduZlRQOGZXakJBbTJ5dFR4TmhEX1pyRUJlcXEwT09IS3ZxSVkxTFF3T0xyTGtFbE5QeTF3WWhGbkRXU3d2RUtud1M4UVhwdzNpS1FoZmg?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-12T04:02:23.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "a3a4ec945ede92f22743e02b",
+      "title": "The Voice of Africa Opens Kenya, Ghana and Ethiopia to Global University Talent Through Internship in Africa Program - The Voice of Africa",
+      "summary": "Opens Kenya, Ghana and Ethiopia to Global University Talent Through Internship in Africa Program",
+      "deadlineAt": null,
+      "publisherUrl": "https://thevoiceofafrica.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "The Voice of Africa",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOZUFzY05XSU12NFlwcmZ5Nzk1bWFxbVNBOHFKb2ROOWpKRXF0MkloOXpPV2tScjhiMjNPV2QwZnUtMjNNeWdsM3ZjcUJIRFZvd0pZNHRJMFRuVVZNN2xZZmFuRXY2eU1sNFFHWGRvT3NfbmNzLVpESUpiaDVoZlp0MEhvMVRGWDRuWW9od0E0c2pWNzNOZVpmWWl5SjV3ZDk2MWFyTHpKSEd6cVAwWW9BNFRQTXhxRW9MRmFSLUczeURwUVBaN3VLRGVxQjkwdTJ4MHBodFhMRHo5NlJNZVdwRjE4Z0QwR0VTZ0dPNw?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-11T10:35:07.000Z",
+      "topics": [
+        "internships and apprenticeships"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
     {
       "id": "f7a37e3f34e2eecd728738ff",
       "title": "The Petroleum Authority of Uganda (PAU) Internship Programme 2027 for Ugandan University Students. - Opportunities For Africans",
@@ -59,26 +99,6 @@
       "publishedAt": "2026-12-11T06:45:02.000Z",
       "topics": [
         "internships and apprenticeships"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "73b03a241fb450a9e63d80a4",
-      "title": "IG Kanja inspects police recruitment exercise in Nairobi, Nakuru - The Star, Kenya",
-      "summary": "IG Kanja inspects police recruitment exercise in Nairobi, Nakuru",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.the-star.co.ke/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Star, Kenya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOb1B0dXBLWG9XOE1lV2VsaklDY2NQa1NROGVORG1qLW02TzVoU19vZUJoOUVoLTcxMjF3ZjY1cUF0ZFpwSnd5bFRmNFYySVRnQi16WmZwWXByS292TjBWUjhiem1zQVVGcG9DVlc4a1Y0UjgyNkNNWjQ4T01YWnNjRmN2YWxDVTF2andZS0h6Ti1QSVlMUXhEV3Nmc1BMVWtxZ1BlMU54ZGpsUQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-10T15:03:00.000Z",
-      "topics": [
-        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -139,27 +159,6 @@
       "publishedAt": "2026-12-09T14:18:36.000Z",
       "topics": [
         "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "baec90d64560352ecec7f98d",
-      "title": "NYOTA Phase II youth applications open for 243,600 beneficiaries - The Star, Kenya",
-      "summary": "NYOTA Phase II youth applications open for 243,600 beneficiaries",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.the-star.co.ke/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Star, Kenya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQzU5blJkSUpLMXJzSTNQQnVJakhRMHZNYkdneVFLTF9takxEMVVZSVpOdjRxSmhxRG11ZjBlTXd6NGZLak1PelRrYmVaenQzYWNwSGlNMFFmWklkVUlPQl9pTVFmU3U3eElUanhZa1pjRWNwX1pDXzU4X0JkNUlDdFVUTHVEVnVOQVV5V09tX0pJbzYxNjJFXzBlNnhmRXZRZmgtNXBfUHE4Zw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-07T14:38:00.000Z",
-      "topics": [
-        "youth and skills",
-        "applications and calls"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
