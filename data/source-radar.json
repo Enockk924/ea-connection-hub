@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T22:04:42.305Z",
+  "generatedAt": "2026-12-13T13:22:14.008Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -44,6 +44,46 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
+      "id": "4a01471e21e68de76ab985f4",
+      "title": "One student, one funding system: State moves to end multiple bursaries - Daily Nation",
+      "summary": "One student, one funding system: State moves to end multiple bursaries",
+      "deadlineAt": null,
+      "publisherUrl": "https://nation.africa/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Daily Nation",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWnNTaTctclY5YVk1TU1fZ3dzanN3TXdoc0VRVC1VLWJWMkVaTVlKMkVibmdXQzlxblBINUtDMU5rbGtQYXhEVUJFdExVcmRyalBrQlJ4OVQtbi1vSFFUNFZCdDQ2aTk5SGYwVE9IXzJQUExuZl9pYVdvWW5sQndMRWZ2OUhOX2Z6VFljTG5aa09rUXZ6bTJwWXQyT0Q0NHJFSkkyVjFNTTZWN2lRYndJMzZrYTE4cHh6c3JIMQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-13T03:00:00.000Z",
+      "topics": [
+        "funding and enterprise"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "797932730f8a8fb1603bd1d0",
+      "title": "Elimu Scholarship 2027: How to apply with 45 KJSEA points - Pulse Kenya",
+      "summary": "Elimu Scholarship 2027: How to apply with 45 KJSEA points",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.pulse.co.ke/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Pulse Kenya",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQ01NODNtTGJSS09sTTJZaEFjODZkdTFaZnBiZUw2VXVnTFZ4VEV1TG1zRWNzejY5bTUwcDBFajZKelAtYUd2MzNCckt3LVhtbGU1TjNFTFhKbGZPc1g2OXFGeWd0dTE4Y2d5MHhnV3V2a1E0c0pxclNnQUNxSVZreG5STlJ3YUFMemFmRVZNMHhWM0ZJQ2MzVVoyRmZjbWdDTlFqaFZOZkxzdw?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-12T20:23:09.000Z",
+      "topics": [
+        "scholarships and education"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
       "id": "ada1a42619b5c51d1658ecbb",
       "title": "Mtaka demands accountability from Olympic scholarship beneficiaries - The Citizen",
       "summary": "Mtaka demands accountability from Olympic scholarship beneficiaries",
@@ -84,21 +124,21 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "73b03a241fb450a9e63d80a4",
-      "title": "IG Kanja inspects police recruitment exercise in Nairobi, Nakuru - The Star, Kenya",
-      "summary": "IG Kanja inspects police recruitment exercise in Nairobi, Nakuru",
+      "id": "f7a37e3f34e2eecd728738ff",
+      "title": "The Petroleum Authority of Uganda (PAU) Internship Programme 2027 for Ugandan University Students. - Opportunities For Africans",
+      "summary": "The Petroleum Authority of Uganda (PAU) Internship Programme 2027 for Ugandan University Students.",
       "deadlineAt": null,
-      "publisherUrl": "https://www.the-star.co.ke/",
-      "sourceId": "google-news-ke",
+      "publisherUrl": "https://www.opportunitiesforafricans.com/",
+      "sourceId": "google-news-ug",
       "sourceName": "Google News keyword radar",
-      "publisherName": "The Star, Kenya",
+      "publisherName": "Opportunities For Africans",
       "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOb1B0dXBLWG9XOE1lV2VsaklDY2NQa1NROGVORG1qLW02TzVoU19vZUJoOUVoLTcxMjF3ZjY1cUF0ZFpwSnd5bFRmNFYySVRnQi16WmZwWXByS292TjBWUjhiem1zQVVGcG9DVlc4a1Y0UjgyNkNNWjQ4T01YWnNjRmN2YWxDVTF2andZS0h6Ti1QSVlMUXhEV3Nmc1BMVWtxZ1BlMU54ZGpsUQ?oc=5",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQM3kzOTNGblZILXB3TzNtdjdRalEwV2VnVUkzaDVwLVVaT2gtNldZVV9pTmloYUZ0SHhoUjcwMFFZaGlXOFB0X1dSVGo0UlczbEZMeVRrUnFReHcyTDJpeGRLTTYtT2VpazdWcmZIenF3MWk2U0JvQ3BpbmtDS1BwRVM1VDJMcmtaQTJUQVlIZ1pNc2w2QUxaN205MWczX2p4V2EyMFo0T0c?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-10T15:03:00.000Z",
+      "publishedAt": "2026-12-11T06:45:02.000Z",
       "topics": [
-        "government recruitment"
+        "internships and apprenticeships"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
