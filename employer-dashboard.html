@@ -469,6 +469,7 @@ $("job-form").addEventListener("submit",async event=>{
  try{
   const jobData={title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,applicationMode:value("applicationMode"),updatedAt:serverTimestamp()};
   const wasEditing=Boolean(editingJobId);
+  const savedStatus=editingJobStatus;
   if(editingJobId){
    await updateDoc(doc(db,"jobs",editingJobId),jobData);
   }else{
@@ -477,7 +478,7 @@ $("job-form").addEventListener("submit",async event=>{
   }
   if(user?.uid!==currentUser.uid)return;
   resetJobEditor();
-  status(wasEditing?(editingJobStatus==="rejected"?"Your corrections have been saved privately. Review the feedback, then resubmit when ready.":"Your vacancy draft has been updated privately."):"Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
+  status(wasEditing?(savedStatus==="rejected"?"Your corrections have been saved privately. The vacancy is still marked as needing correction; resubmit it separately when ready.":"Your vacancy draft has been updated privately."):"Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
   await loadJobs(currentUser);
  }catch(error){
   console.error(error);
