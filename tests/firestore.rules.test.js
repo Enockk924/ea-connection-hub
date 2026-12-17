@@ -863,4 +863,31 @@ describe("Firestore security rules", () => {
     }));
   });
 
+  it("keeps saved tracker records private to each signed-in account", async () => {
+    const ownerDb = testEnv.authenticatedContext("tracker-owner").firestore();
+    const otherDb = testEnv.authenticatedContext("tracker-other").firestore();
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+    const saved = {
+      category: "Jobs & Recruitment", title: "House Helper", provider: "Example Household",
+      country: "KE", deadline: "", stage: "Saved", notes: "Call after reviewing duties.",
+      detailUrl: "https://ea-connection-hub.web.app/details.html?type=jobs&id=job-a",
+      applicationUrl: "https://example.org/apply", savedAt: "2026-12-17T10:00:00.000Z",
+      updatedAt: serverTimestamp()
+    };
+    const ownerRef = doc(ownerDb, "users/tracker-owner/savedTracker/jobs:job-a");
+    await assertSucceeds(setDoc(ownerRef, saved));
+    await assertSucceeds(getDoc(ownerRef));
+    await assertFails(getDoc(doc(otherDb, "users/tracker-owner/savedTracker/jobs:job-a")));
+    await assertFails(getDoc(doc(visitorDb, "users/tracker-owner/savedTracker/jobs:job-a")));
+    await assertSucceeds(updateDoc(ownerRef, { stage: "Preparing", updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(otherDb, "users/tracker-owner/savedTracker/jobs:job-a"), {
+      stage: "Applied", updatedAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(ownerDb, "users/tracker-owner/savedTracker/unsafe"), { ...saved, stage: "Published" }));
+    await assertFails(setDoc(doc(ownerDb, "users/tracker-owner/savedTracker/extra"), { ...saved, isAdmin: true }));
+    await assertFails(setDoc(doc(ownerDb, "users/tracker-owner/savedTracker/bad-url"), { ...saved, detailUrl: "javascript:alert(1)" }));
+    await assertFails(setDoc(doc(ownerDb, "users/tracker-owner/savedTracker/oversized-note"), { ...saved, notes: "x".repeat(2001) }));
+    await assertSucceeds(setDoc(doc(otherDb, "users/tracker-other/savedTracker/own-item"), saved));
+  });
+
 });
