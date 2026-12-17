@@ -56,6 +56,12 @@ async function load(){
  if(type==="news"&&value(data.body))text("div","body",value(data.body));
  const url=safeUrl(data.websiteUrl)||safeUrl(data.sourceUrl);
  if(url){const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=type==="opportunities"?"Visit original opportunity source":"Visit official website";listing.append(link);}
+ if(type==="talent"){
+  const p=document.createElement("p"),link=document.createElement("a");
+  link.href="./talent-interest.html?profile="+encodeURIComponent(id);
+  link.textContent="Express employer interest in this talent profile";
+  p.append(link);listing.append(p);
+ }
  if(type==="jobs"){
   const jobApplicationUrl=safeUrl(data.applicationUrl);
   const rawJobApplicationUrl=value(data.applicationUrl);
