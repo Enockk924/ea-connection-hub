@@ -21,7 +21,7 @@ button,.btn{border:0;border-radius:999px;background:var(--green);color:white;fon
 <div class="eyebrow">Your private workspace</div><h1>My Application Tracker</h1>
 <p class="intro">Keep the opportunities you are pursuing in one place. Update your progress, note your next step and keep an eye on closing dates.</p>
 <aside class="privacy"><strong>Privacy first:</strong> When signed in, your saved opportunities, progress and notes sync to your private account so you can access them on another device. When signed out, the tracker stays on this browser only. Do not store passwords, PINs, identity numbers or confidential documents here.</aside>
-<p id="account-status" class="status" role="status" aria-live="polite">Checking account…</p>
+<p id="account-status" class="status" role="status" aria-live="polite">Checking account…</p><p id="sign-in-prompt"><a class="btn light" href="./auth.html">Sign in to sync across devices</a></p>
 <div class="toolbar"><input id="search" type="search" placeholder="Find a saved opportunity…" aria-label="Search saved opportunities"><select id="filter" aria-label="Filter by progress"><option value="all">All progress stages</option><option>Saved</option><option>Preparing</option><option>Applied</option><option>Interview / Follow-up</option><option>Outcome received</option><option>Closed / No longer pursuing</option></select><a class="btn light" href="./browse.html">+ Browse listings</a><button class="light" id="export" type="button">Export backup</button><button class="light" id="import" type="button">Import backup</button><input id="backup-file" type="file" accept="application/json,.json" hidden></div>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <section id="items" class="list" aria-label="Saved applications"></section>
@@ -37,7 +37,7 @@ import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from "ht
 const KEY="eaConnectionHub.applicationTracker.v1";
 const stages=["Saved","Preparing","Applied","Interview / Follow-up","Outcome received","Closed / No longer pursuing"];
 const itemsNode=document.querySelector("#items"),emptyNode=document.querySelector("#empty"),statusNode=document.querySelector("#status");
-const accountNode=document.querySelector("#account-status");
+const accountNode=document.querySelector("#account-status"),signInPrompt=document.querySelector("#sign-in-prompt");
 const searchNode=document.querySelector("#search"),filterNode=document.querySelector("#filter");
 let currentUid=null,cloudBusy=false,activeStorageKey=KEY;
 function read(key=activeStorageKey){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"):[]}catch{return []}}
@@ -120,7 +120,7 @@ backupInput.addEventListener("change",async()=>{const file=backupInput.files&&ba
  if(write()){render();statusNode.textContent="Backup imported. Existing entries were kept; duplicates were skipped.";if(currentUid)for(const item of added)await saveCloudItem(item)}
  }catch(error){statusNode.className="status error";statusNode.textContent=error.message||"Could not import this backup."}finally{backupInput.value=""}});
 const params=new URLSearchParams(location.search);if(params.get("saved")==="1")statusNode.textContent="To save a listing, return to Browse listings and choose Save to my tracker.";
-onAuthStateChanged(auth,async user=>{currentUid=user?.uid||null;activeStorageKey=user?KEY+"."+user.uid:KEY;items=read();if(user){const legacy=read(KEY);const merged=new Map(items.map(x=>[x.id,x]));legacy.forEach(x=>{if(!merged.has(x.id))merged.set(x.id,x)});items=Array.from(merged.values());await syncAccount()}else{accountNode.className="status";accountNode.textContent="Not signed in — this tracker is saved only on this device. Sign in to sync your saved opportunities across devices.";render()}});
+onAuthStateChanged(auth,async user=>{currentUid=user?.uid||null;activeStorageKey=user?KEY+"."+user.uid:KEY;items=read();if(user){signInPrompt.hidden=true;const legacy=read(KEY);const merged=new Map(items.map(x=>[x.id,x]));legacy.forEach(x=>{if(!merged.has(x.id))merged.set(x.id,x)});items=Array.from(merged.values());await syncAccount()}else{signInPrompt.hidden=false;accountNode.className="status";accountNode.textContent="Not signed in — this tracker is saved only on this device. Sign in to sync your saved opportunities across devices.";render()}});
 render();
 })();
 </script></body></html>
