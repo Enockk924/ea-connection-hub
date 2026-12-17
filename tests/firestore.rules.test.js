@@ -45,10 +45,19 @@ beforeEach(async () => {
       title: "Finance Officer",
       organisationId: "org-a",
       applicationUrl: "",
+      applicationMode: "simple",
       status: "published",
       visibility: "public"
     });
-    await setDoc(doc(db, "jobs/draft-job"), {
+    await setDoc(doc(db, "jobs/professional-job"), {
+      title: "Finance Officer",
+      organisationId: "org-a",
+      applicationUrl: "",
+      applicationMode: "professional",
+      status: "published",
+      visibility: "public"
+    });
+    await setDoc(doc(db, "jobs/draft-job"),
       title: "Sample draft job",
       status: "draft",
       visibility: "public"
@@ -114,7 +123,8 @@ describe("Firestore security rules", () => {
       description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
       country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
       category: "Operations", applicationDeadline: "2027-02-28",
-      applicationUrl: "https://example.org/apply", status: "draft", visibility: "private",
+      applicationUrl: "https://example.org/apply", applicationMode: "simple",
+      status: "draft", visibility: "private",
       createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     };
     await assertSucceeds(setDoc(doc(ownerDb, "jobs/owner-draft"), draft));
@@ -143,7 +153,8 @@ describe("Firestore security rules", () => {
       description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
       country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
       category: "Operations", applicationDeadline: "2027-02-28",
-      applicationUrl: "https://example.org/apply", status: "draft", visibility: "private",
+      applicationUrl: "https://example.org/apply", applicationMode: "simple",
+      status: "draft", visibility: "private",
       createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     };
     const jobRef = doc(ownerDb, "jobs/submission-test");
@@ -171,7 +182,8 @@ describe("Firestore security rules", () => {
         description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
         country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
         category: "Operations", applicationDeadline: "2027-02-28",
-        applicationUrl: "https://example.org/apply", status: "pending_review", visibility: "private"
+        applicationUrl: "https://example.org/apply", applicationMode: "simple",
+        status: "pending_review", visibility: "private"
       });
     });
     await assertSucceeds(updateDoc(doc(adminDb, "jobs/pending-admin-review"), {
@@ -255,6 +267,7 @@ describe("Firestore security rules", () => {
       workCategory: "House helper",
       experienceNote: "",
       employerOrgId: "org-a",
+      applicationMode: "simple",
       coverLetter: "",
       status: "submitted",
       submittedAt: serverTimestamp(),
@@ -278,7 +291,8 @@ describe("Firestore security rules", () => {
       applicantName: "Applicant Example", applicantEmail: "applicant@example.com",
       applicantPhone: "+254700000000", applicantCountry: "KE", applicantCity: "Nairobi",
       workCategory: "House helper", experienceNote: "",
-      employerOrgId: "org-a", coverLetter: "", status: "submitted",
+      employerOrgId: "org-a", applicationMode: "simple",
+      coverLetter: "", status: "submitted",
       submittedAt: serverTimestamp(), updatedAt: serverTimestamp()
     });
     await assertSucceeds(getDoc(doc(employerDb, "applications/user-b_apply-job")));
@@ -306,7 +320,8 @@ describe("Firestore security rules", () => {
     const base = {
       jobId: "apply-job", jobTitle: "Finance Officer", applicantUid: "user-b",
       applicantName: "Applicant Example", applicantEmail: "applicant@example.com",
-      employerOrgId: "org-a", coverLetter: "", status: "submitted",
+      employerOrgId: "org-a", applicationMode: "simple",
+      coverLetter: "", status: "submitted",
       submittedAt: serverTimestamp(), updatedAt: serverTimestamp()
     };
     await assertFails(setDoc(doc(unverifiedDb, "applications/user-b_apply-job"), base));
