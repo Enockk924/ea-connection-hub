@@ -59,6 +59,9 @@ Public approved campaign summary only: `advertiserOrgId`, `campaignTitle`, `coun
 ### agencyProfiles/{agencyId}
 `orgId`, `ownerUid`, `displayName`, `description`, `countriesServed[]`, `sectors[]`, `specialisations[]`, `languages[]`, `websiteUrl`, `contactUrl`, `status` (`draft`, `pending_review`, `published`, `rejected`), `visibility` (private until approved, then public), optional `reviewNote`, `reviewedAt`, `reviewedBy`, `createdAt`, `updatedAt`. The approved recruitment-agency owner may edit private drafts or rejected profiles and submit them for review. Only trusted administrators may publish or reject profiles. The owner record is private to the agency owner and trusted administrators. Public presentation is copied by the trusted review workspace into `agencyDirectory/{agencyId}`, which contains only approved display fields and never exposes owner UIDs. Hub review is not government certification or a guarantee of conduct or placement.
 
+### agencyDirectory/{agencyId}
+Public, trusted-admin-published display record containing `orgId`, `displayName`, `description`, `countriesServed[]`, `sectors[]`, `specialisations[]`, `languages[]`, `websiteUrl`, `contactUrl`, `status`, `visibility`, `publishedAt` and `updatedAt`. It deliberately contains no owner UID or private account identifiers. Only trusted administrators may write it.
+
 ## Private workflow records
 
 ### agencyMandates/{mandateId}
