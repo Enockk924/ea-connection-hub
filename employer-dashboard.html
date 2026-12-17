@@ -127,6 +127,23 @@ async function loadApplications(expectedUser){
   }
  }catch(error){console.error(error);host.append(safeText("div","Applications could not be loaded. Check that this is an approved employer organisation and refresh the page.","empty"));}
 }
+async function changeVacancyLifecycle(item,nextStatus,button,expectedUser){
+ const action=nextStatus==="paused"?"pause":nextStatus==="closed"?"close":"send for reopening review";
+ const prompt=nextStatus==="pending_review"
+  ?"Send this vacancy back to the Hub review team? It will stay hidden until an administrator approves it again."
+  :`Are you sure you want to ${action} this vacancy? It will be hidden from job seekers.`;
+ if(!confirm(prompt))return;
+ button.disabled=true;const original=button.textContent;button.textContent="Saving…";
+ try{
+  await updateDoc(doc(db,"jobs",item.id),{status:nextStatus,visibility:"private",updatedAt:serverTimestamp()});
+  if(user?.uid!==expectedUser.uid)return;
+  status(nextStatus==="pending_review"?"Reopening request sent. The vacancy remains hidden until the review team approves it again.":`Vacancy ${nextStatus==="paused"?"paused":"closed"} and removed from public search.`);
+  await loadJobs(expectedUser);
+ }catch(error){
+  console.error(error);button.disabled=false;button.textContent=original;
+  status("We could not update this vacancy. Please refresh and try again.",true);
+ }
+}
 async function loadJobs(expectedUser){
  const host=$("jobs");host.replaceChildren();
  try{
@@ -138,7 +155,8 @@ async function loadJobs(expectedUser){
    const card=document.createElement("article");card.className="job";
    card.append(safeText("h3",item.title||"Untitled vacancy"));
    card.append(safeText("p",[item.organisationName,item.city,countries[item.country]||item.country].filter(Boolean).join(" · "),"muted"));
-   card.append(safeText("span",item.status==="draft"?"Private draft":item.status==="pending_review"?"Awaiting admin review":item.status==="published"?"Published":String(item.status||"Private"),"tag"));
+   const statusLabels={draft:"Private draft",pending_review:"Awaiting admin review",published:"Published",paused:"Paused — hidden from job seekers",closed:"Closed — hidden from job seekers"};
+   card.append(safeText("span",statusLabels[item.status]||String(item.status||"Private"),"tag"));
    card.append(safeText("span",item.employmentType||"Employment type not set","tag"));
    if(item.status==="draft"){
     const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent="Edit draft";
@@ -183,6 +201,23 @@ async function loadJobs(expectedUser){
     card.append(safeText("p","Your vacancy is private and waiting for administrator review.","muted"));
    }else if(item.status==="published"){
     card.append(safeText("p","This vacancy has been approved and is publicly visible.","muted"));
+    const pause=document.createElement("button");pause.type="button";pause.className="btn secondary";pause.textContent="Pause vacancy";
+    pause.addEventListener("click",()=>changeVacancyLifecycle(item,"paused",pause,expectedUser));
+    const close=document.createElement("button");close.type="button";close.className="btn secondary";close.textContent="Close vacancy";
+    close.addEventListener("click",()=>changeVacancyLifecycle(item,"closed",close,expectedUser));
+    card.append(pause,close);
+   }else if(item.status==="paused"){
+    card.append(safeText("p","This vacancy is paused and hidden from public search. Resuming requires a fresh review.","muted"));
+    const resume=document.createElement("button");resume.type="button";resume.className="btn";resume.textContent="Request reopening";
+    resume.addEventListener("click",()=>changeVacancyLifecycle(item,"pending_review",resume,expectedUser));
+    const close=document.createElement("button");close.type="button";close.className="btn secondary";close.textContent="Close vacancy";
+    close.addEventListener("click",()=>changeVacancyLifecycle(item,"closed",close,expectedUser));
+    card.append(resume,close);
+   }else if(item.status==="closed"){
+    card.append(safeText("p","This vacancy is closed and hidden from public search. Reopening requires a fresh review.","muted"));
+    const reopen=document.createElement("button");reopen.type="button";reopen.className="btn";reopen.textContent="Request reopening";
+    reopen.addEventListener("click",()=>changeVacancyLifecycle(item,"pending_review",reopen,expectedUser));
+    card.append(reopen);
    }
    host.append(card);
   }
