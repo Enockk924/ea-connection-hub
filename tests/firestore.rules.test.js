@@ -14,7 +14,8 @@ import {
   updateDoc,
   where,
   serverTimestamp,
-  Timestamp
+  Timestamp,
+  writeBatch
 } from "firebase/firestore";
 import { readFile } from "node:fs/promises";
 
@@ -82,15 +83,15 @@ beforeEach(async () => {
       status: "published",
       visibility: "private"
     });
-    await setDoc(doc(db, "talentProfiles/public-profile"), {
+    await setDoc(doc(db, "talentDirectory/public-profile"), {
       displayName: "Sample worker",
       status: "published",
-      publicProfile: true
+      visibility: "public"
     });
-    await setDoc(doc(db, "talentProfiles/private-profile"), {
+    await setDoc(doc(db, "talentDirectory/private-profile"), {
       displayName: "Private sample",
       status: "published",
-      publicProfile: false
+      visibility: "private"
     });
     await setDoc(doc(db, "users/user-a"), { displayName: "User A" });
     await setDoc(doc(db, "users/user-b"), { displayName: "User B" });
@@ -330,14 +331,14 @@ describe("Firestore security rules", () => {
     await assertFails(getDocs(collection(db, "jobs")));
   });
 
-  it("allows visitors to read only explicitly public talent profiles", async () => {
+  it("allows visitors to read only explicitly public talent directory entries", async () => {
     const db = testEnv.unauthenticatedContext().firestore();
-    await assertSucceeds(getDoc(doc(db, "talentProfiles/public-profile")));
-    await assertFails(getDoc(doc(db, "talentProfiles/private-profile")));
+    await assertSucceeds(getDoc(doc(db, "talentDirectory/public-profile")));
+    await assertFails(getDoc(doc(db, "talentDirectory/private-profile")));
     const publicProfiles = query(
-      collection(db, "talentProfiles"),
+      collection(db, "talentDirectory"),
       where("status", "==", "published"),
-      where("publicProfile", "==", true)
+      where("visibility", "==", "public")
     );
     await assertSucceeds(getDocs(publicProfiles));
   });
@@ -862,6 +863,57 @@ describe("Firestore security rules", () => {
       reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin",
       legalName: "Different Company Limited"
     }));
+  });
+
+  it("keeps talent owner records private and requires consent before public listing", async () => {
+    const ownerDb = testEnv.authenticatedContext("talent-owner", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("talent-other", { email_verified: true }).firestore();
+    const adminDb = testEnv.authenticatedContext("trusted-admin", { admin: true }).firestore();
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+    const profile = {
+      ownerUid: "talent-owner", publicProfileId: "random-public-profile-identifier",
+      displayName: "Sam", headline: "House helper and cleaner", summary: "Reliable household support and cleaning experience.",
+      skills: ["Cleaning", "Cooking"], experienceYears: 2, sectors: ["Household work"],
+      preferredCountries: ["KE"], availability: "immediately", consentToPublic: false,
+      status: "draft", visibility: "private", createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    const ref = doc(ownerDb, "talentProfiles/talent-owner");
+    await assertSucceeds(setDoc(ref, profile));
+    await assertSucceeds(getDoc(ref));
+    await assertFails(getDoc(doc(otherDb, "talentProfiles/talent-owner")));
+    await assertFails(getDoc(doc(visitorDb, "talentProfiles/talent-owner")));
+    await assertFails(setDoc(doc(ownerDb, "talentDirectory/random-public-profile-identifier"), {
+      displayName: "Sam", status: "published", visibility: "public"
+    }));
+    await assertFails(updateDoc(ref, {
+      status: "published", visibility: "public", consentToPublic: true, updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(ref, {
+      status: "pending_review", visibility: "private", consentToPublic: true,
+      consentAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(getDoc(doc(visitorDb, "talentProfiles/talent-owner")));
+    const adminRef = doc(adminDb, "talentProfiles/talent-owner");
+    await assertSucceeds(updateDoc(adminRef, {
+      status: "published", visibility: "public", reviewNote: "Public consent and profile content reviewed.",
+      reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(setDoc(doc(adminDb, "talentDirectory/random-public-profile-identifier"), {
+      displayName: "Sam", headline: "House helper and cleaner",
+      summary: "Reliable household support and cleaning experience.",
+      skills: ["Cleaning", "Cooking"], experienceYears: 2, sectors: ["Household work"],
+      preferredCountries: ["KE"], availability: "immediately", status: "published", visibility: "public"
+    }));
+    await assertSucceeds(getDoc(doc(visitorDb, "talentDirectory/random-public-profile-identifier")));
+    const batch = writeBatch(ownerDb);
+    batch.delete(doc(ownerDb, "talentDirectory/random-public-profile-identifier"));
+    batch.update(ref, {
+      status: "withdrawn", visibility: "private", consentToPublic: false,
+      consentWithdrawnAt: serverTimestamp(), updatedAt: serverTimestamp()
+    });
+    await assertSucceeds(batch.commit());
+    await assertFails(getDoc(doc(visitorDb, "talentDirectory/random-public-profile-identifier")));
+    await assertSucceeds(getDoc(ref));
   });
 
   it("keeps agency profiles private until trusted review and restricts owner access", async () => {
