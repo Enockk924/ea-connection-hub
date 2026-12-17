@@ -26,10 +26,13 @@ onAuthStateChanged(auth,async user=>{
    add("h2",item.jobTitle||"Job application",article);
    add("p","Application reference: "+item.jobId,article,"muted");
    add("span",labels[item.status]||"Status pending",article,"tag");
+   const guidance=statusGuidance[item.status];
+   if(guidance){const panel=document.createElement("div");panel.className="guidance";add("strong",guidance.title,panel);add("p",guidance.body,panel);add("p","What you can do: "+guidance.next,panel);article.append(panel);}
    if(item.submittedAt?.toDate)add("p","Submitted "+item.submittedAt.toDate().toLocaleString(),article,"muted");
    const a=document.createElement("a");a.href="./details.html?type=jobs&id="+encodeURIComponent(item.jobId);a.textContent="View public vacancy";article.append(document.createElement("p"),a);
    $("list").append(article);
   }
+  add("p","Safety reminder: EA Connection Hub does not permit recruitment, application, interview or placement fees. Do not pay anyone to secure this opportunity.",$("list"),"fee-note");
  }catch(error){console.error(error);$("status").textContent="We could not load your applications. Please refresh and try again.";}
 });
 </script></body></html>
