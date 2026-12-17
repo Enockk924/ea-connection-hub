@@ -35,6 +35,20 @@
           "order": "ASCENDING"
         }
       ]
+    },
+    {
+      "collectionGroup": "agencyMandates",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "employerOwnerUid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "employerOrgId",
+          "order": "ASCENDING"
+        }
+      ]
     }
   ],
   "fieldOverrides": []
