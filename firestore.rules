@@ -36,6 +36,121 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/organisations/$(organisationId)).data.type == "recruitmentAgency";
     }
 
+    function ownsApprovedEmployer(organisationId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && organisationId is string
+        && exists(/databases/$(database)/documents/organisations/$(organisationId))
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.status == "approved"
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.type == "employer";
+    }
+
+    function ownsApprovedAgencyWithPublicProfile(agencyOrgId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && agencyOrgId is string
+        && exists(/databases/$(database)/documents/organisations/$(agencyOrgId))
+        && get(/databases/$(database)/documents/organisations/$(agencyOrgId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/organisations/$(agencyOrgId)).data.status == "approved"
+        && get(/databases/$(database)/documents/organisations/$(agencyOrgId)).data.type == "recruitmentAgency"
+        && exists(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId))
+        && get(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId)).data.status == "published"
+        && get(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId)).data.visibility == "public";
+    }
+
+    function validAgencyMandateInvite(mandateId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly([
+          "employerOrgId", "employerOwnerUid", "employerName",
+          "agencyOrgId", "agencyOwnerUid", "agencyName",
+          "jobId", "jobTitle", "country", "scope", "candidateDataAccess",
+          "status", "message", "createdAt", "updatedAt", "expiresAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "employerOrgId", "employerOwnerUid", "employerName",
+          "agencyOrgId", "agencyOwnerUid", "agencyName",
+          "jobId", "jobTitle", "country", "scope", "candidateDataAccess",
+          "status", "message", "createdAt", "updatedAt", "expiresAt"
+        ])
+        && ownsApprovedEmployer(request.resource.data.employerOrgId)
+        && request.resource.data.employerOwnerUid == request.auth.uid
+        && request.resource.data.employerName is string
+        && request.resource.data.employerName.size() >= 2
+        && request.resource.data.employerName.size() <= 120
+        && request.resource.data.agencyOrgId is string
+        && request.resource.data.agencyOwnerUid is string
+        && request.resource.data.agencyName is string
+        && request.resource.data.agencyName.size() >= 2
+        && request.resource.data.agencyName.size() <= 120
+        && exists(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId))
+        && get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.ownerUid == request.resource.data.agencyOwnerUid
+        && get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.status == "approved"
+        && get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.type == "recruitmentAgency"
+        && exists(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId))
+        && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.status == "published"
+        && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.visibility == "public"
+        && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.ownerUid == request.resource.data.agencyOwnerUid
+        && request.resource.data.jobId is string
+        && exists(/databases/$(database)/documents/jobs/$(request.resource.data.jobId))
+        && get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.organisationId == request.resource.data.employerOrgId
+        && get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.status == "published"
+        && get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.visibility == "public"
+        && request.resource.data.jobTitle == get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.title
+        && request.resource.data.country == get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.country
+        && request.resource.data.scope == "vacancy_promotion_only"
+        && request.resource.data.candidateDataAccess == "none"
+        && request.resource.data.status == "invited"
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(30, "d");
+    }
+
+    function validAgencyMandateResponse() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.agencyOwnerUid == request.auth.uid
+        && ownsApprovedAgencyWithPublicProfile(resource.data.agencyOrgId)
+        && resource.data.status == "invited"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "updatedAt", "acceptedAt", "acceptedByUid", "declinedAt", "declinedByUid"
+        ])
+        && request.resource.data.updatedAt == request.time
+        && (
+          (request.resource.data.status == "accepted"
+            && request.resource.data.acceptedAt == request.time
+            && request.resource.data.acceptedByUid == request.auth.uid
+            && !("declinedAt" in request.resource.data)
+            && !("declinedByUid" in request.resource.data))
+          || (request.resource.data.status == "declined"
+            && request.resource.data.declinedAt == request.time
+            && request.resource.data.declinedByUid == request.auth.uid
+            && !("acceptedAt" in request.resource.data)
+            && !("acceptedByUid" in request.resource.data))
+        );
+    }
+
+    function validAgencyMandateRevocation() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.employerOwnerUid == request.auth.uid
+        && ownsApprovedEmployer(resource.data.employerOrgId)
+        && resource.data.status in ["invited", "accepted"]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "updatedAt", "revokedAt", "revokedByUid"
+        ])
+        && request.resource.data.status == "revoked"
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.revokedAt == request.time
+        && request.resource.data.revokedByUid == request.auth.uid;
+    }
+
     function validAgencyProfile(profileId) {
       return request.resource.data.keys().hasOnly([
         "orgId", "ownerUid", "displayName", "description", "countriesServed",
@@ -391,6 +506,19 @@ service cloud.firestore {
       allow read: if isAdmin()
         || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow create, update, delete: if isAdmin();
+    }
+
+    // Employer-issued agency mandates are scoped to one published vacancy.
+    // They do not grant access to applicant records or private candidate data.
+    match /agencyMandates/{mandateId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.employerOwnerUid == request.auth.uid
+          && ownsApprovedEmployer(resource.data.employerOrgId))
+        || (signedIn() && resource.data.agencyOwnerUid == request.auth.uid
+          && ownsApprovedAgencyWithPublicProfile(resource.data.agencyOrgId));
+      allow create: if validAgencyMandateInvite(mandateId);
+      allow update: if validAgencyMandateResponse() || validAgencyMandateRevocation();
+      allow delete: if isAdmin();
     }
 
     // Agency profiles are private until a trusted administrator approves publication.
