@@ -216,7 +216,7 @@ async function loadJobs(expectedUser){
   if(snap.empty){host.append(safeText("div","No vacancy drafts yet. Your first saved draft will appear here.","empty"));return;}
   const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt?.seconds||0)-(a.updatedAt?.seconds||0));
   const applicationCounts=new Map();
-  await Promise.all(organisations.map(async org=>{
+  await Promise.all(organisations.filter(org=>org.type==="employer").map(async org=>{
    const applicationSnap=await getDocs(query(collection(db,"applications"),where("employerOrgId","==",org.id)));
    for(const application of applicationSnap.docs){
     const data=application.data(),jobId=data.jobId;
