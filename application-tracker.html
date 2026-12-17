@@ -39,10 +39,10 @@ const stages=["Saved","Preparing","Applied","Interview / Follow-up","Outcome rec
 const itemsNode=document.querySelector("#items"),emptyNode=document.querySelector("#empty"),statusNode=document.querySelector("#status");
 const accountNode=document.querySelector("#account-status");
 const searchNode=document.querySelector("#search"),filterNode=document.querySelector("#filter");
-let currentUid=null,cloudBusy=false;
+let currentUid=null,cloudBusy=false,activeStorageKey=KEY;
 function read(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"):[]}catch{return []}}
 let items=read();
-function write(){try{localStorage.setItem(KEY,JSON.stringify(items));statusNode.className="status";statusNode.textContent=currentUid?"Saved locally; syncing your private account…":"Saved on this device.";return true}catch{statusNode.className="status error";statusNode.textContent="This browser could not save your changes. Check available device storage.";return false}}
+function write(){try{localStorage.setItem(activeStorageKey,JSON.stringify(items));statusNode.className="status";statusNode.textContent=currentUid?"Saved locally; syncing your private account…":"Saved on this device.";return true}catch{statusNode.className="status error";statusNode.textContent="This browser could not save your changes. Check available device storage.";return false}}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function safeUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.href:""}catch{return ""}}
 function cloudPayload(item){return {
@@ -53,10 +53,10 @@ function cloudPayload(item){return {
  detailUrl:safeUrl(item.detailUrl),applicationUrl:safeUrl(item.applicationUrl),
  savedAt:typeof item.savedAt==="string"?item.savedAt:new Date().toISOString(),updatedAt:serverTimestamp()
 }}
-async function saveCloudItem(item){if(!currentUid)return;try{
+async function saveCloudItem(item){if(!currentUid)return false;try{
  await setDoc(doc(db,"users",currentUid,"savedTracker",item.id),cloudPayload(item));
- statusNode.className="status";statusNode.textContent="Your tracker is synced to your private account.";
-}catch(error){console.warn("Tracker cloud save failed",error);statusNode.className="status error";statusNode.textContent="Saved on this device, but account sync failed. Check your connection and try again."}}
+ statusNode.className="status";statusNode.textContent="Your tracker is synced to your private account.";return true;
+}catch(error){console.warn("Tracker cloud save failed",error);statusNode.className="status error";statusNode.textContent="Saved on this device, but account sync failed. Check your connection and try again.";return false}}
 async function removeCloudItem(id){if(!currentUid)return;try{await deleteDoc(doc(db,"users",currentUid,"savedTracker",id))}
 catch(error){console.warn("Tracker cloud removal failed",error);statusNode.className="status error";statusNode.textContent="Removed on this device, but could not remove the account copy. Sign in and try again."}}
 async function syncAccount(){if(!currentUid||cloudBusy)return;cloudBusy=true;accountNode.textContent="Signed in. Syncing your private saved opportunities…";
@@ -65,8 +65,8 @@ try{
  const remoteIds=new Set(snapshot.docs.map(d=>d.id)),merged=new Map(localItems.map(item=>[item.id,item]));
  snapshot.docs.forEach(d=>merged.set(d.id,{...d.data(),id:d.id}));
  items=Array.from(merged.values());write();
- for(const localItem of localItems)if(!remoteIds.has(localItem.id))await saveCloudItem(localItem);
- write();accountNode.textContent="Signed in — your tracker is synced privately and available on your other devices.";
+ for(const localItem of localItems)if(!remoteIds.has(localItem.id)){const saved=await saveCloudItem(localItem);if(!saved)throw new Error("A local tracker item could not be synced.");}
+ write();localStorage.removeItem(KEY);localStorage.setItem("eaConnectionHub.trackerMigrated."+currentUid,"1");accountNode.textContent="Signed in — your tracker is synced privately and available on your other devices.";
  statusNode.className="status";statusNode.textContent="Your saved opportunities and progress are synced.";
 }catch(error){console.warn("Tracker account sync failed",error);accountNode.className="status error";accountNode.textContent="Signed in, but syncing is temporarily unavailable. Your device copy is still available.";statusNode.className="status error";statusNode.textContent="Could not load your account tracker. Check your connection and refresh."}
 finally{cloudBusy=false;render()}}
@@ -94,7 +94,7 @@ function render(){
  }
  if(items.length&&shown.length===0)itemsNode.append(el("p","empty","No saved items match this search or progress filter."))
 }
-window.addEventListener("storage",event=>{if(event.key===KEY){items=read();render()}});
+window.addEventListener("storage",event=>{if(event.key===activeStorageKey){items=read();render()}});
 window.addEventListener("message",event=>{if(event.origin!==location.origin||!event.data||event.data.type!=="EA_HUB_SAVE_LISTING")return;
  const incoming=event.data.item;if(!incoming||typeof incoming.id!=="string"||typeof incoming.title!=="string")return;
  const key=incoming.category+":"+incoming.id;if(items.some(x=>x.id===key)){statusNode.textContent="This listing is already in your tracker.";return}
@@ -116,11 +116,11 @@ backupInput.addEventListener("change",async()=>{const file=backupInput.files&&ba
    deadline:typeof x.deadline==="string"||typeof x.deadline==="number"?String(x.deadline):"",stage:allowed.has(x.stage)?x.stage:"Saved",
    notes:typeof x.notes==="string"?x.notes.slice(0,2000):"",detailUrl:safeUrl(x.detailUrl),applicationUrl:safeUrl(x.applicationUrl),
    savedAt:typeof x.savedAt==="string"?x.savedAt:new Date().toISOString()})}
- const merged=new Map(items.map(x=>[x.id,x]));clean.forEach(x=>{if(!merged.has(x.id))merged.set(x.id,x)});items=Array.from(merged.values());
- if(write()){render();statusNode.textContent="Backup imported. Existing entries were kept; duplicates were skipped.";if(currentUid)for(const item of clean)if(!items.some(x=>x.id===item.id))await saveCloudItem(item)}
+ const merged=new Map(items.map(x=>[x.id,x])),added=[];clean.forEach(x=>{if(!merged.has(x.id)){merged.set(x.id,x);added.push(x)}});items=Array.from(merged.values());
+ if(write()){render();statusNode.textContent="Backup imported. Existing entries were kept; duplicates were skipped.";if(currentUid)for(const item of added)await saveCloudItem(item)}
  }catch(error){statusNode.className="status error";statusNode.textContent=error.message||"Could not import this backup."}finally{backupInput.value=""}});
 const params=new URLSearchParams(location.search);if(params.get("saved")==="1")statusNode.textContent="To save a listing, return to Browse listings and choose Save to my tracker.";
-onAuthStateChanged(auth,async user=>{currentUid=user?.uid||null;if(user)await syncAccount();else{accountNode.className="status";accountNode.textContent="Not signed in — this tracker is saved only on this device. Sign in to sync your saved opportunities across devices."}});
+onAuthStateChanged(auth,async user=>{currentUid=user?.uid||null;activeStorageKey=user?KEY+"."+user.uid:KEY;items=read();if(user){const legacy=read(KEY);const merged=new Map(items.map(x=>[x.id,x]));legacy.forEach(x=>{if(!merged.has(x.id))merged.set(x.id,x)});items=Array.from(merged.values());await syncAccount()}else{accountNode.className="status";accountNode.textContent="Not signed in — this tracker is saved only on this device. Sign in to sync your saved opportunities across devices.";render()}});
 render();
 })();
 </script></body></html>
