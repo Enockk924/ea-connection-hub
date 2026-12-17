@@ -477,7 +477,7 @@ $("job-form").addEventListener("submit",async event=>{
   }
   if(user?.uid!==currentUser.uid)return;
   resetJobEditor();
-  status(wasEditing?"Your vacancy draft has been updated privately.":"Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
+  status(wasEditing?(editingJobStatus==="rejected"?"Your corrections have been saved privately. Review the feedback, then resubmit when ready.":"Your vacancy draft has been updated privately."):"Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
   await loadJobs(currentUser);
  }catch(error){
   console.error(error);
