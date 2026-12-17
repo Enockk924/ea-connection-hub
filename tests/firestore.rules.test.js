@@ -371,8 +371,9 @@ describe("Firestore security rules", () => {
     const applicantDb = testEnv.authenticatedContext("user-b", {
       email: "applicant@example.com", email_verified: true
     }).firestore();
-    const employerDb = testEnv.authenticatedContext("user-a").firestore();
-    const unrelatedDb = testEnv.authenticatedContext("user-c").firestore();
+    const employerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const unverifiedEmployerDb = testEnv.authenticatedContext("user-a", { email_verified: false }).firestore();
+    const unrelatedDb = testEnv.authenticatedContext("user-c", { email_verified: true }).firestore();
     await setDoc(doc(applicantDb, "applications/user-b_apply-job"), {
       jobId: "apply-job", jobTitle: "Finance Officer", applicantUid: "user-b",
       applicantName: "Applicant Example", applicantEmail: "applicant@example.com",
@@ -389,8 +390,27 @@ describe("Firestore security rules", () => {
       where("employerOrgId", "==", "org-a")
     );
     await assertSucceeds(getDocs(employerQuery));
-    await assertSucceeds(updateDoc(doc(employerDb, "applications/user-b_apply-job"), {
+    const applicationRef = doc(employerDb, "applications/user-b_apply-job");
+    await assertSucceeds(updateDoc(applicationRef, {
       status: "shortlisted", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      status: "reviewing", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(applicationRef, {
+      status: "interview", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      status: "shortlisted", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(applicationRef, {
+      status: "not_selected", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      status: "interview", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(unverifiedEmployerDb, "applications/user-b_apply-job"), {
+      status: "reviewing", updatedAt: serverTimestamp()
     }));
     await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
       status: "shortlisted", updatedAt: serverTimestamp()
