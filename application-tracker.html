@@ -40,7 +40,7 @@ const itemsNode=document.querySelector("#items"),emptyNode=document.querySelecto
 const accountNode=document.querySelector("#account-status");
 const searchNode=document.querySelector("#search"),filterNode=document.querySelector("#filter");
 let currentUid=null,cloudBusy=false,activeStorageKey=KEY;
-function read(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"):[]}catch{return []}}
+function read(key=activeStorageKey){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"):[]}catch{return []}}
 let items=read();
 function write(){try{localStorage.setItem(activeStorageKey,JSON.stringify(items));statusNode.className="status";statusNode.textContent=currentUid?"Saved locally; syncing your private account…":"Saved on this device.";return true}catch{statusNode.className="status error";statusNode.textContent="This browser could not save your changes. Check available device storage.";return false}}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
