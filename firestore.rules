@@ -28,6 +28,7 @@ service cloud.firestore {
 
     function ownsApprovedAgency(organisationId) {
       return signedIn()
+        && request.auth.token.email_verified == true
         && organisationId is string
         && exists(/databases/$(database)/documents/organisations/$(organisationId))
         && get(/databases/$(database)/documents/organisations/$(organisationId)).data.ownerUid == request.auth.uid
@@ -99,7 +100,23 @@ service cloud.firestore {
         && request.resource.data.displayName.size() <= 100
         && request.resource.data.description is string
         && request.resource.data.description.size() >= 40
-        && request.resource.data.description.size() <= 1000;
+        && request.resource.data.description.size() <= 1000
+        && request.resource.data.countriesServed is list
+        && request.resource.data.countriesServed.size() >= 1
+        && request.resource.data.countriesServed.size() <= 6
+        && request.resource.data.countriesServed.toSet().hasOnly(["KE", "UG", "TZ", "RW", "BI", "SS"])
+        && request.resource.data.sectors is list
+        && request.resource.data.sectors.size() <= 12
+        && request.resource.data.specialisations is list
+        && request.resource.data.specialisations.size() <= 12
+        && request.resource.data.languages is list
+        && request.resource.data.languages.size() <= 12
+        && request.resource.data.websiteUrl is string
+        && request.resource.data.websiteUrl.size() <= 200
+        && (request.resource.data.websiteUrl == "" || request.resource.data.websiteUrl.matches("^https://.{5,200}$"))
+        && request.resource.data.contactUrl is string
+        && request.resource.data.contactUrl.size() <= 200
+        && (request.resource.data.contactUrl == "" || request.resource.data.contactUrl.matches("^https://.{5,200}$"));
     }
 
     function validAgencyProfileSubmission(profileId) {
