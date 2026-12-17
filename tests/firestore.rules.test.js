@@ -887,6 +887,9 @@ describe("Firestore security rules", () => {
     await assertSucceeds(getDoc(ref));
     await assertFails(getDoc(doc(otherDb, "agencyProfiles/agency-org")));
     await assertFails(getDoc(doc(visitorDb, "agencyProfiles/agency-org")));
+    await assertFails(setDoc(doc(ownerDb, "agencyDirectory/agency-org"), {
+      orgId: "agency-org", displayName: "Unreviewed Agency", status: "published", visibility: "public"
+    }));
     await assertFails(updateDoc(ref, { status: "published", visibility: "public", updatedAt: serverTimestamp() }));
     await assertSucceeds(updateDoc(ref, { description: "A trusted recruitment agency serving employers and candidates across East African markets.", updatedAt: serverTimestamp() }));
     await assertSucceeds(updateDoc(ref, { status: "pending_review", updatedAt: serverTimestamp() }));
