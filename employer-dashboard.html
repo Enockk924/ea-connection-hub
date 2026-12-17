@@ -121,7 +121,7 @@ async function loadApplications(expectedUser){
    save.addEventListener("click",async()=>{
     if(!select.value)return;
     save.disabled=true;save.textContent="Saving…";
-    try{await updateDoc(doc(db,"applications",item.id),{status:select.value,updatedAt:serverTimestamp()});status("Application status updated.");}
+    try{await updateDoc(doc(db,"applications",item.id),{status:select.value,updatedAt:serverTimestamp()});if(user?.uid!==expectedUser.uid)return;status("Application status updated.");await loadApplications(expectedUser);}
     catch(error){console.error(error);status("We could not update this application. Please try again.",true);}
     finally{save.disabled=false;save.textContent="Update status";}
    });
