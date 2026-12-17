@@ -1,14 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T05:47:11.108Z",
-  "successfulFeeds": 6,
+  "generatedAt": "2026-12-17T12:57:17.624Z",
+  "successfulFeeds": 7,
   "feedCount": 7,
-  "sourceErrors": [
-    {
-      "source": "kenya-news-agency",
-      "message": "The operation was aborted due to timeout"
-    }
-  ],
+  "sourceErrors": [],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -39,50 +34,15 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
+    },
+    {
+      "source": "kenya-news-agency",
+      "name": "Kenya News Agency",
+      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
-    {
-      "id": "1e53b8f6eb5337b947c7606d",
-      "title": "Nine candidates selected in Marakwet West KDF recruitment exercise - Kenya News Agency",
-      "summary": "Nine candidates selected in Marakwet West KDF recruitment exercise",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.kenyanews.go.ke/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Kenya News Agency",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNY21GM2g0cGw2Y0xLd0w4U3BHT1NCWUhoY0dMcFUwWGd4QlhnRm1MV0FtdXZDdlFNcGM4Uy1PVWdnRGdYUTgtNEJRVmM2cVJFbHZPWnROTEhwbktZcFE3LTZZUy1QSWNrNEZ1dm9MMV8zdjJqNkxISWhuTWdGWmVkcDljLVN0WmJ1Ml81UE9jU3VGR3ZMeTJMd3doOA?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-16T13:26:31.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "dab6b9c6883578736f9f4031",
-      "title": "Activists raise concerns over five per cent procurement quota for women - Daily Monitor",
-      "summary": "Activists raise concerns over five per cent procurement quota for women",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.monitor.co.ug/",
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Daily Monitor",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQd043V2lpNTM1ekFTR29xVTVfanhSWUV3a0J4dFgwUU5MQlhmXzBMVGptNTI5T0xnMmE2b0tMWG0wYzVQclhob0QxUGp4ZFBBRUo0bW96cHZMS2lwNE84SVY2b3ZQYzU2Nk5DUzRWXzlqVE1OZmNWUUxLZG93SHQzb0ZOMFNmT2lQWFZ2emxkblZiVHhDU2F5U3hUdDlXV2V1cjJkbEF3WEJKTzBwdnVGTGRweHo2T1JEVG5LMElsZTRDUHk0ZEE?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-16T11:55:23.000Z",
-      "topics": [
-        "tenders and procurement"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
     {
       "id": "d467c5c3e2f73be5ff485f4e",
       "title": "Standard Group launches recruitment drive for editorial interns - Pulse Kenya",
@@ -100,26 +60,6 @@
       "topics": [
         "government recruitment",
         "internships and apprenticeships"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "3411582dd6bb2e74a06c4f9c",
-      "title": "AHAIC 2027 Media Scholarship in Rwanda for African Health Journalists - Global South Opportunities",
-      "summary": "AHAIC 2027 Media Scholarship in Rwanda for African Health Journalists",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-rw",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GLTdXSFQ2c2ZYblpGVGFhQUJheUxZMFRVWmtubTU1WUEzWHpnaVVPcGhMSUFkOGQ1bG14UjhheGJhZHYzRWJzcG03OG5FY19EaURESjZNcnYzQ1l5blQzeFRjLTRUZ3g1aS14UA?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-15T17:25:05.000Z",
-      "topics": [
-        "scholarships and education"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
