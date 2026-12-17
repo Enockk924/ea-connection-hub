@@ -158,6 +158,40 @@ describe("Firestore security rules", () => {
     }));
   });
 
+  it("allows verified employers to edit only their own private vacancy drafts", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    const draft = {
+      ownerUid: "user-a", organisationId: "org-a", organisationName: "Example Employer",
+      title: "Regional Operations Officer",
+      description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
+      country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
+      category: "Operations", applicationDeadline: "2027-02-28",
+      applicationUrl: "https://example.org/apply", applicationMode: "simple",
+      status: "draft", visibility: "private",
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    const jobRef = doc(ownerDb, "jobs/editable-draft");
+    await assertSucceeds(setDoc(jobRef, draft));
+    await assertSucceeds(updateDoc(jobRef, {
+      title: "Senior Regional Operations Officer",
+      applicationMode: "professional",
+      updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(otherDb, "jobs/editable-draft"), {
+      title: "Take over this vacancy", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      organisationId: "org-b", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      applicationUrl: "javascript:alert(1)", updatedAt: serverTimestamp()
+    }));
+  });
+
   it("allows verified approved employers to submit drafts for review but never publish them", async () => {
     const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
     const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
