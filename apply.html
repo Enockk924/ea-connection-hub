@@ -21,6 +21,14 @@
 <div class="field"><label for="applicant-city">Town / location</label><input id="applicant-city" maxlength="80" minlength="2" required autocomplete="address-level2" placeholder="e.g. Nairobi"></div>
 <div class="field"><label for="work-category">Type of work you are applying for</label><input id="work-category" maxlength="80" minlength="2" required placeholder="e.g. House helper, cleaner, driver, accounts assistant"></div>
 <div class="field"><label for="experience-note">Relevant experience (optional)</label><textarea id="experience-note" maxlength="800" placeholder="A few words about any experience. You do not need a CV or cover letter."></textarea></div>
+<section id="professional-fields" class="hidden" aria-labelledby="professional-heading">
+<h2 id="professional-heading">Professional details</h2>
+<p class="muted">This vacancy requests a little more information about your work experience. A CV upload is not required or available yet.</p>
+<div class="field"><label for="professional-summary">Professional summary</label><textarea id="professional-summary" minlength="30" maxlength="1200" placeholder="Briefly describe your relevant experience and strengths." required></textarea></div>
+<div class="field"><label for="professional-skills">Relevant skills</label><input id="professional-skills" maxlength="800" placeholder="e.g. bookkeeping, Excel, customer service" required></div>
+<div class="field"><label for="experience-years">Years of experience (optional)</label><input id="experience-years" type="number" min="0" max="50" step="1" value="0"></div>
+<div class="field"><label for="education">Education / qualifications (optional)</label><textarea id="education" maxlength="500" placeholder="Add relevant education or qualifications, if any."></textarea></div>
+</section>
 <div class="field"><label for="applicant-email">Account email</label><input id="applicant-email" type="email" readonly></div>
 <button class="btn" id="submit" type="submit">Submit application</button>
 </form>
@@ -38,13 +46,17 @@ function validHttps(raw){try{const u=new URL(raw);return u.protocol==="https:"&&
 async function loadJob(){
  if(!jobId||jobId.length>150)throw new Error("This job link is incomplete or invalid.");
  const snap=await getDoc(doc(db,"jobs",jobId));if(!snap.exists())throw new Error("This vacancy is unavailable.");
- job=snap.data();if(job.status!=="published"||job.visibility!=="public")throw new Error("This vacancy is not currently open to the public.");
+ job=snap.data();job.applicationMode=job.applicationMode==="professional"?"professional":"simple";if(job.status!=="published"||job.visibility!=="public")throw new Error("This vacancy is not currently open to the public.");
  const deadline=safeDate(job.applicationDeadline);if(deadline&&deadline.getTime()<Date.now())throw new Error("The application deadline has passed. This vacancy is no longer accepting applications through the Hub.");
  if(validHttps(job.applicationUrl||""))throw new Error("This employer uses an external application route. Use the official application link on the vacancy details page.");
  if(job.applicationUrl!=="")throw new Error("This vacancy does not have a valid internal application route yet.");
  if(!job.organisationId)throw new Error("This vacancy is missing its approved hiring-organisation reference.");
  $("job-title").textContent=job.title||"Job application";
- $("job-meta").textContent=[job.organisationName,job.city,job.country,job.employmentType].filter(Boolean).join(" · ");
+ $("job-meta").textContent=[job.organisationName,job.city,job.country,job.employmentType,job.applicationMode==="professional"?"Professional application":"Simple application"].filter(Boolean).join(" · ");
+ const professional=job.applicationMode==="professional";
+ $("professional-fields").classList.toggle("hidden",!professional);
+ $("professional-summary").required=professional;
+ $("professional-skills").required=professional;
  ready=true;show("Vacancy confirmed. Sign in with a verified email address to apply.");
 }
 onAuthStateChanged(auth,async current=>{
@@ -61,13 +73,17 @@ onAuthStateChanged(auth,async current=>{
 $("application-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!user||!ready)return;
  const name=$("applicant-name").value.trim(),phone=$("applicant-phone").value.trim(),country=$("applicant-country").value,city=$("applicant-city").value.trim(),workCategory=$("work-category").value.trim(),experienceNote=$("experience-note").value.trim();
+ const professionalSummary=$("professional-summary").value.trim(),skills=$("professional-skills").value.trim(),experienceYears=Number($("experience-years").value||0),education=$("education").value.trim();
  if(name.length<2||name.length>100){show("Enter your full name (2–100 characters).",true);return;}
  if(phone.length<7||phone.length>30||!/^[+0-9() .-]+$/.test(phone)){show("Enter a valid phone number, including your country code if possible.",true);return;}
  if(!["KE","UG","TZ","RW","BI","SS"].includes(country)||city.length<2||city.length>80||workCategory.length<2||workCategory.length>80||experienceNote.length>800){show("Please check your country, town and type of work.",true);return;}
+ if(job.applicationMode==="professional"&&(professionalSummary.length<30||professionalSummary.length>1200||skills.length<2||skills.length>800||!Number.isInteger(experienceYears)||experienceYears<0||experienceYears>50||education.length>500)){show("Please complete a professional summary and relevant skills. Check the optional experience and education fields.",true);return;}
  busy=true;$("submit").disabled=true;$("submit").textContent="Submitting…";
  try{
   const ref=doc(db,"applications",user.uid+"_"+jobId);
-  await setDoc(ref,{jobId,jobTitle:job.title,applicantUid:user.uid,applicantName:name,applicantEmail:user.email,applicantPhone:phone,applicantCountry:country,applicantCity:city,workCategory,experienceNote,employerOrgId:job.organisationId,coverLetter:"",status:"submitted",submittedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  const application={jobId,jobTitle:job.title,applicantUid:user.uid,applicantName:name,applicantEmail:user.email,applicantPhone:phone,applicantCountry:country,applicantCity:city,workCategory,experienceNote,employerOrgId:job.organisationId,applicationMode:job.applicationMode,coverLetter:"",status:"submitted",submittedAt:serverTimestamp(),updatedAt:serverTimestamp()};
+  if(job.applicationMode==="professional"){application.professionalSummary=professionalSummary;application.skills=skills;application.experienceYears=experienceYears;application.education=education;}
+  await setDoc(ref,application);
   show("Application submitted successfully. You can follow its status from My Applications.");
   $("application-form").classList.add("hidden");
   const link=document.createElement("p"),a=document.createElement("a");a.href="./my-applications.html";a.textContent="View My Applications";link.append(a);$("status").after(link);
