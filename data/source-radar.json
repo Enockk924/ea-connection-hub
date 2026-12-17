@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T00:00:50.897Z",
+  "generatedAt": "2026-12-17T05:47:11.108Z",
   "successfulFeeds": 6,
   "feedCount": 7,
   "sourceErrors": [
     {
       "source": "kenya-news-agency",
-      "message": "fetch failed"
+      "message": "The operation was aborted due to timeout"
     }
   ],
   "successfulSources": [
@@ -118,66 +118,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GLTdXSFQ2c2ZYblpGVGFhQUJheUxZMFRVWmtubTU1WUEzWHpnaVVPcGhMSUFkOGQ1bG14UjhheGJhZHYzRWJzcG03OG5FY19EaURESjZNcnYzQ1l5blQzeFRjLTRUZ3g1aS14UA?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-12-15T17:25:05.000Z",
-      "topics": [
-        "scholarships and education"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "2a55c44ac5941079e953e975",
-      "title": "ECSA-HC Internship Programme 2026/2027: 9 Six-Month Opportunities in Tanzania for Graduates and Postgraduate Students - Global South Opportunities",
-      "summary": "ECSA-HC Internship Programme 2026/2027: 9 Six-Month Opportunities in Tanzania for Graduates and Postgraduate Students",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-tz",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1PNmtrSEhRTnRMTWZuYnNQekdiS0dHQ2pPekczUXVtaVJrUHpXOGtianA3Z1RQUTg2RnhZMzFwdmtLY3dieURiRnNQWjBOYm05THdhdG14WUl3cjRrZENZTVlPV1U4b3BN?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-15T15:24:39.000Z",
-      "topics": [
-        "internships and apprenticeships"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "657c5467e2f0919745f4d2ad",
-      "title": "Marsabit KDF recruitment exercise attracts hundreds of youths - Kenya News Agency",
-      "summary": "Marsabit KDF recruitment exercise attracts hundreds of youths",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.kenyanews.go.ke/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Kenya News Agency",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaUFmV1RfOGdlMVZqSDFBcDZFYmhnN1BGd3l2M1ZPUXZnTHNpbTdzdnpOMUFkUEUxYkc4OWJMN3VWVHg1WFRITzl0UjdjU0ZFa3RlbXZaa1JFbGRETXBxb3hDYkR4T0V1M3BiNlVnQWd4aWcxSDBRZ3pzTE8wRHpuSkVDME9TTVAtb045RFp3emUxRENh?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-15T13:50:59.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "e5eceae326215bb2bfe67168",
-      "title": "Japan opens 2027 teacher scholarship applications for Kenyans - 5050 Markets Kenya",
-      "summary": "Japan opens 2027 teacher scholarship applications for Kenyans",
-      "deadlineAt": null,
-      "publisherUrl": "https://5050markets.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "5050 Markets Kenya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5xZlI2Y2QwVnJkWUNacWZ0cXVyTHJLN1NxS1lOMWhrU3BjeWNZRzMyVDNEUmNWNkdRSU1mV3YzZ1kya2xPUmY2VVl4QWRfNWxWWEN4M1pIakVpaTMtZWpXSnE3SVJWZVJXc1VsTGFDMFY?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-14T21:16:11.000Z",
       "topics": [
         "scholarships and education"
       ],
