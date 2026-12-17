@@ -125,3 +125,11 @@ Potential platform income includes optional agency subscriptions, featured vacan
 ## Advertising
 
 Three responsive advertisement spaces are reserved in the homepage layout. They are placeholders only; no advertising network script, live ads or AdSense approval is implied. Advertising should be enabled only after original content, policy pages, traffic quality and applicable platform requirements have been reviewed.
+
+
+### Consent-based talent interest requests
+- Approved employer owners can send one private interest request per published talent profile.
+- Talent owners receive requests in a private inbox and choose to accept and share the phone number saved in their private applicant profile, or decline.
+- Phone numbers are never included in the public talent directory. Employers can read a number only after the talent owner explicitly accepts and shares it.
+- Talent owners can revoke phone sharing inside the Hub; this blocks further access to the phone number in that request. A recipient may already have seen or saved contact information previously displayed.
+- No CV, email address, exact home address or identity information is shared by this workflow.
