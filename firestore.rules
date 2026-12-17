@@ -334,19 +334,27 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           "status", "contactShared", "contactPhone", "respondedAt", "updatedAt"
         ])
-        && request.resource.data.status in ["accepted", "declined"]
+        && request.resource.data.status in ["accepted", "declined", "revoked"]
         && request.resource.data.respondedAt == request.time
         && request.resource.data.updatedAt == request.time
         && (
-          (request.resource.data.status == "declined"
+          (resource.data.status == "pending"
+            && request.resource.data.status == "declined"
             && request.resource.data.contactShared == false
             && !("contactPhone" in request.resource.data))
           ||
-          (request.resource.data.status == "accepted"
+          (resource.data.status == "pending"
+            && request.resource.data.status == "accepted"
             && request.resource.data.contactShared == true
             && exists(/databases/$(database)/documents/privateProfiles/$(request.auth.uid))
             && request.resource.data.contactPhone is string
             && request.resource.data.contactPhone == get(/databases/$(database)/documents/privateProfiles/$(request.auth.uid)).data.phone)
+          ||
+          (resource.data.status == "accepted"
+            && resource.data.contactShared == true
+            && request.resource.data.status == "revoked"
+            && request.resource.data.contactShared == false
+            && !("contactPhone" in request.resource.data))
         );
     }
 
