@@ -60,6 +60,11 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 <section class="card">
 <h2>Your vacancy drafts</h2>
 <p class="muted">Only vacancies connected to your signed-in account are shown here.</p>
+<div class="app-tools">
+<label class="field" for="vacancy-search">Find a vacancy<input id="vacancy-search" type="search" placeholder="Search by job title, organisation or location"></label>
+<label class="field" for="vacancy-status-filter">Vacancy status<select id="vacancy-status-filter"><option value="">All statuses</option><option value="draft">Private draft</option><option value="pending_review">Awaiting review</option><option value="published">Published</option><option value="paused">Paused</option><option value="closed">Closed</option></select></label>
+<div id="vacancy-summary" class="muted" aria-live="polite">Loading your vacancies…</div>
+</div>
 <div id="jobs"><div class="empty">Loading your vacancy drafts…</div></div>
 </section>
 <section class="card" style="grid-column:1/-1">
@@ -252,6 +257,8 @@ async function loadJobs(expectedUser){
   if(user?.uid!==expectedUser.uid)return;
   for(const item of items){
    const card=document.createElement("article");card.className="job";
+   card.dataset.status=item.status||"unknown";
+   card.dataset.search=[item.title,item.organisationName,item.city,countries[item.country]||item.country,item.category].filter(Boolean).join(" ").toLocaleLowerCase();
    card.append(safeText("h3",item.title||"Untitled vacancy"));
    card.append(safeText("p",[item.organisationName,item.city,countries[item.country]||item.country].filter(Boolean).join(" · "),"muted"));
    const statusLabels={draft:"Private draft",pending_review:"Awaiting admin review",published:"Published",paused:"Paused — hidden from job seekers",closed:"Closed — hidden from job seekers"};
@@ -325,6 +332,7 @@ async function loadJobs(expectedUser){
    }
    host.append(card);
   }
+  filterVacancyCards();
  }catch(error){
   console.error(error);
   if(user?.uid===expectedUser.uid)host.append(safeText("div","We could not load your drafts. Please refresh. If the problem continues, contact support.","empty"));
@@ -364,7 +372,16 @@ onAuthStateChanged(auth,async current=>{
   if(check===authCheck)status("We could not confirm your organisation permissions. No vacancy changes were made. Please refresh or contact support.",true);
  }
 });
-$("organisation").addEventListener("change",()=>{if(user)loadApplications(user);});
+function filterVacancyCards(){
+ const term=$("vacancy-search").value.trim().toLocaleLowerCase(),stage=$("vacancy-status-filter").value;
+ const cards=[...$("jobs").querySelectorAll("article.job")];let visible=0;
+ for(const card of cards){const match=(!term||card.dataset.search.includes(term))&&(!stage||card.dataset.status===stage);card.hidden=!match;if(match)visible++;}
+ const counts=cards.reduce((acc,card)=>{const key=card.dataset.status;acc[key]=(acc[key]||0)+1;return acc;},{});
+ $("vacancy-summary").textContent=cards.length+" vacancies · "+(counts.draft||0)+" drafts · "+(counts.pending_review||0)+" awaiting review · "+(counts.published||0)+" published · "+(counts.paused||0)+" paused · "+(counts.closed||0)+" closed. Showing "+visible+".";
+}
+$("vacancy-search").addEventListener("input",filterVacancyCards);
+$("vacancy-status-filter").addEventListener("change",filterVacancyCards);
+$("organisation").addEventListener("change",()=>{if(user){loadApplications(user);loadJobs(user);}});
 $("job-form").addEventListener("submit",async event=>{
  event.preventDefault();
  if(saving||!user||!organisations.length)return;
