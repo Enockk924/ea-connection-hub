@@ -155,9 +155,13 @@ async function loadApplications(expectedUser){
      }
      const applicantPhone=typeof item.applicantPhone==="string"?item.applicantPhone.trim():"";
      const dialablePhone=applicantPhone.replace(/[\s().-]/g,"");
-     if(/^\+?[1-9]\d{7,14}$/.test(dialablePhone)){
+     const validPhone=/^(?:\+?[1-9]\d{6,14}|0\d{6,14})$/.test(dialablePhone);
+     if(validPhone){
       const phoneLink=document.createElement("a");phoneLink.className="btn secondary";phoneLink.href="tel:"+dialablePhone;phoneLink.textContent="Call applicant";contactActions.append(phoneLink);
-      const whatsappLink=document.createElement("a");whatsappLink.className="btn secondary";whatsappLink.href="https://wa.me/"+dialablePhone.replace(/^\+/,"");whatsappLink.target="_blank";whatsappLink.rel="noopener noreferrer";whatsappLink.textContent="WhatsApp applicant";contactActions.append(whatsappLink);
+     }
+     // Only create a WhatsApp link when the applicant supplied an explicit international (+country-code) number.
+     if(/^\+[1-9]\d{7,14}$/.test(dialablePhone)){
+      const whatsappLink=document.createElement("a");whatsappLink.className="btn secondary";whatsappLink.href="https://wa.me/"+dialablePhone.slice(1);whatsappLink.target="_blank";whatsappLink.rel="noopener noreferrer";whatsappLink.textContent="WhatsApp applicant";contactActions.append(whatsappLink);
      }
      if(contactActions.childElementCount)details.append(contactActions);
      details.append(safeText("p",applicantEmail||"Email not available","muted"));
