@@ -98,7 +98,7 @@ onAuthStateChanged(auth,async user=>{
    const latest=liveSnap.docs.map(d=>({id:d.id,...d.data()}));
    renderLiveUpdates(latest);
    const currentStatuses=new Map(latest.map(item=>[item.id,item.status]));
-   if(previousApplicationStatuses&&Notification.permission==="granted"){
+   if(previousApplicationStatuses&&"Notification" in window&&Notification.permission==="granted"){
     const changed=[...currentStatuses].filter(([id,status])=>previousApplicationStatuses.has(id)&&previousApplicationStatuses.get(id)!==status);
     if(changed.length){
      try{
