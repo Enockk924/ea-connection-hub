@@ -336,7 +336,7 @@ async function loadJobs(expectedUser){
     }
     const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent=item.status==="rejected"?"Correct rejected vacancy":"Edit draft";
     edit.addEventListener("click",()=>{
-     if(user?.uid!==expectedUser.uid||item.status!=="draft")return;
+     if(user?.uid!==expectedUser.uid||!(item.status==="draft"||item.status==="rejected"))return;
      editingJobId=item.id;
      editingJobStatus=item.status;
      $("organisation").value=item.organisationId||"";
