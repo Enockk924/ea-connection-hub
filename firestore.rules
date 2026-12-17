@@ -55,8 +55,12 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/organisations/$(agencyOrgId)).data.status == "approved"
         && get(/databases/$(database)/documents/organisations/$(agencyOrgId)).data.type == "recruitmentAgency"
         && exists(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId))
+        && get(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId)).data.ownerUid == request.auth.uid
         && get(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId)).data.status == "published"
-        && get(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId)).data.visibility == "public";
+        && get(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId)).data.visibility == "public"
+        && exists(/databases/$(database)/documents/agencyDirectory/$(agencyOrgId))
+        && get(/databases/$(database)/documents/agencyDirectory/$(agencyOrgId)).data.status == "published"
+        && get(/databases/$(database)/documents/agencyDirectory/$(agencyOrgId)).data.visibility == "public";
     }
 
     function validAgencyMandateInvite(mandateId) {
@@ -64,7 +68,7 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly([
           "employerOrgId", "employerOwnerUid", "employerName",
-          "agencyOrgId", "agencyOwnerUid", "agencyName",
+          "agencyOrgId", "agencyName",
           "jobId", "jobTitle", "country", "scope", "candidateDataAccess",
           "status", "message", "createdAt", "updatedAt", "expiresAt"
         ])
@@ -80,18 +84,19 @@ service cloud.firestore {
         && request.resource.data.employerName.size() >= 2
         && request.resource.data.employerName.size() <= 120
         && request.resource.data.agencyOrgId is string
-        && request.resource.data.agencyOwnerUid is string
         && request.resource.data.agencyName is string
         && request.resource.data.agencyName.size() >= 2
         && request.resource.data.agencyName.size() <= 120
         && exists(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId))
-        && get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.ownerUid == request.resource.data.agencyOwnerUid
         && get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.status == "approved"
         && get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.type == "recruitmentAgency"
         && exists(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId))
         && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.status == "published"
         && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.visibility == "public"
-        && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.ownerUid == request.resource.data.agencyOwnerUid
+        && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.ownerUid == get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.ownerUid
+        && get(/databases/$(database)/documents/agencyDirectory/$(request.resource.data.agencyOrgId)).data.displayName == request.resource.data.agencyName
+        && get(/databases/$(database)/documents/agencyDirectory/$(request.resource.data.agencyOrgId)).data.status == "published"
+        && get(/databases/$(database)/documents/agencyDirectory/$(request.resource.data.agencyOrgId)).data.visibility == "public"
         && request.resource.data.jobId is string
         && exists(/databases/$(database)/documents/jobs/$(request.resource.data.jobId))
         && get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.organisationId == request.resource.data.employerOrgId
@@ -522,11 +527,17 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Public agency directory contains only approved display fields, never owner UIDs.
+    match /agencyDirectory/{agencyId} {
+      allow read: if isAdmin()
+        || (resource.data.status == "published" && resource.data.visibility == "public");
+      allow write: if isAdmin();
+    }
+
     // Agency profiles are private until a trusted administrator approves publication.
     match /agencyProfiles/{agencyId} {
       allow read: if isAdmin()
-        || (signedIn() && resource.data.ownerUid == request.auth.uid)
-        || (resource.data.status == "published" && resource.data.visibility == "public");
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow create: if validAgencyProfile(agencyId);
       allow update: if validAgencyProfileEdit(agencyId)
         || validAgencyProfileSubmission(agencyId)
