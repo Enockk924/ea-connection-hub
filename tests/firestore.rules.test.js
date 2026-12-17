@@ -863,6 +863,42 @@ describe("Firestore security rules", () => {
     }));
   });
 
+  it("keeps agency profiles private until trusted review and restricts owner access", async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), "organisations/agency-org"), {
+        ownerUid: "agency-owner", type: "recruitmentAgency", status: "approved"
+      });
+    });
+    const ownerDb = testEnv.authenticatedContext("agency-owner", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("other-user", { email_verified: true }).firestore();
+    const adminDb = testEnv.authenticatedContext("trusted-admin", { admin: true }).firestore();
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+    const profile = {
+      orgId: "agency-org", ownerUid: "agency-owner", displayName: "Regional Talent Partners",
+      description: "A recruitment agency supporting employers and candidates across selected East African markets.",
+      countriesServed: ["KE", "UG"], sectors: ["Hospitality", "Operations"],
+      specialisations: ["Permanent recruitment"], languages: ["English", "Swahili"],
+      websiteUrl: "https://example.org", contactUrl: "https://example.org/contact",
+      status: "draft", visibility: "private", createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    const ref = doc(ownerDb, "agencyProfiles/agency-org");
+    await assertSucceeds(setDoc(ref, profile));
+    await assertSucceeds(getDoc(ref));
+    await assertFails(getDoc(doc(otherDb, "agencyProfiles/agency-org")));
+    await assertFails(getDoc(doc(visitorDb, "agencyProfiles/agency-org")));
+    await assertFails(updateDoc(ref, { status: "published", visibility: "public", updatedAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(ref, { description: "A trusted recruitment agency serving employers and candidates across East African markets.", updatedAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(ref, { status: "pending_review", updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(otherDb, "agencyProfiles/agency-org"), { status: "published", visibility: "public", updatedAt: serverTimestamp() }));
+    const adminRef = doc(adminDb, "agencyProfiles/agency-org");
+    await assertSucceeds(updateDoc(adminRef, {
+      status: "published", visibility: "public", reviewNote: "Agency identity and public profile checked.",
+      reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(getDoc(doc(visitorDb, "agencyProfiles/agency-org")));
+    await assertFails(updateDoc(ref, { reviewNote: "Fake review", updatedAt: serverTimestamp() }));
+  });
+
   it("keeps saved tracker records private to each signed-in account", async () => {
     const ownerDb = testEnv.authenticatedContext("tracker-owner").firestore();
     const otherDb = testEnv.authenticatedContext("tracker-other").firestore();
