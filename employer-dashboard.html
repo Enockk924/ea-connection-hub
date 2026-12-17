@@ -28,7 +28,7 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 <div id="status" class="status" role="status" aria-live="polite">Checking your approved organisation access…</div>
 <div id="workspace" class="grid" hidden>
 <section class="card">
-<h2>Create a vacancy draft</h2>
+<h2 id="form-heading">Create a vacancy draft</h2>
 <p class="muted">Complete the essential details. You can save a private draft first; nothing is published automatically.</p>
 <form id="job-form">
 <div class="field"><label for="organisation">Organisation</label><select id="organisation" required></select></div>
@@ -44,7 +44,7 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 <div class="field wide"><label for="applicationMode">Application type for this vacancy</label><select id="applicationMode" required><option value="simple">Simple application — no CV required</option><option value="professional">Professional application — additional work details</option></select><span class="hint">Choose Simple for house helpers, cleaners, drivers and other straightforward jobs. Choose Professional when relevant skills and work history are important. CV uploads are not available yet.</span></div>
 <div class="field wide"><label for="applyurl">External application link (optional)</label><input id="applyurl" type="url" maxlength="500" placeholder="https://your-website.example/apply"><span class="hint">Leave this blank to receive applications through EA Connection Hub using the application type selected above. If you enter an external link, applicants will apply on that external website instead. Use a secure https:// link. Never ask applicants to pay to apply.</span></div>
 </div>
-<button class="btn" id="save" type="submit">Save private vacancy draft</button>
+<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" id="save" type="submit">Save private vacancy draft</button><button class="btn secondary" id="cancel-edit" type="button" hidden>Cancel editing</button></div>
 </form>
 <div class="notice"><b>Publication and trust:</b> Saving creates a private draft only. The platform review team controls publication. Never charge job seekers to access or apply for a vacancy through the Hub.</div>
 </section>
@@ -66,7 +66,7 @@ import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/fire
 import {collection,doc,getDoc,getDocs,query,where,setDoc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const $=id=>document.getElementById(id);
 const countries={KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"};
-let user=null, organisations=[], authCheck=0, saving=false;
+let user=null, organisations=[], authCheck=0, saving=false, editingJobId=null;
 function status(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);}
 function safeText(tag,value,className){const el=document.createElement(tag);el.textContent=value||"";if(className)el.className=className;return el;}
 function validCalendarDate(value){
@@ -74,6 +74,14 @@ function validCalendarDate(value){
  const [year,month,day]=value.split("-").map(Number);
  const date=new Date(Date.UTC(year,month-1,day));
  return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day;
+}
+function resetJobEditor(){
+ editingJobId=null;
+ $("job-form").reset();
+ $("organisation").disabled=false;
+ $("form-heading").textContent="Create a vacancy draft";
+ $("save").textContent="Save private vacancy draft";
+ $("cancel-edit").hidden=true;
 }
 async function loadApplications(expectedUser){
  const host=$("applications");host.replaceChildren();
@@ -133,6 +141,29 @@ async function loadJobs(expectedUser){
    card.append(safeText("span",item.status==="draft"?"Private draft":item.status==="pending_review"?"Awaiting admin review":item.status==="published"?"Published":String(item.status||"Private"),"tag"));
    card.append(safeText("span",item.employmentType||"Employment type not set","tag"));
    if(item.status==="draft"){
+    const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent="Edit draft";
+    edit.addEventListener("click",()=>{
+     if(user?.uid!==expectedUser.uid||item.status!=="draft")return;
+     editingJobId=item.id;
+     $("organisation").value=item.organisationId||"";
+     $("organisation").disabled=true;
+     $("title").value=item.title||"";
+     $("description").value=item.description||"";
+     $("country").value=item.country||"";
+     $("city").value=item.city||"";
+     $("employment").value=item.employmentType||"";
+     $("workmode").value=item.workMode||"";
+     $("category").value=item.category||"";
+     $("deadline").value=item.applicationDeadline||"";
+     $("applicationMode").value=item.applicationMode||"simple";
+     $("applyurl").value=item.applicationUrl||"";
+     $("form-heading").textContent="Edit vacancy draft";
+     $("save").textContent="Update private vacancy draft";
+     $("cancel-edit").hidden=false;
+     $("title").focus();
+     status("Editing your private draft. It remains unpublished until you submit it for review.");
+    });
+    card.append(edit);
     const submit=document.createElement("button");submit.type="button";submit.className="btn";submit.textContent="Submit for review";
     submit.addEventListener("click",async()=>{
      if(!confirm("Submit this vacancy to the EA Connection Hub review team? It will remain private until an administrator approves and publishes it."))return;
@@ -210,11 +241,17 @@ $("job-form").addEventListener("submit",async event=>{
  }
  const button=$("save");saving=true;button.disabled=true;button.textContent="Saving securely…";
  try{
-  const ref=doc(collection(db,"jobs"));
-  await setDoc(ref,{ownerUid:currentUser.uid,organisationId:org.id,organisationName:org.displayName||org.legalName,title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,applicationMode:value("applicationMode"),status:"draft",visibility:"private",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  const jobData={title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,applicationMode:value("applicationMode"),updatedAt:serverTimestamp()};
+  const wasEditing=Boolean(editingJobId);
+  if(editingJobId){
+   await updateDoc(doc(db,"jobs",editingJobId),jobData);
+  }else{
+   const ref=doc(collection(db,"jobs"));
+   await setDoc(ref,{...jobData,ownerUid:currentUser.uid,organisationId:org.id,organisationName:org.displayName||org.legalName,status:"draft",visibility:"private",createdAt:serverTimestamp()});
+  }
   if(user?.uid!==currentUser.uid)return;
-  $("job-form").reset();
-  status("Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
+  resetJobEditor();
+  status(wasEditing?"Your vacancy draft has been updated privately.":"Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
   await loadJobs(currentUser);
  }catch(error){
   console.error(error);
