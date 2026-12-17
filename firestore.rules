@@ -76,7 +76,7 @@ service cloud.firestore {
       return signedIn()
         && request.auth.token.email_verified == true
         && resource.data.ownerUid == request.auth.uid
-        && resource.data.status == "draft"
+        && resource.data.status in ["draft", "rejected"]
         && resource.data.visibility == "private"
         && ownsApprovedOrganisation(resource.data.organisationId)
         && request.resource.data.ownerUid == resource.data.ownerUid
@@ -111,6 +111,18 @@ service cloud.firestore {
         && request.resource.data.applicationUrl.size() <= 500
         && (request.resource.data.applicationUrl == "" || request.resource.data.applicationUrl.matches("^https://.{5,500}$"))
         && request.resource.data.applicationMode in ["simple", "professional"]
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validRejectedJobResubmission() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status == "rejected"
+        && resource.data.visibility == "private"
+        && ownsApprovedOrganisation(resource.data.organisationId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
+        && request.resource.data.status == "pending_review"
         && request.resource.data.updatedAt == request.time;
     }
 
@@ -151,7 +163,7 @@ service cloud.firestore {
       allow read: if isAdmin() || isPublicListing()
         || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow create: if isAdmin() || validJobDraft();
-      allow update: if isAdmin() || validJobSubmission() || validJobDraftEdit() || validEmployerJobLifecycleUpdate();
+      allow update: if isAdmin() || validJobSubmission() || validJobDraftEdit() || validRejectedJobResubmission() || validEmployerJobLifecycleUpdate();
       allow delete: if isAdmin();
     }
 
