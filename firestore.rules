@@ -283,6 +283,73 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    function isTalentProfileOwner(profileId) {
+      return signedIn()
+        && profileId is string
+        && exists(/databases/$(database)/documents/talentProfiles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/talentProfiles/$(request.auth.uid)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/talentProfiles/$(request.auth.uid)).data.publicProfileId == profileId;
+    }
+
+    function validTalentInterestCreate(interestId) {
+      let profileId = request.resource.data.profileId;
+      let employerOrgId = request.resource.data.employerOrgId;
+      let directoryPath = /databases/$(database)/documents/talentDirectory/$(profileId);
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly([
+          "profileId", "talentDisplayName", "employerOrgId", "employerOwnerUid",
+          "employerName", "message", "status", "contactShared", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "profileId", "talentDisplayName", "employerOrgId", "employerOwnerUid",
+          "employerName", "message", "status", "contactShared", "createdAt", "updatedAt"
+        ])
+        && profileId is string
+        && profileId.size() >= 16
+        && profileId.size() <= 80
+        && employerOrgId is string
+        && interestId == profileId + "__" + employerOrgId
+        && ownsApprovedEmployer(employerOrgId)
+        && request.resource.data.employerOwnerUid == request.auth.uid
+        && exists(directoryPath)
+        && get(directoryPath).data.status == "published"
+        && get(directoryPath).data.visibility == "public"
+        && request.resource.data.talentDisplayName == get(directoryPath).data.displayName
+        && request.resource.data.employerName is string
+        && request.resource.data.employerName.size() >= 2
+        && request.resource.data.employerName.size() <= 120
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 800
+        && request.resource.data.status == "pending"
+        && request.resource.data.contactShared == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validTalentInterestResponse() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && isTalentProfileOwner(resource.data.profileId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "contactShared", "contactPhone", "respondedAt", "updatedAt"
+        ])
+        && request.resource.data.status in ["accepted", "declined"]
+        && request.resource.data.respondedAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && (
+          (request.resource.data.status == "declined"
+            && request.resource.data.contactShared == false
+            && !("contactPhone" in request.resource.data))
+          ||
+          (request.resource.data.status == "accepted"
+            && request.resource.data.contactShared == true
+            && exists(/databases/$(database)/documents/privateProfiles/$(request.auth.uid))
+            && request.resource.data.contactPhone is string
+            && request.resource.data.contactPhone == get(/databases/$(database)/documents/privateProfiles/$(request.auth.uid)).data.phone)
+        );
+    }
+
     function validAgencyProfile(profileId) {
       return request.resource.data.keys().hasOnly([
         "orgId", "ownerUid", "displayName", "description", "countriesServed",
@@ -540,6 +607,19 @@ service cloud.firestore {
           && request.resource.data.reviewedBy == request.auth.uid
           && request.resource.data.reviewedAt == request.time
           && request.resource.data.updatedAt == request.time);
+      allow delete: if isAdmin();
+    }
+
+    // Employer interest requests stay private to the employer and the talent-profile owner.
+    // The worker's phone is added only after an explicit accept-and-share response.
+    match /talentInterests/{interestId} {
+      allow read: if isAdmin()
+        || (signedIn()
+          && resource.data.employerOwnerUid == request.auth.uid
+          && ownsApprovedEmployer(resource.data.employerOrgId))
+        || isTalentProfileOwner(resource.data.profileId);
+      allow create: if validTalentInterestCreate(interestId);
+      allow update: if validTalentInterestResponse();
       allow delete: if isAdmin();
     }
 
