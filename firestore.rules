@@ -30,13 +30,13 @@ service cloud.firestore {
       return request.resource.data.keys().hasOnly([
         "ownerUid", "organisationId", "organisationName", "title", "description",
         "country", "city", "employmentType", "workMode", "category",
-        "applicationDeadline", "applicationUrl", "status", "visibility",
+        "applicationDeadline", "applicationUrl", "applicationMode", "status", "visibility",
         "createdAt", "updatedAt"
       ])
       && request.resource.data.keys().hasAll([
         "ownerUid", "organisationId", "organisationName", "title", "description",
         "country", "city", "employmentType", "workMode", "category",
-        "applicationDeadline", "applicationUrl", "status", "visibility",
+        "applicationDeadline", "applicationUrl", "applicationMode", "status", "visibility",
         "createdAt", "updatedAt"
       ])
       && request.resource.data.ownerUid == request.auth.uid
@@ -64,6 +64,7 @@ service cloud.firestore {
       && request.resource.data.applicationUrl is string
       && request.resource.data.applicationUrl.size() <= 500
       && (request.resource.data.applicationUrl == "" || request.resource.data.applicationUrl.matches("^https://.{5,500}$"))
+      && request.resource.data.applicationMode in ["simple", "professional"]
       && request.resource.data.status == "draft"
       && request.resource.data.visibility == "private"
       && request.resource.data.createdAt == request.time
@@ -282,12 +283,13 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly([
           "jobId", "jobTitle", "applicantUid", "applicantName", "applicantEmail",
           "applicantPhone", "applicantCountry", "applicantCity", "workCategory", "experienceNote",
-          "employerOrgId", "coverLetter", "status", "submittedAt", "updatedAt"
+          "employerOrgId", "applicationMode", "coverLetter", "professionalSummary",
+          "experienceYears", "skills", "education", "status", "submittedAt", "updatedAt"
         ])
         && request.resource.data.keys().hasAll([
           "jobId", "jobTitle", "applicantUid", "applicantName", "applicantEmail",
           "applicantPhone", "applicantCountry", "applicantCity", "workCategory", "experienceNote",
-          "employerOrgId", "coverLetter", "status", "submittedAt", "updatedAt"
+          "employerOrgId", "applicationMode", "coverLetter", "status", "submittedAt", "updatedAt"
         ])
         && request.resource.data.applicantUid == request.auth.uid
         && request.resource.data.jobTitle is string
@@ -316,6 +318,29 @@ service cloud.firestore {
         && request.resource.data.experienceNote.size() <= 800
         && request.resource.data.coverLetter is string
         && request.resource.data.coverLetter.size() <= 3000
+        && request.resource.data.applicationMode in ["simple", "professional"]
+        && ((!("applicationMode" in job) && request.resource.data.applicationMode == "simple")
+          || (("applicationMode" in job) && request.resource.data.applicationMode == job.applicationMode))
+        && (request.resource.data.applicationMode == "simple"
+          ? (!("professionalSummary" in request.resource.data)
+            && !("experienceYears" in request.resource.data)
+            && !("skills" in request.resource.data)
+            && !("education" in request.resource.data))
+          : ("professionalSummary" in request.resource.data
+            && request.resource.data.professionalSummary is string
+            && request.resource.data.professionalSummary.size() >= 30
+            && request.resource.data.professionalSummary.size() <= 1200
+            && "skills" in request.resource.data
+            && request.resource.data.skills is string
+            && request.resource.data.skills.size() >= 2
+            && request.resource.data.skills.size() <= 800
+            && (!("experienceYears" in request.resource.data)
+              || (request.resource.data.experienceYears is int
+                && request.resource.data.experienceYears >= 0
+                && request.resource.data.experienceYears <= 50))
+            && (!("education" in request.resource.data)
+              || (request.resource.data.education is string
+                && request.resource.data.education.size() <= 500)))
         && request.resource.data.status == "submitted"
         && request.resource.data.submittedAt == request.time
         && request.resource.data.updatedAt == request.time
