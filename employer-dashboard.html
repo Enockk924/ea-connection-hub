@@ -257,7 +257,7 @@ $("job-form").addEventListener("submit",async event=>{
   console.error(error);
   if(user?.uid===currentUser.uid)status(error.code==="permission-denied"?"The database did not approve this draft. Please check that your organisation is approved and the details are complete.":"We could not save this draft right now. Please try again.",true);
  }finally{
-  saving=false;button.disabled=false;button.textContent="Save private vacancy draft";
+  saving=false;button.disabled=false;button.textContent=editingJobId?"Update private vacancy draft":"Save private vacancy draft";
  }
 });
 </script>
