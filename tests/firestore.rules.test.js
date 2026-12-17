@@ -57,6 +57,14 @@ beforeEach(async () => {
       status: "published",
       visibility: "public"
     });
+    await setDoc(doc(db, "jobs/professional-job-incomplete"), {
+      title: "Finance Officer",
+      organisationId: "org-a",
+      applicationUrl: "",
+      applicationMode: "professional",
+      status: "published",
+      visibility: "public"
+    });
     await setDoc(doc(db, "jobs/draft-job"),
       title: "Sample draft job",
       status: "draft",
@@ -329,7 +337,7 @@ describe("Firestore security rules", () => {
     await assertFails(setDoc(doc(applicantDb, "applications/user-b_apply-job"), {
       ...professional, jobId: "apply-job"
     }));
-    const incomplete = { ...professional, jobId: "professional-job", professionalSummary: "" };
+    const incomplete = { ...professional, jobId: "professional-job-incomplete", professionalSummary: "" };
     await assertFails(setDoc(doc(applicantDb, "applications/user-b_professional-job-incomplete"), incomplete));
   });
 
