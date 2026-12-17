@@ -41,7 +41,8 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 <div class="field"><label for="workmode">Work arrangement</label><select id="workmode" required><option value="">Choose arrangement</option><option value="on-site">On-site</option><option value="hybrid">Hybrid</option><option value="remote">Remote</option></select></div>
 <div class="field"><label for="category">Job category / sector</label><input id="category" maxlength="80" minlength="2" required placeholder="e.g. Finance"></div>
 <div class="field"><label for="deadline">Application deadline</label><input id="deadline" type="date" required></div>
-<div class="field wide"><label for="applyurl">Application link (optional)</label><input id="applyurl" type="url" maxlength="500" placeholder="https://your-website.example/apply"><span class="hint">Leave this blank to accept simple applications through EA Connection Hub. Hub applications do not require a CV or cover letter at this stage. If you use an external application link, clearly explain any genuine role requirements there. Never ask applicants to pay to apply.</span></div>
+<div class="field wide"><label for="applicationMode">Application type for this vacancy</label><select id="applicationMode" required><option value="simple">Simple application — no CV required</option><option value="professional">Professional application — additional work details</option></select><span class="hint">Choose Simple for house helpers, cleaners, drivers and other straightforward jobs. Choose Professional when relevant skills and work history are important. CV uploads are not available yet.</span></div>
+<div class="field wide"><label for="applyurl">External application link (optional)</label><input id="applyurl" type="url" maxlength="500" placeholder="https://your-website.example/apply"><span class="hint">Leave this blank to receive applications through EA Connection Hub using the application type selected above. If you enter an external link, applicants will apply on that external website instead. Use a secure https:// link. Never ask applicants to pay to apply.</span></div>
 </div>
 <button class="btn" id="save" type="submit">Save private vacancy draft</button>
 </form>
@@ -92,6 +93,12 @@ async function loadApplications(expectedUser){
    if(item.applicantCity||item.applicantCountry)card.append(safeText("p","Location: "+[item.applicantCity,({KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"})[item.applicantCountry]||item.applicantCountry].filter(Boolean).join(", "),"muted"));
    if(item.workCategory)card.append(safeText("p","Work sought: "+item.workCategory,"muted"));
    if(item.experienceNote)card.append(safeText("p","Experience: "+item.experienceNote,"muted"));
+   if(item.applicationMode==="professional"){
+    card.append(safeText("p","Professional summary: "+(item.professionalSummary||"Not provided"),"muted"));
+    if(item.experienceYears!==undefined)card.append(safeText("p","Years of experience: "+item.experienceYears,"muted"));
+    if(item.skills)card.append(safeText("p","Skills: "+item.skills,"muted"));
+    if(item.education)card.append(safeText("p","Education / qualifications: "+item.education,"muted"));
+   }
    if(item.coverLetter)card.append(safeText("p",item.coverLetter,"muted"));
    card.append(safeText("span",({submitted:"Submitted",reviewing:"Under review",shortlisted:"Shortlisted",interview:"Interview stage",not_selected:"Not selected"})[item.status]||"Submitted","tag"));
    const row=document.createElement("div");row.style.display="flex";row.style.gap="9px";row.style.flexWrap="wrap";row.style.alignItems="center";
@@ -204,7 +211,7 @@ $("job-form").addEventListener("submit",async event=>{
  const button=$("save");saving=true;button.disabled=true;button.textContent="Saving securely…";
  try{
   const ref=doc(collection(db,"jobs"));
-  await setDoc(ref,{ownerUid:currentUser.uid,organisationId:org.id,organisationName:org.displayName||org.legalName,title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,status:"draft",visibility:"private",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  await setDoc(ref,{ownerUid:currentUser.uid,organisationId:org.id,organisationName:org.displayName||org.legalName,title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,applicationMode:value("applicationMode"),status:"draft",visibility:"private",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
   if(user?.uid!==currentUser.uid)return;
   $("job-form").reset();
   status("Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
