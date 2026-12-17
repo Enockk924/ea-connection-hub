@@ -13,7 +13,8 @@ import {
   setDoc,
   updateDoc,
   where,
-  serverTimestamp
+  serverTimestamp,
+  Timestamp
 } from "firebase/firestore";
 import { readFile } from "node:fs/promises";
 
@@ -897,6 +898,71 @@ describe("Firestore security rules", () => {
     }));
     await assertSucceeds(getDoc(doc(visitorDb, "agencyProfiles/agency-org")));
     await assertFails(updateDoc(ref, { reviewNote: "Fake review", updatedAt: serverTimestamp() }));
+  });
+
+  it("limits employer agency mandates to one published vacancy and no candidate data", async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      const db = context.firestore();
+      await setDoc(doc(db, "organisations/employer-org"), {
+        ownerUid: "employer-owner", type: "employer", status: "approved", displayName: "Example Employer"
+      });
+      await setDoc(doc(db, "organisations/agency-org"), {
+        ownerUid: "agency-owner", type: "recruitmentAgency", status: "approved", displayName: "Example Agency"
+      });
+      await setDoc(doc(db, "agencyProfiles/agency-org"), {
+        orgId: "agency-org", ownerUid: "agency-owner", displayName: "Example Agency",
+        status: "published", visibility: "public"
+      });
+      await setDoc(doc(db, "jobs/mandated-job"), {
+        ownerUid: "employer-owner", organisationId: "employer-org",
+        title: "Office Administrator", country: "KE", status: "published", visibility: "public"
+      });
+      await setDoc(doc(db, "jobs/private-job-for-mandate"), {
+        ownerUid: "employer-owner", organisationId: "employer-org",
+        title: "Private draft", country: "KE", status: "draft", visibility: "private"
+      });
+    });
+    const employerDb = testEnv.authenticatedContext("employer-owner", { email_verified: true }).firestore();
+    const agencyDb = testEnv.authenticatedContext("agency-owner", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("other-owner", { email_verified: true }).firestore();
+    const mandate = {
+      employerOrgId: "employer-org", employerOwnerUid: "employer-owner", employerName: "Example Employer",
+      agencyOrgId: "agency-org", agencyOwnerUid: "agency-owner", agencyName: "Example Agency",
+      jobId: "mandated-job", jobTitle: "Office Administrator", country: "KE",
+      scope: "vacancy_promotion_only", candidateDataAccess: "none",
+      status: "invited", message: "Promote this published vacancy only.",
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+      expiresAt: Timestamp.fromMillis(Date.now() + 7 * 24 * 60 * 60 * 1000)
+    };
+    const ref = doc(employerDb, "agencyMandates/mandate-one");
+    await assertSucceeds(setDoc(ref, mandate));
+    await assertSucceeds(getDoc(ref));
+    await assertSucceeds(getDoc(doc(agencyDb, "agencyMandates/mandate-one")));
+    await assertFails(getDoc(doc(otherDb, "agencyMandates/mandate-one")));
+    await assertFails(setDoc(doc(employerDb, "agencyMandates/private-job-invite"), {
+      ...mandate, jobId: "private-job-for-mandate", jobTitle: "Private draft"
+    }));
+    await assertFails(setDoc(doc(employerDb, "agencyMandates/candidate-access"), {
+      ...mandate, candidateDataAccess: "all"
+    }));
+    await assertFails(updateDoc(ref, {
+      status: "accepted", acceptedAt: serverTimestamp(),
+      acceptedByUid: "employer-owner", updatedAt: serverTimestamp()
+    }));
+    const agencyRef = doc(agencyDb, "agencyMandates/mandate-one");
+    await assertSucceeds(updateDoc(agencyRef, {
+      status: "accepted", acceptedAt: serverTimestamp(),
+      acceptedByUid: "agency-owner", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(agencyRef, {
+      status: "revoked", revokedAt: serverTimestamp(),
+      revokedByUid: "agency-owner", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(ref, {
+      status: "revoked", revokedAt: serverTimestamp(),
+      revokedByUid: "employer-owner", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(getDoc(agencyRef));
   });
 
   it("keeps saved tracker records private to each signed-in account", async () => {
