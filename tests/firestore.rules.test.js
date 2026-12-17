@@ -221,6 +221,45 @@ describe("Firestore security rules", () => {
     }));
   });
 
+  it("allows employers to pause or close published vacancies and requires review to reopen", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    const publicJob = {
+      ownerUid: "user-a", organisationId: "org-a", organisationName: "Example Employer",
+      title: "Regional Operations Officer",
+      description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
+      country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
+      category: "Operations", applicationDeadline: "2027-02-28",
+      applicationUrl: "", applicationMode: "simple",
+      status: "published", visibility: "public"
+    };
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "jobs/lifecycle-published"), publicJob);
+      await setDoc(doc(context.firestore(), "jobs/lifecycle-closed"), {
+        ...publicJob, status: "closed", visibility: "private"
+      });
+    });
+    const jobRef = doc(ownerDb, "jobs/lifecycle-published");
+    await assertSucceeds(updateDoc(jobRef, {
+      status: "paused", visibility: "private", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(jobRef, {
+      status: "pending_review", visibility: "private", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(otherDb, "jobs/lifecycle-closed"), {
+      status: "pending_review", visibility: "private", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(doc(ownerDb, "jobs/lifecycle-closed"), {
+      status: "pending_review", visibility: "private", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(ownerDb, "jobs/lifecycle-closed"), {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+  });
+
   it("reserves vacancy publication and moderation decisions for trusted admins", async () => {
     const adminDb = testEnv.authenticatedContext("admin-user", { admin: true }).firestore();
     await testEnv.withSecurityRulesDisabled(async context => {
