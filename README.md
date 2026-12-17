@@ -59,7 +59,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Homepage entry point for Opportunity Intelligence and Commons photo credits/licence links.
 - [x] Production blueprint, owner revenue plan and staged release gates.
 - [x] Detailed Firestore schema contracts for all divisions, agency mandates and financial records.
-- Agency profile lifecycle: `agency-profile.html` (owner workspace), `agency-review.html` (trusted admin queue), `agency-directory.html` (published profiles only).
+- Agency profile lifecycle: `agency-profile.html` (private owner workspace), `agency-review.html` (trusted admin queue), `agency-directory.html` (safe public directory records without owner account IDs).
 - Initial agency mandate lifecycle: `agency-mandates.html` lets approved employer owners invite a reviewed agency to promote one published vacancy; agency owners can accept or decline; employers can revoke. The first release grants no access to applicant records or candidate contact data.
 
 ### Limited components and features still in development
