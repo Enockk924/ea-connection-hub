@@ -57,7 +57,7 @@ Public approved campaign summary only: `advertiserOrgId`, `campaignTitle`, `coun
 `title`, `slug`, `summary`, `body`, `authorName`, `sourceLinks[]`, `publishedAt`, `updatedAt`, `editorialStatus`, `sponsored`, `sponsorDisclosure`, `correctionNote`. Publication is restricted to trusted editorial roles; sponsored content must be clearly labelled.
 
 ### agencyProfiles/{agencyId}
-`orgId`, `displayName`, `description`, `countriesServed[]`, `sectors[]`, `specialisations[]`, `services[]`, `languages[]`, `publicContactMethod`, `verificationStatus`, `profileStatus`, `createdAt`, `updatedAt`, `publishedAt`. Public verification status must describe what was checked and when; it is not a guarantee of conduct or job placement.
+`orgId`, `ownerUid`, `displayName`, `description`, `countriesServed[]`, `sectors[]`, `specialisations[]`, `languages[]`, `websiteUrl`, `contactUrl`, `status` (`draft`, `pending_review`, `published`, `rejected`), `visibility` (private until approved, then public), optional `reviewNote`, `reviewedAt`, `reviewedBy`, `createdAt`, `updatedAt`. The approved recruitment-agency owner may edit private drafts or rejected profiles and submit them for review. Only trusted administrators may publish or reject profiles. The public directory exposes published public profiles only. Hub review is not government certification or a guarantee of conduct or placement.
 
 ## Private workflow records
 
