@@ -57,6 +57,12 @@ beforeEach(async () => {
       status: "published",
       visibility: "public"
     });
+    await setDoc(doc(db, "jobs/legacy-apply-job"), {
+      title: "Finance Officer",
+      organisationId: "org-a",
+      status: "published",
+      visibility: "public"
+    });
     await setDoc(doc(db, "jobs/professional-job-incomplete"), {
       title: "Finance Officer",
       organisationId: "org-a",
@@ -316,6 +322,34 @@ describe("Firestore security rules", () => {
     await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
       status: "shortlisted", updatedAt: serverTimestamp()
     }));
+  });
+
+  it("allows simple applications to legacy vacancies without application mode or application URL fields", async () => {
+    const applicantDb = testEnv.authenticatedContext("user-b", {
+      email: "applicant@example.com", email_verified: true
+    }).firestore();
+    const legacyApplication = {
+      jobId: "legacy-apply-job",
+      jobTitle: "Finance Officer",
+      applicantUid: "user-b",
+      applicantName: "Applicant Example",
+      applicantEmail: "applicant@example.com",
+      applicantPhone: "+254700000000",
+      applicantCountry: "KE",
+      applicantCity: "Nairobi",
+      workCategory: "House helper",
+      experienceNote: "",
+      employerOrgId: "org-a",
+      applicationMode: "simple",
+      coverLetter: "",
+      status: "submitted",
+      submittedAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    await assertSucceeds(setDoc(
+      doc(applicantDb, "applications/user-b_legacy-apply-job"),
+      legacyApplication
+    ));
   });
 
   it("allows professional applications only when the vacancy requests them", async () => {
