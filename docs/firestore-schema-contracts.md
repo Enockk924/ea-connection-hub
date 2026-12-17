@@ -128,3 +128,18 @@ For every collection, test:
 10. Duplicate payment webhook and refund reconciliation.
 
 **Release gate:** Do not relax the current deny-by-default production rules based only on this document. Implement backend validation, rules and emulator tests first; then review and deploy deliberately.
+
+
+## Private saved opportunity tracker
+
+Collection path: `users/{userId}/savedTracker/{itemId}`
+
+- Purpose: sync a user's saved public job and opportunity references, private progress stage and short personal notes across signed-in devices.
+- Ownership: only the authenticated user whose UID matches `{userId}` may read, create, update or delete records in this subcollection. The parent `users/{userId}` document remains admin-write-only; this does not grant access to other account records.
+- Allowed fields: `category`, `title`, `provider`, `country`, `deadline`, `stage`, `notes`, `detailUrl`, `applicationUrl`, `savedAt`, `updatedAt`.
+- Allowed stages: `Saved`, `Preparing`, `Applied`, `Interview / Follow-up`, `Outcome received`, `Closed / No longer pursuing`.
+- Limits: title 300 characters; notes 2,000; category 80; provider 200; country 100; HTTPS-only optional links; no extra fields.
+- `updatedAt` must be a server timestamp. Listing content is a snapshot for the user's convenience, not an authoritative copy of the public listing.
+- The tracker is not an official application record and does not change an employer's application status. Users who are signed out retain the browser-only tracker. Existing device entries are migrated into the first successfully synced account; subsequent local tracker storage is separated by account UID to avoid exposing one account's entries to another account on a shared device.
+- Never store passwords, PINs, identity numbers, confidential documents or sensitive applicant records in tracker notes.
+
