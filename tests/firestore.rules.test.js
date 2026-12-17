@@ -310,6 +310,29 @@ describe("Firestore security rules", () => {
     }));
   });
 
+  it("allows professional applications only when the vacancy requests them", async () => {
+    const applicantDb = testEnv.authenticatedContext("user-b", {
+      email: "applicant@example.com", email_verified: true
+    }).firestore();
+    const professional = {
+      jobId: "professional-job", jobTitle: "Finance Officer", applicantUid: "user-b",
+      applicantName: "Applicant Example", applicantEmail: "applicant@example.com",
+      applicantPhone: "+254700000000", applicantCountry: "KE", applicantCity: "Nairobi",
+      workCategory: "Finance", experienceNote: "",
+      employerOrgId: "org-a", applicationMode: "professional",
+      professionalSummary: "Experienced finance assistant with practical accounting experience.",
+      skills: "bookkeeping, Excel, reconciliation", experienceYears: 3,
+      education: "Diploma in accounting", coverLetter: "", status: "submitted",
+      submittedAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    await assertSucceeds(setDoc(doc(applicantDb, "applications/user-b_professional-job"), professional));
+    await assertFails(setDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      ...professional, jobId: "apply-job"
+    }));
+    const incomplete = { ...professional, jobId: "professional-job", professionalSummary: "" };
+    await assertFails(setDoc(doc(applicantDb, "applications/user-b_professional-job-incomplete"), incomplete));
+  });
+
   it("rejects unverified applicants, private jobs, external application routes and forged fields", async () => {
     const unverifiedDb = testEnv.authenticatedContext("user-b", {
       email: "applicant@example.com", email_verified: false
