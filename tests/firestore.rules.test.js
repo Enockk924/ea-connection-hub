@@ -905,6 +905,11 @@ describe("Firestore security rules", () => {
       preferredCountries: ["KE"], availability: "immediately", status: "published", visibility: "public"
     }));
     await assertSucceeds(getDoc(doc(visitorDb, "talentDirectory/random-public-profile-identifier")));
+    await assertSucceeds(updateDoc(ref, {
+      summary: "Updated profile awaiting a second moderation review.",
+      status: "pending_review", visibility: "private", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(getDoc(doc(visitorDb, "talentDirectory/random-public-profile-identifier")));
     const batch = writeBatch(ownerDb);
     batch.delete(doc(ownerDb, "talentDirectory/random-public-profile-identifier"));
     batch.update(ref, {
