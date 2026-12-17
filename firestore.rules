@@ -118,6 +118,7 @@ service cloud.firestore {
         && resource.data.agencyOwnerUid == request.auth.uid
         && ownsApprovedAgencyWithPublicProfile(resource.data.agencyOrgId)
         && resource.data.status == "invited"
+        && resource.data.expiresAt > request.time
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           "status", "updatedAt", "acceptedAt", "acceptedByUid", "declinedAt", "declinedByUid"
         ])
