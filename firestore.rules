@@ -347,6 +347,48 @@ service cloud.firestore {
     match /users/{userId} {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == userId);
       allow write: if isAdmin();
+
+      // Each account owns its own private saved-opportunity tracker.
+      match /savedTracker/{itemId} {
+        function validSavedTrackerItem() {
+          return request.resource.data.keys().hasOnly([
+            "category", "title", "provider", "country", "deadline",
+            "stage", "notes", "detailUrl", "applicationUrl", "savedAt", "updatedAt"
+          ])
+          && request.resource.data.keys().hasAll([
+            "category", "title", "provider", "country", "deadline",
+            "stage", "notes", "detailUrl", "applicationUrl", "savedAt", "updatedAt"
+          ])
+          && request.resource.data.category is string
+          && request.resource.data.category.size() <= 80
+          && request.resource.data.title is string
+          && request.resource.data.title.size() >= 1
+          && request.resource.data.title.size() <= 300
+          && request.resource.data.provider is string
+          && request.resource.data.provider.size() <= 200
+          && request.resource.data.country is string
+          && request.resource.data.country.size() <= 100
+          && request.resource.data.deadline is string
+          && request.resource.data.deadline.size() <= 40
+          && request.resource.data.stage in ["Saved", "Preparing", "Applied", "Interview / Follow-up", "Outcome received", "Closed / No longer pursuing"]
+          && request.resource.data.notes is string
+          && request.resource.data.notes.size() <= 2000
+          && request.resource.data.detailUrl is string
+          && request.resource.data.detailUrl.size() <= 1000
+          && (request.resource.data.detailUrl == "" || request.resource.data.detailUrl.matches("^https://.{5,995}$"))
+          && request.resource.data.applicationUrl is string
+          && request.resource.data.applicationUrl.size() <= 1000
+          && (request.resource.data.applicationUrl == "" || request.resource.data.applicationUrl.matches("^https://.{5,995}$"))
+          && request.resource.data.savedAt is string
+          && request.resource.data.savedAt.size() <= 40
+          && request.resource.data.updatedAt == request.time;
+        }
+        allow read: if signedIn() && request.auth.uid == userId;
+        allow create, update: if signedIn() && request.auth.uid == userId
+          && itemId.size() > 0 && itemId.size() <= 240
+          && validSavedTrackerItem();
+        allow delete: if signedIn() && request.auth.uid == userId;
+      }
     }
 
     function validApplicationSubmission(applicationId) {
