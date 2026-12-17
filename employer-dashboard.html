@@ -97,6 +97,25 @@ function validCalendarDate(value){
  const date=new Date(Date.UTC(year,month-1,day));
  return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day;
 }
+function vacancyReadiness(item){
+ const today=new Date().toISOString().slice(0,10);
+ let secureUrl=!item.applicationUrl;
+ if(item.applicationUrl){
+  try{secureUrl=new URL(item.applicationUrl).protocol==="https:";}catch{secureUrl=false;}
+ }
+ const checks=[
+  ["Job title",typeof item.title==="string"&&item.title.trim().length>=5],
+  ["Job description",typeof item.description==="string"&&item.description.trim().length>=30],
+  ["Country",["KE","UG","TZ","RW","BI","SS"].includes(item.country)],
+  ["Town or city",typeof item.city==="string"&&item.city.trim().length>=2],
+  ["Employment type",["full-time","part-time","contract","temporary","internship","volunteer"].includes(item.employmentType)],
+  ["Work arrangement",["on-site","hybrid","remote"].includes(item.workMode)],
+  ["Job category",typeof item.category==="string"&&item.category.trim().length>=2],
+  ["Application deadline",validCalendarDate(item.applicationDeadline)&&item.applicationDeadline>=today],
+  ["Application route",secureUrl]
+ ];
+ return {checks,complete:checks.filter(([,ok])=>ok).length,ready:checks.every(([,ok])=>ok)};
+}
 function resetJobEditor(){
  editingJobId=null;
  $("job-form").reset();
@@ -280,6 +299,27 @@ async function loadJobs(expectedUser){
    previewBody.append(safeText("p",item.applicationMode==="professional"?"Application type: Professional — additional work details":"Application type: Simple — no CV required","muted"));
    preview.append(previewBody);
    card.append(preview);
+   if(item.status==="draft"){
+    const readiness=vacancyReadiness(item);
+    const checklist=document.createElement("details");
+    checklist.style.margin="10px 0";
+    const checklistTitle=safeText("summary","Submission readiness: "+readiness.complete+"/"+readiness.checks.length+" complete");
+    checklistTitle.style.cursor="pointer";
+    checklistTitle.style.fontWeight="800";
+    checklistTitle.style.color=readiness.ready?"var(--green)":"#8a5a16";
+    checklist.append(checklistTitle);
+    const checklistItems=document.createElement("ul");
+    checklistItems.style.paddingLeft="22px";
+    checklistItems.style.margin="8px 0";
+    for(const [label,ok] of readiness.checks){
+     const entry=safeText("li",(ok?"✓ ":"Needs attention: ")+label);
+     entry.style.color=ok?"var(--green)":"#8a5a16";
+     checklistItems.append(entry);
+    }
+    checklist.append(checklistItems);
+    checklist.append(safeText("p",readiness.ready?"All basic submission checks are complete. The review team will still independently check the vacancy before publication.":"Complete the items above before submitting. These checks do not guarantee approval.","muted"));
+    card.append(checklist);
+   }
    const applicantCount=applicationCounts.get(item.id)||{total:0,submitted:0,reviewing:0,shortlisted:0,interview:0,not_selected:0};
    const applicantSummary=document.createElement("p");
    applicantSummary.className="muted";
@@ -309,8 +349,13 @@ async function loadJobs(expectedUser){
      status("Editing your private draft. It remains unpublished until you submit it for review.");
     });
     card.append(edit);
+    const readiness=vacancyReadiness(item);
     const submit=document.createElement("button");submit.type="button";submit.className="btn";submit.textContent="Submit for review";
+    submit.disabled=!readiness.ready;
+    if(!readiness.ready)submit.title="Complete the submission readiness checklist first.";
     submit.addEventListener("click",async()=>{
+     const latestReadiness=vacancyReadiness(item);
+     if(!latestReadiness.ready){status("Please complete all "+latestReadiness.checks.length+" submission checks before sending this vacancy for review.",true);return;}
      if(!confirm("Submit this vacancy to the EA Connection Hub review team? It will remain private until an administrator approves and publishes it."))return;
      submit.disabled=true;submit.textContent="Submitting…";
      try{
