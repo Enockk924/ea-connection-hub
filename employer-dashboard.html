@@ -23,6 +23,7 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 .application-card:last-child{border-bottom:0}
 .application-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
 .application-card h3{margin:0;font-size:16px}
+.contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.contact-actions a{font-size:12px;padding:8px 13px}
 @media(max-width:520px){.app-tools .fields{grid-template-columns:1fr}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start;flex-direction:column}}
 </style>
@@ -147,8 +148,19 @@ async function loadApplications(expectedUser){
      const details=document.createElement("details");details.className="applicant-details";
      const detailsSummary=safeText("summary","View full application details");detailsSummary.style.cursor="pointer";detailsSummary.style.fontWeight="800";detailsSummary.style.color="var(--green)";detailsSummary.style.margin="8px 0";
      details.append(detailsSummary);
-     details.append(safeText("p",item.applicantEmail||"Email not available","muted"));
-     if(item.applicantPhone)details.append(safeText("p","Phone: "+item.applicantPhone,"muted"));
+     const contactActions=document.createElement("div");contactActions.className="contact-actions";
+     const applicantEmail=typeof item.applicantEmail==="string"?item.applicantEmail.trim():"";
+     if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(applicantEmail)){
+      const emailLink=document.createElement("a");emailLink.className="btn secondary";emailLink.href="mailto:"+applicantEmail;emailLink.textContent="Email applicant";contactActions.append(emailLink);
+     }
+     const applicantPhone=typeof item.applicantPhone==="string"?item.applicantPhone.trim():"";
+     const dialablePhone=applicantPhone.replace(/[\s().-]/g,"");
+     if(/^\+?[1-9]\d{7,14}$/.test(dialablePhone)){
+      const phoneLink=document.createElement("a");phoneLink.className="btn secondary";phoneLink.href="tel:"+dialablePhone;phoneLink.textContent="Call applicant";contactActions.append(phoneLink);
+     }
+     if(contactActions.childElementCount)details.append(contactActions);
+     details.append(safeText("p",applicantEmail||"Email not available","muted"));
+     if(applicantPhone)details.append(safeText("p","Phone: "+applicantPhone,"muted"));
      if(item.applicantCity||item.applicantCountry)details.append(safeText("p","Location: "+[item.applicantCity,countries[item.applicantCountry]||item.applicantCountry].filter(Boolean).join(", "),"muted"));
      if(item.workCategory)details.append(safeText("p","Work sought: "+item.workCategory,"muted"));
      if(item.experienceNote)details.append(safeText("p","Experience: "+item.experienceNote,"muted"));
