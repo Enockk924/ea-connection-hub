@@ -215,6 +215,20 @@ async function loadJobs(expectedUser){
   if(user?.uid!==expectedUser.uid)return;
   if(snap.empty){host.append(safeText("div","No vacancy drafts yet. Your first saved draft will appear here.","empty"));return;}
   const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt?.seconds||0)-(a.updatedAt?.seconds||0));
+  const applicationCounts=new Map();
+  await Promise.all(organisations.map(async org=>{
+   const applicationSnap=await getDocs(query(collection(db,"applications"),where("employerOrgId","==",org.id)));
+   for(const application of applicationSnap.docs){
+    const data=application.data(),jobId=data.jobId;
+    if(!jobId)continue;
+    const count=applicationCounts.get(jobId)||{total:0,submitted:0,reviewing:0,shortlisted:0,interview:0,not_selected:0};
+    count.total++;
+    const stage=data.status||"submitted";
+    if(Object.prototype.hasOwnProperty.call(count,stage))count[stage]++;
+    applicationCounts.set(jobId,count);
+   }
+  }));
+  if(user?.uid!==expectedUser.uid)return;
   for(const item of items){
    const card=document.createElement("article");card.className="job";
    card.append(safeText("h3",item.title||"Untitled vacancy"));
@@ -222,6 +236,11 @@ async function loadJobs(expectedUser){
    const statusLabels={draft:"Private draft",pending_review:"Awaiting admin review",published:"Published",paused:"Paused — hidden from job seekers",closed:"Closed — hidden from job seekers"};
    card.append(safeText("span",statusLabels[item.status]||String(item.status||"Private"),"tag"));
    card.append(safeText("span",item.employmentType||"Employment type not set","tag"));
+   const applicantCount=applicationCounts.get(item.id)||{total:0,submitted:0,reviewing:0,shortlisted:0,interview:0,not_selected:0};
+   const applicantSummary=document.createElement("p");
+   applicantSummary.className="muted";
+   applicantSummary.textContent=applicantCount.total+" application"+(applicantCount.total===1?"":"s")+" · "+applicantCount.submitted+" new · "+applicantCount.reviewing+" under review · "+applicantCount.shortlisted+" shortlisted · "+applicantCount.interview+" interview · "+applicantCount.not_selected+" not selected";
+   card.append(applicantSummary);
    if(item.status==="draft"){
     const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent="Edit draft";
     edit.addEventListener("click",()=>{
