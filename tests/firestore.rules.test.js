@@ -65,7 +65,7 @@ beforeEach(async () => {
       status: "published",
       visibility: "public"
     });
-    await setDoc(doc(db, "jobs/draft-job"),
+    await setDoc(doc(db, "jobs/draft-job"), {
       title: "Sample draft job",
       status: "draft",
       visibility: "public"
