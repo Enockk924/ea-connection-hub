@@ -49,7 +49,7 @@ async function loadJob(){
  job=snap.data();job.applicationMode=job.applicationMode==="professional"?"professional":"simple";if(job.status!=="published"||job.visibility!=="public")throw new Error("This vacancy is not currently open to the public.");
  const deadline=safeDate(job.applicationDeadline);if(deadline&&deadline.getTime()<Date.now())throw new Error("The application deadline has passed. This vacancy is no longer accepting applications through the Hub.");
  if(validHttps(job.applicationUrl||""))throw new Error("This employer uses an external application route. Use the official application link on the vacancy details page.");
- if(job.applicationUrl!=="")throw new Error("This vacancy does not have a valid internal application route yet.");
+ if((job.applicationUrl||"")!=="")throw new Error("This vacancy does not have a valid internal application route yet.");
  if(!job.organisationId)throw new Error("This vacancy is missing its approved hiring-organisation reference.");
  $("job-title").textContent=job.title||"Job application";
  $("job-meta").textContent=[job.organisationName,job.city,job.country,job.employmentType,job.applicationMode==="professional"?"Professional application":"Simple application"].filter(Boolean).join(" · ");
