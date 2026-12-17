@@ -149,3 +149,9 @@ Collection path: `users/{userId}/savedTracker/{itemId}`
 - The tracker is not an official application record and does not change an employer's application status. Users who are signed out retain the browser-only tracker. Existing device entries are migrated into the first successfully synced account; subsequent local tracker storage is separated by account UID to avoid exposing one account's entries to another account on a shared device.
 - Never store passwords, PINs, identity numbers, confidential documents or sensitive applicant records in tracker notes.
 
+
+## Employer-to-worker talent interest requests
+
+### talentInterests/{profileId}__{employerOrgId}
+
+Private, one-request-per-employer-per-public-profile record. Fields: `profileId`, `talentDisplayName`, `employerOrgId`, `employerOwnerUid`, `employerName`, optional `message`, `status` (`pending`, `accepted`, `declined`), `contactShared`, optional `contactPhone`, `createdAt`, `updatedAt`, and `respondedAt`. Only the verified owner of the approved employer organisation and the owner of the matching talent profile can read it. Only the employer owner can create a request for a currently published public talent profile. The talent owner alone can accept or decline. Acceptance in this initial workflow is an explicit accept-and-share action: the phone number is copied from the owner's private applicant profile into the private interest record, after which only that employer and the talent owner can read it. Declining never adds contact details. Employers cannot edit responses, and public directory documents remain free of owner UIDs and contact details. Duplicate requests by the same employer for the same profile are prevented by the deterministic document ID. No CV, email address, exact location or identity data is shared through this workflow.
