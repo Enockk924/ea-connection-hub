@@ -61,6 +61,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Detailed Firestore schema contracts for all divisions, agency mandates and financial records.
 - Agency profile lifecycle: `agency-profile.html` (private owner workspace), `agency-review.html` (trusted admin queue), `agency-directory.html` (safe public directory records without owner account IDs).
 - Initial agency mandate lifecycle: `agency-mandates.html` lets approved employer owners invite a reviewed agency to promote one published vacancy; agency owners can accept or decline; employers can revoke. The first release grants no access to applicant records or candidate contact data.
+- Talent profile lifecycle: `talent-profile.html` (private owner workspace), `talent-review.html` (trusted moderation queue), and `talentDirectory` (safe public records). Public profiles require explicit consent and can be withdrawn; contact details and CVs are not published.
 
 ### Limited components and features still in development
 
