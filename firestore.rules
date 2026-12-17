@@ -348,7 +348,7 @@ service cloud.firestore {
         && exists(jobPath)
         && job.status == "published"
         && job.visibility == "public"
-        && job.applicationUrl == ""
+        && (!("applicationUrl" in job) || job.applicationUrl == "")
         && job.organisationId == request.resource.data.employerOrgId
         && exists(organisationPath)
         && organisation.ownerUid is string
