@@ -59,6 +59,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Homepage entry point for Opportunity Intelligence and Commons photo credits/licence links.
 - [x] Production blueprint, owner revenue plan and staged release gates.
 - [x] Detailed Firestore schema contracts for all divisions, agency mandates and financial records.
+- Agency profile lifecycle: `agency-profile.html` (owner workspace), `agency-review.html` (trusted admin queue), `agency-directory.html` (published profiles only).
 
 ### Limited components and features still in development
 
@@ -68,7 +69,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [ ] Live opportunity-to-profile matching and evidence-based skills-gap guidance.
 - [ ] Complete role-specific dashboards and profile workflows.
 - [ ] Applicant workflow first implementation added: public job detail routing, verified one-per-job applications, private applicant tracker and employer-only review statuses. Security tests have been added; deployment and end-to-end verification are still pending.
-- [ ] Agency approval, public directory, agency workspace and employer mandates.
+- [x] Approved recruitment agencies can create private public-profile drafts, submit them for trusted review, and appear in a public directory only after publication. Employer-authorised agency mandates remain in development.
 - [ ] Talent discovery with private-data protections.
 - [ ] Vehicle listings, rental enquiries and confirmed booking workflow.
 - [ ] Vehicle advertising campaign workflow.
