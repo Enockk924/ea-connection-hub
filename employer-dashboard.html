@@ -144,18 +144,22 @@ async function loadApplications(expectedUser){
      if(item.applicationMode==="professional")meta.append(safeText("span","Professional application","tag"));
      if(item.submittedAt?.toDate){const date=item.submittedAt.toDate();meta.append(safeText("span","Applied "+date.toLocaleDateString(),"tag"));}
      card.append(meta);
-     card.append(safeText("p",item.applicantEmail||"Email not available","muted"));
-     if(item.applicantPhone)card.append(safeText("p","Phone: "+item.applicantPhone,"muted"));
-     if(item.applicantCity||item.applicantCountry)card.append(safeText("p","Location: "+[item.applicantCity,countries[item.applicantCountry]||item.applicantCountry].filter(Boolean).join(", "),"muted"));
-     if(item.workCategory)card.append(safeText("p","Work sought: "+item.workCategory,"muted"));
-     if(item.experienceNote)card.append(safeText("p","Experience: "+item.experienceNote,"muted"));
+     const details=document.createElement("details");details.className="applicant-details";
+     const detailsSummary=safeText("summary","View full application details");detailsSummary.style.cursor="pointer";detailsSummary.style.fontWeight="800";detailsSummary.style.color="var(--green)";detailsSummary.style.margin="8px 0";
+     details.append(detailsSummary);
+     details.append(safeText("p",item.applicantEmail||"Email not available","muted"));
+     if(item.applicantPhone)details.append(safeText("p","Phone: "+item.applicantPhone,"muted"));
+     if(item.applicantCity||item.applicantCountry)details.append(safeText("p","Location: "+[item.applicantCity,countries[item.applicantCountry]||item.applicantCountry].filter(Boolean).join(", "),"muted"));
+     if(item.workCategory)details.append(safeText("p","Work sought: "+item.workCategory,"muted"));
+     if(item.experienceNote)details.append(safeText("p","Experience: "+item.experienceNote,"muted"));
      if(item.applicationMode==="professional"){
-      card.append(safeText("p","Professional summary: "+(item.professionalSummary||"Not provided"),"muted"));
-      if(item.experienceYears!==undefined)card.append(safeText("p","Years of experience: "+item.experienceYears,"muted"));
-      if(item.skills)card.append(safeText("p","Skills: "+item.skills,"muted"));
-      if(item.education)card.append(safeText("p","Education / qualifications: "+item.education,"muted"));
+      details.append(safeText("p","Professional summary: "+(item.professionalSummary||"Not provided"),"muted"));
+      if(item.experienceYears!==undefined)details.append(safeText("p","Years of experience: "+item.experienceYears,"muted"));
+      if(item.skills)details.append(safeText("p","Skills: "+item.skills,"muted"));
+      if(item.education)details.append(safeText("p","Education / qualifications: "+item.education,"muted"));
      }
-     if(item.coverLetter)card.append(safeText("p",item.coverLetter,"muted"));
+     if(item.coverLetter)details.append(safeText("p",item.coverLetter,"muted"));
+     card.append(details);
      const row=document.createElement("div");row.style.display="flex";row.style.gap="9px";row.style.flexWrap="wrap";row.style.alignItems="center";
      const select=document.createElement("select");select.setAttribute("aria-label","Application status for "+(item.applicantName||"applicant"));
      const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Change application status…";placeholder.disabled=true;select.append(placeholder);
