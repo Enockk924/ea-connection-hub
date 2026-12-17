@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "firestore.rules"
+      - "firestore.indexes.json"
       - "firebase.json"
       - "package.json"
       - "tests/**"
@@ -51,4 +52,4 @@ jobs:
       - name: Install Firebase CLI
         run: npm install --global firebase-tools
       - name: Deploy tested Firestore rules
-        run: firebase deploy --only firestore:rules --project ea-connection-hub --non-interactive
+        run: firebase deploy --only firestore:rules,firestore:indexes --project ea-connection-hub --non-interactive
