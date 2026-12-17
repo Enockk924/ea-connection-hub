@@ -431,9 +431,19 @@ service cloud.firestore {
 
     function validEmployerApplicationUpdate() {
       return ownsApplicationOrganisation()
+        && request.auth.token.email_verified == true
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
-        && request.resource.data.status in ["reviewing", "shortlisted", "interview", "not_selected"]
-        && request.resource.data.updatedAt == request.time;
+        && request.resource.data.updatedAt == request.time
+        && (
+          (resource.data.status == "submitted"
+            && request.resource.data.status in ["reviewing", "shortlisted", "not_selected"])
+          || (resource.data.status == "reviewing"
+            && request.resource.data.status in ["shortlisted", "interview", "not_selected"])
+          || (resource.data.status == "shortlisted"
+            && request.resource.data.status in ["interview", "not_selected"])
+          || (resource.data.status == "interview"
+            && request.resource.data.status == "not_selected")
+        );
     }
 
     // Private applicant profiles: only the verified owner and trusted admins can read.
