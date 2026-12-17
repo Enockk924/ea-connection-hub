@@ -157,6 +157,7 @@ async function loadApplications(expectedUser){
      const dialablePhone=applicantPhone.replace(/[\s().-]/g,"");
      if(/^\+?[1-9]\d{7,14}$/.test(dialablePhone)){
       const phoneLink=document.createElement("a");phoneLink.className="btn secondary";phoneLink.href="tel:"+dialablePhone;phoneLink.textContent="Call applicant";contactActions.append(phoneLink);
+      const whatsappLink=document.createElement("a");whatsappLink.className="btn secondary";whatsappLink.href="https://wa.me/"+dialablePhone.replace(/^\\+/,"");whatsappLink.target="_blank";whatsappLink.rel="noopener noreferrer";whatsappLink.textContent="WhatsApp applicant";contactActions.append(whatsappLink);
      }
      if(contactActions.childElementCount)details.append(contactActions);
      details.append(safeText("p",applicantEmail||"Email not available","muted"));
