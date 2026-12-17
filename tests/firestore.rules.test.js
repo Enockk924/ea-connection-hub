@@ -896,7 +896,15 @@ describe("Firestore security rules", () => {
       status: "published", visibility: "public", reviewNote: "Agency identity and public profile checked.",
       reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin", updatedAt: serverTimestamp()
     }));
-    await assertSucceeds(getDoc(doc(visitorDb, "agencyProfiles/agency-org")));
+    await assertFails(getDoc(doc(visitorDb, "agencyProfiles/agency-org")));
+    await assertSucceeds(setDoc(doc(adminDb, "agencyDirectory/agency-org"), {
+      orgId: "agency-org", displayName: "Regional Talent Partners",
+      description: "A recruitment agency supporting employers and candidates across selected East African markets.",
+      countriesServed: ["KE", "UG"], sectors: ["Hospitality"], specialisations: ["Permanent recruitment"],
+      languages: ["English"], websiteUrl: "https://example.org", contactUrl: "https://example.org/contact",
+      status: "published", visibility: "public"
+    }));
+    await assertSucceeds(getDoc(doc(visitorDb, "agencyDirectory/agency-org")));
     await assertFails(updateDoc(ref, { reviewNote: "Fake review", updatedAt: serverTimestamp() }));
   });
 
@@ -913,6 +921,9 @@ describe("Firestore security rules", () => {
         orgId: "agency-org", ownerUid: "agency-owner", displayName: "Example Agency",
         status: "published", visibility: "public"
       });
+      await setDoc(doc(db, "agencyDirectory/agency-org"), {
+        orgId: "agency-org", displayName: "Example Agency", status: "published", visibility: "public"
+      });
       await setDoc(doc(db, "jobs/mandated-job"), {
         ownerUid: "employer-owner", organisationId: "employer-org",
         title: "Office Administrator", country: "KE", status: "published", visibility: "public"
@@ -927,7 +938,7 @@ describe("Firestore security rules", () => {
     const otherDb = testEnv.authenticatedContext("other-owner", { email_verified: true }).firestore();
     const mandate = {
       employerOrgId: "employer-org", employerOwnerUid: "employer-owner", employerName: "Example Employer",
-      agencyOrgId: "agency-org", agencyOwnerUid: "agency-owner", agencyName: "Example Agency",
+      agencyOrgId: "agency-org", agencyName: "Example Agency",
       jobId: "mandated-job", jobTitle: "Office Administrator", country: "KE",
       scope: "vacancy_promotion_only", candidateDataAccess: "none",
       status: "invited", message: "Promote this published vacancy only.",
