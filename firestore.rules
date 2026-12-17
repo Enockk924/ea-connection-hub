@@ -58,7 +58,7 @@ service cloud.firestore {
       && request.resource.data.countriesServed is list
       && request.resource.data.countriesServed.size() >= 1
       && request.resource.data.countriesServed.size() <= 6
-      && request.resource.data.countriesServed.hasOnly(["KE", "UG", "TZ", "RW", "BI", "SS"])
+      && request.resource.data.countriesServed.toSet().hasOnly(["KE", "UG", "TZ", "RW", "BI", "SS"])
       && request.resource.data.sectors is list
       && request.resource.data.sectors.size() <= 12
       && request.resource.data.specialisations is list
@@ -382,8 +382,7 @@ service cloud.firestore {
         || (signedIn() && resource.data.ownerUid == request.auth.uid)
         || (resource.data.status == "published" && resource.data.visibility == "public");
       allow create: if validAgencyProfile(agencyId);
-      allow update: if isAdmin()
-        || validAgencyProfileEdit(agencyId)
+      allow update: if validAgencyProfileEdit(agencyId)
         || validAgencyProfileSubmission(agencyId)
         || (isAdmin()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
