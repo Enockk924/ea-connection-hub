@@ -114,6 +114,27 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    function validEmployerJobLifecycleUpdate() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.ownerUid == request.auth.uid
+        && ownsApprovedOrganisation(resource.data.organisationId)
+        && resource.data.status in ["published", "paused", "closed"]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "visibility", "updatedAt"
+        ])
+        && request.resource.data.visibility == "private"
+        && request.resource.data.updatedAt == request.time
+        && (
+          (resource.data.status == "published"
+            && request.resource.data.status in ["paused", "closed"])
+          || (resource.data.status == "paused"
+            && request.resource.data.status in ["closed", "pending_review"])
+          || (resource.data.status == "closed"
+            && request.resource.data.status == "pending_review")
+        );
+    }
+
     function validJobSubmission() {
       return signedIn()
         && request.auth.token.email_verified == true
@@ -130,7 +151,7 @@ service cloud.firestore {
       allow read: if isAdmin() || isPublicListing()
         || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow create: if isAdmin() || validJobDraft();
-      allow update: if isAdmin() || validJobSubmission() || validJobDraftEdit();
+      allow update: if isAdmin() || validJobSubmission() || validJobDraftEdit() || validEmployerJobLifecycleUpdate();
       allow delete: if isAdmin();
     }
 
