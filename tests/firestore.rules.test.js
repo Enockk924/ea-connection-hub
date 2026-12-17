@@ -192,6 +192,45 @@ describe("Firestore security rules", () => {
     }));
   });
 
+  it("lets only the verified owner correct a rejected private vacancy and resubmit it for review", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "jobs/rejected-correction"), {
+        ownerUid: "user-a", organisationId: "org-a", organisationName: "Example Employer",
+        title: "Regional Operations Officer",
+        description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
+        country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
+        category: "Operations", applicationDeadline: "2027-02-28",
+        applicationUrl: "https://example.org/apply", applicationMode: "simple",
+        status: "rejected", visibility: "private",
+        reviewNote: "Incomplete vacancy details: add a clear list of responsibilities.",
+        reviewedBy: "trusted-admin", reviewedAt: new Date(),
+        createdAt: new Date(), updatedAt: new Date()
+      });
+    });
+    const jobRef = doc(ownerDb, "jobs/rejected-correction");
+    await assertSucceeds(updateDoc(jobRef, {
+      description: "Coordinate daily operations, support regional teams, maintain service standards and prepare weekly reports.",
+      updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(otherDb, "jobs/rejected-correction"), {
+      title: "Take over this vacancy", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      reviewNote: "Erase the review team's feedback", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(jobRef, {
+      status: "pending_review", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+  });
+
   it("allows verified approved employers to submit drafts for review but never publish them", async () => {
     const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
     const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
