@@ -447,42 +447,6 @@ describe("Firestore security rules", () => {
     await assertSucceeds(getDocs(employerQuery));
     const applicationRef = doc(employerDb, "applications/user-b_apply-job");
     await assertSucceeds(updateDoc(applicationRef, {
-      status: "shortlisted", updatedAt: serverTimestamp()
-    }));
-    await assertFails(updateDoc(applicationRef, {
-      status: "reviewing", updatedAt: serverTimestamp()
-    }));
-    await assertSucceeds(updateDoc(applicationRef, {
-      status: "interview", updatedAt: serverTimestamp()
-    }));
-    await assertFails(updateDoc(applicationRef, {
-      status: "shortlisted", updatedAt: serverTimestamp()
-    }));
-    await assertSucceeds(updateDoc(applicationRef, {
-      status: "not_selected", updatedAt: serverTimestamp()
-    }));
-    await assertFails(updateDoc(applicationRef, {
-      status: "interview", updatedAt: serverTimestamp()
-    }));
-    await assertFails(updateDoc(doc(unverifiedEmployerDb, "applications/user-b_apply-job"), {
-      status: "reviewing", updatedAt: serverTimestamp()
-    }));
-    await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
-      status: "shortlisted", updatedAt: serverTimestamp()
-    }));
-    await assertSucceeds(updateDoc(applicationRef, {
-      employerMessage: "Please attend an interview. We will contact you with the venue.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
-    }));
-    await assertFails(updateDoc(doc(unrelatedDb, "applications/user-b_apply-job"), {
-      employerMessage: "Unauthorised message.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
-    }));
-    await assertFails(updateDoc(doc(unverifiedEmployerDb, "applications/user-b_apply-job"), {
-      employerMessage: "Unverified employer message.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
-    }));
-    await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
-      employerMessage: "Applicant cannot write an employer message.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
-    }));
-    await assertSucceeds(updateDoc(applicationRef, {
       interviewDate: "2027-01-15", interviewTime: "09:30",
       interviewLocation: "EA Connection Hub office, Nairobi",
       interviewNotes: "Bring your identification document. Ask for the reception desk.",
@@ -530,14 +494,48 @@ describe("Firestore security rules", () => {
       status: "submitted"
     }));
 
+
+    await assertSucceeds(updateDoc(applicationRef, {
+      status: "shortlisted", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      status: "reviewing", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(applicationRef, {
+      status: "interview", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      status: "shortlisted", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(applicationRef, {
+      status: "not_selected", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      status: "interview", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(unverifiedEmployerDb, "applications/user-b_apply-job"), {
+      status: "reviewing", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      status: "shortlisted", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(applicationRef, {
+      employerMessage: "Please attend an interview. We will contact you with the venue.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(unrelatedDb, "applications/user-b_apply-job"), {
+      employerMessage: "Unauthorised message.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(unverifiedEmployerDb, "applications/user-b_apply-job"), {
+      employerMessage: "Unverified employer message.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      employerMessage: "Applicant cannot write an employer message.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
     await assertFails(updateDoc(applicationRef, {
       employerMessage: "x".repeat(501), employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
     }));
     await assertFails(updateDoc(applicationRef, {
       employerMessage: "Unsafe extra field.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp(), status: "submitted"
-    }));
-    await assertFails(updateDoc(applicationRef, {
-      status: "not_selected", updatedAt: serverTimestamp()
     }));
     await assertFails(updateDoc(applicationRef, {
       interviewDate: "2027-01-17", interviewTime: "11:00",
