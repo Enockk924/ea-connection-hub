@@ -21,6 +21,10 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 .app-tools input,.app-tools select{margin-top:3px}
 .application-card{padding:15px 0;border-bottom:1px solid var(--line)}
 .application-card:last-child{border-bottom:0}
+.employer-message,.employer-message-editor{margin:12px 0;padding:12px;background:#f3f6ef;border-radius:10px}
+.employer-message p{margin:5px 0 0;white-space:pre-wrap}
+.employer-message-editor{display:grid;gap:8px}
+.employer-message-editor textarea{min-height:76px}
 .application-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
 .application-card h3{margin:0;font-size:16px}
 .contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.contact-actions a{font-size:12px;padding:8px 13px}
@@ -202,6 +206,34 @@ async function loadApplications(expectedUser){
      }
      if(item.coverLetter)details.append(safeText("p",item.coverLetter,"muted"));
      card.append(details);
+     if(item.employerMessage){
+      const previousMessage=document.createElement("div");previousMessage.className="employer-message";
+      previousMessage.append(safeText("strong","Message currently visible to applicant"));
+      previousMessage.append(safeText("p",item.employerMessage));card.append(previousMessage);
+     }
+     const messageBox=document.createElement("div");messageBox.className="employer-message-editor";
+     const messageLabel=safeText("label","Send a private message to this applicant");
+     const messageInput=document.createElement("textarea");messageInput.maxLength=500;messageInput.rows=3;
+     messageInput.placeholder="For example: Please attend an interview. We will contact you with the venue.";
+     messageInput.value=typeof item.employerMessage==="string"?item.employerMessage:"";
+     messageInput.setAttribute("aria-label","Private message to applicant");
+     const messageHint=safeText("span","Up to 500 characters. The applicant can read this in My Applications.");messageHint.className="muted";
+     const messageSave=document.createElement("button");messageSave.type="button";messageSave.className="btn secondary";
+     messageSave.textContent=item.employerMessage?"Update applicant message":"Send applicant message";
+     messageSave.addEventListener("click",async()=>{
+      const message=messageInput.value.trim();
+      if(!message||message.length>500){status("Enter a message of 1–500 characters.",true);return;}
+      messageSave.disabled=true;messageSave.textContent="Sending…";
+      try{
+       await updateDoc(doc(db,"applications",item.id),{employerMessage:message,employerMessageAt:serverTimestamp(),updatedAt:serverTimestamp()});
+       if(user?.uid!==expectedUser.uid)return;
+       status("Private message sent to the applicant.");await loadApplications(expectedUser);
+      }catch(error){
+       console.error(error);status("We could not send this message. Please try again.",true);
+       messageSave.disabled=false;messageSave.textContent=item.employerMessage?"Update applicant message":"Send applicant message";
+      }
+     });
+     messageLabel.append(messageInput);messageBox.append(messageLabel,messageHint,messageSave);card.append(messageBox);
      const row=document.createElement("div");row.style.display="flex";row.style.gap="9px";row.style.flexWrap="wrap";row.style.alignItems="center";
      const select=document.createElement("select");select.setAttribute("aria-label","Application status for "+(item.applicantName||"applicant"));
      const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Change application status…";placeholder.disabled=true;select.append(placeholder);
