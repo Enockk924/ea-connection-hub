@@ -1,7 +1,7 @@
 /* EA Connection Hub service worker.
    Cache public pages for a useful offline shell.
    Never cache authenticated API responses, Firebase traffic, POST requests or private account pages. */
-const CACHE_NAME = "ea-hub-shell-v4";
+const CACHE_NAME = "ea-hub-shell-v5";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -33,7 +33,9 @@ const PRIVATE_PATHS = new Set([
   "/opportunity-passport.html",
   "/organisation-apply.html",
   "/employer-dashboard.html",
-  "/employer-interests.html"
+  "/employer-interests.html",
+  "/report.html",
+  "/moderation-reports.html"
 ]);
 
 self.addEventListener("install", event => {
