@@ -1010,6 +1010,20 @@ service cloud.firestore {
         );
     }
 
+    function validEmployerApplicationMessage() {
+      return ownsApplicationOrganisation()
+        && request.auth.token.email_verified == true
+        && resource.data.status != "withdrawn"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "employerMessage", "employerMessageAt", "updatedAt"
+        ])
+        && request.resource.data.employerMessage is string
+        && request.resource.data.employerMessage.size() >= 1
+        && request.resource.data.employerMessage.size() <= 500
+        && request.resource.data.employerMessageAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
     // Applicants may withdraw their own active application, but cannot alter
     // employer decisions or change any other application fields.
     function validApplicantWithdrawal() {
@@ -1077,7 +1091,7 @@ service cloud.firestore {
         || (signedIn() && resource.data.applicantUid == request.auth.uid)
         || ownsApplicationOrganisation();
       allow create: if validApplicationSubmission(applicationId);
-      allow update: if isAdmin() || validEmployerApplicationUpdate() || validApplicantWithdrawal();
+      allow update: if isAdmin() || validEmployerApplicationUpdate() || validEmployerApplicationMessage() || validApplicantWithdrawal();
       allow delete: if isAdmin();
     }
 

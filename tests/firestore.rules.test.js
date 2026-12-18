@@ -470,6 +470,24 @@ describe("Firestore security rules", () => {
     await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
       status: "shortlisted", updatedAt: serverTimestamp()
     }));
+    await assertSucceeds(updateDoc(applicationRef, {
+      employerMessage: "Please attend an interview. We will contact you with the venue.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(unrelatedDb, "applications/user-b_apply-job"), {
+      employerMessage: "Unauthorised message.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(unverifiedEmployerDb, "applications/user-b_apply-job"), {
+      employerMessage: "Unverified employer message.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      employerMessage: "Applicant cannot write an employer message.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      employerMessage: "x".repeat(501), employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      employerMessage: "Unsafe extra field.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp(), status: "submitted"
+    }));
   });
 
   it("allows simple applications to legacy vacancies without application mode or application URL fields", async () => {
