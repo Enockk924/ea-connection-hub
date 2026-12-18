@@ -212,6 +212,12 @@ async function loadApplications(expectedUser){
       invitation.append(safeText("p","Date: "+item.interviewDate+" · Time: "+item.interviewTime+" (local time at interview location)"));
       invitation.append(safeText("p","Location / meeting point: "+item.interviewLocation));
       if(item.interviewNotes)invitation.append(safeText("p","Instructions: "+item.interviewNotes));
+      if(item.interviewResponse){
+       const response=document.createElement("p");response.className="muted";
+       response.textContent=item.interviewResponse==="confirmed"?"Applicant confirmed attendance.":"Applicant requested a different interview time.";
+       if(item.interviewResponseNote)response.textContent+=" Note: "+item.interviewResponseNote;
+       invitation.append(response);
+      }
       card.append(invitation);
      }
      const interviewBox=document.createElement("div");interviewBox.className="employer-message-editor";
@@ -250,7 +256,9 @@ async function loadApplications(expectedUser){
       try{
        await updateDoc(doc(db,"applications",item.id),{
         interviewDate,interviewTime,interviewLocation,interviewNotes,
-        interviewScheduledAt:serverTimestamp(),updatedAt:serverTimestamp()
+        interviewScheduledAt:serverTimestamp(),
+        interviewResponse:null,interviewResponseNote:null,interviewRespondedAt:null,
+        updatedAt:serverTimestamp()
        });
        if(user?.uid!==expectedUser.uid)return;
        status("Interview invitation saved and shown in the applicant's private workspace.");
