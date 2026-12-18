@@ -998,7 +998,7 @@ describe("Firestore security rules", () => {
     const otherDb = testEnv.authenticatedContext("other-owner", { email_verified: true }).firestore();
     const mandate = {
       employerOrgId: "employer-org", employerOwnerUid: "employer-owner", employerName: "Example Employer",
-      agencyOrgId: "agency-org", agencyName: "Example Agency",
+      agencyOrgId: "agency-org", agencyName: "Example Agency", agencyOwnerUid: "agency-owner",
       jobId: "mandated-job", jobTitle: "Office Administrator", country: "KE",
       scope: "vacancy_promotion_only", candidateDataAccess: "none",
       status: "invited", message: "Promote this published vacancy only.",
