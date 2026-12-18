@@ -9,7 +9,7 @@ service cloud.firestore {
     // Admin access must be granted with a trusted server-side custom claim.
     // Never let a browser/client set its own admin claim.
     function isAdmin() {
-      return signedIn() && request.auth.token.admin == true;
+      return signedIn() && request.auth.token.get('admin', false) == true;
     }
 
     function isPublicListing() {
