@@ -1036,6 +1036,63 @@ describe("Firestore security rules", () => {
     await assertSucceeds(getDoc(agencyRef));
   });
 
+  it("lets an approved employer query only its sent talent-interest requests", async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      const db = context.firestore();
+      await setDoc(doc(db, "organisations/employer-interest-org"), {
+        ownerUid: "interest-employer", type: "employer", status: "approved"
+      });
+      await setDoc(doc(db, "organisations/other-interest-org"), {
+        ownerUid: "other-employer", type: "employer", status: "approved"
+      });
+      await setDoc(doc(db, "talentProfiles/interest-worker"), {
+        ownerUid: "interest-worker", publicProfileId: "public-interest-profile"
+      });
+      await setDoc(doc(db, "talentInterests/public-interest-profile__employer-interest-org"), {
+        profileId: "public-interest-profile", talentDisplayName: "Sample Worker",
+        employerOrgId: "employer-interest-org", employerOwnerUid: "interest-employer",
+        employerName: "Example Employer", message: "We would like to discuss a role.",
+        status: "accepted", contactShared: true, contactPhone: "+254700000000",
+        createdAt: Timestamp.fromMillis(1000), updatedAt: Timestamp.fromMillis(1000)
+      });
+      await setDoc(doc(db, "talentInterests/public-interest-profile__other-interest-org"), {
+        profileId: "public-interest-profile", talentDisplayName: "Sample Worker",
+        employerOrgId: "other-interest-org", employerOwnerUid: "other-employer",
+        employerName: "Other Employer", message: "",
+        status: "pending", contactShared: false,
+        createdAt: Timestamp.fromMillis(2000), updatedAt: Timestamp.fromMillis(2000)
+      });
+    });
+
+    const employerDb = testEnv.authenticatedContext("interest-employer", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("other-employer", { email_verified: true }).firestore();
+    const workerDb = testEnv.authenticatedContext("interest-worker", { email_verified: true }).firestore();
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+
+    const ownRequests = query(
+      collection(employerDb, "talentInterests"),
+      where("employerOwnerUid", "==", "interest-employer"),
+      where("employerOrgId", "==", "employer-interest-org")
+    );
+    const ownSnapshot = await assertSucceeds(getDocs(ownRequests));
+    if (ownSnapshot.size !== 1) throw new Error("Employer should see only its own organisation's request.");
+    if (ownSnapshot.docs[0].data().contactPhone !== "+254700000000") {
+      throw new Error("The accepted request should contain the worker-approved shared phone.");
+    }
+
+    const otherRequests = query(
+      collection(otherDb, "talentInterests"),
+      where("employerOwnerUid", "==", "interest-employer"),
+      where("employerOrgId", "==", "employer-interest-org")
+    );
+    await assertFails(getDocs(otherRequests));
+    await assertSucceeds(getDoc(doc(workerDb, "talentInterests/public-interest-profile__employer-interest-org")));
+    await assertFails(getDoc(doc(visitorDb, "talentInterests/public-interest-profile__employer-interest-org")));
+    await assertFails(updateDoc(doc(employerDb, "talentInterests/public-interest-profile__employer-interest-org"), {
+      status: "declined", contactShared: false, updatedAt: serverTimestamp()
+    }));
+  });
+
   it("keeps saved tracker records private to each signed-in account", async () => {
     const ownerDb = testEnv.authenticatedContext("tracker-owner").firestore();
     const otherDb = testEnv.authenticatedContext("tracker-other").firestore();
