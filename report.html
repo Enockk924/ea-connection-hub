@@ -1,2 +1,85 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Report a Concern | EA Connection Hub</title></head><body><h1>Report a concern</h1><p>In-platform reporting form is being prepared.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b25"><meta name="robots" content="noindex,nofollow">
+<title>Report a Concern | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f6f7f1;--line:#e3e9e2}*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+header,footer{background:#102b25;color:#fff;padding:17px 0}header a,footer a{color:#fff;text-decoration:none;font-weight:800}
+.wrap{width:min(760px,calc(100% - 32px));margin:auto}.brand small{display:block;color:#b7c9bd;font-size:10px;letter-spacing:1.5px}
+main{padding:38px 0 70px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--green);font-weight:850}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:9px 0}.intro,.hint{color:var(--muted);font-size:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;margin-top:22px}
+label{display:block;font-size:13px;font-weight:800;margin:15px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cfd9d0;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+textarea{min-height:150px;resize:vertical}.btn{border:0;border-radius:999px;padding:13px 19px;background:var(--green);color:#fff;font-weight:850;cursor:pointer;margin-top:16px}
+.btn:disabled{opacity:.5;cursor:not-allowed}.status{padding:12px;background:#f0f4ee;border-radius:10px;font-size:13px;margin:14px 0}.small{font-size:12px;color:var(--muted)}
+a{color:var(--green);font-weight:750}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./index.html">EA CONNECTION HUB<small>OPPORTUNITY HAS NO BORDERS</small></a></div></header>
+<main class="wrap">
+<div class="eyebrow">TRUST & SAFETY</div><h1>Report a concern</h1>
+<p class="intro">Tell our moderation team about a suspicious listing, account or other safety concern. Reports are private and are reviewed by trusted administrators. Do not include passwords, PINs, one-time codes, identity documents or bank details.</p>
+<section class="panel">
+<div id="auth-status" class="status" role="status" aria-live="polite">Checking your account…</div>
+<form id="report-form">
+<label for="targetType">What are you reporting?</label>
+<select id="targetType" required><option value="listing">A listing or opportunity</option><option value="account">An account or organisation</option><option value="other">Something else</option></select>
+<label for="targetUrl">Link to the listing or account (optional)</label>
+<input id="targetUrl" type="url" maxlength="500" placeholder="https://…">
+<p class="hint">Use a full https:// link from EA Connection Hub where possible.</p>
+<label for="category">Type of concern</label>
+<select id="category" required>
+<option value="fraud">Possible scam, payment demand or fraud</option>
+<option value="misleading">False or misleading information</option>
+<option value="harassment">Harassment, threats or abusive content</option>
+<option value="privacy">Privacy or personal-information concern</option>
+<option value="unsafe_link">Suspicious or unsafe link</option>
+<option value="other">Other safety or policy concern</option>
+</select>
+<label for="details">What happened?</label>
+<textarea id="details" minlength="20" maxlength="1200" required placeholder="Describe what you noticed, where it happened and why it concerns you. Include only information needed to review the report."></textarea>
+<p class="small" id="counter">0 / 1200 characters</p>
+<button class="btn" id="submit" type="submit" disabled>Submit private report</button>
+</form>
+<p class="small">Your account ID is used to let you view your own report securely. Your email address and phone number are not copied into the report. Do not submit emergency requests here; contact the relevant local authorities or service provider directly.</p>
+</section>
+<p class="small"><a href="./safety-centre.html">← Back to Trust & Safety Centre</a></p>
+</main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {addDoc,collection,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const form=document.getElementById("report-form"),status=document.getElementById("auth-status"),submit=document.getElementById("submit"),details=document.getElementById("details");
+let signedInUser=null;
+const params=new URLSearchParams(location.search),incoming=params.get("url");
+if(incoming&&incoming.startsWith("https://"))document.getElementById("targetUrl").value=incoming.slice(0,500);
+details.addEventListener("input",()=>document.getElementById("counter").textContent=details.value.length+" / 1200 characters");
+onAuthStateChanged(auth,user=>{
+ signedInUser=user;
+ if(!user){status.textContent="Please sign in before submitting a private report. Your report will not be sent until you sign in.";submit.disabled=true;return;}
+ if(!user.emailVerified){status.textContent="Please verify your email address before submitting a report.";submit.disabled=true;return;}
+ status.textContent="Signed in with a verified account. You can submit a private report.";submit.disabled=false;
+});
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!signedInUser||!signedInUser.emailVerified){status.textContent="A verified sign-in is required. No report was submitted.";return;}
+ if(!form.reportValidity())return;
+ const rawUrl=document.getElementById("targetUrl").value.trim();
+ if(rawUrl){try{const parsed=new URL(rawUrl);if(parsed.protocol!=="https:"||parsed.username||parsed.password)throw new Error("unsafe");}catch{status.textContent="Please enter a valid https:// link, or leave the link field blank.";return;}}
+ const payload={reporterUid:signedInUser.uid,targetType:document.getElementById("targetType").value,targetUrl:rawUrl,category:document.getElementById("category").value,details:details.value.trim(),status:"pending",createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+ submit.disabled=true;submit.textContent="Submitting…";
+ try{
+  const ref=await addDoc(collection(db,"reports"),payload);
+  form.reset();document.getElementById("counter").textContent="0 / 1200 characters";
+  status.textContent="Your report was submitted securely. Reference: "+ref.id+".";
+ }catch(error){console.error(error);status.textContent="We could not submit the report. No report was saved. Check your connection and account verification, then try again.";}
+ finally{submit.disabled=false;submit.textContent="Submit private report";}
+});
+</script>
+<footer><div class="wrap">© 2026 EA Connection Hub · <a href="./privacy.html">Privacy</a></div></footer>
+</body></html>
