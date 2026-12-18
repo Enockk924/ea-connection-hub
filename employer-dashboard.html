@@ -321,7 +321,7 @@ async function loadJobs(expectedUser){
     checklist.append(safeText("p",readiness.ready?"All basic submission checks are complete. The review team will still independently check the vacancy before publication.":"Complete the items above before submitting. These checks do not guarantee approval.","muted"));
     card.append(checklist);
    }
-   const applicantCount=applicationCounts.get(item.id)||{total:0,submitted:0,reviewing:0,shortlisted:0,interview:0,not_selected:0};
+   const applicantCount=applicationCounts.get(item.id)||{total:0,submitted:0,reviewing:0,shortlisted:0,interview:0,not_selected:0,withdrawn:0};
    const applicantSummary=document.createElement("p");
    applicantSummary.className="muted";
    applicantSummary.textContent=applicantCount.total+" application"+(applicantCount.total===1?"":"s")+" · "+applicantCount.submitted+" new · "+applicantCount.reviewing+" under review · "+applicantCount.shortlisted+" shortlisted · "+applicantCount.interview+" interview · "+applicantCount.not_selected+" not selected · "+applicantCount.withdrawn+" withdrawn";
