@@ -491,7 +491,7 @@ describe("Firestore security rules", () => {
       interviewDate: "2027-01-15", interviewTime: "09:30",
       interviewLocation: "Nairobi", interviewNotes: "",
       interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp(),
-      status: "submitted"
+      status: "shortlisted"
     }));
 
 
