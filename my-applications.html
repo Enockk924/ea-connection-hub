@@ -52,6 +52,11 @@ function renderLiveUpdates(items){
    interview.textContent="Interview invitation: "+item.interviewDate+" at "+item.interviewTime+" (local time at interview location) — "+item.interviewLocation;
    row.append(interview);
   }
+  if(item.interviewResponse){
+   const response=document.createElement("p");response.className="guidance";
+   response.textContent=item.interviewResponse==="confirmed"?"You confirmed the interview.":"You requested another interview time.";
+   row.append(response);
+  }
   if(item.employerMessage){
    const message=document.createElement("p");message.className="guidance";
    const label=document.createElement("strong");label.textContent="Message from the employer";
@@ -110,6 +115,32 @@ onAuthStateChanged(auth,async user=>{
     if(item.interviewNotes)add("p","Instructions: "+item.interviewNotes,invitation);
     if(item.interviewScheduledAt?.toDate)add("p","Last updated "+item.interviewScheduledAt.toDate().toLocaleString(),invitation,"update-time");
     article.append(invitation);
+    const responsePanel=document.createElement("div");responsePanel.className="guidance";
+    add("strong","Your interview response",responsePanel);
+    if(item.interviewResponse){
+     add("p",item.interviewResponse==="confirmed"?"You confirmed that you will attend.":"You asked the employer to suggest another time.",responsePanel);
+     if(item.interviewResponseNote)add("p","Your note: "+item.interviewResponseNote,responsePanel);
+    } else {
+     add("p","Please let the employer know whether you can attend.",responsePanel);
+    }
+    const responseNote=document.createElement("textarea");responseNote.maxLength=300;responseNote.rows=2;
+    responseNote.placeholder="Optional for confirmation. Explain briefly if you need another time.";
+    responseNote.value=item.interviewResponseNote||"";responsePanel.append(responseNote);
+    const responseActions=document.createElement("div");responseActions.style.display="flex";responseActions.style.flexWrap="wrap";responseActions.style.gap="8px";
+    const sendInterviewResponse=async response=>{
+     const note=responseNote.value.trim();
+     if(response==="reschedule_requested"&&note.length<5){alert("Please briefly explain why you need another interview time.");return;}
+     const buttons=[...responseActions.querySelectorAll("button")];buttons.forEach(button=>button.disabled=true);
+     try{
+      await updateDoc(doc(db,"applications",item.id),{interviewResponse:response,interviewResponseNote:note,interviewRespondedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+      location.reload();
+     }catch(error){console.error("Interview response failed:",error);buttons.forEach(button=>button.disabled=false);alert("We could not send your response. Please refresh and try again.");}
+    };
+    const confirmButton=document.createElement("button");confirmButton.type="button";confirmButton.textContent=item.interviewResponse==="confirmed"?"Confirm again":"I can attend";
+    confirmButton.addEventListener("click",()=>sendInterviewResponse("confirmed"));
+    const rescheduleButton=document.createElement("button");rescheduleButton.type="button";rescheduleButton.textContent="Request another time";
+    rescheduleButton.addEventListener("click",()=>sendInterviewResponse("reschedule_requested"));
+    responseActions.append(confirmButton,rescheduleButton);responsePanel.append(responseActions);article.append(responsePanel);
    }
    if(typeof item.employerMessage==="string"&&item.employerMessage.trim()){
     const message=document.createElement("div");message.className="guidance";add("strong","Message from the employer",message);
