@@ -47,6 +47,12 @@ function renderLiveUpdates(items){
   const note=document.createElement("p");note.className="muted";
   note.textContent=statusGuidance[item.status]?.title||"The employer has updated your application.";
   row.append(note);
+  if(item.employerMessage){
+   const message=document.createElement("p");message.className="guidance";
+   const label=document.createElement("strong");label.textContent="Message from the employer";
+   const body=document.createElement("span");body.textContent=item.employerMessage;body.style.whiteSpace="pre-wrap";
+   message.append(label,body);row.append(message);
+  }
   const time=document.createElement("p");time.className="update-time";
   time.textContent=item.updatedAt?.toDate?"Updated "+item.updatedAt.toDate().toLocaleString():"Recently updated";
   row.append(time);host.append(row);
@@ -90,6 +96,12 @@ onAuthStateChanged(auth,async user=>{
    add("span",labels[item.status]||"Status pending",article,"tag");
    const guidance=statusGuidance[item.status];
    if(guidance){const panel=document.createElement("div");panel.className="guidance";add("strong",guidance.title,panel);add("p",guidance.body,panel);add("p","What you can do: "+guidance.next,panel);article.append(panel);}
+   if(typeof item.employerMessage==="string"&&item.employerMessage.trim()){
+    const message=document.createElement("div");message.className="guidance";add("strong","Message from the employer",message);
+    const body=add("p",item.employerMessage,message);body.style.whiteSpace="pre-wrap";
+    if(item.employerMessageAt?.toDate)add("p","Message sent "+item.employerMessageAt.toDate().toLocaleString(),message,"update-time");
+    article.append(message);
+   }
    if(item.submittedAt?.toDate)add("p","Submitted "+item.submittedAt.toDate().toLocaleString(),article,"muted");
    const a=document.createElement("a");a.href="./details.html?type=jobs&id="+encodeURIComponent(item.jobId);a.textContent="View public vacancy";article.append(document.createElement("p"),a);
    if(["submitted","reviewing","shortlisted","interview"].includes(item.status)){
