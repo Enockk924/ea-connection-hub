@@ -68,13 +68,13 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly([
           "employerOrgId", "employerOwnerUid", "employerName",
-          "agencyOrgId", "agencyName", "agencyOwnerUid",
+          "agencyOrgId", "agencyName",
           "jobId", "jobTitle", "country", "scope", "candidateDataAccess",
           "status", "message", "createdAt", "updatedAt", "expiresAt"
         ])
         && request.resource.data.keys().hasAll([
           "employerOrgId", "employerOwnerUid", "employerName",
-          "agencyOrgId", "agencyName", "agencyOwnerUid",
+          "agencyOrgId", "agencyName",
           "jobId", "jobTitle", "country", "scope", "candidateDataAccess",
           "status", "message", "createdAt", "updatedAt", "expiresAt"
         ])
@@ -90,7 +90,6 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId))
         && get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.status == "approved"
         && get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.type == "recruitmentAgency"
-        && request.resource.data.agencyOwnerUid == get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.ownerUid
         && exists(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId))
         && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.status == "published"
         && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.visibility == "public"
@@ -121,7 +120,6 @@ service cloud.firestore {
     function validAgencyMandateResponse() {
       return signedIn()
         && request.auth.token.email_verified == true
-        && resource.data.get('agencyOwnerUid', '') == request.auth.uid
         && ownsApprovedAgencyWithPublicProfile(resource.data.agencyOrgId)
         && resource.data.status == "invited"
         && resource.data.expiresAt > request.time
@@ -764,8 +762,7 @@ service cloud.firestore {
       allow read: if isAdmin()
         || (signedIn() && resource.data.employerOwnerUid == request.auth.uid
           && ownsApprovedEmployer(resource.data.employerOrgId))
-        || (signedIn() && resource.data.agencyOwnerUid == request.auth.uid
-          && ownsApprovedAgencyWithPublicProfile(resource.data.agencyOrgId));
+        || (signedIn() && ownsApprovedAgencyWithPublicProfile(resource.data.agencyOrgId));
       allow create: if validAgencyMandateInvite(mandateId);
       allow update: if validAgencyMandateResponse() || validAgencyMandateRevocation();
       allow delete: if isAdmin();
