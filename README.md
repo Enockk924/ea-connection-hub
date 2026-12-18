@@ -46,7 +46,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Firestore emulator allow/deny tests and GitHub Actions test workflow.
 - [x] Firebase Hosting deployment workflow.
 - [x] Dedicated recruitment-agency introduction section on the homepage.
-- [x] Trust & Safety Centre with practical scam-prevention guidance and an email-based report route from public listing details; in-platform moderation case management is not yet active.
+- [x] Trust & Safety Centre with practical scam-prevention guidance, private verified-user in-platform report submission and a trusted-admin moderation queue. Reports are private, user-linked and do not store reporter email or phone details in the report record.
 - [x] EA Opportunity Intelligence page with an in-browser pathway planner for work, learning, business and tender goals; the planner does not collect or save answers.
 - [x] Opportunity pathway planner connects selected goals and countries to relevant official publishers in `data/source-registry.json`, with direct source links plus filtered Hub browsing and Opportunity Radar routes; it does not claim live matching or confirmed open notices.
 - [x] Private Opportunity Passport draft builder with live preview, local JSON export and print/PDF option; no server storage, publication, verification or account linking is claimed.
@@ -84,6 +84,11 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [ ] End-to-end production security, privacy, accessibility and operational review.
 
 **Important:** A successful website deployment means the website files were published; it does not mean all business workflows are operational. Planned features must remain clearly labelled until implemented, tested and verified in the live environment. Do not treat sample data as real listings.
+
+### Private safety reporting
+- Verified signed-in users can report a listing, account or other concern through `report.html`.
+- Reports are private to the reporter and trusted administrators; only administrators can change case status and add moderation notes.
+- `moderation-reports.html` provides the restricted review queue. The report form does not collect identity documents, passwords, PINs or payment credentials.
 
 ## Product, data and revenue blueprints
 

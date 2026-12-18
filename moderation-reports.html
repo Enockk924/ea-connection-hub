@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#102b25"><title>Safety Reports | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f6f7f1;--line:#e3e9e2}*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+header{background:#102b25;color:#fff;padding:17px max(16px,calc((100% - 1000px)/2));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none;font-weight:800}.wrap{width:min(1000px,calc(100% - 32px));margin:32px auto 70px}
+.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--green);font-weight:850}h1{font-size:clamp(28px,5vw,42px);margin:8px 0}
+.status{padding:13px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:16px 0;font-size:13px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.card h2{font-size:18px;margin:0 0 8px}
+.meta{font-size:12px;color:var(--muted)}.details{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.tag{display:inline-block;border-radius:999px;padding:4px 9px;background:#eef3ed;font-size:11px;font-weight:800;margin:8px 0}
+label{display:block;font-size:12px;font-weight:800;margin:12px 0 6px}
+select,textarea{width:100%;padding:11px;border:1px solid #cfd8d0;border-radius:9px;font:inherit;background:#fff}textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:999px;padding:11px 16px;background:var(--green);color:#fff;font-weight:800;cursor:pointer;margin-top:12px}button:disabled{opacity:.5}
+a{color:var(--green);overflow-wrap:anywhere}.empty{padding:20px;background:#fff;border-radius:12px}
+</style></head><body>
+<header><a href="./index.html">EA CONNECTION HUB · Admin</a><nav><a href="./jobs-review.html">Vacancies</a>　<a href="./agency-review.html">Agencies</a>　<a href="./talent-review.html">Talent</a></nav></header>
+<main class="wrap"><div class="eyebrow">RESTRICTED MODERATION WORKSPACE</div><h1>Safety reports</h1>
+<p class="meta">Private reports submitted by verified accounts. Review carefully, record a clear moderation note and avoid exposing reporter information.</p>
+<div id="status" class="status" role="status" aria-live="polite">Checking trusted administrator access…</div>
+<div id="queue"></div>
+</main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,getIdTokenResult} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {collection,getDocs,query,orderBy,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const $=id=>document.getElementById(id);
+const categories={fraud:"Possible scam or fraud",misleading:"Misleading information",harassment:"Harassment or threats",privacy:"Privacy concern",unsafe_link:"Unsafe link",other:"Other"};
+const types={listing:"Listing or opportunity",account:"Account or organisation",other:"Other"};
+function add(parent,tag,value,cls){const n=document.createElement(tag);n.textContent=value||"";if(cls)n.className=cls;parent.append(n);return n;}
+async function loadReports(){
+ const snapshot=await getDocs(query(collection(db,"reports"),orderBy("createdAt","desc")));
+ $("queue").replaceChildren();
+ if(snapshot.empty){add($("queue"),"p","No safety reports have been submitted.","empty");return;}
+ snapshot.forEach(item=>{
+  const d=item.data(),card=document.createElement("article");card.className="card";
+  add(card,"h2",categories[d.category]||"Safety report");
+  add(card,"div",(types[d.targetType]||d.targetType||"Unknown target")+" · "+(d.status||"pending"),"meta");
+  add(card,"div","Reference: "+item.id,"meta");
+  add(card,"div","Submitted: "+(d.createdAt?.toDate?d.createdAt.toDate().toLocaleString():"Date unavailable"),"meta");
+  add(card,"p",d.details||"No details supplied.","details");
+  if(d.targetUrl){const p=document.createElement("p"),a=document.createElement("a");a.href=d.targetUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open reported link";p.append(a);card.append(p);}
+  if(d.moderationNote)add(card,"p","Previous moderation note: "+d.moderationNote,"meta");
+  if(["pending","investigating"].includes(d.status)){
+   const label=add(card,"label","Update case status");
+   const select=document.createElement("select");select.setAttribute("aria-label","Update case status");
+   [["investigating","Investigating"],["resolved","Resolved"],["rejected","Rejected"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;select.append(o);});
+   select.value=d.status==="investigating"?"investigating":"investigating";
+   const noteLabel=add(card,"label","Moderation note (required, 5–1000 characters)");
+   const note=document.createElement("textarea");note.maxLength=1000;note.placeholder="Record what was checked and what action was taken.";card.append(label,select,noteLabel,note);
+   const save=document.createElement("button");save.type="button";save.textContent="Save moderation decision";
+   save.addEventListener("click",async()=>{
+    const explanation=note.value.trim();if(explanation.length<5||explanation.length>1000){$("status").textContent="Enter a moderation note of at least 5 characters.";return;}
+    if(!confirm("Save this moderation decision?"))return;
+    save.disabled=true;save.textContent="Saving…";
+    try{await updateDoc(doc(db,"reports",item.id),{status:select.value,moderationNote:explanation,reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid,updatedAt:serverTimestamp()});$("status").textContent="Moderation decision saved.";await loadReports();}
+    catch(error){console.error(error);save.disabled=false;save.textContent="Save moderation decision";$("status").textContent="Could not save the decision. No success is assumed.";}
+   });card.append(save);
+  }else add(card,"div","This case is closed and cannot be edited from this queue.","meta");
+  $("queue").append(card);
+ });
+}
+onAuthStateChanged(auth,async user=>{
+ if(!user){$("status").textContent="Sign in with a trusted administrator account to continue.";return;}
+ try{const token=await getIdTokenResult(user,true);if(token.claims.admin!==true){$("status").textContent="Access denied. This account does not have the trusted Firebase admin claim. No reports were loaded.";return;}
+ $("status").textContent="Trusted administrator confirmed. Private reports are loaded below.";await loadReports();}
+ catch(error){console.error(error);$("status").textContent="Unable to confirm administrator access. No reports were loaded.";}
+});
+</script></body></html>

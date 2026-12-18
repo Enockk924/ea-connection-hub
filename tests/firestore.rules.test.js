@@ -1120,4 +1120,58 @@ describe("Firestore security rules", () => {
     await assertSucceeds(setDoc(doc(otherDb, "users/tracker-other/savedTracker/own-item"), saved));
   });
 
+
+  it("allows verified users to submit private safety reports and limits moderation to trusted admins", async () => {
+    const reporterDb = testEnv.authenticatedContext("reporter-user", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("other-user", { email_verified: true }).firestore();
+    const unverifiedDb = testEnv.authenticatedContext("unverified-user", { email_verified: false }).firestore();
+    const adminDb = testEnv.authenticatedContext("trusted-admin", { admin: true }).firestore();
+    const reportData = {
+      reporterUid: "reporter-user",
+      targetType: "listing",
+      targetUrl: "https://ea-connection-hub.web.app/details.html?id=sample",
+      category: "fraud",
+      details: "The listing asks applicants to pay a placement fee before an interview.",
+      status: "pending",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    const reportRef = doc(reporterDb, "reports/report-from-user-12345");
+    await assertSucceeds(setDoc(reportRef, reportData));
+    await assertSucceeds(getDoc(reportRef));
+    await assertFails(getDoc(doc(otherDb, "reports/report-from-user-12345")));
+    await assertFails(getDoc(doc(testEnv.unauthenticatedContext().firestore(), "reports/report-from-user-12345")));
+    await assertFails(setDoc(doc(unverifiedDb, "reports/unverified-report-12345"), {
+      ...reportData, reporterUid: "unverified-user"
+    }));
+    await assertFails(setDoc(doc(reporterDb, "reports/extra-field-report-12345"), {
+      ...reportData, privateEmail: "someone@example.com"
+    }));
+    await assertFails(setDoc(doc(reporterDb, "reports/invalid-url-report-12345"), {
+      ...reportData, targetUrl: "javascript:alert(1)"
+    }));
+    await assertFails(updateDoc(reportRef, {
+      status: "resolved", moderationNote: "Resolved by reporter.",
+      reviewedAt: serverTimestamp(), reviewedBy: "reporter-user", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(getDoc(doc(adminDb, "reports/report-from-user-12345")));
+    await assertSucceeds(updateDoc(doc(adminDb, "reports/report-from-user-12345"), {
+      status: "investigating",
+      moderationNote: "Reviewing the reported listing and supporting details.",
+      reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(doc(adminDb, "reports/report-from-user-12345"), {
+      status: "resolved",
+      moderationNote: "The listing was reviewed and the concern was addressed.",
+      reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(adminDb, "reports/report-from-user-12345"), {
+      status: "pending", updatedAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(adminDb, "reports/admin-created-report-12345"), reportData));
+    await assertFails(updateDoc(doc(adminDb, "reports/report-from-user-12345"), {
+      reporterUid: "trusted-admin", updatedAt: serverTimestamp()
+    }));
+  });
+
 });

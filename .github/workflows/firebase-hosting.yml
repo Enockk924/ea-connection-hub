@@ -32,6 +32,8 @@ on:
       - "terms.html"
       - "contact.html"
       - "safety-centre.html"
+      - "report.html"
+      - "moderation-reports.html"
       - "opportunity-intelligence.html"
       - "mobility-guide.html"
       - "opportunity-passport.html"

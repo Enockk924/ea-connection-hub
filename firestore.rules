@@ -1075,8 +1075,57 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    function validSafetyReport(reportId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && reportId is string
+        && reportId.size() >= 10
+        && request.resource.data.keys().hasOnly([
+          "reporterUid", "targetType", "targetUrl", "category",
+          "details", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "reporterUid", "targetType", "targetUrl", "category",
+          "details", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.targetType in ["listing", "account", "other"]
+        && request.resource.data.targetUrl is string
+        && request.resource.data.targetUrl.size() <= 500
+        && (request.resource.data.targetUrl == ""
+          || request.resource.data.targetUrl.matches("^https://[^\\s]+$"))
+        && request.resource.data.category in [
+          "fraud", "misleading", "harassment", "privacy", "unsafe_link", "other"
+        ]
+        && request.resource.data.details is string
+        && request.resource.data.details.size() >= 20
+        && request.resource.data.details.size() <= 1200
+        && request.resource.data.status == "pending"
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validSafetyReportModeration() {
+      return isAdmin()
+        && resource.data.status in ["pending", "investigating"]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "moderationNote", "reviewedAt", "reviewedBy", "updatedAt"
+        ])
+        && request.resource.data.status in ["investigating", "resolved", "rejected"]
+        && request.resource.data.moderationNote is string
+        && request.resource.data.moderationNote.size() >= 5
+        && request.resource.data.moderationNote.size() <= 1000
+        && request.resource.data.reviewedAt == request.time
+        && request.resource.data.reviewedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+    }
+
     match /reports/{reportId} {
-      allow read, write: if isAdmin();
+      allow create: if validSafetyReport(reportId);
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.reporterUid == request.auth.uid);
+      allow update: if validSafetyReportModeration();
+      allow delete: if false;
     }
 
     match /{document=**} {
