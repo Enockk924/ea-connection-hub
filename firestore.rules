@@ -1010,6 +1010,18 @@ service cloud.firestore {
         );
     }
 
+    // Applicants may withdraw their own active application, but cannot alter
+    // employer decisions or change any other application fields.
+    function validApplicantWithdrawal() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.applicantUid == request.auth.uid
+        && resource.data.status in ["submitted", "reviewing", "shortlisted", "interview"]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
+        && request.resource.data.status == "withdrawn"
+        && request.resource.data.updatedAt == request.time;
+    }
+
     // Private applicant profiles: only the verified owner and trusted admins can read.
     function validPrivateApplicantProfile(userId) {
       return signedIn()
@@ -1065,7 +1077,7 @@ service cloud.firestore {
         || (signedIn() && resource.data.applicantUid == request.auth.uid)
         || ownsApplicationOrganisation();
       allow create: if validApplicationSubmission(applicationId);
-      allow update: if isAdmin() || validEmployerApplicationUpdate();
+      allow update: if isAdmin() || validEmployerApplicationUpdate() || validApplicantWithdrawal();
       allow delete: if isAdmin();
     }
 
