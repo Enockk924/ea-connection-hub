@@ -15,6 +15,13 @@
 <div id="status" class="status" role="status" aria-live="polite">Loading vacancy…</div>
 <div id="sign-in" class="hidden"><p class="muted">Sign in to your EA Connection Hub account, then return to this vacancy to submit your application.</p><a class="btn" id="sign-in-link" href="./auth.html">Sign in / Register</a></div>
 <form id="application-form" class="hidden">
+<section id="saved-profile-quick" class="notice hidden" aria-live="polite">
+<strong>Your details are ready.</strong>
+<p class="muted">We found your private applicant profile. You can apply with these saved details now, or review and edit them first.</p>
+<button class="btn" id="quick-apply" type="button">Submit using my saved details</button>
+<button class="btn" id="review-application" type="button" style="margin-left:8px;background:#e8eee8;color:#142b25">Review or edit details</button>
+</section>
+<div id="application-fields">
 <div class="field"><label for="applicant-name">Your full name</label><input id="applicant-name" maxlength="100" minlength="2" required autocomplete="name"></div>
 <div class="field"><label for="applicant-phone">Phone number</label><input id="applicant-phone" type="tel" maxlength="30" minlength="7" required autocomplete="tel" placeholder="+254 7xx xxx xxx"></div>
 <div class="field"><label for="applicant-country">Country</label><select id="applicant-country" required><option value="">Choose country</option><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="BI">Burundi</option><option value="SS">South Sudan</option></select></div>
@@ -31,6 +38,7 @@
 </section>
 <div class="field"><label for="applicant-email">Account email</label><input id="applicant-email" type="email" readonly></div>
 <button class="btn" id="submit" type="submit">Submit application</button>
+</div>
 </form>
 <div class="notice"><b>Free application promise:</b> EA Connection Hub does not charge job seekers to apply. Never pay recruitment, application, interview or placement fees. Your application details are shared only with the hiring organisation responsible for this vacancy and authorised reviewers.</div>
 </section></main>
@@ -92,10 +100,16 @@ onAuthStateChanged(auth,async current=>{
  editLink.href="./applicant-profile.html";editLink.textContent=profileLoaded?"Review or update your saved profile":"Create or update your private applicant profile";
  profileLink.append(editLink);
  $("application-form").querySelector("#submit").before(profileLink);
- show(profileLoaded?"Your saved profile details have been filled in. Please check them and make any changes before submitting.":"You are signed in with a verified email. Complete your application below; you can also save your details in your private applicant profile.");
+ if(profileLoaded&&job.applicationMode==="simple"){
+  $("saved-profile-quick").classList.remove("hidden");
+  $("application-fields").hidden=true;
+  show("Your saved details are ready. You can submit now or review them first.");
+ }else{
+  show(profileLoaded?"Your saved profile details have been filled in. Please check them and make any changes before submitting.":"You are signed in with a verified email. Complete your application below; you can also save your details in your private applicant profile.");
+ }
 });
-$("application-form").addEventListener("submit",async event=>{
- event.preventDefault();if(busy||!user||!ready)return;
+async function submitApplication(event){
+ if(event)event.preventDefault();if(busy||!user||!ready)return;
  const name=$("applicant-name").value.trim(),phone=$("applicant-phone").value.trim(),country=$("applicant-country").value,city=$("applicant-city").value.trim(),workCategory=$("work-category").value.trim(),experienceNote=$("experience-note").value.trim();
  const professionalSummary=$("professional-summary").value.trim(),skills=$("professional-skills").value.trim(),experienceYears=Number($("experience-years").value||0),education=$("education").value.trim();
  if(name.length<2||name.length>100){show("Enter your full name (2–100 characters).",true);return;}
@@ -112,6 +126,13 @@ $("application-form").addEventListener("submit",async event=>{
   $("application-form").classList.add("hidden");
   const link=document.createElement("p"),a=document.createElement("a");a.href="./my-applications.html";a.textContent="View My Applications";link.append(a);$("status").after(link);
  }catch(error){console.error("Application submission failed",error);show("We could not submit your application. Your details remain on this page. Please try again. If the problem continues, contact support.",true);$("submit").disabled=false;$("submit").textContent="Try again";busy=false;}
+}
+$("application-form").addEventListener("submit",submitApplication);
+$("quick-apply").addEventListener("click",()=>submitApplication());
+$("review-application").addEventListener("click",()=>{
+ $("saved-profile-quick").classList.add("hidden");
+ $("application-fields").hidden=false;
+ $("applicant-name").focus();
 });
 const signInUrl=new URL("./auth.html",location.href);$("sign-in-link").href=signInUrl.href;
 </script></body></html>
