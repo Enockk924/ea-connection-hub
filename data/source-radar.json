@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T05:14:58.910Z",
+  "generatedAt": "2026-12-18T12:38:11.840Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -44,19 +44,40 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
-      "id": "3411582dd6bb2e74a06c4f9c",
-      "title": "AHAIC 2027 Media Scholarship in Rwanda for African Health Journalists - Global South Opportunities",
-      "summary": "AHAIC 2027 Media Scholarship in Rwanda for African Health Journalists",
+      "id": "a2712e7b343297f5c2d68a21",
+      "title": "Apply Now: Child.org Jobs in Kenya 2026 – Programmes Manager and Monitoring, Evaluation and Learning Officer Vacancies - Global South Opportunities",
+      "summary": "Apply Now: Child.org Jobs in Kenya 2026 – Programmes Manager and Monitoring, Evaluation and Learning Officer Vacancies",
       "deadlineAt": null,
       "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-rw",
+      "sourceId": "google-news-ke",
       "sourceName": "Google News keyword radar",
       "publisherName": "Global South Opportunities",
       "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GLTdXSFQ2c2ZYblpGVGFhQUJheUxZMFRVWmtubTU1WUEzWHpnaVVPcGhMSUFkOGQ1bG14UjhheGJhZHYzRWJzcG03OG5FY19EaURESjZNcnYzQ1l5blQzeFRjLTRUZ3g1aS14UA?oc=5",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5UZGExQXhUY25kdEtuZm1BYlExSGZBVEstWFdhRzRUM3dRS2d1bmpfU3NUTkFZRjgxand0eHJLVHlyVEMxdVJSQnJJc01uREMwLVhEaTZFUDhWWjZycXBRQ0tHS1BOcDJ2SjRtZ1lR?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-15T17:25:05.000Z",
+      "publishedAt": "2026-12-18T12:28:12.000Z",
+      "topics": [
+        "government recruitment",
+        "applications and calls"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "30f4482b37fcb499dff1b5e7",
+      "title": "Tanzania demands results from its Olympic scholarship holders - Inside The Games",
+      "summary": "Tanzania demands results from its Olympic scholarship holders",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.insidethegames.biz/",
+      "sourceId": "google-news-tz",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Inside The Games",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "TZ",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSmpvM1MxN0xxQmdlQnJMalFrUGJBUzZTZ25uR0I1WDRYMWlQX0JRREhLOW5YenRyRDdSQ19RQk9lREN1cVhpYVhEbGdYTVhUc0lzT0tsMXQ5ZzlDY1VQckl2Ny0xaEZvcDlIRnY3V2pyWl96OVIyX0gyZ1ItRWFwTGlKNjRFSlNCTlR4dnl1RHZOQUU1UVEzcldMNUhuZkxhNW5n?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-18T10:02:22.000Z",
       "topics": [
         "scholarships and education"
       ],
@@ -76,29 +97,9 @@
       "country": "TZ",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1PNmtrSEhRTnRMTWZuYnNQekdiS0dHQ2pPekczUXVtaVJrUHpXOGtianA3Z1RQUTg2RnhZMzFwdmtLY3dieURiRnNQWjBOYm05THdhdG14WUl3cjRrZENZTVlPV1U4b3BN?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-15T15:24:39.000Z",
+      "publishedAt": "2026-12-15T06:53:18.000Z",
       "topics": [
         "internships and apprenticeships"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "e5eceae326215bb2bfe67168",
-      "title": "Japan opens 2027 teacher scholarship applications for Kenyans - 5050 Markets Kenya",
-      "summary": "Japan opens 2027 teacher scholarship applications for Kenyans",
-      "deadlineAt": null,
-      "publisherUrl": "https://5050markets.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "5050 Markets Kenya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5xZlI2Y2QwVnJkWUNacWZ0cXVyTHJLN1NxS1lOMWhrU3BjeWNZRzMyVDNEUmNWNkdRSU1mV3YzZ1kya2xPUmY2VVl4QWRfNWxWWEN4M1pIakVpaTMtZWpXSnE3SVJWZVJXc1VsTGFDMFY?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-14T21:16:11.000Z",
-      "topics": [
-        "scholarships and education"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
