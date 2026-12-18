@@ -74,7 +74,7 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 <label class="field" for="application-search">Find an applicant<input id="application-search" type="search" placeholder="Name, email, phone, skills or location"></label>
 <div class="fields">
 <label class="field" for="application-vacancy">Vacancy<select id="application-vacancy"><option value="">All vacancies</option></select></label>
-<label class="field" for="application-stage">Review stage<select id="application-stage"><option value="">All stages</option><option value="submitted">Submitted</option><option value="reviewing">Under review</option><option value="shortlisted">Shortlisted</option><option value="interview">Interview stage</option><option value="not_selected">Not selected</option></select></label>
+<label class="field" for="application-stage">Review stage<select id="application-stage"><option value="">All stages</option><option value="submitted">Submitted</option><option value="reviewing">Under review</option><option value="shortlisted">Shortlisted</option><option value="interview">Interview stage</option><option value="not_selected">Not selected</option><option value="withdrawn">Withdrawn by applicant</option></select></label>
 </div>
 <div id="application-summary" class="muted" aria-live="polite">Applications will appear here.</div>
 </div>
@@ -149,8 +149,8 @@ async function loadApplications(expectedUser){
    for(const [id,title] of [...jobNames.entries()].sort((a,b)=>a[1].localeCompare(b[1]))){
     const option=document.createElement("option");option.value=id;option.textContent=title;vacancyFilter.append(option);
    }
-   const statusLabels={submitted:"Submitted",reviewing:"Under review",shortlisted:"Shortlisted",interview:"Interview stage",not_selected:"Not selected"};
-   const statusSteps={submitted:[["reviewing","Under review"],["shortlisted","Shortlisted"],["not_selected","Not selected"]],reviewing:[["shortlisted","Shortlisted"],["interview","Interview stage"],["not_selected","Not selected"]],shortlisted:[["interview","Interview stage"],["not_selected","Not selected"]],interview:[["not_selected","Not selected"]],not_selected:[]};
+   const statusLabels={submitted:"Submitted",reviewing:"Under review",shortlisted:"Shortlisted",interview:"Interview stage",not_selected:"Not selected",withdrawn:"Withdrawn by applicant"};
+   const statusSteps={submitted:[["reviewing","Under review"],["shortlisted","Shortlisted"],["not_selected","Not selected"]],reviewing:[["shortlisted","Shortlisted"],["interview","Interview stage"],["not_selected","Not selected"]],shortlisted:[["interview","Interview stage"],["not_selected","Not selected"]],interview:[["not_selected","Not selected"]],not_selected:[],withdrawn:[]};
    function renderApplications(){
     const term=search.value.trim().toLocaleLowerCase(),jobKey=vacancyFilter.value,stage=stageFilter.value;
     const filtered=items.filter(item=>{
@@ -158,7 +158,7 @@ async function loadApplications(expectedUser){
      return (!term||haystack.includes(term))&&(!jobKey||(item.jobId||item.jobTitle||"other")===jobKey)&&(!stage||(item.status||"submitted")===stage);
     });
     const counts=items.reduce((acc,item)=>{const key=item.status||"submitted";acc[key]=(acc[key]||0)+1;return acc;},{});
-    summary.textContent=items.length+" total · "+(counts.submitted||0)+" submitted · "+(counts.reviewing||0)+" under review · "+(counts.shortlisted||0)+" shortlisted · "+(counts.interview||0)+" interview · "+(counts.not_selected||0)+" not selected. Showing "+filtered.length+".";
+    summary.textContent=items.length+" total · "+(counts.submitted||0)+" submitted · "+(counts.reviewing||0)+" under review · "+(counts.shortlisted||0)+" shortlisted · "+(counts.interview||0)+" interview · "+(counts.not_selected||0)+" not selected · "+(counts.withdrawn||0)+" withdrawn. Showing "+filtered.length+".";
     host.replaceChildren();
     if(!filtered.length){host.append(safeText("div",items.length?"No applicants match these filters. Try another search or stage.":"No applications have been submitted for this organisation's vacancies yet.","empty"));return;}
     for(const item of filtered){
@@ -267,7 +267,7 @@ async function loadJobs(expectedUser){
    for(const application of applicationSnap.docs){
     const data=application.data(),jobId=data.jobId;
     if(!jobId)continue;
-    const count=applicationCounts.get(jobId)||{total:0,submitted:0,reviewing:0,shortlisted:0,interview:0,not_selected:0};
+    const count=applicationCounts.get(jobId)||{total:0,submitted:0,reviewing:0,shortlisted:0,interview:0,not_selected:0,withdrawn:0};
     count.total++;
     const stage=data.status||"submitted";
     if(Object.prototype.hasOwnProperty.call(count,stage))count[stage]++;
@@ -324,7 +324,7 @@ async function loadJobs(expectedUser){
    const applicantCount=applicationCounts.get(item.id)||{total:0,submitted:0,reviewing:0,shortlisted:0,interview:0,not_selected:0};
    const applicantSummary=document.createElement("p");
    applicantSummary.className="muted";
-   applicantSummary.textContent=applicantCount.total+" application"+(applicantCount.total===1?"":"s")+" · "+applicantCount.submitted+" new · "+applicantCount.reviewing+" under review · "+applicantCount.shortlisted+" shortlisted · "+applicantCount.interview+" interview · "+applicantCount.not_selected+" not selected";
+   applicantSummary.textContent=applicantCount.total+" application"+(applicantCount.total===1?"":"s")+" · "+applicantCount.submitted+" new · "+applicantCount.reviewing+" under review · "+applicantCount.shortlisted+" shortlisted · "+applicantCount.interview+" interview · "+applicantCount.not_selected+" not selected · "+applicantCount.withdrawn+" withdrawn";
    card.append(applicantSummary);
    if(item.status==="draft"||item.status==="rejected"){
     if(item.status==="rejected"){
