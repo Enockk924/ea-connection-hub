@@ -99,7 +99,7 @@ onAuthStateChanged(auth,async user=>{
      withdraw.disabled=true;withdraw.textContent="Withdrawing…";
      try{
       await updateDoc(doc(db,"applications",item.id),{status:"withdrawn",updatedAt:serverTimestamp()});
-      withdraw.remove();
+      location.reload();
      }catch(error){
       console.error("Application withdrawal failed:",error);
       withdraw.disabled=false;withdraw.textContent="Try withdrawal again";
