@@ -47,6 +47,11 @@ function renderLiveUpdates(items){
   const note=document.createElement("p");note.className="muted";
   note.textContent=statusGuidance[item.status]?.title||"The employer has updated your application.";
   row.append(note);
+  if(item.interviewDate&&item.interviewTime&&item.interviewLocation){
+   const interview=document.createElement("p");interview.className="guidance";
+   interview.textContent="Interview invitation: "+item.interviewDate+" at "+item.interviewTime+" (local time at interview location) — "+item.interviewLocation;
+   row.append(interview);
+  }
   if(item.employerMessage){
    const message=document.createElement("p");message.className="guidance";
    const label=document.createElement("strong");label.textContent="Message from the employer";
@@ -96,6 +101,16 @@ onAuthStateChanged(auth,async user=>{
    add("span",labels[item.status]||"Status pending",article,"tag");
    const guidance=statusGuidance[item.status];
    if(guidance){const panel=document.createElement("div");panel.className="guidance";add("strong",guidance.title,panel);add("p",guidance.body,panel);add("p","What you can do: "+guidance.next,panel);article.append(panel);}
+   if(item.interviewDate&&item.interviewTime&&item.interviewLocation){
+    const invitation=document.createElement("div");invitation.className="guidance";
+    add("strong","Interview invitation",invitation);
+    add("p","Date: "+item.interviewDate,invitation);
+    add("p","Time: "+item.interviewTime+" (local time at interview location)",invitation);
+    add("p","Location / meeting point: "+item.interviewLocation,invitation);
+    if(item.interviewNotes)add("p","Instructions: "+item.interviewNotes,invitation);
+    if(item.interviewScheduledAt?.toDate)add("p","Last updated "+item.interviewScheduledAt.toDate().toLocaleString(),invitation,"update-time");
+    article.append(invitation);
+   }
    if(typeof item.employerMessage==="string"&&item.employerMessage.trim()){
     const message=document.createElement("div");message.className="guidance";add("strong","Message from the employer",message);
     const body=add("p",item.employerMessage,message);body.style.whiteSpace="pre-wrap";
