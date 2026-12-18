@@ -447,6 +447,55 @@ describe("Firestore security rules", () => {
     await assertSucceeds(getDocs(employerQuery));
     const applicationRef = doc(employerDb, "applications/user-b_apply-job");
     await assertSucceeds(updateDoc(applicationRef, {
+      interviewDate: "2027-01-15", interviewTime: "09:30",
+      interviewLocation: "EA Connection Hub office, Nairobi",
+      interviewNotes: "Bring your identification document. Ask for the reception desk.",
+      interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(unrelatedDb, "applications/user-b_apply-job"), {
+      interviewDate: "2027-01-16", interviewTime: "10:00",
+      interviewLocation: "Nairobi", interviewNotes: "",
+      interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(unverifiedEmployerDb, "applications/user-b_apply-job"), {
+      interviewDate: "2027-01-16", interviewTime: "10:00",
+      interviewLocation: "Nairobi", interviewNotes: "",
+      interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      interviewDate: "2027-01-16", interviewTime: "10:00",
+      interviewLocation: "Nairobi", interviewNotes: "",
+      interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      interviewDate: "15/01/2027", interviewTime: "09:30",
+      interviewLocation: "Nairobi", interviewNotes: "",
+      interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      interviewDate: "2027-01-15", interviewTime: "25:70",
+      interviewLocation: "Nairobi", interviewNotes: "",
+      interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      interviewDate: "2027-01-15", interviewTime: "09:30",
+      interviewLocation: "N", interviewNotes: "",
+      interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      interviewDate: "2027-01-15", interviewTime: "09:30",
+      interviewLocation: "Nairobi", interviewNotes: "x".repeat(501),
+      interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      interviewDate: "2027-01-15", interviewTime: "09:30",
+      interviewLocation: "Nairobi", interviewNotes: "",
+      interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp(),
+      status: "shortlisted"
+    }));
+
+
+    await assertSucceeds(updateDoc(applicationRef, {
       status: "shortlisted", updatedAt: serverTimestamp()
     }));
     await assertFails(updateDoc(applicationRef, {
@@ -487,6 +536,11 @@ describe("Firestore security rules", () => {
     }));
     await assertFails(updateDoc(applicationRef, {
       employerMessage: "Unsafe extra field.", employerMessageAt: serverTimestamp(), updatedAt: serverTimestamp(), status: "submitted"
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      interviewDate: "2027-01-17", interviewTime: "11:00",
+      interviewLocation: "Nairobi", interviewNotes: "",
+      interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp()
     }));
   });
 

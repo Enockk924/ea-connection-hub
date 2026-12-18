@@ -1024,6 +1024,27 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    function validEmployerInterviewArrangement() {
+      return ownsApplicationOrganisation()
+        && request.auth.token.email_verified == true
+        && resource.data.status in ["submitted", "reviewing", "shortlisted", "interview"]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "interviewDate", "interviewTime", "interviewLocation",
+          "interviewNotes", "interviewScheduledAt", "updatedAt"
+        ])
+        && request.resource.data.interviewDate is string
+        && request.resource.data.interviewDate.matches("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+        && request.resource.data.interviewTime is string
+        && request.resource.data.interviewTime.matches("^([01][0-9]|2[0-3]):[0-5][0-9]$")
+        && request.resource.data.interviewLocation is string
+        && request.resource.data.interviewLocation.size() >= 2
+        && request.resource.data.interviewLocation.size() <= 180
+        && request.resource.data.interviewNotes is string
+        && request.resource.data.interviewNotes.size() <= 500
+        && request.resource.data.interviewScheduledAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
     // Applicants may withdraw their own active application, but cannot alter
     // employer decisions or change any other application fields.
     function validApplicantWithdrawal() {
@@ -1091,7 +1112,7 @@ service cloud.firestore {
         || (signedIn() && resource.data.applicantUid == request.auth.uid)
         || ownsApplicationOrganisation();
       allow create: if validApplicationSubmission(applicationId);
-      allow update: if isAdmin() || validEmployerApplicationUpdate() || validEmployerApplicationMessage() || validApplicantWithdrawal();
+      allow update: if isAdmin() || validEmployerApplicationUpdate() || validEmployerApplicationMessage() || validEmployerInterviewArrangement() || validApplicantWithdrawal();
       allow delete: if isAdmin();
     }
 

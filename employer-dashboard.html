@@ -206,6 +206,62 @@ async function loadApplications(expectedUser){
      }
      if(item.coverLetter)details.append(safeText("p",item.coverLetter,"muted"));
      card.append(details);
+     if(item.interviewDate&&item.interviewTime&&item.interviewLocation){
+      const invitation=document.createElement("div");invitation.className="employer-message";
+      invitation.append(safeText("strong","Interview invitation currently visible to applicant"));
+      invitation.append(safeText("p","Date: "+item.interviewDate+" · Time: "+item.interviewTime+" (local time at interview location)"));
+      invitation.append(safeText("p","Location / meeting point: "+item.interviewLocation));
+      if(item.interviewNotes)invitation.append(safeText("p","Instructions: "+item.interviewNotes));
+      card.append(invitation);
+     }
+     const interviewBox=document.createElement("div");interviewBox.className="employer-message-editor";
+     interviewBox.append(safeText("strong",item.interviewDate?"Update interview invitation":"Arrange an interview"));
+     const dateLabel=safeText("label","Interview date");
+     const dateInput=document.createElement("input");dateInput.type="date";dateInput.required=true;dateInput.value=item.interviewDate||"";
+     dateInput.setAttribute("aria-label","Interview date");
+     dateLabel.append(dateInput);
+     const timeLabel=safeText("label","Interview time");
+     const timeInput=document.createElement("input");timeInput.type="time";timeInput.required=true;timeInput.value=item.interviewTime||"";
+     timeInput.setAttribute("aria-label","Interview time");
+     timeLabel.append(timeInput);
+     const locationLabel=safeText("label","Interview location or online meeting instructions");
+     const locationInput=document.createElement("input");locationInput.type="text";locationInput.maxLength=180;locationInput.required=true;
+     locationInput.placeholder="For example: EA Connection Hub office, Nairobi";
+     locationInput.value=item.interviewLocation||"";
+     locationInput.setAttribute("aria-label","Interview location or meeting instructions");
+     locationLabel.append(locationInput);
+     const notesLabel=safeText("label","Additional instructions (optional)");
+     const notesInput=document.createElement("textarea");notesInput.maxLength=500;notesInput.rows=2;
+     notesInput.placeholder="What should the applicant bring? Who should they ask for?";
+     notesInput.value=item.interviewNotes||"";
+     notesInput.setAttribute("aria-label","Additional interview instructions");
+     notesLabel.append(notesInput);
+     const interviewHint=safeText("span","The applicant sees the date and time as local to the interview location. Save only when the arrangements are confirmed.");interviewHint.className="muted";
+     const interviewSave=document.createElement("button");interviewSave.type="button";interviewSave.className="btn secondary";
+     interviewSave.textContent=item.interviewDate?"Update interview invitation":"Send interview invitation";
+     const interviewAllowed=["submitted","reviewing","shortlisted","interview"].includes(item.status||"submitted");
+     if(!interviewAllowed){interviewSave.disabled=true;interviewHint.textContent="Interview arrangements cannot be changed after this application has ended or been withdrawn.";}
+     interviewSave.addEventListener("click",async()=>{
+      const interviewDate=dateInput.value,interviewTime=timeInput.value,interviewLocation=locationInput.value.trim(),interviewNotes=notesInput.value.trim();
+      if(!interviewDate||!interviewTime||interviewLocation.length<2||interviewLocation.length>180||interviewNotes.length>500){
+       status("Enter a valid interview date, time and location. Instructions can be up to 500 characters.",true);return;
+      }
+      interviewSave.disabled=true;interviewSave.textContent="Saving…";
+      try{
+       await updateDoc(doc(db,"applications",item.id),{
+        interviewDate,interviewTime,interviewLocation,interviewNotes,
+        interviewScheduledAt:serverTimestamp(),updatedAt:serverTimestamp()
+       });
+       if(user?.uid!==expectedUser.uid)return;
+       status("Interview invitation saved and shown in the applicant's private workspace.");
+       await loadApplications(expectedUser);
+      }catch(error){
+       console.error(error);status("We could not save the interview arrangements. Please try again.",true);
+       interviewSave.disabled=false;interviewSave.textContent=item.interviewDate?"Update interview invitation":"Send interview invitation";
+      }
+     });
+     interviewBox.append(dateLabel,timeLabel,locationLabel,notesLabel,interviewHint,interviewSave);
+     card.append(interviewBox);
      if(item.employerMessage){
       const previousMessage=document.createElement("div");previousMessage.className="employer-message";
       previousMessage.append(safeText("strong","Message currently visible to applicant"));
