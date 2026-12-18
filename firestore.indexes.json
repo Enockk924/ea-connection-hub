@@ -77,6 +77,24 @@
           "order": "DESCENDING"
         }
       ]
+    },
+    {
+      "collectionGroup": "talentInterests",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "employerOwnerUid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "employerOrgId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "createdAt",
+          "order": "DESCENDING"
+        }
+      ]
     }
   ],
   "fieldOverrides": []
