@@ -62,6 +62,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - Agency profile lifecycle: `agency-profile.html` (private owner workspace), `agency-review.html` (trusted admin queue), `agency-directory.html` (safe public directory records without owner account IDs).
 - Initial agency mandate lifecycle: `agency-mandates.html` lets approved employer owners invite a reviewed agency to promote one published vacancy; agency owners can accept or decline; employers can revoke. The first release grants no access to applicant records or candidate contact data.
 - Talent profile lifecycle: `talent-profile.html` (private owner workspace), `talent-review.html` (trusted moderation queue), and `talentDirectory` (safe public records). Public profiles require explicit consent and can be withdrawn; contact details and CVs are not published.
+- Employer-to-worker interest workflow: `talent-interest.html` sends a one-time request, `talent-interests.html` lets workers accept/decline/revoke phone sharing, and `employer-interests.html` lets the approved employer owner track sent requests. Phone details are visible to the employer only after explicit worker consent; the new employer dashboard and query index are in the development branch pending CI and deployment.
 
 ### Limited components and features still in development
 
