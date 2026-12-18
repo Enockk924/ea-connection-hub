@@ -3,13 +3,13 @@
 <style>
 :root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f6f7f1;--line:#e3e9e2}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}a{color:var(--green);font-weight:750;text-decoration:none}.top{background:#102b25;color:#fff;padding:16px max(18px,calc((100% - 900px)/2))}.top a{color:#fff}.wrap{width:min(900px,calc(100% - 32px));margin:30px auto 65px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.muted{color:var(--muted);font-size:13px}.status{padding:13px;background:#edf3ec;border-radius:11px;font-size:13px}.item{padding:15px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item h2{font-size:17px;margin:0 0 4px}.tag{display:inline-block;border-radius:99px;padding:5px 10px;background:#edf3ec;color:#345448;font-size:11px;font-weight:850}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd7ce;border-radius:12px}.guidance{margin:10px 0 0;padding:12px 14px;background:#f6f8f5;border-left:3px solid var(--green);border-radius:8px;font-size:13px}.guidance strong{display:block;margin-bottom:3px}.fee-note{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--muted)}.application-tools{display:grid;gap:10px;margin:18px 0}.stage-totals{display:flex;gap:8px;flex-wrap:wrap}.stage-count{padding:7px 10px;background:#edf3ec;border-radius:9px;font-size:12px}.filter-label{font-size:13px;font-weight:750}.filter-label select{display:block;width:100%;min-height:44px;margin-top:5px;padding:9px;border:1px solid #cbd7ce;border-radius:9px;background:white;color:var(--ink);font:inherit}.update-item{padding:12px 0;border-bottom:1px solid var(--line)}.update-item:last-child{border:0}.update-item strong{display:block}.update-time{font-size:12px;color:var(--muted)}.hidden{display:none!important}
 </style></head>
-<body><header class="top"><a href="./index.html">EA CONNECTION HUB</a></header><main class="wrap"><p><a href="./account.html">← Account centre</a></p><section class="card"><div class="muted">PRIVATE JOB-SEEKER WORKSPACE</div><h1>My Applications</h1><p class="muted">Only applications submitted from your signed-in account are shown here.</p><div id="status" class="status" role="status" aria-live="polite">Checking your account…</div><div id="notification-controls" class="status hidden"><strong>Application alerts</strong><p class="muted">Optional browser alerts when an employer changes an application status. Alerts work while this page is open; they are not email or background push notifications.</p><button id="enable-notifications" type="button">Enable browser alerts</button><span id="notification-status" class="muted" aria-live="polite"></span></div><section id="live-updates" class="card hidden" aria-live="polite"><h2>Recent application updates</h2><p class="muted">New employer decisions appear here automatically while this page is open.</p><div id="update-list"></div></section><div id="application-tools" class="application-tools" hidden><div id="stage-totals" class="stage-totals" aria-live="polite"></div><label class="filter-label" for="status-filter">Filter applications by status<select id="status-filter"><option value="all">All applications</option><option value="submitted">Submitted</option><option value="reviewing">Under review</option><option value="shortlisted">Shortlisted</option><option value="interview">Interview stage</option><option value="not_selected">Not selected</option></select></label></div><div id="list"></div></section></main>
+<body><header class="top"><a href="./index.html">EA CONNECTION HUB</a></header><main class="wrap"><p><a href="./account.html">← Account centre</a></p><section class="card"><div class="muted">PRIVATE JOB-SEEKER WORKSPACE</div><h1>My Applications</h1><p class="muted">Only applications submitted from your signed-in account are shown here.</p><div id="status" class="status" role="status" aria-live="polite">Checking your account…</div><div id="notification-controls" class="status hidden"><strong>Application alerts</strong><p class="muted">Optional browser alerts when an employer changes an application status. Alerts work while this page is open; they are not email or background push notifications.</p><button id="enable-notifications" type="button">Enable browser alerts</button><span id="notification-status" class="muted" aria-live="polite"></span></div><section id="live-updates" class="card hidden" aria-live="polite"><h2>Recent application updates</h2><p class="muted">New employer decisions appear here automatically while this page is open.</p><div id="update-list"></div></section><div id="application-tools" class="application-tools" hidden><div id="stage-totals" class="stage-totals" aria-live="polite"></div><label class="filter-label" for="status-filter">Filter applications by status<select id="status-filter"><option value="all">All applications</option><option value="submitted">Submitted</option><option value="reviewing">Under review</option><option value="shortlisted">Shortlisted</option><option value="interview">Interview stage</option><option value="not_selected">Not selected</option><option value="withdrawn">Withdrawn by you</option></select></label></div><div id="list"></div></section></main>
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {collection,getDocs,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {collection,getDocs,onSnapshot,query,where,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const $=id=>document.getElementById(id);
-const labels={submitted:"Submitted",reviewing:"Under review",shortlisted:"Shortlisted",interview:"Interview stage",not_selected:"Not selected"};
+const labels={submitted:"Submitted",reviewing:"Under review",shortlisted:"Shortlisted",interview:"Interview stage",not_selected:"Not selected",withdrawn:"Withdrawn by you"};
 let unsubscribeUpdates=null;
 let previousApplicationStatuses=null;
 function updateNotificationControls(){
@@ -58,7 +58,8 @@ const statusGuidance={
  reviewing:{title:"The employer is reviewing your application",body:"Your application has moved into the employer’s review process. This does not guarantee an interview or selection.",next:"Wait for the employer to contact you if they need more information."},
  shortlisted:{title:"You have been shortlisted",body:"The employer has moved your application to the shortlist. This is a positive step, but it is not a final job offer.",next:"Watch your phone and email for a possible interview or follow-up."},
  interview:{title:"Interview stage",body:"The employer has moved your application to the interview stage.",next:"Look out for interview arrangements and confirm any details directly with the employer."},
- not_selected:{title:"This application process has ended for you",body:"The employer has marked this application as not selected. You can continue exploring other opportunities.",next:"Keep applying for suitable roles. This status does not affect your other applications."}
+ not_selected:{title:"This application process has ended for you",body:"The employer has marked this application as not selected. You can continue exploring other opportunities.",next:"Keep applying for suitable roles. This status does not affect your other applications."},
+ withdrawn:{title:"You withdrew this application",body:"The hiring organisation can see that you have withdrawn. The application is kept as a record and cannot be reopened from this page.",next:"You can continue exploring other opportunities."}
 };
 function add(tag,text,parent,cls=""){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;}
 onAuthStateChanged(auth,async user=>{
@@ -75,7 +76,7 @@ onAuthStateChanged(auth,async user=>{
   if(snap.empty){$("status").textContent="No applications submitted yet.";const p=add("p","Browse published vacancies and apply free when a Hub application route is available.",$("list"),"empty");const a=document.createElement("a");a.href="./browse.html?category=jobs";a.textContent="Browse jobs";p.append(document.createElement("br"),a);return;}
   const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.submittedAt?.seconds||0)-(a.submittedAt?.seconds||0));
   $("status").textContent=items.length+" application"+(items.length===1?"":"s")+" in your private account.";
-  const stages=["submitted","reviewing","shortlisted","interview","not_selected"];
+  const stages=["submitted","reviewing","shortlisted","interview","not_selected","withdrawn"];
   const totals=$("stage-totals");totals.replaceChildren();
   add("span","All: "+items.length,totals,"stage-count");
   for(const stage of stages){const count=items.filter(item=>item.status===stage).length;add("span",(labels[stage]||stage)+": "+count,totals,"stage-count");}
@@ -91,6 +92,22 @@ onAuthStateChanged(auth,async user=>{
    if(guidance){const panel=document.createElement("div");panel.className="guidance";add("strong",guidance.title,panel);add("p",guidance.body,panel);add("p","What you can do: "+guidance.next,panel);article.append(panel);}
    if(item.submittedAt?.toDate)add("p","Submitted "+item.submittedAt.toDate().toLocaleString(),article,"muted");
    const a=document.createElement("a");a.href="./details.html?type=jobs&id="+encodeURIComponent(item.jobId);a.textContent="View public vacancy";article.append(document.createElement("p"),a);
+   if(["submitted","reviewing","shortlisted","interview"].includes(item.status)){
+    const withdraw=document.createElement("button");withdraw.type="button";withdraw.textContent="Withdraw application";withdraw.style.marginTop="12px";
+    withdraw.addEventListener("click",async()=>{
+     if(!confirm("Withdraw this application? The hiring organisation will see that you withdrew, and this action cannot be undone."))return;
+     withdraw.disabled=true;withdraw.textContent="Withdrawing…";
+     try{
+      await updateDoc(doc(db,"applications",item.id),{status:"withdrawn",updatedAt:serverTimestamp()});
+      withdraw.remove();
+     }catch(error){
+      console.error("Application withdrawal failed:",error);
+      withdraw.disabled=false;withdraw.textContent="Try withdrawal again";
+      alert("We could not withdraw this application. Please refresh and try again.");
+     }
+    });
+    article.append(withdraw);
+   }
    $("list").append(article);
   }
   add("p","Safety reminder: EA Connection Hub does not permit recruitment, application, interview or placement fees. Do not pay anyone to secure this opportunity.",$("list"),"fee-note");
