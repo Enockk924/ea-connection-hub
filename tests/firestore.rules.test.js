@@ -452,6 +452,22 @@ describe("Firestore security rules", () => {
       interviewNotes: "Bring your identification document. Ask for the reception desk.",
       interviewScheduledAt: serverTimestamp(), updatedAt: serverTimestamp()
     }));
+    await assertSucceeds(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      interviewResponse: "confirmed", interviewResponseNote: "", interviewRespondedAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      interviewResponse: "reschedule_requested", interviewResponseNote: "I cannot attend at that time. Please suggest another time.", interviewRespondedAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      interviewResponse: "reschedule_requested", interviewResponseNote: "No", interviewRespondedAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
+      interviewResponse: "confirmed", interviewResponseNote: "", interviewRespondedAt: serverTimestamp(), updatedAt: serverTimestamp(), status: "not_selected"
+    }));
+    await assertSucceeds(updateDoc(applicationRef, {
+      interviewDate: "2027-01-18", interviewTime: "11:00", interviewLocation: "Nairobi", interviewNotes: "Updated time",
+      interviewScheduledAt: serverTimestamp(), interviewResponse: null, interviewResponseNote: null, interviewRespondedAt: null, updatedAt: serverTimestamp()
+    }));
     await assertFails(updateDoc(doc(unrelatedDb, "applications/user-b_apply-job"), {
       interviewDate: "2027-01-16", interviewTime: "10:00",
       interviewLocation: "Nairobi", interviewNotes: "",
