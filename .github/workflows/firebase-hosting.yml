@@ -24,6 +24,7 @@ on:
       - "account.html"
       - "applicant-profile.html"
       - "employer-dashboard.html"
+      - "employer-interests.html"
       - "jobs-review.html"
       - "organisation-apply.html"
       - "organisation-review.html"

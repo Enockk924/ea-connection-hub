@@ -13,7 +13,9 @@ import {
   setDoc,
   updateDoc,
   where,
-  serverTimestamp
+  serverTimestamp,
+  Timestamp,
+  writeBatch
 } from "firebase/firestore";
 import { readFile } from "node:fs/promises";
 
@@ -81,15 +83,15 @@ beforeEach(async () => {
       status: "published",
       visibility: "private"
     });
-    await setDoc(doc(db, "talentProfiles/public-profile"), {
+    await setDoc(doc(db, "talentDirectory/public-profile"), {
       displayName: "Sample worker",
       status: "published",
-      publicProfile: true
+      visibility: "public"
     });
-    await setDoc(doc(db, "talentProfiles/private-profile"), {
+    await setDoc(doc(db, "talentDirectory/private-profile"), {
       displayName: "Private sample",
       status: "published",
-      publicProfile: false
+      visibility: "private"
     });
     await setDoc(doc(db, "users/user-a"), { displayName: "User A" });
     await setDoc(doc(db, "users/user-b"), { displayName: "User B" });
@@ -158,6 +160,79 @@ describe("Firestore security rules", () => {
     }));
   });
 
+  it("allows verified employers to edit only their own private vacancy drafts", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    const draft = {
+      ownerUid: "user-a", organisationId: "org-a", organisationName: "Example Employer",
+      title: "Regional Operations Officer",
+      description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
+      country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
+      category: "Operations", applicationDeadline: "2027-02-28",
+      applicationUrl: "https://example.org/apply", applicationMode: "simple",
+      status: "draft", visibility: "private",
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    const jobRef = doc(ownerDb, "jobs/editable-draft");
+    await assertSucceeds(setDoc(jobRef, draft));
+    await assertSucceeds(updateDoc(jobRef, {
+      title: "Senior Regional Operations Officer",
+      applicationMode: "professional",
+      updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(otherDb, "jobs/editable-draft"), {
+      title: "Take over this vacancy", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      organisationId: "org-b", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      applicationUrl: "javascript:alert(1)", updatedAt: serverTimestamp()
+    }));
+  });
+
+  it("lets only the verified owner correct a rejected private vacancy and resubmit it for review", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "jobs/rejected-correction"), {
+        ownerUid: "user-a", organisationId: "org-a", organisationName: "Example Employer",
+        title: "Regional Operations Officer",
+        description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
+        country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
+        category: "Operations", applicationDeadline: "2027-02-28",
+        applicationUrl: "https://example.org/apply", applicationMode: "simple",
+        status: "rejected", visibility: "private",
+        reviewNote: "Incomplete vacancy details: add a clear list of responsibilities.",
+        reviewedBy: "trusted-admin", reviewedAt: new Date(),
+        createdAt: new Date(), updatedAt: new Date()
+      });
+    });
+    const jobRef = doc(ownerDb, "jobs/rejected-correction");
+    await assertSucceeds(updateDoc(jobRef, {
+      description: "Coordinate daily operations, support regional teams, maintain service standards and prepare weekly reports.",
+      updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(otherDb, "jobs/rejected-correction"), {
+      title: "Take over this vacancy", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      reviewNote: "Erase the review team's feedback", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(jobRef, {
+      status: "pending_review", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+  });
+
   it("allows verified approved employers to submit drafts for review but never publish them", async () => {
     const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
     const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
@@ -184,6 +259,45 @@ describe("Firestore security rules", () => {
     }));
     await assertFails(updateDoc(doc(otherDb, "jobs/submission-test"), {
       status: "pending_review", updatedAt: serverTimestamp()
+    }));
+  });
+
+  it("allows employers to pause or close published vacancies and requires review to reopen", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    const publicJob = {
+      ownerUid: "user-a", organisationId: "org-a", organisationName: "Example Employer",
+      title: "Regional Operations Officer",
+      description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
+      country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
+      category: "Operations", applicationDeadline: "2027-02-28",
+      applicationUrl: "", applicationMode: "simple",
+      status: "published", visibility: "public"
+    };
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "jobs/lifecycle-published"), publicJob);
+      await setDoc(doc(context.firestore(), "jobs/lifecycle-closed"), {
+        ...publicJob, status: "closed", visibility: "private"
+      });
+    });
+    const jobRef = doc(ownerDb, "jobs/lifecycle-published");
+    await assertSucceeds(updateDoc(jobRef, {
+      status: "paused", visibility: "private", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(jobRef, {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(jobRef, {
+      status: "pending_review", visibility: "private", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(otherDb, "jobs/lifecycle-closed"), {
+      status: "pending_review", visibility: "private", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(doc(ownerDb, "jobs/lifecycle-closed"), {
+      status: "pending_review", visibility: "private", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(ownerDb, "jobs/lifecycle-closed"), {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
     }));
   });
 
@@ -217,14 +331,14 @@ describe("Firestore security rules", () => {
     await assertFails(getDocs(collection(db, "jobs")));
   });
 
-  it("allows visitors to read only explicitly public talent profiles", async () => {
+  it("allows visitors to read only explicitly public talent directory entries", async () => {
     const db = testEnv.unauthenticatedContext().firestore();
-    await assertSucceeds(getDoc(doc(db, "talentProfiles/public-profile")));
-    await assertFails(getDoc(doc(db, "talentProfiles/private-profile")));
+    await assertSucceeds(getDoc(doc(db, "talentDirectory/public-profile")));
+    await assertFails(getDoc(doc(db, "talentDirectory/private-profile")));
     const publicProfiles = query(
-      collection(db, "talentProfiles"),
+      collection(db, "talentDirectory"),
       where("status", "==", "published"),
-      where("publicProfile", "==", true)
+      where("visibility", "==", "public")
     );
     await assertSucceeds(getDocs(publicProfiles));
   });
@@ -298,8 +412,9 @@ describe("Firestore security rules", () => {
     const applicantDb = testEnv.authenticatedContext("user-b", {
       email: "applicant@example.com", email_verified: true
     }).firestore();
-    const employerDb = testEnv.authenticatedContext("user-a").firestore();
-    const unrelatedDb = testEnv.authenticatedContext("user-c").firestore();
+    const employerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const unverifiedEmployerDb = testEnv.authenticatedContext("user-a", { email_verified: false }).firestore();
+    const unrelatedDb = testEnv.authenticatedContext("user-c", { email_verified: true }).firestore();
     await setDoc(doc(applicantDb, "applications/user-b_apply-job"), {
       jobId: "apply-job", jobTitle: "Finance Officer", applicantUid: "user-b",
       applicantName: "Applicant Example", applicantEmail: "applicant@example.com",
@@ -316,8 +431,27 @@ describe("Firestore security rules", () => {
       where("employerOrgId", "==", "org-a")
     );
     await assertSucceeds(getDocs(employerQuery));
-    await assertSucceeds(updateDoc(doc(employerDb, "applications/user-b_apply-job"), {
+    const applicationRef = doc(employerDb, "applications/user-b_apply-job");
+    await assertSucceeds(updateDoc(applicationRef, {
       status: "shortlisted", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      status: "reviewing", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(applicationRef, {
+      status: "interview", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      status: "shortlisted", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(applicationRef, {
+      status: "not_selected", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      status: "interview", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(unverifiedEmployerDb, "applications/user-b_apply-job"), {
+      status: "reviewing", updatedAt: serverTimestamp()
     }));
     await assertFails(updateDoc(doc(applicantDb, "applications/user-b_apply-job"), {
       status: "shortlisted", updatedAt: serverTimestamp()
@@ -729,6 +863,261 @@ describe("Firestore security rules", () => {
       reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin",
       legalName: "Different Company Limited"
     }));
+  });
+
+  it("keeps talent owner records private and requires consent before public listing", async () => {
+    const ownerDb = testEnv.authenticatedContext("talent-owner", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("talent-other", { email_verified: true }).firestore();
+    const adminDb = testEnv.authenticatedContext("trusted-admin", { admin: true }).firestore();
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+    const profile = {
+      ownerUid: "talent-owner", publicProfileId: "random-public-profile-identifier",
+      displayName: "Sam", headline: "House helper and cleaner", summary: "Reliable household support and cleaning experience.",
+      skills: ["Cleaning", "Cooking"], experienceYears: 2, sectors: ["Household work"],
+      preferredCountries: ["KE"], availability: "immediately", consentToPublic: false,
+      status: "draft", visibility: "private", createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    const ref = doc(ownerDb, "talentProfiles/talent-owner");
+    await assertSucceeds(setDoc(ref, profile));
+    await assertSucceeds(getDoc(ref));
+    await assertFails(getDoc(doc(otherDb, "talentProfiles/talent-owner")));
+    await assertFails(getDoc(doc(visitorDb, "talentProfiles/talent-owner")));
+    await assertFails(setDoc(doc(ownerDb, "talentDirectory/random-public-profile-identifier"), {
+      displayName: "Sam", status: "published", visibility: "public"
+    }));
+    await assertFails(updateDoc(ref, {
+      status: "published", visibility: "public", consentToPublic: true, updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(ref, {
+      status: "pending_review", visibility: "private", consentToPublic: true,
+      consentAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(getDoc(doc(visitorDb, "talentProfiles/talent-owner")));
+    const adminRef = doc(adminDb, "talentProfiles/talent-owner");
+    await assertSucceeds(updateDoc(adminRef, {
+      status: "published", visibility: "public", reviewNote: "Public consent and profile content reviewed.",
+      reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(setDoc(doc(adminDb, "talentDirectory/random-public-profile-identifier"), {
+      displayName: "Sam", headline: "House helper and cleaner",
+      summary: "Reliable household support and cleaning experience.",
+      skills: ["Cleaning", "Cooking"], experienceYears: 2, sectors: ["Household work"],
+      preferredCountries: ["KE"], availability: "immediately", status: "published", visibility: "public"
+    }));
+    await assertSucceeds(getDoc(doc(visitorDb, "talentDirectory/random-public-profile-identifier")));
+    await assertSucceeds(updateDoc(ref, {
+      summary: "Updated profile awaiting a second moderation review.",
+      status: "pending_review", visibility: "private", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(getDoc(doc(visitorDb, "talentDirectory/random-public-profile-identifier")));
+    const batch = writeBatch(ownerDb);
+    batch.delete(doc(ownerDb, "talentDirectory/random-public-profile-identifier"));
+    batch.update(ref, {
+      status: "withdrawn", visibility: "private", consentToPublic: false,
+      consentWithdrawnAt: serverTimestamp(), updatedAt: serverTimestamp()
+    });
+    await assertSucceeds(batch.commit());
+    await assertFails(getDoc(doc(visitorDb, "talentDirectory/random-public-profile-identifier")));
+    await assertSucceeds(getDoc(ref));
+  });
+
+  it("keeps agency profiles private until trusted review and restricts owner access", async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), "organisations/agency-org"), {
+        ownerUid: "agency-owner", type: "recruitmentAgency", status: "approved"
+      });
+    });
+    const ownerDb = testEnv.authenticatedContext("agency-owner", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("other-user", { email_verified: true }).firestore();
+    const adminDb = testEnv.authenticatedContext("trusted-admin", { admin: true }).firestore();
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+    const profile = {
+      orgId: "agency-org", ownerUid: "agency-owner", displayName: "Regional Talent Partners",
+      description: "A recruitment agency supporting employers and candidates across selected East African markets.",
+      countriesServed: ["KE", "UG"], sectors: ["Hospitality", "Operations"],
+      specialisations: ["Permanent recruitment"], languages: ["English", "Swahili"],
+      websiteUrl: "https://example.org", contactUrl: "https://example.org/contact",
+      status: "draft", visibility: "private", createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    const ref = doc(ownerDb, "agencyProfiles/agency-org");
+    await assertSucceeds(setDoc(ref, profile));
+    await assertSucceeds(getDoc(ref));
+    await assertFails(getDoc(doc(otherDb, "agencyProfiles/agency-org")));
+    await assertFails(getDoc(doc(visitorDb, "agencyProfiles/agency-org")));
+    await assertFails(setDoc(doc(ownerDb, "agencyDirectory/agency-org"), {
+      orgId: "agency-org", displayName: "Unreviewed Agency", status: "published", visibility: "public"
+    }));
+    await assertFails(updateDoc(ref, { status: "published", visibility: "public", updatedAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(ref, { description: "A trusted recruitment agency serving employers and candidates across East African markets.", updatedAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(ref, { status: "pending_review", updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(otherDb, "agencyProfiles/agency-org"), { status: "published", visibility: "public", updatedAt: serverTimestamp() }));
+    const adminRef = doc(adminDb, "agencyProfiles/agency-org");
+    await assertSucceeds(updateDoc(adminRef, {
+      status: "published", visibility: "public", reviewNote: "Agency identity and public profile checked.",
+      reviewedAt: serverTimestamp(), reviewedBy: "trusted-admin", updatedAt: serverTimestamp()
+    }));
+    await assertFails(getDoc(doc(visitorDb, "agencyProfiles/agency-org")));
+    await assertSucceeds(setDoc(doc(adminDb, "agencyDirectory/agency-org"), {
+      orgId: "agency-org", displayName: "Regional Talent Partners",
+      description: "A recruitment agency supporting employers and candidates across selected East African markets.",
+      countriesServed: ["KE", "UG"], sectors: ["Hospitality"], specialisations: ["Permanent recruitment"],
+      languages: ["English"], websiteUrl: "https://example.org", contactUrl: "https://example.org/contact",
+      status: "published", visibility: "public"
+    }));
+    await assertSucceeds(getDoc(doc(visitorDb, "agencyDirectory/agency-org")));
+    await assertFails(updateDoc(ref, { reviewNote: "Fake review", updatedAt: serverTimestamp() }));
+  });
+
+  it("limits employer agency mandates to one published vacancy and no candidate data", async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      const db = context.firestore();
+      await setDoc(doc(db, "organisations/employer-org"), {
+        ownerUid: "employer-owner", type: "employer", status: "approved", displayName: "Example Employer"
+      });
+      await setDoc(doc(db, "organisations/agency-org"), {
+        ownerUid: "agency-owner", type: "recruitmentAgency", status: "approved", displayName: "Example Agency"
+      });
+      await setDoc(doc(db, "agencyProfiles/agency-org"), {
+        orgId: "agency-org", ownerUid: "agency-owner", displayName: "Example Agency",
+        status: "published", visibility: "public"
+      });
+      await setDoc(doc(db, "agencyDirectory/agency-org"), {
+        orgId: "agency-org", displayName: "Example Agency", status: "published", visibility: "public"
+      });
+      await setDoc(doc(db, "jobs/mandated-job"), {
+        ownerUid: "employer-owner", organisationId: "employer-org",
+        title: "Office Administrator", country: "KE", status: "published", visibility: "public"
+      });
+      await setDoc(doc(db, "jobs/private-job-for-mandate"), {
+        ownerUid: "employer-owner", organisationId: "employer-org",
+        title: "Private draft", country: "KE", status: "draft", visibility: "private"
+      });
+    });
+    const employerDb = testEnv.authenticatedContext("employer-owner", { email_verified: true }).firestore();
+    const agencyDb = testEnv.authenticatedContext("agency-owner", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("other-owner", { email_verified: true }).firestore();
+    const mandate = {
+      employerOrgId: "employer-org", employerOwnerUid: "employer-owner", employerName: "Example Employer",
+      agencyOrgId: "agency-org", agencyName: "Example Agency",
+      jobId: "mandated-job", jobTitle: "Office Administrator", country: "KE",
+      scope: "vacancy_promotion_only", candidateDataAccess: "none",
+      status: "invited", message: "Promote this published vacancy only.",
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+      expiresAt: Timestamp.fromMillis(Date.now() + 7 * 24 * 60 * 60 * 1000)
+    };
+    const ref = doc(employerDb, "agencyMandates/mandate-one");
+    await assertSucceeds(setDoc(ref, mandate));
+    await assertSucceeds(getDoc(ref));
+    await assertSucceeds(getDoc(doc(agencyDb, "agencyMandates/mandate-one")));
+    await assertFails(getDoc(doc(otherDb, "agencyMandates/mandate-one")));
+    await assertFails(setDoc(doc(employerDb, "agencyMandates/private-job-invite"), {
+      ...mandate, jobId: "private-job-for-mandate", jobTitle: "Private draft"
+    }));
+    await assertFails(setDoc(doc(employerDb, "agencyMandates/candidate-access"), {
+      ...mandate, candidateDataAccess: "all"
+    }));
+    await assertFails(updateDoc(ref, {
+      status: "accepted", acceptedAt: serverTimestamp(),
+      acceptedByUid: "employer-owner", updatedAt: serverTimestamp()
+    }));
+    const agencyRef = doc(agencyDb, "agencyMandates/mandate-one");
+    await assertSucceeds(updateDoc(agencyRef, {
+      status: "accepted", acceptedAt: serverTimestamp(),
+      acceptedByUid: "agency-owner", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(agencyRef, {
+      status: "revoked", revokedAt: serverTimestamp(),
+      revokedByUid: "agency-owner", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(ref, {
+      status: "revoked", revokedAt: serverTimestamp(),
+      revokedByUid: "employer-owner", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(getDoc(agencyRef));
+  });
+
+  it("lets an approved employer query only its sent talent-interest requests", async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      const db = context.firestore();
+      await setDoc(doc(db, "organisations/employer-interest-org"), {
+        ownerUid: "interest-employer", type: "employer", status: "approved"
+      });
+      await setDoc(doc(db, "organisations/other-interest-org"), {
+        ownerUid: "other-employer", type: "employer", status: "approved"
+      });
+      await setDoc(doc(db, "talentProfiles/interest-worker"), {
+        ownerUid: "interest-worker", publicProfileId: "public-interest-profile"
+      });
+      await setDoc(doc(db, "talentInterests/public-interest-profile__employer-interest-org"), {
+        profileId: "public-interest-profile", talentDisplayName: "Sample Worker",
+        employerOrgId: "employer-interest-org", employerOwnerUid: "interest-employer",
+        employerName: "Example Employer", message: "We would like to discuss a role.",
+        status: "accepted", contactShared: true, contactPhone: "+254700000000",
+        createdAt: Timestamp.fromMillis(1000), updatedAt: Timestamp.fromMillis(1000)
+      });
+      await setDoc(doc(db, "talentInterests/public-interest-profile__other-interest-org"), {
+        profileId: "public-interest-profile", talentDisplayName: "Sample Worker",
+        employerOrgId: "other-interest-org", employerOwnerUid: "other-employer",
+        employerName: "Other Employer", message: "",
+        status: "pending", contactShared: false,
+        createdAt: Timestamp.fromMillis(2000), updatedAt: Timestamp.fromMillis(2000)
+      });
+    });
+
+    const employerDb = testEnv.authenticatedContext("interest-employer", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("other-employer", { email_verified: true }).firestore();
+    const workerDb = testEnv.authenticatedContext("interest-worker", { email_verified: true }).firestore();
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+
+    const ownRequests = query(
+      collection(employerDb, "talentInterests"),
+      where("employerOwnerUid", "==", "interest-employer"),
+      where("employerOrgId", "==", "employer-interest-org")
+    );
+    const ownSnapshot = await assertSucceeds(getDocs(ownRequests));
+    if (ownSnapshot.size !== 1) throw new Error("Employer should see only its own organisation's request.");
+    if (ownSnapshot.docs[0].data().contactPhone !== "+254700000000") {
+      throw new Error("The accepted request should contain the worker-approved shared phone.");
+    }
+
+    const otherRequests = query(
+      collection(otherDb, "talentInterests"),
+      where("employerOwnerUid", "==", "interest-employer"),
+      where("employerOrgId", "==", "employer-interest-org")
+    );
+    await assertFails(getDocs(otherRequests));
+    await assertSucceeds(getDoc(doc(workerDb, "talentInterests/public-interest-profile__employer-interest-org")));
+    await assertFails(getDoc(doc(visitorDb, "talentInterests/public-interest-profile__employer-interest-org")));
+    await assertFails(updateDoc(doc(employerDb, "talentInterests/public-interest-profile__employer-interest-org"), {
+      status: "declined", contactShared: false, updatedAt: serverTimestamp()
+    }));
+  });
+
+  it("keeps saved tracker records private to each signed-in account", async () => {
+    const ownerDb = testEnv.authenticatedContext("tracker-owner").firestore();
+    const otherDb = testEnv.authenticatedContext("tracker-other").firestore();
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+    const saved = {
+      category: "Jobs & Recruitment", title: "House Helper", provider: "Example Household",
+      country: "KE", deadline: "", stage: "Saved", notes: "Call after reviewing duties.",
+      detailUrl: "https://ea-connection-hub.web.app/details.html?type=jobs&id=job-a",
+      applicationUrl: "https://example.org/apply", savedAt: "2026-12-17T10:00:00.000Z",
+      updatedAt: serverTimestamp()
+    };
+    const ownerRef = doc(ownerDb, "users/tracker-owner/savedTracker/jobs:job-a");
+    await assertSucceeds(setDoc(ownerRef, saved));
+    await assertSucceeds(getDoc(ownerRef));
+    await assertFails(getDoc(doc(otherDb, "users/tracker-owner/savedTracker/jobs:job-a")));
+    await assertFails(getDoc(doc(visitorDb, "users/tracker-owner/savedTracker/jobs:job-a")));
+    await assertSucceeds(updateDoc(ownerRef, { stage: "Preparing", updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(otherDb, "users/tracker-owner/savedTracker/jobs:job-a"), {
+      stage: "Applied", updatedAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(ownerDb, "users/tracker-owner/savedTracker/unsafe"), { ...saved, stage: "Published" }));
+    await assertFails(setDoc(doc(ownerDb, "users/tracker-owner/savedTracker/extra"), { ...saved, isAdmin: true }));
+    await assertFails(setDoc(doc(ownerDb, "users/tracker-owner/savedTracker/bad-url"), { ...saved, detailUrl: "javascript:alert(1)" }));
+    await assertFails(setDoc(doc(ownerDb, "users/tracker-owner/savedTracker/oversized-note"), { ...saved, notes: "x".repeat(2001) }));
+    await assertSucceeds(setDoc(doc(otherDb, "users/tracker-other/savedTracker/own-item"), saved));
   });
 
 });

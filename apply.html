@@ -68,7 +68,31 @@ onAuthStateChanged(auth,async current=>{
  $("applicant-name").value=user.displayName||"";$("applicant-email").value=user.email||"";
  const existing=await getDoc(doc(db,"applications",user.uid+"_"+jobId));
  if(existing.exists()){show("You have already submitted an application for this vacancy. You can view its status in My Applications.");$("application-form").classList.add("hidden");return;}
- show("You are signed in with a verified email. Your application will be sent securely to the hiring organisation.");
+ let profileLoaded=false;
+ try{
+  const profileSnap=await getDoc(doc(db,"privateProfiles",user.uid));
+  if(profileSnap.exists()){
+   const profile=profileSnap.data();
+   $("applicant-name").value=profile.displayName||user.displayName||"";
+   $("applicant-phone").value=profile.phone||"";
+   $("applicant-country").value=profile.country||"";
+   $("applicant-city").value=profile.town||"";
+   $("work-category").value=profile.workTypes||"";
+   $("experience-note").value=profile.experienceNote||"";
+   if(job.applicationMode==="professional"){
+    $("professional-summary").value=profile.summary||"";
+    $("professional-skills").value=Array.isArray(profile.skills)?profile.skills.join(", "):"";
+    $("experience-years").value=String(profile.experienceYears??0);
+    $("education").value=profile.education||"";
+   }
+   profileLoaded=true;
+  }
+ }catch(profileError){console.warn("Saved applicant profile could not be loaded; manual application entry remains available.",profileError);}
+ const profileLink=document.createElement("p"),editLink=document.createElement("a");
+ editLink.href="./applicant-profile.html";editLink.textContent=profileLoaded?"Review or update your saved profile":"Create or update your private applicant profile";
+ profileLink.append(editLink);
+ $("application-form").querySelector("#submit").before(profileLink);
+ show(profileLoaded?"Your saved profile details have been filled in. Please check them and make any changes before submitting.":"You are signed in with a verified email. Complete your application below; you can also save your details in your private applicant profile.");
 });
 $("application-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!user||!ready)return;

@@ -12,7 +12,7 @@ import {db} from "./firebase.js";
 import {doc,getDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const types={
  jobs:{collection:"jobs",name:"Jobs & Recruitment",title:"title",description:"description",fields:["employmentType","workMode","sector","locationLabel","country","applicationDeadline","salaryMin","salaryMax","salaryCurrency","salaryPeriod","skills"]},
- talent:{collection:"talentProfiles",name:"Talent & Work",title:"displayName",description:"summary",fields:["headline","experienceYears","availability","preferredCountries","skills","sectors"]},
+ talent:{collection:"talentDirectory",name:"Talent & Work",title:"displayName",description:"summary",fields:["headline","experienceYears","availability","preferredCountries","skills","sectors"]},
  vehicles:{collection:"vehicles",name:"Car Hire & Rentals",title:"make",description:"termsSummary",fields:["model","year","vehicleType","transmission","seats","locationLabel","country","pricingAmount","pricingCurrency","pricingUnit","availabilitySummary"]},
  campaigns:{collection:"vehicleCampaigns",name:"Brand on Wheels",title:"campaignTitle",description:"vehicleRequirements",fields:["country","targetAreas","startDate","endDate","compensationAmount","compensationCurrency","compensationBasis"]},
  businesses:{collection:"businesses",name:"Business Marketplace",title:"displayName",description:"description",fields:["category","services","productsSummary","locationLabel","country","websiteUrl"]},
@@ -32,7 +32,7 @@ async function load(){
  const snap=await getDoc(doc(db,schema.collection,id));
  if(!snap.exists())throw new Error("This public listing is unavailable or may have been removed.");
  const data=snap.data();
- if(data.status!=="published"||(type==="talent"?!data.publicProfile:data.visibility!=="public"))throw new Error("This listing is not currently public.");
+ if(data.status!=="published"||data.visibility!=="public")throw new Error("This listing is not currently public.");
  const expiry=data.expiresAt;
  if(expiry&&typeof expiry.toDate==="function"&&expiry.toDate().getTime()<Date.now())throw new Error("This listing has expired and is no longer displayed.");
  const rawDeadline=data.applicationDeadline||data.deadline;
@@ -56,6 +56,12 @@ async function load(){
  if(type==="news"&&value(data.body))text("div","body",value(data.body));
  const url=safeUrl(data.websiteUrl)||safeUrl(data.sourceUrl);
  if(url){const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=type==="opportunities"?"Visit original opportunity source":"Visit official website";listing.append(link);}
+ if(type==="talent"){
+  const p=document.createElement("p"),link=document.createElement("a");
+  link.href="./talent-interest.html?profile="+encodeURIComponent(id);
+  link.textContent="Express employer interest in this talent profile";
+  p.append(link);listing.append(p);
+ }
  if(type==="jobs"){
   const jobApplicationUrl=safeUrl(data.applicationUrl);
   const rawJobApplicationUrl=value(data.applicationUrl);

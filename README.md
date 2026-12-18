@@ -59,6 +59,10 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [x] Homepage entry point for Opportunity Intelligence and Commons photo credits/licence links.
 - [x] Production blueprint, owner revenue plan and staged release gates.
 - [x] Detailed Firestore schema contracts for all divisions, agency mandates and financial records.
+- Agency profile lifecycle: `agency-profile.html` (private owner workspace), `agency-review.html` (trusted admin queue), `agency-directory.html` (safe public directory records without owner account IDs).
+- Initial agency mandate lifecycle: `agency-mandates.html` lets approved employer owners invite a reviewed agency to promote one published vacancy; agency owners can accept or decline; employers can revoke. The first release grants no access to applicant records or candidate contact data.
+- Talent profile lifecycle: `talent-profile.html` (private owner workspace), `talent-review.html` (trusted moderation queue), and `talentDirectory` (safe public records). Public profiles require explicit consent and can be withdrawn; contact details and CVs are not published.
+- Employer-to-worker interest workflow: `talent-interest.html` sends a one-time request, `talent-interests.html` lets workers accept/decline/revoke phone sharing, and `employer-interests.html` lets the approved employer owner track sent requests. Phone details are visible to the employer only after explicit worker consent; the new employer dashboard and query index are in the development branch pending CI and deployment.
 
 ### Limited components and features still in development
 
@@ -68,7 +72,7 @@ Kenya · Uganda · Tanzania · Rwanda · Burundi · South Sudan
 - [ ] Live opportunity-to-profile matching and evidence-based skills-gap guidance.
 - [ ] Complete role-specific dashboards and profile workflows.
 - [ ] Applicant workflow first implementation added: public job detail routing, verified one-per-job applications, private applicant tracker and employer-only review statuses. Security tests have been added; deployment and end-to-end verification are still pending.
-- [ ] Agency approval, public directory, agency workspace and employer mandates.
+- [x] Approved recruitment agencies can create private public-profile drafts, submit them for trusted review, and appear in a public directory only after publication. Initial employer-authorised vacancy-promotion mandates are implemented with acceptance, revocation and no candidate-data access.
 - [ ] Talent discovery with private-data protections.
 - [ ] Vehicle listings, rental enquiries and confirmed booking workflow.
 - [ ] Vehicle advertising campaign workflow.
@@ -122,3 +126,11 @@ Potential platform income includes optional agency subscriptions, featured vacan
 ## Advertising
 
 Three responsive advertisement spaces are reserved in the homepage layout. They are placeholders only; no advertising network script, live ads or AdSense approval is implied. Advertising should be enabled only after original content, policy pages, traffic quality and applicable platform requirements have been reviewed.
+
+
+### Consent-based talent interest requests
+- Approved employer owners can send one private interest request per published talent profile.
+- Talent owners receive requests in a private inbox and choose to accept and share the phone number saved in their private applicant profile, or decline.
+- Phone numbers are never included in the public talent directory. Employers can read a number only after the talent owner explicitly accepts and shares it.
+- Talent owners can revoke phone sharing inside the Hub; this blocks further access to the phone number in that request. A recipient may already have seen or saved contact information previously displayed.
+- No CV, email address, exact home address or identity information is shared by this workflow.

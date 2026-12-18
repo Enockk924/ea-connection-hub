@@ -1,7 +1,7 @@
 /* EA Connection Hub service worker.
    Cache public pages for a useful offline shell.
    Never cache authenticated API responses, Firebase traffic, POST requests or private account pages. */
-const CACHE_NAME = "ea-hub-shell-v3";
+const CACHE_NAME = "ea-hub-shell-v4";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -31,7 +31,9 @@ const PRIVATE_PATHS = new Set([
   "/opportunity-publish.html",
   "/application-tracker.html",
   "/opportunity-passport.html",
-  "/organisation-apply.html"
+  "/organisation-apply.html",
+  "/employer-dashboard.html",
+  "/employer-interests.html"
 ]);
 
 self.addEventListener("install", event => {
@@ -50,6 +52,22 @@ self.addEventListener("activate", event => {
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || "/my-applications.html", self.location.origin).href;
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(windowClients => {
+      for (const client of windowClients) {
+        if (client.url.startsWith(self.location.origin) && "focus" in client) {
+          client.navigate(target);
+          return client.focus();
+        }
+      }
+      return clients.openWindow(target);
+    })
   );
 });
 

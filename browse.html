@@ -60,7 +60,7 @@
 
   const sources = [
     {key:"jobs",name:"Jobs & Recruitment",collection:"jobs",title:"title",description:"description",country:"country",location:"locationLabel",extra:["employmentType","sector"]},
-    {key:"talent",name:"Talent & Work",collection:"talentProfiles",title:"displayName",description:"summary",country:null,location:null,extra:["headline","availability"]},
+    {key:"talent",name:"Talent & Work",collection:"talentDirectory",title:"displayName",description:"summary",country:null,location:null,extra:["headline","availability"]},
     {key:"vehicles",name:"Car Hire & Rentals",collection:"vehicles",title:"make",description:"termsSummary",country:"country",location:"locationLabel",extra:["model","vehicleType","pricingCurrency","pricingAmount","pricingUnit"]},
     {key:"campaigns",name:"Brand on Wheels",collection:"vehicleCampaigns",title:"campaignTitle",description:"vehicleRequirements",country:"country",location:null,extra:["compensationCurrency","compensationAmount","compensationBasis"]},
     {key:"businesses",name:"Business Marketplace",collection:"businesses",title:"displayName",description:"description",country:"country",location:"locationLabel",extra:["category"]},
@@ -228,8 +228,7 @@
     const batches = await Promise.all(sources.map(async source => {
       try {
         const constraints = [where("status","==","published")];
-        if (source.key !== "talent") constraints.push(where("visibility","==","public"));
-        else constraints.push(where("publicProfile","==",true));
+        constraints.push(where("visibility","==","public"));
         const snapshot = await getDocs(query(collection(db,source.collection),...constraints,limit(50)));
         return snapshot.docs.map(document => {
           const data = document.data();

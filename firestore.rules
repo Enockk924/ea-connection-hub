@@ -9,7 +9,7 @@ service cloud.firestore {
     // Admin access must be granted with a trusted server-side custom claim.
     // Never let a browser/client set its own admin claim.
     function isAdmin() {
-      return signedIn() && request.auth.token.admin == true;
+      return signedIn() && request.auth.token.get('admin', false) == true;
     }
 
     function isPublicListing() {
@@ -24,6 +24,433 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/organisations/$(organisationId)).data.ownerUid == request.auth.uid
         && get(/databases/$(database)/documents/organisations/$(organisationId)).data.status == "approved"
         && get(/databases/$(database)/documents/organisations/$(organisationId)).data.type in ["employer", "recruitmentAgency"];
+    }
+
+    function ownsApprovedAgency(organisationId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && organisationId is string
+        && exists(/databases/$(database)/documents/organisations/$(organisationId))
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.status == "approved"
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.type == "recruitmentAgency";
+    }
+
+    function ownsApprovedEmployer(organisationId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && organisationId is string
+        && exists(/databases/$(database)/documents/organisations/$(organisationId))
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.status == "approved"
+        && get(/databases/$(database)/documents/organisations/$(organisationId)).data.type == "employer";
+    }
+
+    function ownsApprovedAgencyWithPublicProfile(agencyOrgId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && agencyOrgId is string
+        && exists(/databases/$(database)/documents/organisations/$(agencyOrgId))
+        && get(/databases/$(database)/documents/organisations/$(agencyOrgId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/organisations/$(agencyOrgId)).data.status == "approved"
+        && get(/databases/$(database)/documents/organisations/$(agencyOrgId)).data.type == "recruitmentAgency"
+        && exists(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId))
+        && get(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId)).data.status == "published"
+        && get(/databases/$(database)/documents/agencyProfiles/$(agencyOrgId)).data.visibility == "public"
+        && exists(/databases/$(database)/documents/agencyDirectory/$(agencyOrgId))
+        && get(/databases/$(database)/documents/agencyDirectory/$(agencyOrgId)).data.status == "published"
+        && get(/databases/$(database)/documents/agencyDirectory/$(agencyOrgId)).data.visibility == "public";
+    }
+
+    function validAgencyMandateInvite(mandateId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly([
+          "employerOrgId", "employerOwnerUid", "employerName",
+          "agencyOrgId", "agencyName",
+          "jobId", "jobTitle", "country", "scope", "candidateDataAccess",
+          "status", "message", "createdAt", "updatedAt", "expiresAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "employerOrgId", "employerOwnerUid", "employerName",
+          "agencyOrgId", "agencyName",
+          "jobId", "jobTitle", "country", "scope", "candidateDataAccess",
+          "status", "message", "createdAt", "updatedAt", "expiresAt"
+        ])
+        && ownsApprovedEmployer(request.resource.data.employerOrgId)
+        && request.resource.data.employerOwnerUid == request.auth.uid
+        && request.resource.data.employerName is string
+        && request.resource.data.employerName.size() >= 2
+        && request.resource.data.employerName.size() <= 120
+        && request.resource.data.agencyOrgId is string
+        && request.resource.data.agencyName is string
+        && request.resource.data.agencyName.size() >= 2
+        && request.resource.data.agencyName.size() <= 120
+        && exists(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId))
+        && get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.status == "approved"
+        && get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.type == "recruitmentAgency"
+        && exists(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId))
+        && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.status == "published"
+        && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.visibility == "public"
+        && get(/databases/$(database)/documents/agencyProfiles/$(request.resource.data.agencyOrgId)).data.ownerUid == get(/databases/$(database)/documents/organisations/$(request.resource.data.agencyOrgId)).data.ownerUid
+        && get(/databases/$(database)/documents/agencyDirectory/$(request.resource.data.agencyOrgId)).data.displayName == request.resource.data.agencyName
+        && get(/databases/$(database)/documents/agencyDirectory/$(request.resource.data.agencyOrgId)).data.status == "published"
+        && get(/databases/$(database)/documents/agencyDirectory/$(request.resource.data.agencyOrgId)).data.visibility == "public"
+        && request.resource.data.jobId is string
+        && exists(/databases/$(database)/documents/jobs/$(request.resource.data.jobId))
+        && get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.organisationId == request.resource.data.employerOrgId
+        && get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.status == "published"
+        && get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.visibility == "public"
+        && request.resource.data.jobTitle == get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.title
+        && request.resource.data.country == get(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)).data.country
+        && request.resource.data.scope == "vacancy_promotion_only"
+        && request.resource.data.candidateDataAccess == "none"
+        && request.resource.data.status == "invited"
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(30, "d");
+    }
+
+    function validAgencyMandateResponse() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && ownsApprovedAgencyWithPublicProfile(resource.data.agencyOrgId)
+        && resource.data.status == "invited"
+        && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "updatedAt", "acceptedAt", "acceptedByUid", "declinedAt", "declinedByUid"
+        ])
+        && request.resource.data.updatedAt == request.time
+        && (
+          (request.resource.data.status == "accepted"
+            && request.resource.data.acceptedAt == request.time
+            && request.resource.data.acceptedByUid == request.auth.uid
+            && !("declinedAt" in request.resource.data)
+            && !("declinedByUid" in request.resource.data))
+          || (request.resource.data.status == "declined"
+            && request.resource.data.declinedAt == request.time
+            && request.resource.data.declinedByUid == request.auth.uid
+            && !("acceptedAt" in request.resource.data)
+            && !("acceptedByUid" in request.resource.data))
+        );
+    }
+
+    function validAgencyMandateRevocation() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.employerOwnerUid == request.auth.uid
+        && ownsApprovedEmployer(resource.data.employerOrgId)
+        && resource.data.status in ["invited", "accepted"]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "updatedAt", "revokedAt", "revokedByUid"
+        ])
+        && request.resource.data.status == "revoked"
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.revokedAt == request.time
+        && request.resource.data.revokedByUid == request.auth.uid;
+    }
+
+    function validTalentPublicFields(data) {
+      return data.displayName is string
+        && data.displayName.size() >= 2
+        && data.displayName.size() <= 80
+        && data.headline is string
+        && data.headline.size() <= 100
+        && data.summary is string
+        && data.summary.size() <= 1200
+        && data.skills is list
+        && data.skills.size() <= 20
+        && data.experienceYears is int
+        && data.experienceYears >= 0
+        && data.experienceYears <= 50
+        && data.sectors is list
+        && data.sectors.size() <= 12
+        && data.preferredCountries is list
+        && data.preferredCountries.size() <= 6
+        && data.preferredCountries.toSet().hasOnly(["KE", "UG", "TZ", "RW", "BI", "SS"])
+        && data.availability in ["immediately", "within-1-month", "within-3-months", "not-looking"];
+    }
+
+    function validTalentProfileCreate(profileId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && profileId == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          "ownerUid", "publicProfileId", "displayName", "headline", "summary",
+          "skills", "experienceYears", "sectors", "preferredCountries", "availability",
+          "consentToPublic", "status", "visibility", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "ownerUid", "publicProfileId", "displayName", "headline", "summary",
+          "skills", "experienceYears", "sectors", "preferredCountries", "availability",
+          "consentToPublic", "status", "visibility", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.publicProfileId is string
+        && request.resource.data.publicProfileId.size() >= 16
+        && request.resource.data.publicProfileId.size() <= 80
+        && validTalentPublicFields(request.resource.data)
+        && request.resource.data.consentToPublic == false
+        && request.resource.data.status == "draft"
+        && request.resource.data.visibility == "private"
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validTalentProfileEdit(profileId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && profileId == request.auth.uid
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status in ["draft", "rejected", "withdrawn"]
+        && resource.data.visibility == "private"
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.publicProfileId == resource.data.publicProfileId
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.visibility == "private"
+        && request.resource.data.consentToPublic == resource.data.consentToPublic
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "displayName", "headline", "summary", "skills", "experienceYears",
+          "sectors", "preferredCountries", "availability", "updatedAt"
+        ])
+        && validTalentPublicFields(request.resource.data)
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validTalentProfileSubmission(profileId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && profileId == request.auth.uid
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status in ["draft", "rejected", "withdrawn"]
+        && resource.data.visibility == "private"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "visibility", "consentToPublic", "consentAt", "updatedAt"
+        ])
+        && request.resource.data.status == "pending_review"
+        && request.resource.data.visibility == "private"
+        && request.resource.data.consentToPublic == true
+        && request.resource.data.consentAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validPublishedTalentProfileUpdate(profileId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && profileId == request.auth.uid
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status == "published"
+        && resource.data.visibility == "public"
+        && resource.data.consentToPublic == true
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.publicProfileId == resource.data.publicProfileId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.consentToPublic == true
+        && request.resource.data.consentAt == resource.data.consentAt
+        && request.resource.data.status == "pending_review"
+        && request.resource.data.visibility == "private"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "displayName", "headline", "summary", "skills", "experienceYears",
+          "sectors", "preferredCountries", "availability", "status", "visibility", "updatedAt"
+        ])
+        && validTalentPublicFields(request.resource.data)
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validTalentProfileWithdrawal(profileId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && profileId == request.auth.uid
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status in ["published", "pending_review"]
+        && resource.data.consentToPublic == true
+        && resource.data.visibility in ["public", "private"]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "visibility", "consentToPublic", "consentWithdrawnAt", "updatedAt"
+        ])
+        && request.resource.data.status == "withdrawn"
+        && request.resource.data.visibility == "private"
+        && request.resource.data.consentToPublic == false
+        && request.resource.data.consentWithdrawnAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function isTalentProfileOwner(profileId) {
+      return signedIn()
+        && profileId is string
+        && exists(/databases/$(database)/documents/talentProfiles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/talentProfiles/$(request.auth.uid)).data.ownerUid == request.auth.uid
+        && get(/databases/$(database)/documents/talentProfiles/$(request.auth.uid)).data.publicProfileId == profileId;
+    }
+
+    function validTalentInterestCreate(interestId) {
+      let profileId = request.resource.data.profileId;
+      let employerOrgId = request.resource.data.employerOrgId;
+      let directoryPath = /databases/$(database)/documents/talentDirectory/$(profileId);
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly([
+          "profileId", "talentDisplayName", "employerOrgId", "employerOwnerUid",
+          "employerName", "message", "status", "contactShared", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "profileId", "talentDisplayName", "employerOrgId", "employerOwnerUid",
+          "employerName", "message", "status", "contactShared", "createdAt", "updatedAt"
+        ])
+        && profileId is string
+        && profileId.size() >= 16
+        && profileId.size() <= 80
+        && employerOrgId is string
+        && interestId == profileId + "__" + employerOrgId
+        && ownsApprovedEmployer(employerOrgId)
+        && request.resource.data.employerOwnerUid == request.auth.uid
+        && exists(directoryPath)
+        && get(directoryPath).data.status == "published"
+        && get(directoryPath).data.visibility == "public"
+        && request.resource.data.talentDisplayName == get(directoryPath).data.displayName
+        && request.resource.data.employerName is string
+        && request.resource.data.employerName.size() >= 2
+        && request.resource.data.employerName.size() <= 120
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 800
+        && request.resource.data.status == "pending"
+        && request.resource.data.contactShared == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validTalentInterestResponse() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && isTalentProfileOwner(resource.data.profileId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "contactShared", "contactPhone", "respondedAt", "updatedAt"
+        ])
+        && request.resource.data.status in ["accepted", "declined", "revoked"]
+        && request.resource.data.respondedAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && (
+          (resource.data.status == "pending"
+            && request.resource.data.status == "declined"
+            && request.resource.data.contactShared == false
+            && !("contactPhone" in request.resource.data))
+          ||
+          (resource.data.status == "pending"
+            && request.resource.data.status == "accepted"
+            && request.resource.data.contactShared == true
+            && exists(/databases/$(database)/documents/privateProfiles/$(request.auth.uid))
+            && request.resource.data.contactPhone is string
+            && request.resource.data.contactPhone == get(/databases/$(database)/documents/privateProfiles/$(request.auth.uid)).data.phone)
+          ||
+          (resource.data.status == "accepted"
+            && resource.data.contactShared == true
+            && request.resource.data.status == "revoked"
+            && request.resource.data.contactShared == false
+            && !("contactPhone" in request.resource.data))
+        );
+    }
+
+    function validAgencyProfile(profileId) {
+      return request.resource.data.keys().hasOnly([
+        "orgId", "ownerUid", "displayName", "description", "countriesServed",
+        "sectors", "specialisations", "languages", "websiteUrl", "contactUrl",
+        "status", "visibility", "createdAt", "updatedAt"
+      ])
+      && request.resource.data.keys().hasAll([
+        "orgId", "ownerUid", "displayName", "description", "countriesServed",
+        "sectors", "specialisations", "languages", "websiteUrl", "contactUrl",
+        "status", "visibility", "createdAt", "updatedAt"
+      ])
+      && request.resource.data.orgId == profileId
+      && request.resource.data.ownerUid == request.auth.uid
+      && ownsApprovedAgency(profileId)
+      && request.resource.data.displayName is string
+      && request.resource.data.displayName.size() >= 2
+      && request.resource.data.displayName.size() <= 100
+      && request.resource.data.description is string
+      && request.resource.data.description.size() >= 40
+      && request.resource.data.description.size() <= 1000
+      && request.resource.data.countriesServed is list
+      && request.resource.data.countriesServed.size() >= 1
+      && request.resource.data.countriesServed.size() <= 6
+      && request.resource.data.countriesServed.toSet().hasOnly(["KE", "UG", "TZ", "RW", "BI", "SS"])
+      && request.resource.data.sectors is list
+      && request.resource.data.sectors.size() <= 12
+      && request.resource.data.specialisations is list
+      && request.resource.data.specialisations.size() <= 12
+      && request.resource.data.languages is list
+      && request.resource.data.languages.size() <= 12
+      && request.resource.data.websiteUrl is string
+      && request.resource.data.websiteUrl.size() <= 200
+      && (request.resource.data.websiteUrl == "" || request.resource.data.websiteUrl.matches("^https://.{5,200}$"))
+      && request.resource.data.contactUrl is string
+      && request.resource.data.contactUrl.size() <= 200
+      && (request.resource.data.contactUrl == "" || request.resource.data.contactUrl.matches("^https://.{5,200}$"))
+      && request.resource.data.status in ["draft", "pending_review"]
+      && request.resource.data.visibility == "private"
+      && request.resource.data.createdAt == request.time
+      && request.resource.data.updatedAt == request.time;
+    }
+
+    function validAgencyProfileEdit(profileId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.ownerUid == request.auth.uid
+        && ownsApprovedAgency(profileId)
+        && resource.data.status in ["draft", "rejected"]
+        && resource.data.visibility == "private"
+        && request.resource.data.orgId == resource.data.orgId
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.visibility == "private"
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "displayName", "description", "countriesServed", "sectors",
+          "specialisations", "languages", "websiteUrl", "contactUrl", "updatedAt"
+        ])
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 40
+        && request.resource.data.description.size() <= 1000
+        && request.resource.data.countriesServed is list
+        && request.resource.data.countriesServed.size() >= 1
+        && request.resource.data.countriesServed.size() <= 6
+        && request.resource.data.countriesServed.toSet().hasOnly(["KE", "UG", "TZ", "RW", "BI", "SS"])
+        && request.resource.data.sectors is list
+        && request.resource.data.sectors.size() <= 12
+        && request.resource.data.specialisations is list
+        && request.resource.data.specialisations.size() <= 12
+        && request.resource.data.languages is list
+        && request.resource.data.languages.size() <= 12
+        && request.resource.data.websiteUrl is string
+        && request.resource.data.websiteUrl.size() <= 200
+        && (request.resource.data.websiteUrl == "" || request.resource.data.websiteUrl.matches("^https://.{5,200}$"))
+        && request.resource.data.contactUrl is string
+        && request.resource.data.contactUrl.size() <= 200
+        && (request.resource.data.contactUrl == "" || request.resource.data.contactUrl.matches("^https://.{5,200}$"));
+    }
+
+    function validAgencyProfileSubmission(profileId) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.ownerUid == request.auth.uid
+        && ownsApprovedAgency(profileId)
+        && resource.data.status in ["draft", "rejected"]
+        && resource.data.visibility == "private"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
+        && request.resource.data.status == "pending_review"
+        && request.resource.data.visibility == "private"
+        && request.resource.data.updatedAt == request.time;
     }
 
     function validJobDraft() {
@@ -71,6 +498,82 @@ service cloud.firestore {
       && request.resource.data.updatedAt == request.time;
     }
 
+
+    function validJobDraftEdit() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status in ["draft", "rejected"]
+        && resource.data.visibility == "private"
+        && ownsApprovedOrganisation(resource.data.organisationId)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.organisationId == resource.data.organisationId
+        && request.resource.data.organisationName == resource.data.organisationName
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.visibility == resource.data.visibility
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "title", "description", "country", "city", "employmentType",
+          "workMode", "category", "applicationDeadline", "applicationUrl",
+          "applicationMode", "updatedAt"
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 5
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 30
+        && request.resource.data.description.size() <= 5000
+        && request.resource.data.country in ["KE", "UG", "TZ", "RW", "BI", "SS"]
+        && request.resource.data.city is string
+        && request.resource.data.city.size() >= 2
+        && request.resource.data.city.size() <= 80
+        && request.resource.data.employmentType in ["full-time", "part-time", "contract", "temporary", "internship", "volunteer"]
+        && request.resource.data.workMode in ["on-site", "hybrid", "remote"]
+        && request.resource.data.category is string
+        && request.resource.data.category.size() >= 2
+        && request.resource.data.category.size() <= 80
+        && request.resource.data.applicationDeadline is string
+        && request.resource.data.applicationDeadline.size() <= 20
+        && request.resource.data.applicationUrl is string
+        && request.resource.data.applicationUrl.size() <= 500
+        && (request.resource.data.applicationUrl == "" || request.resource.data.applicationUrl.matches("^https://.{5,500}$"))
+        && request.resource.data.applicationMode in ["simple", "professional"]
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validRejectedJobResubmission() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status == "rejected"
+        && resource.data.visibility == "private"
+        && ownsApprovedOrganisation(resource.data.organisationId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
+        && request.resource.data.status == "pending_review"
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validEmployerJobLifecycleUpdate() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.ownerUid == request.auth.uid
+        && ownsApprovedOrganisation(resource.data.organisationId)
+        && resource.data.status in ["published", "paused", "closed"]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status", "visibility", "updatedAt"
+        ])
+        && request.resource.data.visibility == "private"
+        && request.resource.data.updatedAt == request.time
+        && (
+          (resource.data.status == "published"
+            && request.resource.data.status in ["paused", "closed"])
+          || (resource.data.status == "paused"
+            && request.resource.data.status in ["closed", "pending_review"])
+          || (resource.data.status == "closed"
+            && request.resource.data.status == "pending_review")
+        );
+    }
+
     function validJobSubmission() {
       return signedIn()
         && request.auth.token.email_verified == true
@@ -87,15 +590,57 @@ service cloud.firestore {
       allow read: if isAdmin() || isPublicListing()
         || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow create: if isAdmin() || validJobDraft();
-      allow update: if isAdmin() || validJobSubmission();
+      allow update: if isAdmin() || validJobSubmission() || validJobDraftEdit() || validRejectedJobResubmission() || validEmployerJobLifecycleUpdate();
       allow delete: if isAdmin();
     }
 
+    // Talent owner records are private; public discovery uses a separate safe directory.
     match /talentProfiles/{profileId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if validTalentProfileCreate(profileId);
+      allow update: if validTalentProfileEdit(profileId)
+        || validTalentProfileSubmission(profileId)
+        || validPublishedTalentProfileUpdate(profileId)
+        || validTalentProfileWithdrawal(profileId)
+        || (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "status", "visibility", "reviewNote", "reviewedAt", "reviewedBy", "updatedAt"
+          ])
+          && request.resource.data.status in ["published", "rejected"]
+          && request.resource.data.visibility == (request.resource.data.status == "published" ? "public" : "private")
+          && request.resource.data.reviewNote is string
+          && request.resource.data.reviewNote.size() >= 10
+          && request.resource.data.reviewNote.size() <= 500
+          && request.resource.data.reviewedBy == request.auth.uid
+          && request.resource.data.reviewedAt == request.time
+          && request.resource.data.updatedAt == request.time);
+      allow delete: if isAdmin();
+    }
+
+    // Employer interest requests stay private to the employer and the talent-profile owner.
+    // The worker's phone is added only after an explicit accept-and-share response.
+    match /talentInterests/{interestId} {
       allow read: if isAdmin()
-        || (resource.data.status == "published"
-          && resource.data.publicProfile == true);
-      allow write: if isAdmin();
+        || (signedIn()
+          && resource.data.employerOwnerUid == request.auth.uid
+          && ownsApprovedEmployer(resource.data.employerOrgId))
+        || isTalentProfileOwner(resource.data.profileId);
+      allow create: if validTalentInterestCreate(interestId);
+      allow update: if validTalentInterestResponse();
+      allow delete: if isAdmin();
+    }
+
+    match /talentDirectory/{profileId} {
+      allow read: if isAdmin()
+        || (resource.data.status == "published" && resource.data.visibility == "public");
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin()
+        || (signedIn()
+          && exists(/databases/$(database)/documents/talentProfiles/$(request.auth.uid))
+          && get(/databases/$(database)/documents/talentProfiles/$(request.auth.uid)).data.ownerUid == request.auth.uid
+          && get(/databases/$(database)/documents/talentProfiles/$(request.auth.uid)).data.publicProfileId == profileId
+          && get(/databases/$(database)/documents/talentProfiles/$(request.auth.uid)).data.status in ["published", "pending_review"]
+          && get(/databases/$(database)/documents/talentProfiles/$(request.auth.uid)).data.consentToPublic == true);
     }
 
     match /vehicles/{vehicleId} {
@@ -211,6 +756,47 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // Employer-issued agency mandates are scoped to one published vacancy.
+    // They do not grant access to applicant records or private candidate data.
+    match /agencyMandates/{mandateId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.employerOwnerUid == request.auth.uid
+          && ownsApprovedEmployer(resource.data.employerOrgId))
+        || (signedIn() && ownsApprovedAgencyWithPublicProfile(resource.data.agencyOrgId));
+      allow create: if validAgencyMandateInvite(mandateId);
+      allow update: if validAgencyMandateResponse() || validAgencyMandateRevocation();
+      allow delete: if isAdmin();
+    }
+
+    // Public agency directory contains only approved display fields, never owner UIDs.
+    match /agencyDirectory/{agencyId} {
+      allow read: if isAdmin()
+        || (resource.data.status == "published" && resource.data.visibility == "public");
+      allow write: if isAdmin();
+    }
+
+    // Agency profiles are private until a trusted administrator approves publication.
+    match /agencyProfiles/{agencyId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if validAgencyProfile(agencyId);
+      allow update: if validAgencyProfileEdit(agencyId)
+        || validAgencyProfileSubmission(agencyId)
+        || (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "status", "visibility", "reviewNote", "reviewedAt", "reviewedBy", "updatedAt"
+          ])
+          && request.resource.data.status in ["published", "rejected"]
+          && request.resource.data.visibility == (request.resource.data.status == "published" ? "public" : "private")
+          && request.resource.data.reviewNote is string
+          && request.resource.data.reviewNote.size() >= 10
+          && request.resource.data.reviewNote.size() <= 500
+          && request.resource.data.reviewedBy == request.auth.uid
+          && request.resource.data.reviewedAt == request.time
+          && request.resource.data.updatedAt == request.time);
+      allow delete: if isAdmin();
+    }
+
     // Opportunity submissions are private review requests, never public listings.
     match /opportunitySubmissions/{submissionId} {
       allow create: if signedIn()
@@ -271,6 +857,48 @@ service cloud.firestore {
     match /users/{userId} {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == userId);
       allow write: if isAdmin();
+
+      // Each account owns its own private saved-opportunity tracker.
+      match /savedTracker/{itemId} {
+        function validSavedTrackerItem() {
+          return request.resource.data.keys().hasOnly([
+            "category", "title", "provider", "country", "deadline",
+            "stage", "notes", "detailUrl", "applicationUrl", "savedAt", "updatedAt"
+          ])
+          && request.resource.data.keys().hasAll([
+            "category", "title", "provider", "country", "deadline",
+            "stage", "notes", "detailUrl", "applicationUrl", "savedAt", "updatedAt"
+          ])
+          && request.resource.data.category is string
+          && request.resource.data.category.size() <= 80
+          && request.resource.data.title is string
+          && request.resource.data.title.size() >= 1
+          && request.resource.data.title.size() <= 300
+          && request.resource.data.provider is string
+          && request.resource.data.provider.size() <= 200
+          && request.resource.data.country is string
+          && request.resource.data.country.size() <= 100
+          && request.resource.data.deadline is string
+          && request.resource.data.deadline.size() <= 40
+          && request.resource.data.stage in ["Saved", "Preparing", "Applied", "Interview / Follow-up", "Outcome received", "Closed / No longer pursuing"]
+          && request.resource.data.notes is string
+          && request.resource.data.notes.size() <= 2000
+          && request.resource.data.detailUrl is string
+          && request.resource.data.detailUrl.size() <= 1000
+          && (request.resource.data.detailUrl == "" || request.resource.data.detailUrl.matches("^https://.{5,995}$"))
+          && request.resource.data.applicationUrl is string
+          && request.resource.data.applicationUrl.size() <= 1000
+          && (request.resource.data.applicationUrl == "" || request.resource.data.applicationUrl.matches("^https://.{5,995}$"))
+          && request.resource.data.savedAt is string
+          && request.resource.data.savedAt.size() <= 40
+          && request.resource.data.updatedAt == request.time;
+        }
+        allow read: if signedIn() && request.auth.uid == userId;
+        allow create, update: if signedIn() && request.auth.uid == userId
+          && itemId.size() > 0 && itemId.size() <= 240
+          && validSavedTrackerItem();
+        allow delete: if signedIn() && request.auth.uid == userId;
+      }
     }
 
     function validApplicationSubmission(applicationId) {
@@ -367,9 +995,19 @@ service cloud.firestore {
 
     function validEmployerApplicationUpdate() {
       return ownsApplicationOrganisation()
+        && request.auth.token.email_verified == true
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
-        && request.resource.data.status in ["reviewing", "shortlisted", "interview", "not_selected"]
-        && request.resource.data.updatedAt == request.time;
+        && request.resource.data.updatedAt == request.time
+        && (
+          (resource.data.status == "submitted"
+            && request.resource.data.status in ["reviewing", "shortlisted", "not_selected"])
+          || (resource.data.status == "reviewing"
+            && request.resource.data.status in ["shortlisted", "interview", "not_selected"])
+          || (resource.data.status == "shortlisted"
+            && request.resource.data.status in ["interview", "not_selected"])
+          || (resource.data.status == "interview"
+            && request.resource.data.status == "not_selected")
+        );
     }
 
     // Private applicant profiles: only the verified owner and trusted admins can read.

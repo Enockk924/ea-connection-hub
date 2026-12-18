@@ -20,104 +20,107 @@ button,.btn{border:0;border-radius:999px;background:var(--green);color:white;fon
 <main class="wrap">
 <div class="eyebrow">Your private workspace</div><h1>My Application Tracker</h1>
 <p class="intro">Keep the opportunities you are pursuing in one place. Update your progress, note your next step and keep an eye on closing dates.</p>
-<aside class="privacy"><strong>Privacy first:</strong> Your tracker entries and notes are saved only in this browser on this device. They are not uploaded to EA Connection Hub or synced across devices. Anyone with access to this browser profile may be able to see them. Do not store passwords, PINs, identity numbers or confidential documents here. Clearing browser data may erase your tracker.</aside>
+<aside class="privacy"><strong>Privacy first:</strong> When signed in, your saved opportunities, progress and notes sync to your private account so you can access them on another device. When signed out, the tracker stays on this browser only. Do not store passwords, PINs, identity numbers or confidential documents here.</aside>
+<p id="account-status" class="status" role="status" aria-live="polite">Checking account…</p><p id="sign-in-prompt"><a class="btn light" href="./auth.html">Sign in to sync across devices</a></p>
 <div class="toolbar"><input id="search" type="search" placeholder="Find a saved opportunity…" aria-label="Search saved opportunities"><select id="filter" aria-label="Filter by progress"><option value="all">All progress stages</option><option>Saved</option><option>Preparing</option><option>Applied</option><option>Interview / Follow-up</option><option>Outcome received</option><option>Closed / No longer pursuing</option></select><a class="btn light" href="./browse.html">+ Browse listings</a><button class="light" id="export" type="button">Export backup</button><button class="light" id="import" type="button">Import backup</button><input id="backup-file" type="file" accept="application/json,.json" hidden></div>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <section id="items" class="list" aria-label="Saved applications"></section>
 <section id="empty" class="empty" hidden><h2>Your tracker is ready</h2><p>Save a job or opportunity from the public directory and it will appear here.</p><a class="btn" href="./browse.html">Explore public listings</a></section>
 </main>
 <footer><div class="wrap">© 2026 EA Connection Hub · Private device-only tracker</div></footer>
-<script>
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 (function(){
 "use strict";
 const KEY="eaConnectionHub.applicationTracker.v1";
 const stages=["Saved","Preparing","Applied","Interview / Follow-up","Outcome received","Closed / No longer pursuing"];
 const itemsNode=document.querySelector("#items"),emptyNode=document.querySelector("#empty"),statusNode=document.querySelector("#status");
+const accountNode=document.querySelector("#account-status"),signInPrompt=document.querySelector("#sign-in-prompt");
 const searchNode=document.querySelector("#search"),filterNode=document.querySelector("#filter");
-function read(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"):[]}catch{return []}}
+let currentUid=null,cloudBusy=false,activeStorageKey=KEY;
+function read(key=activeStorageKey){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"):[]}catch{return []}}
 let items=read();
-function write(){try{localStorage.setItem(KEY,JSON.stringify(items));statusNode.className="status";statusNode.textContent="Saved on this device.";return true}catch{statusNode.className="status error";statusNode.textContent="This browser could not save your changes. Check available device storage.";return false}}
+function write(){try{localStorage.setItem(activeStorageKey,JSON.stringify(items));statusNode.className="status";statusNode.textContent=currentUid?"Saved locally; syncing your private account…":"Saved on this device.";return true}catch{statusNode.className="status error";statusNode.textContent="This browser could not save your changes. Check available device storage.";return false}}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function safeUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.href:""}catch{return ""}}
+function cloudPayload(item){return {
+ category:String(item.category||"Opportunity").slice(0,80),title:String(item.title||"").slice(0,300),
+ provider:String(item.provider||"").slice(0,200),country:String(item.country||"").slice(0,100),
+ deadline:typeof item.deadline==="string"||typeof item.deadline==="number"?String(item.deadline).slice(0,40):"",
+ stage:stages.includes(item.stage)?item.stage:"Saved",notes:String(item.notes||"").slice(0,2000),
+ detailUrl:safeUrl(item.detailUrl),applicationUrl:safeUrl(item.applicationUrl),
+ savedAt:typeof item.savedAt==="string"?item.savedAt:new Date().toISOString(),updatedAt:serverTimestamp()
+}}
+async function saveCloudItem(item){if(!currentUid)return false;try{
+ await setDoc(doc(db,"users",currentUid,"savedTracker",item.id),cloudPayload(item));
+ statusNode.className="status";statusNode.textContent="Your tracker is synced to your private account.";return true;
+}catch(error){console.warn("Tracker cloud save failed",error);statusNode.className="status error";statusNode.textContent="Saved on this device, but account sync failed. Check your connection and try again.";return false}}
+async function removeCloudItem(id){if(!currentUid)return;try{await deleteDoc(doc(db,"users",currentUid,"savedTracker",id))}
+catch(error){console.warn("Tracker cloud removal failed",error);statusNode.className="status error";statusNode.textContent="Removed on this device, but could not remove the account copy. Sign in and try again."}}
+async function syncAccount(){if(!currentUid||cloudBusy)return;cloudBusy=true;accountNode.textContent="Signed in. Syncing your private saved opportunities…";
+try{
+ const localItems=items.slice(),snapshot=await getDocs(collection(db,"users",currentUid,"savedTracker"));
+ const remoteIds=new Set(snapshot.docs.map(d=>d.id)),merged=new Map(localItems.map(item=>[item.id,item]));
+ snapshot.docs.forEach(d=>merged.set(d.id,{...d.data(),id:d.id}));
+ items=Array.from(merged.values());write();
+ for(const localItem of localItems)if(!remoteIds.has(localItem.id)){const saved=await saveCloudItem(localItem);if(!saved)throw new Error("A local tracker item could not be synced.");}
+ write();localStorage.removeItem(KEY);localStorage.setItem("eaConnectionHub.trackerMigrated."+currentUid,"1");accountNode.textContent="Signed in — your tracker is synced privately and available on your other devices.";
+ statusNode.className="status";statusNode.textContent="Your saved opportunities and progress are synced.";
+}catch(error){console.warn("Tracker account sync failed",error);accountNode.className="status error";accountNode.textContent="Signed in, but syncing is temporarily unavailable. Your device copy is still available.";statusNode.className="status error";statusNode.textContent="Could not load your account tracker. Check your connection and refresh."}
+finally{cloudBusy=false;render()}}
 function render(){
  const term=searchNode.value.trim().toLowerCase(),stage=filterNode.value;
  const shown=items.filter(x=>(stage==="all"||x.stage===stage)&&(!term||(x.title+" "+(x.provider||"")+" "+(x.country||"")).toLowerCase().includes(term)));
- itemsNode.replaceChildren();emptyNode.hidden=shown.length!==0;
- if(!items.length){emptyNode.hidden=false;return}
+ itemsNode.replaceChildren();emptyNode.hidden=shown.length!==0;if(!items.length){emptyNode.hidden=false;return}
  for(const item of shown){
   const card=el("article","item"),top=el("div","item-top"),left=el("div","");
-  left.append(el("span","tag",item.category||"Opportunity"),el("h2","",item.title));
-  top.append(left,el("span","tag",item.stage||"Saved"));card.append(top);
-  const meta=el("div","meta");
-  if(item.provider)meta.append(el("span","",item.provider));
-  if(item.country)meta.append(el("span","",item.country));
-  if(item.deadline){const d=new Date(item.deadline);meta.append(el("span","", "Closing: "+(Number.isNaN(d.getTime())?"Date not confirmed":d.toLocaleDateString())));}
-  card.append(meta);
-  const label=el("label","", "Application progress");label.htmlFor="stage-"+item.id;card.append(label);
+  left.append(el("span","tag",item.category||"Opportunity"),el("h2","",item.title));top.append(left,el("span","tag",item.stage||"Saved"));card.append(top);
+  const meta=el("div","meta");if(item.provider)meta.append(el("span","",item.provider));if(item.country)meta.append(el("span","",item.country));
+  if(item.deadline){const d=new Date(item.deadline);meta.append(el("span","","Closing: "+(Number.isNaN(d.getTime())?"Date not confirmed":d.toLocaleDateString())))}card.append(meta);
+  const label=el("label","","Application progress");label.htmlFor="stage-"+item.id;card.append(label);
   const select=el("select","");select.id="stage-"+item.id;select.setAttribute("aria-label","Application progress for "+item.title);
   stages.forEach(s=>{const o=el("option","",s);o.value=s;if((item.stage||"Saved")===s)o.selected=true;select.append(o)});
-  select.addEventListener("change",()=>{item.stage=select.value;write();render()});card.append(select);
-  const noteLabel=el("label","","Private notes (saved on this device)");noteLabel.htmlFor="note-"+item.id;card.append(noteLabel);
-  const note=el("textarea","");note.id="note-"+item.id;note.maxLength=2000;note.placeholder="Add your next step, reminder or follow-up date…";note.value=item.notes||"";note.addEventListener("change",()=>{item.notes=note.value;write()});card.append(note);
-  const actions=el("div","item-actions");
-  const detail=safeUrl(item.detailUrl);if(detail){const a=el("a","btn light","View listing");a.href=detail;actions.append(a)}
-  const apply=safeUrl(item.applicationUrl);if(apply){const a=el("a","btn","Application page");a.href=apply;a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
-  const remove=el("button","danger","Remove");remove.type="button";remove.addEventListener("click",()=>{if(!confirm("Remove this item from your device tracker?"))return;items=items.filter(x=>x.id!==item.id);write();render()});actions.append(remove);
-  card.append(actions);itemsNode.append(card);
+  select.addEventListener("change",()=>{item.stage=select.value;write();render();saveCloudItem(item)});card.append(select);
+  const noteLabel=el("label","","Private notes");noteLabel.htmlFor="note-"+item.id;card.append(noteLabel);
+  const note=el("textarea","");note.id="note-"+item.id;note.maxLength=2000;note.placeholder="Add your next step, reminder or follow-up date…";note.value=item.notes||"";
+  note.addEventListener("change",()=>{item.notes=note.value;write();saveCloudItem(item)});card.append(note);
+  const actions=el("div","item-actions"),detail=safeUrl(item.detailUrl),apply=safeUrl(item.applicationUrl);
+  if(detail){const a=el("a","btn light","View listing");a.href=detail;actions.append(a)}
+  if(apply){const a=el("a","btn","Application page");a.href=apply;a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
+  const remove=el("button","danger","Remove");remove.type="button";remove.addEventListener("click",async()=>{if(!confirm("Remove this item from your tracker?"))return;items=items.filter(x=>x.id!==item.id);write();render();await removeCloudItem(item.id)});
+  actions.append(remove);card.append(actions);itemsNode.append(card)
  }
- if(items.length&&shown.length===0){const p=el("p","empty","No saved items match this search or progress filter.");itemsNode.append(p)}
+ if(items.length&&shown.length===0)itemsNode.append(el("p","empty","No saved items match this search or progress filter."))
 }
-window.addEventListener("storage",event=>{if(event.key===KEY){items=read();render()}});
-window.addEventListener("message",event=>{
- if(event.origin!==location.origin||!event.data||event.data.type!=="EA_HUB_SAVE_LISTING")return;
- const incoming=event.data.item;
- if(!incoming||typeof incoming.id!=="string"||typeof incoming.title!=="string")return;
- const key=incoming.category+":"+incoming.id;
- const existing=items.find(x=>x.id===key);
- if(existing){statusNode.textContent="This listing is already in your tracker.";return}
- items.unshift({...incoming,id:key,stage:"Saved",notes:"",savedAt:new Date().toISOString()});
- if(write()){render();statusNode.textContent="Listing saved to your device tracker."}
+window.addEventListener("storage",event=>{if(event.key===activeStorageKey){items=read();render()}});
+window.addEventListener("message",event=>{if(event.origin!==location.origin||!event.data||event.data.type!=="EA_HUB_SAVE_LISTING")return;
+ const incoming=event.data.item;if(!incoming||typeof incoming.id!=="string"||typeof incoming.title!=="string")return;
+ const key=incoming.category+":"+incoming.id;if(items.some(x=>x.id===key)){statusNode.textContent="This listing is already in your tracker.";return}
+ const item={...incoming,id:key,stage:"Saved",notes:"",savedAt:new Date().toISOString()};items.unshift(item);
+ if(write()){render();statusNode.textContent="Listing saved to your device tracker.";saveCloudItem(item)}
 });
 searchNode.addEventListener("input",render);filterNode.addEventListener("change",render);
-document.querySelector("#export").addEventListener("click",()=>{
- const payload={format:"ea-connection-hub-tracker",version:1,exportedAt:new Date().toISOString(),items};
- const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),link=document.createElement("a");
- link.href=url;link.download="ea-connection-hub-tracker-backup.json";
- document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
- statusNode.textContent="Backup exported. Keep the file somewhere private and safe.";
-});
-const backupInput=document.querySelector("#backup-file");
-document.querySelector("#import").addEventListener("click",()=>backupInput.click());
-backupInput.addEventListener("change",async()=>{
- const file=backupInput.files&&backupInput.files[0];if(!file)return;
- try{
-  if(file.size>2*1024*1024)throw new Error("Backup file is larger than 2 MB.");
-  const parsed=JSON.parse(await file.text());
-  if(!parsed||parsed.format!=="ea-connection-hub-tracker"||parsed.version!==1||!Array.isArray(parsed.items))throw new Error("This is not a recognised tracker backup.");
-  if(parsed.items.length>1000)throw new Error("Backup contains too many entries.");
-  const allowed=new Set(stages),clean=[];
-  for(const x of parsed.items){
-   if(!x||typeof x.id!=="string"||typeof x.title!=="string"||!x.id||!x.title)continue;
-   clean.push({
-    id:x.id.slice(0,240),category:typeof x.category==="string"?x.category.slice(0,80):"Opportunity",
-    title:x.title.slice(0,300),provider:typeof x.provider==="string"?x.provider.slice(0,200):"",
-    country:typeof x.country==="string"?x.country.slice(0,100):"",
-    deadline:typeof x.deadline==="string"||typeof x.deadline==="number"?x.deadline:null,
-    stage:allowed.has(x.stage)?x.stage:"Saved",notes:typeof x.notes==="string"?x.notes.slice(0,2000):"",
-    detailUrl:safeUrl(x.detailUrl),applicationUrl:safeUrl(x.applicationUrl),
-    savedAt:typeof x.savedAt==="string"?x.savedAt:""
-   });
-  }
-  const merged=new Map(items.map(x=>[x.id,x]));
-  clean.forEach(x=>{if(!merged.has(x.id))merged.set(x.id,x)});
-  items=Array.from(merged.values());
-  if(write()){render();statusNode.textContent="Backup imported. Existing entries were kept; duplicates were skipped."}
- }catch(error){statusNode.className="status error";statusNode.textContent=error.message||"Could not import this backup."}
- finally{backupInput.value=""}
-});
-const params=new URLSearchParams(location.search);
-if(params.get("saved")==="1"){statusNode.textContent="To save a listing, return to Browse listings and choose Save to my tracker."}
+document.querySelector("#export").addEventListener("click",()=>{const payload={format:"ea-connection-hub-tracker",version:1,exportedAt:new Date().toISOString(),items};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="ea-connection-hub-tracker-backup.json";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);statusNode.textContent="Backup exported. Keep the file somewhere private and safe."});
+const backupInput=document.querySelector("#backup-file");document.querySelector("#import").addEventListener("click",()=>backupInput.click());
+backupInput.addEventListener("change",async()=>{const file=backupInput.files&&backupInput.files[0];if(!file)return;try{
+ if(file.size>2*1024*1024)throw new Error("Backup file is larger than 2 MB.");const parsed=JSON.parse(await file.text());
+ if(!parsed||parsed.format!=="ea-connection-hub-tracker"||parsed.version!==1||!Array.isArray(parsed.items))throw new Error("This is not a recognised tracker backup.");
+ if(parsed.items.length>1000)throw new Error("Backup contains too many entries.");const allowed=new Set(stages),clean=[];
+ for(const x of parsed.items){if(!x||typeof x.id!=="string"||typeof x.title!=="string"||!x.id||!x.title)continue;
+  clean.push({id:x.id.slice(0,240),category:typeof x.category==="string"?x.category.slice(0,80):"Opportunity",title:x.title.slice(0,300),
+   provider:typeof x.provider==="string"?x.provider.slice(0,200):"",country:typeof x.country==="string"?x.country.slice(0,100):"",
+   deadline:typeof x.deadline==="string"||typeof x.deadline==="number"?String(x.deadline):"",stage:allowed.has(x.stage)?x.stage:"Saved",
+   notes:typeof x.notes==="string"?x.notes.slice(0,2000):"",detailUrl:safeUrl(x.detailUrl),applicationUrl:safeUrl(x.applicationUrl),
+   savedAt:typeof x.savedAt==="string"?x.savedAt:new Date().toISOString()})}
+ const merged=new Map(items.map(x=>[x.id,x])),added=[];clean.forEach(x=>{if(!merged.has(x.id)){merged.set(x.id,x);added.push(x)}});items=Array.from(merged.values());
+ if(write()){render();statusNode.textContent="Backup imported. Existing entries were kept; duplicates were skipped.";if(currentUid)for(const item of added)await saveCloudItem(item)}
+ }catch(error){statusNode.className="status error";statusNode.textContent=error.message||"Could not import this backup."}finally{backupInput.value=""}});
+const params=new URLSearchParams(location.search);if(params.get("saved")==="1")statusNode.textContent="To save a listing, return to Browse listings and choose Save to my tracker.";
+onAuthStateChanged(auth,async user=>{currentUid=user?.uid||null;activeStorageKey=user?KEY+"."+user.uid:KEY;items=read();if(user){signInPrompt.hidden=true;const legacy=read(KEY);const merged=new Map(items.map(x=>[x.id,x]));legacy.forEach(x=>{if(!merged.has(x.id))merged.set(x.id,x)});items=Array.from(merged.values());await syncAccount()}else{signInPrompt.hidden=false;accountNode.className="status";accountNode.textContent="Not signed in — this tracker is saved only on this device. Sign in to sync your saved opportunities across devices.";render()}});
 render();
 })();
 </script></body></html>

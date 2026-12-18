@@ -15,10 +15,17 @@ h1{font-size:clamp(29px,5vw,42px);margin:8px 0}.muted{color:var(--muted);font-si
 .item p{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.item a{color:var(--green);overflow-wrap:anywhere}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:999px;padding:11px 16px;background:var(--green);color:#fff;font-weight:800;cursor:pointer}.btn:disabled{opacity:.5}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:14px 0}.warning{padding:14px;background:#f0f4ee;border-radius:12px;font-size:12px;color:var(--muted)}
+.review-panel{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfcf9}
+.review-panel h3{font-size:15px;margin:0 0 9px}.review-list{display:grid;gap:8px}
+.review-row{display:flex;gap:9px;align-items:flex-start;font-size:13px}
+.review-row input{margin-top:4px}.review-state{font-size:12px;color:var(--muted);margin:8px 0}
+.reject-panel{display:grid;gap:9px;margin-top:14px;padding:14px;border:1px solid #ead9d6;border-radius:12px;background:#fffafa}
+.reject-panel label{font-size:12px;font-weight:750}.reject-panel select,.reject-panel textarea{width:100%;padding:10px;border:1px solid #cfd8d0;border-radius:8px;font:inherit;background:#fff}
+.reject-panel textarea{min-height:86px;resize:vertical}.danger{background:#7b3932}
 </style>
 </head>
 <body>
-<header class="top"><a href="./index.html">EA CONNECTION HUB · Admin</a></header>
+<header class="top"><a href="./index.html">EA CONNECTION HUB · Admin</a><nav style="display:flex;gap:16px;flex-wrap:wrap"><a href="./jobs-review.html">Vacancy review</a><a href="./agency-review.html">Agency review</a><a href="./talent-review.html">Talent review</a></nav></header>
 <main class="wrap">
 <div class="eyebrow">RESTRICTED MODERATION WORKSPACE</div>
 <h1>Employer vacancy review</h1>
@@ -30,7 +37,7 @@ h1{font-size:clamp(29px,5vw,42px);margin:8px 0}.muted{color:var(--muted);font-si
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged,getIdTokenResult} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {collection,getDocs,query,where,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {collection,getDocs,getDoc,query,where,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const $=id=>document.getElementById(id);
 const countryNames={KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"};
 function text(parent,tag,value){const node=document.createElement(tag);node.textContent=value||"";parent.append(node);return node;}
@@ -52,20 +59,32 @@ async function loadQueue(){
   text(card,"p","Category: "+(d.category||"Not supplied")+" · Deadline: "+(d.applicationDeadline||"Not supplied"));
   if(d.applicationUrl){const link=document.createElement("a"),p=document.createElement("p");link.href=d.applicationUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open application destination";p.append(link);card.append(p);}
   else text(card,"p","Applicants will need to use the Hub application flow (not yet enabled for this vacancy).");
-  const checkLabel=document.createElement("label");checkLabel.className="check";
-  const check=document.createElement("input");check.type="checkbox";
-  const checkText=document.createElement("span");checkText.textContent="I checked the organisation and vacancy details, confirmed the deadline and application route, and found no request for job-seeker payment or misleading/discriminatory content.";
-  checkLabel.append(check,checkText);card.append(checkLabel);
+  const panel=document.createElement("section");panel.className="review-panel";
+  text(panel,"h3","Reviewer checklist");
+  const checklist=document.createElement("div");checklist.className="review-list";panel.append(checklist);
+  const orgSnap=d.organisationId?await getDoc(doc(db,"organisations",d.organisationId)):null;
+  const org=orgSnap&&orgSnap.exists()?orgSnap.data():null;
+  const orgOk=Boolean(org&&org.status==="approved"&&["employer","recruitmentAgency"].includes(org.type));
+  const fieldsOk=typeof d.title==="string"&&d.title.trim().length>=5&&typeof d.description==="string"&&d.description.trim().length>=30&&["KE","UG","TZ","RW","BI","SS"].includes(d.country)&&typeof d.city==="string"&&d.city.trim().length>=2&&["full-time","part-time","contract","temporary","internship","volunteer"].includes(d.employmentType)&&["on-site","hybrid","remote"].includes(d.workMode)&&typeof d.category==="string"&&d.category.trim().length>=2;
+  const urlOk=d.applicationUrl===""||Boolean(secureLink(d.applicationUrl));
+  const dateOk=deadlineValid(d.applicationDeadline);
+  const checks=[
+   ["Organisation exists and is approved",orgOk],
+   ["Job title and description are complete",fieldsOk&&d.title.trim().length>=5&&d.description.trim().length>=30],
+   ["Country and town are valid",["KE","UG","TZ","RW","BI","SS"].includes(d.country)&&typeof d.city==="string"&&d.city.trim().length>=2],
+   ["Employment type, work mode and category are valid",["full-time","part-time","contract","temporary","internship","volunteer"].includes(d.employmentType)&&["on-site","hybrid","remote"].includes(d.workMode)&&typeof d.category==="string"&&d.category.trim().length>=2],
+   ["Application deadline is valid and not expired",dateOk],
+   ["Application destination is blank or a safe HTTPS link",urlOk]
+  ];
+  checks.forEach(([label,ok])=>{const row=document.createElement("div");row.className="review-row";const mark=document.createElement("span");mark.textContent=ok?"✓":"✕";mark.style.fontWeight="900";mark.style.color=ok?"#146b50":"#9b3932";const t=document.createElement("span");t.textContent=label+" — "+(ok?"passed":"needs attention");row.append(mark,t);checklist.append(row);});
+  const safetyLabel=document.createElement("label");safetyLabel.className="check";const safety=document.createElement("input");safety.type="checkbox";const safetyText=document.createElement("span");safetyText.textContent="I independently checked for recruitment/application/interview/placement fees, misleading claims, discriminatory requirements and suspicious links; none are present.";safetyLabel.append(safety,safetyText);panel.append(safetyLabel);
+  const confirmation=document.createElement("label");confirmation.className="check";const check=document.createElement("input");check.type="checkbox";const confirmationText=document.createElement("span");confirmationText.textContent="I confirm the organisation, vacancy details, deadline and application route have been reviewed and are suitable for publication.";confirmation.append(check,confirmationText);panel.append(confirmation);
+  const state=text(panel,"div","Complete all checks and both confirmations before publishing.");state.className="review-state";card.append(panel);
   const actions=document.createElement("div");actions.className="actions";
   const publish=document.createElement("button");publish.type="button";publish.className="btn";publish.textContent="Approve and publish";
   publish.addEventListener("click",async()=>{
-   const orgOk=typeof d.organisationId==="string"&&d.organisationId.length>=5&&typeof d.organisationName==="string"&&d.organisationName.trim().length>=2;
-   const fieldsOk=typeof d.title==="string"&&d.title.trim().length>=5&&typeof d.description==="string"&&d.description.trim().length>=30&&["KE","UG","TZ","RW","BI","SS"].includes(d.country)&&typeof d.city==="string"&&d.city.trim().length>=2&&["full-time","part-time","contract","temporary","internship","volunteer"].includes(d.employmentType)&&["on-site","hybrid","remote"].includes(d.workMode)&&typeof d.category==="string"&&d.category.trim().length>=2;
-   const urlOk=d.applicationUrl===""||Boolean(secureLink(d.applicationUrl));
-   if(!orgOk||!fieldsOk||!urlOk||!deadlineValid(d.applicationDeadline)){
-    $("status").textContent="Publication blocked: one or more required fields, secure links, or the application deadline are invalid. Do not publish until corrected.";return;
-   }
-   if(!check.checked){$("status").textContent="Please complete the independent review confirmation before publishing.";return;}
+   if(!checks.every(([,ok])=>ok)){ $("status").textContent="Publication blocked: resolve every failed checklist item first.";return; }
+   if(!safety.checked||!check.checked){$("status").textContent="Complete both independent safety and publication confirmations before publishing.";return;}
    if(!confirm("Approve and publish this vacancy publicly?"))return;
    publish.disabled=true;publish.textContent="Publishing…";
    try{
@@ -73,18 +92,27 @@ async function loadQueue(){
     card.remove();$("status").textContent="Vacancy approved and published.";if(!$("queue").children.length)$("queue").textContent="No employer vacancies are waiting for review.";
    }catch(error){console.error(error);publish.disabled=false;publish.textContent="Approve and publish";$("status").textContent="Publication failed. No success is assumed. Check administrator permissions and try again.";}
   });
-  const reject=document.createElement("button");reject.type="button";reject.className="btn";reject.style.background="#7b3932";reject.textContent="Reject submission";
+  const rejectPanel=document.createElement("section");rejectPanel.className="reject-panel";
+  const reasonLabel=text(rejectPanel,"label","Rejection category");
+  const reasonSelect=document.createElement("select");reasonSelect.setAttribute("aria-label","Rejection category");
+  [["","Choose a reason"],["incomplete","Incomplete vacancy details"],["unclear","Misleading or unclear job description"],["fees","Recruitment or application fee requested"],["discrimination","Discriminatory requirements"],["link","Suspicious or unsafe application link"],["organisation","Organisation could not be verified"],["other","Other policy or quality concern"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;reasonSelect.append(option);});
+  const noteLabel=text(rejectPanel,"label","Explain what must be corrected (required, maximum 500 characters)");
+  const note=document.createElement("textarea");note.maxLength=500;note.placeholder="Give the employer a specific, respectful explanation and the action needed.";
+  const counter=text(rejectPanel,"div","0 / 500 characters");counter.className="review-state";note.addEventListener("input",()=>counter.textContent=note.value.length+" / 500 characters");
+  const reject=document.createElement("button");reject.type="button";reject.className="btn danger";reject.textContent="Save rejection and keep private";
   reject.addEventListener("click",async()=>{
-   const reason=prompt("Enter a clear reason for rejecting this vacancy (required, max 500 characters):");
-   if(!reason||!reason.trim()||reason.trim().length>500){$("status").textContent="A rejection reason of 1–500 characters is required.";return;}
+   const category=reasonSelect.value,explanation=note.value.trim();
+   if(!category||explanation.length<10||explanation.length>500){$("status").textContent="Choose a rejection category and enter a clear explanation of at least 10 characters (maximum 500).";return;}
    if(!confirm("Reject this vacancy submission? It will remain private."))return;
    reject.disabled=true;reject.textContent="Saving…";
    try{
-    await updateDoc(doc(db,"jobs",item.id),{status:"rejected",reviewNote:reason.trim(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid,updatedAt:serverTimestamp()});
+    const reason=reasonSelect.options[reasonSelect.selectedIndex].text+": "+explanation;
+    await updateDoc(doc(db,"jobs",item.id),{status:"rejected",reviewNote:reason,reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid,updatedAt:serverTimestamp()});
     card.remove();$("status").textContent="Vacancy rejected and kept private.";if(!$("queue").children.length)$("queue").textContent="No employer vacancies are waiting for review.";
-   }catch(error){console.error(error);reject.disabled=false;reject.textContent="Reject submission";$("status").textContent="The rejection could not be saved. No success is assumed.";}
+   }catch(error){console.error(error);reject.disabled=false;reject.textContent="Save rejection and keep private";$("status").textContent="The rejection could not be saved. No success is assumed.";}
   });
-  actions.append(publish,reject);card.append(actions);$("queue").append(card);
+  rejectPanel.append(reasonLabel,reasonSelect,noteLabel,note,counter,reject);
+  actions.append(publish);card.append(actions,rejectPanel);$("queue").append(card);
  }
 }
 onAuthStateChanged(auth,async user=>{

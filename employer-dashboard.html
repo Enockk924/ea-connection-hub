@@ -16,11 +16,20 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 .btn{border:0;border-radius:999px;background:var(--green);color:white;font-weight:850;padding:12px 18px;cursor:pointer;display:inline-flex;justify-content:center;align-items:center}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.secondary{background:#edf3ec;color:var(--green)}
 .job{padding:13px 0;border-bottom:1px solid var(--line)}.job:last-child{border-bottom:0}.job h3{font-size:15px;margin:0 0 4px}.tag{display:inline-block;background:#edf3ec;color:#345448;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;margin:3px 4px 3px 0}
 .notice{font-size:12px;color:var(--muted);background:#f3f6ef;padding:13px;border-radius:11px;margin-top:14px}.empty{padding:18px;border:1px dashed #cbd7cd;border-radius:12px;color:var(--muted);font-size:13px}
+.app-tools{display:grid;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);margin-bottom:5px}
+.app-tools .fields{grid-template-columns:1fr 1fr}
+.app-tools input,.app-tools select{margin-top:3px}
+.application-card{padding:15px 0;border-bottom:1px solid var(--line)}
+.application-card:last-child{border-bottom:0}
+.application-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.application-card h3{margin:0;font-size:16px}
+.contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.contact-actions a{font-size:12px;padding:8px 13px}
+@media(max-width:520px){.app-tools .fields{grid-template-columns:1fr}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header class="top"><a href="./index.html">EA CONNECTION HUB</a><a href="./account.html">Account centre</a></header>
+<header class="top"><a href="./index.html">EA CONNECTION HUB</a><nav style="display:flex;gap:16px;flex-wrap:wrap"><a href="./employer-interests.html">Sent talent interests</a><a href="./agency-mandates.html">Agency mandates</a><a href="./account.html">Account centre</a></nav></header>
 <main class="wrap">
 <div class="eyebrow">EA JOBS & RECRUITMENT · PRIVATE WORKSPACE</div>
 <h1>Employer and agency workspace</h1>
@@ -28,7 +37,7 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 <div id="status" class="status" role="status" aria-live="polite">Checking your approved organisation access…</div>
 <div id="workspace" class="grid" hidden>
 <section class="card">
-<h2>Create a vacancy draft</h2>
+<h2 id="form-heading">Create a vacancy draft</h2>
 <p class="muted">Complete the essential details. You can save a private draft first; nothing is published automatically.</p>
 <form id="job-form">
 <div class="field"><label for="organisation">Organisation</label><select id="organisation" required></select></div>
@@ -44,18 +53,31 @@ form{display:grid;gap:13px;margin-top:18px}.fields{display:grid;grid-template-co
 <div class="field wide"><label for="applicationMode">Application type for this vacancy</label><select id="applicationMode" required><option value="simple">Simple application — no CV required</option><option value="professional">Professional application — additional work details</option></select><span class="hint">Choose Simple for house helpers, cleaners, drivers and other straightforward jobs. Choose Professional when relevant skills and work history are important. CV uploads are not available yet.</span></div>
 <div class="field wide"><label for="applyurl">External application link (optional)</label><input id="applyurl" type="url" maxlength="500" placeholder="https://your-website.example/apply"><span class="hint">Leave this blank to receive applications through EA Connection Hub using the application type selected above. If you enter an external link, applicants will apply on that external website instead. Use a secure https:// link. Never ask applicants to pay to apply.</span></div>
 </div>
-<button class="btn" id="save" type="submit">Save private vacancy draft</button>
+<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" id="save" type="submit">Save private vacancy draft</button><button class="btn secondary" id="cancel-edit" type="button" hidden>Cancel editing</button></div>
 </form>
 <div class="notice"><b>Publication and trust:</b> Saving creates a private draft only. The platform review team controls publication. Never charge job seekers to access or apply for a vacancy through the Hub.</div>
 </section>
 <section class="card">
 <h2>Your vacancy drafts</h2>
 <p class="muted">Only vacancies connected to your signed-in account are shown here.</p>
+<div class="app-tools">
+<label class="field" for="vacancy-search">Find a vacancy<input id="vacancy-search" type="search" placeholder="Search by job title, organisation or location"></label>
+<label class="field" for="vacancy-status-filter">Vacancy status<select id="vacancy-status-filter"><option value="">All statuses</option><option value="draft">Private draft</option><option value="pending_review">Awaiting review</option><option value="published">Published</option><option value="paused">Paused</option><option value="closed">Closed</option><option value="rejected">Needs correction</option></select></label>
+<div id="vacancy-summary" class="muted" aria-live="polite">Loading your vacancies…</div>
+</div>
 <div id="jobs"><div class="empty">Loading your vacancy drafts…</div></div>
 </section>
 <section class="card" style="grid-column:1/-1">
 <h2>Applications received</h2>
 <p class="muted">Private candidate details for vacancies owned by your selected approved employer organisation. Recruitment-agency access will require a separate employer mandate.</p>
+<div class="app-tools">
+<label class="field" for="application-search">Find an applicant<input id="application-search" type="search" placeholder="Name, email, phone, skills or location"></label>
+<div class="fields">
+<label class="field" for="application-vacancy">Vacancy<select id="application-vacancy"><option value="">All vacancies</option></select></label>
+<label class="field" for="application-stage">Review stage<select id="application-stage"><option value="">All stages</option><option value="submitted">Submitted</option><option value="reviewing">Under review</option><option value="shortlisted">Shortlisted</option><option value="interview">Interview stage</option><option value="not_selected">Not selected</option></select></label>
+</div>
+<div id="application-summary" class="muted" aria-live="polite">Applications will appear here.</div>
+</div>
 <div id="applications"><div class="empty">Select an employer organisation to view its applications.</div></div>
 </section>
 </div>
@@ -66,7 +88,7 @@ import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/fire
 import {collection,doc,getDoc,getDocs,query,where,setDoc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const $=id=>document.getElementById(id);
 const countries={KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"};
-let user=null, organisations=[], authCheck=0, saving=false;
+let user=null, organisations=[], authCheck=0, saving=false, editingJobId=null, editingJobStatus=null;
 function status(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);}
 function safeText(tag,value,className){const el=document.createElement(tag);el.textContent=value||"";if(className)el.className=className;return el;}
 function validCalendarDate(value){
@@ -75,72 +97,280 @@ function validCalendarDate(value){
  const date=new Date(Date.UTC(year,month-1,day));
  return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day;
 }
+function vacancyReadiness(item){
+ const today=new Date().toISOString().slice(0,10);
+ let secureUrl=!item.applicationUrl;
+ if(item.applicationUrl){
+  try{secureUrl=new URL(item.applicationUrl).protocol==="https:";}catch{secureUrl=false;}
+ }
+ const checks=[
+  ["Job title",typeof item.title==="string"&&item.title.trim().length>=5],
+  ["Job description",typeof item.description==="string"&&item.description.trim().length>=30],
+  ["Country",["KE","UG","TZ","RW","BI","SS"].includes(item.country)],
+  ["Town or city",typeof item.city==="string"&&item.city.trim().length>=2],
+  ["Employment type",["full-time","part-time","contract","temporary","internship","volunteer"].includes(item.employmentType)],
+  ["Work arrangement",["on-site","hybrid","remote"].includes(item.workMode)],
+  ["Job category",typeof item.category==="string"&&item.category.trim().length>=2],
+  ["Application deadline",validCalendarDate(item.applicationDeadline)&&item.applicationDeadline>=today],
+  ["Application route",secureUrl]
+ ];
+ return {checks,complete:checks.filter(([,ok])=>ok).length,ready:checks.every(([,ok])=>ok)};
+}
+function resetJobEditor(){
+ editingJobId=null;
+ editingJobStatus=null;
+ $("job-form").reset();
+ $("organisation").disabled=false;
+ $("form-heading").textContent="Create a vacancy draft";
+ $("save").textContent="Save private vacancy draft";
+ $("cancel-edit").hidden=true;
+}
 async function loadApplications(expectedUser){
- const host=$("applications");host.replaceChildren();
+ const host=$("applications"),search=$("application-search"),vacancyFilter=$("application-vacancy"),stageFilter=$("application-stage"),summary=$("application-summary");
+ host.replaceChildren();
  const org=organisations.find(x=>x.id===$("organisation").value);
- if(!org||org.type!=="employer"){host.append(safeText("div","Applicant access is enabled only for the approved hiring employer. Recruitment-agency access requires a separate, scoped employer mandate.","empty"));return;}
+ if(!org||org.type!=="employer"){
+  host.append(safeText("div","Applicant access is enabled only for the approved hiring employer. Recruitment-agency access requires a separate, scoped employer mandate.","empty"));
+  summary.textContent="Applicant access is limited to approved hiring employers.";
+  return;
+ }
  try{
   const snap=await getDocs(query(collection(db,"applications"),where("employerOrgId","==",org.id)));
   if(user?.uid!==expectedUser.uid)return;
-  if(snap.empty){host.append(safeText("div","No applications have been submitted for this organisation's vacancies yet.","empty"));return;}
-  const statuses=[["reviewing","Under review"],["shortlisted","Shortlisted"],["interview","Interview stage"],["not_selected","Not selected"]];
-  for(const docSnap of snap.docs){
-   const item={id:docSnap.id,...docSnap.data()},card=document.createElement("article");card.className="job";
-   card.append(safeText("h3",item.jobTitle||"Job application"));
-   card.append(safeText("p",item.applicantName||"Applicant","muted"));
-   card.append(safeText("p",item.applicantEmail||"Email not available","muted"));
-   if(item.applicantPhone)card.append(safeText("p","Phone: "+item.applicantPhone,"muted"));
-   if(item.applicantCity||item.applicantCountry)card.append(safeText("p","Location: "+[item.applicantCity,({KE:"Kenya",UG:"Uganda",TZ:"Tanzania",RW:"Rwanda",BI:"Burundi",SS:"South Sudan"})[item.applicantCountry]||item.applicantCountry].filter(Boolean).join(", "),"muted"));
-   if(item.workCategory)card.append(safeText("p","Work sought: "+item.workCategory,"muted"));
-   if(item.experienceNote)card.append(safeText("p","Experience: "+item.experienceNote,"muted"));
-   if(item.applicationMode==="professional"){
-    card.append(safeText("p","Professional summary: "+(item.professionalSummary||"Not provided"),"muted"));
-    if(item.experienceYears!==undefined)card.append(safeText("p","Years of experience: "+item.experienceYears,"muted"));
-    if(item.skills)card.append(safeText("p","Skills: "+item.skills,"muted"));
-    if(item.education)card.append(safeText("p","Education / qualifications: "+item.education,"muted"));
+  if(!snap.empty){
+   const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.submittedAt?.seconds||0)-(a.submittedAt?.seconds||0));
+   const jobNames=new Map();
+   for(const item of items){
+    const key=item.jobId||item.jobTitle||"other";
+    if(!jobNames.has(key))jobNames.set(key,item.jobTitle||"Untitled vacancy");
    }
-   if(item.coverLetter)card.append(safeText("p",item.coverLetter,"muted"));
-   card.append(safeText("span",({submitted:"Submitted",reviewing:"Under review",shortlisted:"Shortlisted",interview:"Interview stage",not_selected:"Not selected"})[item.status]||"Submitted","tag"));
-   const row=document.createElement("div");row.style.display="flex";row.style.gap="9px";row.style.flexWrap="wrap";row.style.alignItems="center";
-   const select=document.createElement("select");select.setAttribute("aria-label","Application status for "+(item.applicantName||"applicant"));
-   const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Change application status…";placeholder.disabled=true;select.append(placeholder);
-   for(const [value,label] of statuses){const option=document.createElement("option");option.value=value;option.textContent=label;select.append(option);}
-   select.value=statuses.some(x=>x[0]===item.status)?item.status:"";
-   const save=document.createElement("button");save.type="button";save.className="btn";save.textContent="Update status";save.disabled=!select.value;
-   select.addEventListener("change",()=>{save.disabled=!select.value;});
-   save.addEventListener("click",async()=>{
-    if(!select.value)return;
-    save.disabled=true;save.textContent="Saving…";
-    try{await updateDoc(doc(db,"applications",item.id),{status:select.value,updatedAt:serverTimestamp()});status("Application status updated.");}
-    catch(error){console.error(error);status("We could not update this application. Please try again.",true);}
-    finally{save.disabled=false;save.textContent="Update status";}
-   });
-   row.append(select,save);card.append(row);host.append(card);
+   vacancyFilter.replaceChildren();
+   const allJobs=document.createElement("option");allJobs.value="";allJobs.textContent="All vacancies";vacancyFilter.append(allJobs);
+   for(const [id,title] of [...jobNames.entries()].sort((a,b)=>a[1].localeCompare(b[1]))){
+    const option=document.createElement("option");option.value=id;option.textContent=title;vacancyFilter.append(option);
+   }
+   const statusLabels={submitted:"Submitted",reviewing:"Under review",shortlisted:"Shortlisted",interview:"Interview stage",not_selected:"Not selected"};
+   const statusSteps={submitted:[["reviewing","Under review"],["shortlisted","Shortlisted"],["not_selected","Not selected"]],reviewing:[["shortlisted","Shortlisted"],["interview","Interview stage"],["not_selected","Not selected"]],shortlisted:[["interview","Interview stage"],["not_selected","Not selected"]],interview:[["not_selected","Not selected"]],not_selected:[]};
+   function renderApplications(){
+    const term=search.value.trim().toLocaleLowerCase(),jobKey=vacancyFilter.value,stage=stageFilter.value;
+    const filtered=items.filter(item=>{
+     const haystack=[item.applicantName,item.applicantEmail,item.applicantPhone,item.applicantCity,countries[item.applicantCountry]||item.applicantCountry,item.workCategory,item.experienceNote,item.professionalSummary,item.skills,item.education,item.jobTitle].filter(Boolean).join(" ").toLocaleLowerCase();
+     return (!term||haystack.includes(term))&&(!jobKey||(item.jobId||item.jobTitle||"other")===jobKey)&&(!stage||(item.status||"submitted")===stage);
+    });
+    const counts=items.reduce((acc,item)=>{const key=item.status||"submitted";acc[key]=(acc[key]||0)+1;return acc;},{});
+    summary.textContent=items.length+" total · "+(counts.submitted||0)+" submitted · "+(counts.reviewing||0)+" under review · "+(counts.shortlisted||0)+" shortlisted · "+(counts.interview||0)+" interview · "+(counts.not_selected||0)+" not selected. Showing "+filtered.length+".";
+    host.replaceChildren();
+    if(!filtered.length){host.append(safeText("div",items.length?"No applicants match these filters. Try another search or stage.":"No applications have been submitted for this organisation's vacancies yet.","empty"));return;}
+    for(const item of filtered){
+     const card=document.createElement("article");card.className="application-card";
+     card.append(safeText("h3",item.applicantName||"Applicant"));
+     card.append(safeText("p",item.jobTitle||"Job application","muted"));
+     const meta=document.createElement("div");meta.className="application-meta";
+     meta.append(safeText("span",statusLabels[item.status]||"Submitted","tag"));
+     if(item.applicationMode==="professional")meta.append(safeText("span","Professional application","tag"));
+     if(item.submittedAt?.toDate){const date=item.submittedAt.toDate();meta.append(safeText("span","Applied "+date.toLocaleDateString(),"tag"));}
+     card.append(meta);
+     const details=document.createElement("details");details.className="applicant-details";
+     const detailsSummary=safeText("summary","View full application details");detailsSummary.style.cursor="pointer";detailsSummary.style.fontWeight="800";detailsSummary.style.color="var(--green)";detailsSummary.style.margin="8px 0";
+     details.append(detailsSummary);
+     const contactActions=document.createElement("div");contactActions.className="contact-actions";
+     const applicantEmail=typeof item.applicantEmail==="string"?item.applicantEmail.trim():"";
+     if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(applicantEmail)){
+      const emailLink=document.createElement("a");emailLink.className="btn secondary";emailLink.href="mailto:"+applicantEmail;emailLink.textContent="Email applicant";contactActions.append(emailLink);
+     }
+     const applicantPhone=typeof item.applicantPhone==="string"?item.applicantPhone.trim():"";
+     const dialablePhone=applicantPhone.replace(/[\s().-]/g,"");
+     const validPhone=/^(?:\+?[1-9]\d{6,14}|0\d{6,14})$/.test(dialablePhone);
+     if(validPhone){
+      const phoneLink=document.createElement("a");phoneLink.className="btn secondary";phoneLink.href="tel:"+dialablePhone;phoneLink.textContent="Call applicant";contactActions.append(phoneLink);
+     }
+     // Only create a WhatsApp link when the applicant supplied an explicit international (+country-code) number.
+     if(/^\+[1-9]\d{7,14}$/.test(dialablePhone)){
+      const whatsappLink=document.createElement("a");whatsappLink.className="btn secondary";whatsappLink.href="https://wa.me/"+dialablePhone.slice(1);whatsappLink.target="_blank";whatsappLink.rel="noopener noreferrer";whatsappLink.textContent="WhatsApp applicant";contactActions.append(whatsappLink);
+     }
+     if(contactActions.childElementCount)details.append(contactActions);
+     details.append(safeText("p",applicantEmail||"Email not available","muted"));
+     if(applicantPhone)details.append(safeText("p","Phone: "+applicantPhone,"muted"));
+     if(item.applicantCity||item.applicantCountry)details.append(safeText("p","Location: "+[item.applicantCity,countries[item.applicantCountry]||item.applicantCountry].filter(Boolean).join(", "),"muted"));
+     if(item.workCategory)details.append(safeText("p","Work sought: "+item.workCategory,"muted"));
+     if(item.experienceNote)details.append(safeText("p","Experience: "+item.experienceNote,"muted"));
+     if(item.applicationMode==="professional"){
+      details.append(safeText("p","Professional summary: "+(item.professionalSummary||"Not provided"),"muted"));
+      if(item.experienceYears!==undefined)details.append(safeText("p","Years of experience: "+item.experienceYears,"muted"));
+      if(item.skills)details.append(safeText("p","Skills: "+item.skills,"muted"));
+      if(item.education)details.append(safeText("p","Education / qualifications: "+item.education,"muted"));
+     }
+     if(item.coverLetter)details.append(safeText("p",item.coverLetter,"muted"));
+     card.append(details);
+     const row=document.createElement("div");row.style.display="flex";row.style.gap="9px";row.style.flexWrap="wrap";row.style.alignItems="center";
+     const select=document.createElement("select");select.setAttribute("aria-label","Application status for "+(item.applicantName||"applicant"));
+     const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Change application status…";placeholder.disabled=true;select.append(placeholder);
+     const allowedNext=statusSteps[item.status||"submitted"]||[];
+     for(const [value,label] of allowedNext){const option=document.createElement("option");option.value=value;option.textContent=label;select.append(option);}
+     select.value="";
+     const save=document.createElement("button");save.type="button";save.className="btn";save.textContent="Update status";save.disabled=true;
+     if(!allowedNext.length){select.disabled=true;select.replaceChildren();const finalOption=document.createElement("option");finalOption.textContent="No further status changes";select.append(finalOption);save.hidden=true;}
+     select.addEventListener("change",()=>{save.disabled=!select.value;});
+     save.addEventListener("click",async()=>{
+      if(!select.value)return;
+      save.disabled=true;save.textContent="Saving…";
+      try{
+       await updateDoc(doc(db,"applications",item.id),{status:select.value,updatedAt:serverTimestamp()});
+       if(user?.uid!==expectedUser.uid)return;
+       status("Application status updated.");
+       await loadApplications(expectedUser);
+      }catch(error){console.error(error);status("We could not update this application. Please try again.",true);save.disabled=false;save.textContent="Update status";}
+     });
+     row.append(select,save);card.append(row);host.append(card);
+    }
+   }
+   search.oninput=renderApplications;vacancyFilter.onchange=renderApplications;stageFilter.onchange=renderApplications;
+   renderApplications();
+  }else{
+   vacancyFilter.replaceChildren();const allJobs=document.createElement("option");allJobs.value="";allJobs.textContent="All vacancies";vacancyFilter.append(allJobs);
+   summary.textContent="0 applications received.";
+   host.append(safeText("div","No applications have been submitted for this organisation's vacancies yet.","empty"));
   }
- }catch(error){console.error(error);host.append(safeText("div","Applications could not be loaded. Check that this is an approved employer organisation and refresh the page.","empty"));}
+ }catch(error){
+  console.error(error);
+  host.append(safeText("div","Applications could not be loaded. Check that this is an approved employer organisation and refresh the page.","empty"));
+  summary.textContent="Could not load applicant totals.";
+ }
+}
+async function changeVacancyLifecycle(item,nextStatus,button,expectedUser){
+ const action=nextStatus==="paused"?"pause":nextStatus==="closed"?"close":"send for reopening review";
+ const prompt=nextStatus==="pending_review"
+  ?"Send this vacancy back to the Hub review team? It will stay hidden until an administrator approves it again."
+  :`Are you sure you want to ${action} this vacancy? It will be hidden from job seekers.`;
+ if(!confirm(prompt))return;
+ button.disabled=true;const original=button.textContent;button.textContent="Saving…";
+ try{
+  await updateDoc(doc(db,"jobs",item.id),{status:nextStatus,visibility:"private",updatedAt:serverTimestamp()});
+  if(user?.uid!==expectedUser.uid)return;
+  status(nextStatus==="pending_review"?"Reopening request sent. The vacancy remains hidden until the review team approves it again.":`Vacancy ${nextStatus==="paused"?"paused":"closed"} and removed from public search.`);
+  await loadJobs(expectedUser);
+ }catch(error){
+  console.error(error);button.disabled=false;button.textContent=original;
+  status("We could not update this vacancy. Please refresh and try again.",true);
+ }
 }
 async function loadJobs(expectedUser){
  const host=$("jobs");host.replaceChildren();
  try{
   const snap=await getDocs(query(collection(db,"jobs"),where("ownerUid","==",expectedUser.uid)));
   if(user?.uid!==expectedUser.uid)return;
-  if(snap.empty){host.append(safeText("div","No vacancy drafts yet. Your first saved draft will appear here.","empty"));return;}
+  if(snap.empty){host.append(safeText("div","No vacancy drafts yet. Your first saved draft will appear here.","empty"));$("vacancy-summary").textContent="0 vacancies. Save your first private draft to get started.";return;}
   const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt?.seconds||0)-(a.updatedAt?.seconds||0));
+  const applicationCounts=new Map();
+  await Promise.all(organisations.filter(org=>org.type==="employer").map(async org=>{
+   const applicationSnap=await getDocs(query(collection(db,"applications"),where("employerOrgId","==",org.id)));
+   for(const application of applicationSnap.docs){
+    const data=application.data(),jobId=data.jobId;
+    if(!jobId)continue;
+    const count=applicationCounts.get(jobId)||{total:0,submitted:0,reviewing:0,shortlisted:0,interview:0,not_selected:0};
+    count.total++;
+    const stage=data.status||"submitted";
+    if(Object.prototype.hasOwnProperty.call(count,stage))count[stage]++;
+    applicationCounts.set(jobId,count);
+   }
+  }));
+  if(user?.uid!==expectedUser.uid)return;
   for(const item of items){
    const card=document.createElement("article");card.className="job";
+   card.dataset.status=item.status||"unknown";
+   card.dataset.search=[item.title,item.organisationName,item.city,countries[item.country]||item.country,item.category].filter(Boolean).join(" ").toLocaleLowerCase();
    card.append(safeText("h3",item.title||"Untitled vacancy"));
    card.append(safeText("p",[item.organisationName,item.city,countries[item.country]||item.country].filter(Boolean).join(" · "),"muted"));
-   card.append(safeText("span",item.status==="draft"?"Private draft":item.status==="pending_review"?"Awaiting admin review":item.status==="published"?"Published":String(item.status||"Private"),"tag"));
+   const statusLabels={draft:"Private draft",pending_review:"Awaiting admin review",rejected:"Needs correction — private",published:"Published",paused:"Paused — hidden from job seekers",closed:"Closed — hidden from job seekers"};
+   card.append(safeText("span",statusLabels[item.status]||String(item.status||"Private"),"tag"));
    card.append(safeText("span",item.employmentType||"Employment type not set","tag"));
-   if(item.status==="draft"){
-    const submit=document.createElement("button");submit.type="button";submit.className="btn";submit.textContent="Submit for review";
+   const preview=document.createElement("details");
+   preview.style.margin="10px 0";
+   const previewTitle=safeText("summary","Preview vacancy as a job seeker");
+   previewTitle.style.cursor="pointer";
+   previewTitle.style.fontWeight="800";
+   previewTitle.style.color="var(--green)";
+   preview.append(previewTitle);
+   const previewBody=document.createElement("div");
+   previewBody.style.padding="10px 0";
+   previewBody.append(safeText("p",item.description||"No job description has been added.","muted"));
+   previewBody.append(safeText("p","Category: "+(item.category||"Not supplied")+" · Work arrangement: "+(item.workMode||"Not supplied"),"muted"));
+   previewBody.append(safeText("p","Application deadline: "+(item.applicationDeadline||"Not supplied"),"muted"));
+   previewBody.append(safeText("p",item.applicationUrl?"Application route: external website":"Application route: EA Connection Hub","muted"));
+   previewBody.append(safeText("p",item.applicationMode==="professional"?"Application type: Professional — additional work details":"Application type: Simple — no CV required","muted"));
+   preview.append(previewBody);
+   card.append(preview);
+   if(item.status==="draft"||item.status==="rejected"){
+    const readiness=vacancyReadiness(item);
+    const checklist=document.createElement("details");
+    checklist.style.margin="10px 0";
+    const checklistTitle=safeText("summary","Submission readiness: "+readiness.complete+"/"+readiness.checks.length+" complete");
+    checklistTitle.style.cursor="pointer";
+    checklistTitle.style.fontWeight="800";
+    checklistTitle.style.color=readiness.ready?"var(--green)":"#8a5a16";
+    checklist.append(checklistTitle);
+    const checklistItems=document.createElement("ul");
+    checklistItems.style.paddingLeft="22px";
+    checklistItems.style.margin="8px 0";
+    for(const [label,ok] of readiness.checks){
+     const entry=safeText("li",(ok?"✓ ":"Needs attention: ")+label);
+     entry.style.color=ok?"var(--green)":"#8a5a16";
+     checklistItems.append(entry);
+    }
+    checklist.append(checklistItems);
+    checklist.append(safeText("p",readiness.ready?"All basic submission checks are complete. The review team will still independently check the vacancy before publication.":"Complete the items above before submitting. These checks do not guarantee approval.","muted"));
+    card.append(checklist);
+   }
+   const applicantCount=applicationCounts.get(item.id)||{total:0,submitted:0,reviewing:0,shortlisted:0,interview:0,not_selected:0};
+   const applicantSummary=document.createElement("p");
+   applicantSummary.className="muted";
+   applicantSummary.textContent=applicantCount.total+" application"+(applicantCount.total===1?"":"s")+" · "+applicantCount.submitted+" new · "+applicantCount.reviewing+" under review · "+applicantCount.shortlisted+" shortlisted · "+applicantCount.interview+" interview · "+applicantCount.not_selected+" not selected";
+   card.append(applicantSummary);
+   if(item.status==="draft"||item.status==="rejected"){
+    if(item.status==="rejected"){
+     const feedback=document.createElement("div");feedback.className="notice";
+     feedback.append(safeText("strong","Review team feedback"));
+     feedback.append(safeText("p",item.reviewNote||"The review team requested changes. Please contact support if the reason is missing.","muted"));
+     feedback.append(safeText("p","Correct the details below, save your changes, then submit the vacancy for another review. It stays private until approved.","muted"));
+     card.append(feedback);
+    }
+    const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent=item.status==="rejected"?"Correct rejected vacancy":"Edit draft";
+    edit.addEventListener("click",()=>{
+     if(user?.uid!==expectedUser.uid||!(item.status==="draft"||item.status==="rejected"))return;
+     editingJobId=item.id;
+     editingJobStatus=item.status;
+     $("organisation").value=item.organisationId||"";
+     $("organisation").disabled=true;
+     $("title").value=item.title||"";
+     $("description").value=item.description||"";
+     $("country").value=item.country||"";
+     $("city").value=item.city||"";
+     $("employment").value=item.employmentType||"";
+     $("workmode").value=item.workMode||"";
+     $("category").value=item.category||"";
+     $("deadline").value=item.applicationDeadline||"";
+     $("applicationMode").value=item.applicationMode||"simple";
+     $("applyurl").value=item.applicationUrl||"";
+     $("form-heading").textContent=item.status==="rejected"?"Correct rejected vacancy":"Edit vacancy draft";
+     $("save").textContent=item.status==="rejected"?"Save corrections privately":"Update private vacancy draft";
+     $("cancel-edit").hidden=false;
+     $("title").focus();
+     status(item.status==="rejected"?"Correcting a rejected vacancy. Your changes remain private; submit it again when ready.":"Editing your private draft. It remains unpublished until you submit it for review.");
+    });
+    card.append(edit);
+    const readiness=vacancyReadiness(item);
+    const submit=document.createElement("button");submit.type="button";submit.className="btn";submit.textContent=item.status==="rejected"?"Resubmit corrected vacancy":"Submit for review";
+    submit.disabled=!readiness.ready;
+    if(!readiness.ready)submit.title="Complete the submission readiness checklist first.";
     submit.addEventListener("click",async()=>{
-     if(!confirm("Submit this vacancy to the EA Connection Hub review team? It will remain private until an administrator approves and publishes it."))return;
+     const latestReadiness=vacancyReadiness(item);
+     if(!latestReadiness.ready){status("Please complete all "+latestReadiness.checks.length+" submission checks before sending this vacancy for review.",true);return;}
+     if(!confirm(item.status==="rejected"?"Resubmit this corrected vacancy for administrator review? It will remain private until approved.":"Submit this vacancy to the EA Connection Hub review team? It will remain private until an administrator approves and publishes it."))return;
      submit.disabled=true;submit.textContent="Submitting…";
      try{
       await updateDoc(doc(db,"jobs",item.id),{status:"pending_review",updatedAt:serverTimestamp()});
       if(user?.uid!==expectedUser.uid)return;
-      status("Vacancy submitted securely. It remains private until the review team approves publication.");
+      status(item.status==="rejected"?"Corrected vacancy resubmitted. It remains private until the review team approves publication.":"Vacancy submitted securely. It remains private until the review team approves publication.");
       await loadJobs(expectedUser);
      }catch(error){
       console.error(error);submit.disabled=false;submit.textContent="Submit for review";
@@ -152,12 +382,30 @@ async function loadJobs(expectedUser){
     card.append(safeText("p","Your vacancy is private and waiting for administrator review.","muted"));
    }else if(item.status==="published"){
     card.append(safeText("p","This vacancy has been approved and is publicly visible.","muted"));
+    const pause=document.createElement("button");pause.type="button";pause.className="btn secondary";pause.textContent="Pause vacancy";
+    pause.addEventListener("click",()=>changeVacancyLifecycle(item,"paused",pause,expectedUser));
+    const close=document.createElement("button");close.type="button";close.className="btn secondary";close.textContent="Close vacancy";
+    close.addEventListener("click",()=>changeVacancyLifecycle(item,"closed",close,expectedUser));
+    card.append(pause,close);
+   }else if(item.status==="paused"){
+    card.append(safeText("p","This vacancy is paused and hidden from public search. Resuming requires a fresh review.","muted"));
+    const resume=document.createElement("button");resume.type="button";resume.className="btn";resume.textContent="Request reopening";
+    resume.addEventListener("click",()=>changeVacancyLifecycle(item,"pending_review",resume,expectedUser));
+    const close=document.createElement("button");close.type="button";close.className="btn secondary";close.textContent="Close vacancy";
+    close.addEventListener("click",()=>changeVacancyLifecycle(item,"closed",close,expectedUser));
+    card.append(resume,close);
+   }else if(item.status==="closed"){
+    card.append(safeText("p","This vacancy is closed and hidden from public search. Reopening requires a fresh review.","muted"));
+    const reopen=document.createElement("button");reopen.type="button";reopen.className="btn";reopen.textContent="Request reopening";
+    reopen.addEventListener("click",()=>changeVacancyLifecycle(item,"pending_review",reopen,expectedUser));
+    card.append(reopen);
    }
    host.append(card);
   }
+  filterVacancyCards();
  }catch(error){
   console.error(error);
-  if(user?.uid===expectedUser.uid)host.append(safeText("div","We could not load your drafts. Please refresh. If the problem continues, contact support.","empty"));
+  if(user?.uid===expectedUser.uid){host.append(safeText("div","We could not load your drafts. Please refresh. If the problem continues, contact support.","empty"));$("vacancy-summary").textContent="Vacancy list unavailable."; }
  }
 }
 onAuthStateChanged(auth,async current=>{
@@ -194,7 +442,16 @@ onAuthStateChanged(auth,async current=>{
   if(check===authCheck)status("We could not confirm your organisation permissions. No vacancy changes were made. Please refresh or contact support.",true);
  }
 });
-$("organisation").addEventListener("change",()=>{if(user)loadApplications(user);});
+function filterVacancyCards(){
+ const term=$("vacancy-search").value.trim().toLocaleLowerCase(),stage=$("vacancy-status-filter").value;
+ const cards=[...$("jobs").querySelectorAll("article.job")];let visible=0;
+ for(const card of cards){const match=(!term||card.dataset.search.includes(term))&&(!stage||card.dataset.status===stage);card.hidden=!match;if(match)visible++;}
+ const counts=cards.reduce((acc,card)=>{const key=card.dataset.status;acc[key]=(acc[key]||0)+1;return acc;},{});
+ $("vacancy-summary").textContent=cards.length+" vacancies · "+(counts.draft||0)+" drafts · "+(counts.pending_review||0)+" awaiting review · "+(counts.rejected||0)+" need correction · "+(counts.published||0)+" published · "+(counts.paused||0)+" paused · "+(counts.closed||0)+" closed. Showing "+visible+".";
+}
+$("vacancy-search").addEventListener("input",filterVacancyCards);
+$("vacancy-status-filter").addEventListener("change",filterVacancyCards);
+$("organisation").addEventListener("change",()=>{if(user){loadApplications(user);loadJobs(user);}});
 $("job-form").addEventListener("submit",async event=>{
  event.preventDefault();
  if(saving||!user||!organisations.length)return;
@@ -210,17 +467,24 @@ $("job-form").addEventListener("submit",async event=>{
  }
  const button=$("save");saving=true;button.disabled=true;button.textContent="Saving securely…";
  try{
-  const ref=doc(collection(db,"jobs"));
-  await setDoc(ref,{ownerUid:currentUser.uid,organisationId:org.id,organisationName:org.displayName||org.legalName,title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,applicationMode:value("applicationMode"),status:"draft",visibility:"private",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  const jobData={title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,applicationMode:value("applicationMode"),updatedAt:serverTimestamp()};
+  const wasEditing=Boolean(editingJobId);
+  const savedStatus=editingJobStatus;
+  if(editingJobId){
+   await updateDoc(doc(db,"jobs",editingJobId),jobData);
+  }else{
+   const ref=doc(collection(db,"jobs"));
+   await setDoc(ref,{...jobData,ownerUid:currentUser.uid,organisationId:org.id,organisationName:org.displayName||org.legalName,status:"draft",visibility:"private",createdAt:serverTimestamp()});
+  }
   if(user?.uid!==currentUser.uid)return;
-  $("job-form").reset();
-  status("Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
+  resetJobEditor();
+  status(wasEditing?(savedStatus==="rejected"?"Your corrections have been saved privately. The vacancy is still marked as needing correction; resubmit it separately when ready.":"Your vacancy draft has been updated privately."):"Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
   await loadJobs(currentUser);
  }catch(error){
   console.error(error);
   if(user?.uid===currentUser.uid)status(error.code==="permission-denied"?"The database did not approve this draft. Please check that your organisation is approved and the details are complete.":"We could not save this draft right now. Please try again.",true);
  }finally{
-  saving=false;button.disabled=false;button.textContent="Save private vacancy draft";
+  saving=false;button.disabled=false;button.textContent=editingJobId?(editingJobStatus==="rejected"?"Save corrections privately":"Update private vacancy draft"):"Save private vacancy draft";
  }
 });
 </script>

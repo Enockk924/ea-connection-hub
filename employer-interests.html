@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b25">
+<meta name="description" content="Private employer dashboard for tracking talent interest requests on EA Connection Hub.">
+<title>Sent Talent Interest | EA Connection Hub</title>
+<style>
+:root{--ink:#142b25;--muted:#64736e;--green:#146b50;--cream:#f5f7f1;--line:#e1e9e1;--red:#8a3028}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.top{background:#102b25;color:#fff;padding:17px max(18px,calc((100% - 900px)/2));display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.top a{color:#fff;text-decoration:none;font-weight:850}
+.wrap{width:min(900px,calc(100% - 32px));margin:28px auto 70px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(18px,4vw,28px)}
+.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.5px;color:var(--green)}h1{font-size:clamp(27px,5vw,38px);line-height:1.12;margin:8px 0}
+.muted{color:var(--muted);font-size:13px}.status{padding:13px;border-radius:11px;background:#edf3ec;margin:16px 0;font-size:13px}.status.error{background:#fff0ef;color:var(--red)}
+.field{display:grid;gap:6px;min-width:0}label{font-size:12px;font-weight:800}select,input{width:100%;border:1px solid #cbd7ce;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:#fff}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.summary{font-size:12px;color:var(--muted);margin:0 0 8px}
+.item{padding:17px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item h2{font-size:17px;margin:0}
+.tag{display:inline-block;background:#edf3ec;color:#345448;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;margin:3px 5px 3px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--green);color:#fff;padding:9px 15px;font-size:12px;font-weight:850;text-decoration:none}
+.empty{padding:18px;border:1px dashed #cbd7cd;border-radius:12px;color:var(--muted);font-size:13px}
+.notice{padding:13px;background:#f3f6ef;border-radius:11px;color:var(--muted);font-size:12px;margin-top:16px}
+@media(max-width:560px){.toolbar{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><a href="./employer-dashboard.html">EA CONNECTION HUB · EMPLOYER WORKSPACE</a><a href="./account.html">Account centre</a></header>
+<main class="wrap">
+<p><a href="./employer-dashboard.html">← Back to employer workspace</a></p>
+<section class="card">
+<div class="eyebrow">EA TALENT & WORK · PRIVATE EMPLOYER VIEW</div>
+<h1>Talent interest requests sent</h1>
+<p class="muted">Track the requests your approved employer organisation has sent to public talent profiles. Workers control every response and decide whether to share a phone number.</p>
+<div id="status" class="status" role="status" aria-live="polite">Checking your employer access…</div>
+<div id="content" hidden>
+<div class="toolbar">
+<label class="field" for="organisation">Employer organisation<select id="organisation"></select></label>
+<label class="field" for="status-filter">Request status<select id="status-filter"><option value="">All statuses</option><option value="pending">Awaiting response</option><option value="accepted">Accepted — phone shared</option><option value="declined">Declined</option><option value="revoked">Phone sharing revoked</option></select></label>
+<label class="field" for="search">Search requests<input id="search" type="search" placeholder="Worker name or your message"></label>
+</div>
+<p id="summary" class="summary" aria-live="polite">Loading sent requests…</p>
+<div id="requests"><div class="empty">Loading your requests…</div></div>
+</div>
+<div class="notice"><b>Privacy and consent:</b> A pending or declined request never reveals a worker’s phone number. A phone number is shown only after that worker explicitly accepts and shares it. If the worker revokes sharing, the number is removed from this request. The Hub cannot undo information someone may already have seen or saved.</div>
+</section>
+</main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {collection,query,where,getDocs,orderBy} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const $=id=>document.getElementById(id);
+let user=null,organisations=[],items=[],loading=false;
+const statusNames={pending:"Awaiting response",accepted:"Accepted — phone shared",declined:"Declined",revoked:"Phone sharing revoked"};
+function say(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);}
+function node(tag,text,className){const el=document.createElement(tag);el.textContent=text||"";if(className)el.className=className;return el;}
+function render(){
+ const host=$("requests"),term=$("search").value.trim().toLocaleLowerCase(),stage=$("status-filter").value;
+ const filtered=items.filter(item=>(!stage||(item.status||"pending")===stage)&&(!term||[item.talentDisplayName,item.message].filter(Boolean).join(" ").toLocaleLowerCase().includes(term)));
+ const counts=items.reduce((out,item)=>{const key=item.status||"pending";out[key]=(out[key]||0)+1;return out;},{});
+ $("summary").textContent=items.length+" requests · "+(counts.pending||0)+" awaiting response · "+(counts.accepted||0)+" accepted · "+(counts.declined||0)+" declined · "+(counts.revoked||0)+" revoked. Showing "+filtered.length+".";
+ host.replaceChildren();
+ if(!filtered.length){host.append(node("div","No requests match these filters.","empty"));return;}
+ for(const item of filtered){
+  const card=node("article","","item");
+  card.append(node("h2",item.talentDisplayName||"Talent profile"));
+  const meta=node("div","","");
+  meta.append(node("span",statusNames[item.status]||"Awaiting response","tag"));
+  if(item.createdAt?.toDate)meta.append(node("span","Sent "+item.createdAt.toDate().toLocaleDateString(),"tag"));
+  card.append(meta);
+  if(item.message)card.append(node("p","Your message: "+item.message,"muted"));
+  if(item.status==="accepted"&&item.contactShared===true&&typeof item.contactPhone==="string"&&item.contactPhone.trim()){
+   const phone=item.contactPhone.trim(),clean=phone.replace(/[\s().-]/g,"");
+   card.append(node("p","The worker chose to share this phone number: "+phone));
+   const actions=node("div","","actions");
+   if(/^(?:\+?[1-9]\d{6,14}|0\d{6,14})$/.test(clean)){const call=node("a","Call worker","btn");call.href="tel:"+clean;actions.append(call);}
+   if(/^\+[1-9]\d{7,14}$/.test(clean)){const wa=node("a","WhatsApp worker","btn");wa.href="https://wa.me/"+clean.slice(1);wa.target="_blank";wa.rel="noopener noreferrer";actions.append(wa);}
+   if(actions.childElementCount)card.append(actions);
+  }else if(item.status==="pending"){
+   card.append(node("p","Waiting for the worker to respond. No contact details have been shared.","muted"));
+  }else if(item.status==="declined"){
+   card.append(node("p","The worker declined this request. Their contact details remain private.","muted"));
+  }else if(item.status==="revoked"){
+   card.append(node("p","The worker revoked phone sharing. Their phone number is no longer available in this request.","muted"));
+  }
+  host.append(card);
+ }
+}
+async function loadRequests(){
+ if(loading||!user)return;loading=true;
+ const orgId=$("organisation").value,org=organisations.find(x=>x.id===orgId);
+ if(!org){items=[];render();loading=false;return;}
+ $("requests").replaceChildren(node("div","Loading sent requests…","empty"));
+ try{
+  const result=await getDocs(query(collection(db,"talentInterests"),where("employerOwnerUid","==",user.uid),where("employerOrgId","==",org.id),orderBy("createdAt","desc")));
+  if(!user)return;
+  items=result.docs.map(d=>({id:d.id,...d.data()}));
+  render();
+  say("Your sent requests are private to this approved employer organisation.");
+ }catch(error){
+  console.error(error);items=[];render();
+  say(error.code==="permission-denied"?"You no longer have access to this approved employer organisation.":"Could not load sent requests. Please refresh and try again.",true);
+ }finally{loading=false;}
+}
+async function start(current){
+ user=current;
+ if(!user){say("Please sign in to view employer interest requests.",true);return;}
+ if(!user.emailVerified){say("Please verify your email before managing employer requests.",true);return;}
+ try{
+  const snap=await getDocs(query(collection(db,"organisations"),where("ownerUid","==",user.uid)));
+  if(user?.uid!==current.uid)return;
+  organisations=snap.docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.status==="approved"&&o.type==="employer");
+  if(!organisations.length){say("No approved employer organisation was found for this account. An approved employer account is required.",true);return;}
+  const select=$("organisation");select.replaceChildren();
+  for(const org of organisations){const option=document.createElement("option");option.value=org.id;option.textContent=org.displayName||org.legalName||"Approved employer";select.append(option);}
+  $("content").hidden=false;
+  select.addEventListener("change",loadRequests);
+  $("status-filter").addEventListener("change",render);
+  $("search").addEventListener("input",render);
+  await loadRequests();
+ }catch(error){console.error(error);say("Could not verify your employer access. Please refresh and try again.",true);}
+}
+onAuthStateChanged(auth,current=>{if(current)start(current);else{user=null;say("Please sign in to view employer interest requests.",true);}});
+</script>
+</body>
+</html>
