@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T16:59:05.846Z",
+  "generatedAt": "2026-12-19T21:13:35.250Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -64,27 +64,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "a2712e7b343297f5c2d68a21",
-      "title": "Apply Now: Child.org Jobs in Kenya 2026 – Programmes Manager and Monitoring, Evaluation and Learning Officer Vacancies - Global South Opportunities",
-      "summary": "Apply Now: Child.org Jobs in Kenya 2026 – Programmes Manager and Monitoring, Evaluation and Learning Officer Vacancies",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5UZGExQXhUY25kdEtuZm1BYlExSGZBVEstWFdhRzRUM3dRS2d1bmpfU3NUTkFZRjgxand0eHJLVHlyVEMxdVJSQnJJc01uREMwLVhEaTZFUDhWWjZycXBRQ0tHS1BOcDJ2SjRtZ1lR?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-18T12:28:20.000Z",
-      "topics": [
-        "government recruitment",
-        "applications and calls"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "30f4482b37fcb499dff1b5e7",
       "title": "Tanzania demands results from its Olympic scholarship holders - Inside The Games",
       "summary": "Tanzania demands results from its Olympic scholarship holders",
@@ -98,6 +77,26 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSmpvM1MxN0xxQmdlQnJMalFrUGJBUzZTZ25uR0I1WDRYMWlQX0JRREhLOW5YenRyRDdSQ19RQk9lREN1cVhpYVhEbGdYTVhUc0lzT0tsMXQ5ZzlDY1VQckl2Ny0xaEZvcDlIRnY3V2pyWl96OVIyX0gyZ1ItRWFwTGlKNjRFSlNCTlR4dnl1RHZOQUU1UVEzcldMNUhuZkxhNW5n?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-12-18T10:02:22.000Z",
+      "topics": [
+        "scholarships and education"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "f3b225ba3d844d080eb37bab",
+      "title": "Russian Embassy announces scholarship opportunities for South Sudanese - Radio Tamazuj",
+      "summary": "Russian Embassy announces scholarship opportunities for South Sudanese",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.radiotamazuj.org/",
+      "sourceId": "google-news-ss",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Radio Tamazuj",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "SS",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTkJEMmx0cEg1clJMOUl6M2lvS1hkTm82dVgxcm41aU5kQUs1Qjk4SjVjOUZmb0I4ZlZoUHRtZ0Fyd0xnbUpTUFpOVXRSck9qbE0yNEthd0RSZExrOTJDeVZHVVR6OWZQNmlkbUFQRzc2aWRmWjgybTFCT1U4VE8zV3lyQ0ZlNHp1ZXY2UmJRSUNZbkdIQlltaF9ZTTJBTl9PZklzaTgzVU5EWHRPMXppVG9HdDJyUQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-11-23T08:00:00.000Z",
       "topics": [
         "scholarships and education"
       ],
