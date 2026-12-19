@@ -1,40 +1,35 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T21:56:26.715Z",
-  "successfulFeeds": 7,
+  "generatedAt": "2026-12-19T05:07:16.877Z",
+  "successfulFeeds": 1,
   "feedCount": 7,
-  "sourceErrors": [],
-  "successfulSources": [
+  "sourceErrors": [
     {
       "source": "google-news-ke",
-      "name": "Google News keyword radar",
-      "country": "KE"
+      "message": "HTTP 503"
     },
     {
       "source": "google-news-ug",
-      "name": "Google News keyword radar",
-      "country": "UG"
+      "message": "HTTP 503"
     },
     {
       "source": "google-news-tz",
-      "name": "Google News keyword radar",
-      "country": "TZ"
+      "message": "HTTP 503"
     },
     {
       "source": "google-news-rw",
-      "name": "Google News keyword radar",
-      "country": "RW"
+      "message": "HTTP 503"
     },
     {
       "source": "google-news-bi",
-      "name": "Google News keyword radar",
-      "country": "BI"
+      "message": "HTTP 503"
     },
     {
       "source": "google-news-ss",
-      "name": "Google News keyword radar",
-      "country": "SS"
-    },
+      "message": "HTTP 503"
+    }
+  ],
+  "successfulSources": [
     {
       "source": "kenya-news-agency",
       "name": "Kenya News Agency",
