@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T12:06:36.949Z",
+  "generatedAt": "2026-12-20T17:18:04.528Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -56,29 +56,9 @@
       "country": "KE",
       "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNkFqZFd6Qk40d0JJMzlwN3hJTkFmdGZnS2V3eFJrb0huZE93cEhDVW9Qdk5ETW9pTm9vQXA2TGtEVWFIQ1VMYzVsVXVzMnVzMTAyZnJsUUtMcHR0R2J6cEdpS2hLSzhlVVVJN0c0X2xvSzU4Y1d2SHpLbVVqVG0zZ2puNFIwTm5hTkdlNGdNdzJuV3Q5eGtOWkE4dFR4dw?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-20T10:25:41.000Z",
+      "publishedAt": "2026-12-20T12:55:16.000Z",
       "topics": [
         "youth and skills"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "454f3548b8239b53bcdaeb30",
-      "title": "Four arrested over bribery, in Kenya police recruitment exercise - Howl.link",
-      "summary": "Four arrested over bribery, in Kenya police recruitment exercise",
-      "deadlineAt": null,
-      "publisherUrl": "https://t.co/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Howl.link",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9zVTdtcGFYY1pYcVNUTGxCUlNoZFh2dlh6NXFOUzgxbFVqV1RUYUhpdHVnODNxWnZ2b0pB?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-19T15:20:00.000Z",
-      "topics": [
-        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
