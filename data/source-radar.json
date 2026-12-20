@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T04:54:39.049Z",
+  "generatedAt": "2026-12-20T12:06:36.949Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -43,6 +43,26 @@
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
+    {
+      "id": "940222dc0deb5e2040d2118c",
+      "title": "St. Joseph’s Medical Training College reopens, Sunkuli issues bursaries - Kenya News Agency",
+      "summary": "St. Joseph’s Medical Training College reopens, Sunkuli issues bursaries",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.kenyanews.go.ke/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Kenya News Agency",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNkFqZFd6Qk40d0JJMzlwN3hJTkFmdGZnS2V3eFJrb0huZE93cEhDVW9Qdk5ETW9pTm9vQXA2TGtEVWFIQ1VMYzVsVXVzMnVzMTAyZnJsUUtMcHR0R2J6cEdpS2hLSzhlVVVJN0c0X2xvSzU4Y1d2SHpLbVVqVG0zZ2puNFIwTm5hTkdlNGdNdzJuV3Q5eGtOWkE4dFR4dw?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-20T10:25:41.000Z",
+      "topics": [
+        "youth and skills"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
     {
       "id": "454f3548b8239b53bcdaeb30",
       "title": "Four arrested over bribery, in Kenya police recruitment exercise - Howl.link",
