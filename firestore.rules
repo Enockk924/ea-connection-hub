@@ -574,6 +574,53 @@ service cloud.firestore {
         );
     }
 
+    // Published content changes are never made public directly. The owner must
+    // atomically move the listing to private pending review with the allowlisted edits.
+    function validPublishedJobUpdateRequest() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status == "published"
+        && resource.data.visibility == "public"
+        && ownsApprovedOrganisation(resource.data.organisationId)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.organisationId == resource.data.organisationId
+        && request.resource.data.organisationName == resource.data.organisationName
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.status == "pending_review"
+        && request.resource.data.visibility == "private"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "title", "description", "country", "city", "employmentType",
+          "workMode", "category", "applicationDeadline", "applicationUrl",
+          "applicationMode", "status", "visibility", "updatedAt"
+        ])
+        && request.resource.data.diff(resource.data).affectedKeys().hasAll([
+          "status", "visibility", "updatedAt"
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 5
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 30
+        && request.resource.data.description.size() <= 5000
+        && request.resource.data.country in ["KE", "UG", "TZ", "RW", "BI", "SS"]
+        && request.resource.data.city is string
+        && request.resource.data.city.size() >= 2
+        && request.resource.data.city.size() <= 80
+        && request.resource.data.employmentType in ["full-time", "part-time", "contract", "temporary", "internship", "volunteer"]
+        && request.resource.data.workMode in ["on-site", "hybrid", "remote"]
+        && request.resource.data.category is string
+        && request.resource.data.category.size() >= 2
+        && request.resource.data.category.size() <= 80
+        && request.resource.data.applicationDeadline is string
+        && request.resource.data.applicationDeadline.size() <= 20
+        && request.resource.data.applicationUrl is string
+        && request.resource.data.applicationUrl.size() <= 500
+        && (request.resource.data.applicationUrl == "" || request.resource.data.applicationUrl.matches("^https://.{5,500}$"))
+        && request.resource.data.applicationMode in ["simple", "professional"]
+        && request.resource.data.updatedAt == request.time;
+    }
+
     function validJobSubmission() {
       return signedIn()
         && request.auth.token.email_verified == true
@@ -590,7 +637,7 @@ service cloud.firestore {
       allow read: if isAdmin() || isPublicListing()
         || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow create: if isAdmin() || validJobDraft();
-      allow update: if isAdmin() || validJobSubmission() || validJobDraftEdit() || validRejectedJobResubmission() || validEmployerJobLifecycleUpdate();
+      allow update: if isAdmin() || validJobSubmission() || validJobDraftEdit() || validRejectedJobResubmission() || validEmployerJobLifecycleUpdate() || validPublishedJobUpdateRequest();
       allow delete: if isAdmin();
     }
 
