@@ -149,6 +149,7 @@ onAuthStateChanged(auth,async user=>{
     article.append(message);
    }
    if(item.submittedAt?.toDate)add("p","Submitted "+item.submittedAt.toDate().toLocaleString(),article,"muted");
+   if(item.status==="withdrawn"&&item.withdrawnAt?.toDate)add("p","Withdrawn "+item.withdrawnAt.toDate().toLocaleString(),article,"muted");
    const a=document.createElement("a");a.href="./details.html?type=jobs&id="+encodeURIComponent(item.jobId);a.textContent="View public vacancy";article.append(document.createElement("p"),a);
    if(["submitted","reviewing","shortlisted","interview"].includes(item.status)){
     const withdraw=document.createElement("button");withdraw.type="button";withdraw.textContent="Withdraw application";withdraw.style.marginTop="12px";
@@ -156,7 +157,7 @@ onAuthStateChanged(auth,async user=>{
      if(!confirm("Withdraw this application? The hiring organisation will see that you withdrew, and this action cannot be undone."))return;
      withdraw.disabled=true;withdraw.textContent="Withdrawing…";
      try{
-      await updateDoc(doc(db,"applications",item.id),{status:"withdrawn",updatedAt:serverTimestamp()});
+      await updateDoc(doc(db,"applications",item.id),{status:"withdrawn",withdrawnAt:serverTimestamp(),updatedAt:serverTimestamp()});
       location.reload();
      }catch(error){
       console.error("Application withdrawal failed:",error);
