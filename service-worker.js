@@ -1,7 +1,7 @@
 /* EA Connection Hub service worker.
    Cache public pages for a useful offline shell.
    Never cache authenticated API responses, Firebase traffic, POST requests or private account pages. */
-const CACHE_NAME = "ea-hub-shell-v11";
+const CACHE_NAME = "ea-hub-shell-v12";
 const APP_SHELL = [
   "/",
   "/index.html",
