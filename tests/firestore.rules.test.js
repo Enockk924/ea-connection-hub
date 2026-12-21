@@ -448,16 +448,22 @@ describe("Firestore security rules", () => {
     await assertSucceeds(getDoc(applicationRef));
     await assertFails(setDoc(applicationRef, application));
     await assertFails(updateDoc(applicationRef, { status: "shortlisted", updatedAt: serverTimestamp() }));
-    await assertSucceeds(updateDoc(applicationRef, { status: "withdrawn", updatedAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(applicationRef, {
+      status: "withdrawn", withdrawnAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
     await assertFails(updateDoc(applicationRef, { status: "submitted", updatedAt: serverTimestamp() }));
     await assertFails(updateDoc(doc(testEnv.authenticatedContext("user-c", { email_verified: true }).firestore(), "applications/user-b_apply-job"), {
-      status: "withdrawn", updatedAt: serverTimestamp()
+      status: "withdrawn", withdrawnAt: serverTimestamp(), updatedAt: serverTimestamp()
     }));
     await assertFails(updateDoc(doc(testEnv.authenticatedContext("user-b", { email_verified: false }).firestore(), "applications/user-b_apply-job"), {
-      status: "withdrawn", updatedAt: serverTimestamp()
+      status: "withdrawn", withdrawnAt: serverTimestamp(), updatedAt: serverTimestamp()
     }));
     await assertFails(updateDoc(applicationRef, {
-      status: "withdrawn", applicantPhone: "+254711111111", updatedAt: serverTimestamp()
+      status: "withdrawn", applicantPhone: "+254711111111",
+      withdrawnAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(applicationRef, {
+      status: "withdrawn", updatedAt: serverTimestamp()
     }));
     await assertFails(updateDoc(doc(testEnv.authenticatedContext("user-a", { email_verified: true }).firestore(), "applications/user-b_apply-job"), {
       status: "reviewing", updatedAt: serverTimestamp()
