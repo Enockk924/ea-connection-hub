@@ -350,6 +350,32 @@ async function changeVacancyLifecycle(item,nextStatus,button,expectedUser){
   status("We could not update this vacancy. Please refresh and try again.",true);
  }
 }
+function openVacancyEditor(item,expectedUser){
+ if(user?.uid!==expectedUser.uid||!(item.status==="draft"||item.status==="rejected"||item.status==="published"))return;
+ editingJobId=item.id;
+ editingJobStatus=item.status;
+ $("organisation").value=item.organisationId||"";
+ $("organisation").disabled=true;
+ $("title").value=item.title||"";
+ $("description").value=item.description||"";
+ $("country").value=item.country||"";
+ $("city").value=item.city||"";
+ $("employment").value=item.employmentType||"";
+ $("workmode").value=item.workMode||"";
+ $("category").value=item.category||"";
+ $("deadline").value=item.applicationDeadline||"";
+ $("applicationMode").value=item.applicationMode||"simple";
+ $("applyurl").value=item.applicationUrl||"";
+ $("form-heading").textContent=item.status==="published"?"Request an update to published vacancy":item.status==="rejected"?"Correct rejected vacancy":"Edit vacancy draft";
+ $("save").textContent=item.status==="published"?"Submit update for review":item.status==="rejected"?"Save corrections privately":"Update private vacancy draft";
+ $("cancel-edit").hidden=false;
+ $("title").focus();
+ status(item.status==="published"
+  ?"Important: submitting changes will immediately hide this vacancy from public search until a trusted administrator reviews and approves the update."
+  :item.status==="rejected"
+   ?"Correcting a rejected vacancy. Your changes remain private; submit it again when ready."
+   :"Editing your private draft. It remains unpublished until you submit it for review.");
+}
 async function loadJobs(expectedUser){
  const host=$("jobs");host.replaceChildren();
  try{
@@ -431,28 +457,7 @@ async function loadJobs(expectedUser){
      card.append(feedback);
     }
     const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent=item.status==="rejected"?"Correct rejected vacancy":"Edit draft";
-    edit.addEventListener("click",()=>{
-     if(user?.uid!==expectedUser.uid||!(item.status==="draft"||item.status==="rejected"))return;
-     editingJobId=item.id;
-     editingJobStatus=item.status;
-     $("organisation").value=item.organisationId||"";
-     $("organisation").disabled=true;
-     $("title").value=item.title||"";
-     $("description").value=item.description||"";
-     $("country").value=item.country||"";
-     $("city").value=item.city||"";
-     $("employment").value=item.employmentType||"";
-     $("workmode").value=item.workMode||"";
-     $("category").value=item.category||"";
-     $("deadline").value=item.applicationDeadline||"";
-     $("applicationMode").value=item.applicationMode||"simple";
-     $("applyurl").value=item.applicationUrl||"";
-     $("form-heading").textContent=item.status==="rejected"?"Correct rejected vacancy":"Edit vacancy draft";
-     $("save").textContent=item.status==="rejected"?"Save corrections privately":"Update private vacancy draft";
-     $("cancel-edit").hidden=false;
-     $("title").focus();
-     status(item.status==="rejected"?"Correcting a rejected vacancy. Your changes remain private; submit it again when ready.":"Editing your private draft. It remains unpublished until you submit it for review.");
-    });
+    edit.addEventListener("click",()=>openVacancyEditor(item,expectedUser));
     card.append(edit);
     const readiness=vacancyReadiness(item);
     const submit=document.createElement("button");submit.type="button";submit.className="btn";submit.textContent=item.status==="rejected"?"Resubmit corrected vacancy":"Submit for review";
@@ -478,11 +483,13 @@ async function loadJobs(expectedUser){
     card.append(safeText("p","Your vacancy is private and waiting for administrator review.","muted"));
    }else if(item.status==="published"){
     card.append(safeText("p","This vacancy has been approved and is publicly visible.","muted"));
+    const editPublished=document.createElement("button");editPublished.type="button";editPublished.className="btn";editPublished.textContent="Request update";
+    editPublished.addEventListener("click",()=>openVacancyEditor(item,expectedUser));
     const pause=document.createElement("button");pause.type="button";pause.className="btn secondary";pause.textContent="Pause vacancy";
     pause.addEventListener("click",()=>changeVacancyLifecycle(item,"paused",pause,expectedUser));
     const close=document.createElement("button");close.type="button";close.className="btn secondary";close.textContent="Close vacancy";
     close.addEventListener("click",()=>changeVacancyLifecycle(item,"closed",close,expectedUser));
-    card.append(pause,close);
+    card.append(editPublished,pause,close);
    }else if(item.status==="paused"){
     card.append(safeText("p","This vacancy is paused and hidden from public search. Resuming requires a fresh review.","muted"));
     const resume=document.createElement("button");resume.type="button";resume.className="btn";resume.textContent="Request reopening";
@@ -566,15 +573,20 @@ $("job-form").addEventListener("submit",async event=>{
   const jobData={title:value("title"),description:value("description"),country:value("country"),city:value("city"),employmentType:value("employment"),workMode:value("workmode"),category:value("category"),applicationDeadline:deadline,applicationUrl:apply,applicationMode:value("applicationMode"),updatedAt:serverTimestamp()};
   const wasEditing=Boolean(editingJobId);
   const savedStatus=editingJobStatus;
+  const isPublishedUpdate=wasEditing&&savedStatus==="published";
   if(editingJobId){
-   await updateDoc(doc(db,"jobs",editingJobId),jobData);
+   await updateDoc(doc(db,"jobs",editingJobId),isPublishedUpdate
+    ?{...jobData,status:"pending_review",visibility:"private"}
+    :jobData);
   }else{
    const ref=doc(collection(db,"jobs"));
    await setDoc(ref,{...jobData,ownerUid:currentUser.uid,organisationId:org.id,organisationName:org.displayName||org.legalName,status:"draft",visibility:"private",createdAt:serverTimestamp()});
   }
   if(user?.uid!==currentUser.uid)return;
   resetJobEditor();
-  status(wasEditing?(savedStatus==="rejected"?"Your corrections have been saved privately. The vacancy is still marked as needing correction; resubmit it separately when ready.":"Your vacancy draft has been updated privately."):"Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
+  status(wasEditing
+   ?savedStatus==="published"?"Your updated vacancy has been sent for administrator review and is now hidden from public search until approved.":savedStatus==="rejected"?"Your corrections have been saved privately. The vacancy is still marked as needing correction; resubmit it separately when ready.":"Your vacancy draft has been updated privately."
+   :"Your vacancy draft has been saved privately. It is not published or visible to job seekers yet.");
   await loadJobs(currentUser);
  }catch(error){
   console.error(error);
