@@ -173,6 +173,7 @@ async function loadApplications(expectedUser){
      meta.append(safeText("span",statusLabels[item.status]||"Submitted","tag"));
      if(item.applicationMode==="professional")meta.append(safeText("span","Professional application","tag"));
      if(item.submittedAt?.toDate){const date=item.submittedAt.toDate();meta.append(safeText("span","Applied "+date.toLocaleDateString(),"tag"));}
+     if(item.status==="withdrawn"&&item.withdrawnAt?.toDate){const date=item.withdrawnAt.toDate();meta.append(safeText("span","Withdrawn "+date.toLocaleString(),"tag"));}
      card.append(meta);
      const details=document.createElement("details");details.className="applicant-details";
      const detailsSummary=safeText("summary","View full application details");detailsSummary.style.cursor="pointer";detailsSummary.style.fontWeight="800";detailsSummary.style.color="var(--green)";detailsSummary.style.margin="8px 0";
