@@ -301,6 +301,48 @@ describe("Firestore security rules", () => {
     }));
   });
 
+  it("requires published vacancy content updates to become private pending administrator review", async () => {
+    const ownerDb = testEnv.authenticatedContext("user-a", { email_verified: true }).firestore();
+    const otherDb = testEnv.authenticatedContext("user-b", { email_verified: true }).firestore();
+    const visitorDb = testEnv.unauthenticatedContext().firestore();
+    await testEnv.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "jobs/published-update-request"), {
+        ownerUid: "user-a", organisationId: "org-a", organisationName: "Example Employer",
+        title: "Regional Operations Officer",
+        description: "Coordinate daily operations, support regional teams and maintain clear service standards.",
+        country: "KE", city: "Nairobi", employmentType: "full-time", workMode: "hybrid",
+        category: "Operations", applicationDeadline: "2027-02-28",
+        applicationUrl: "https://example.org/apply", applicationMode: "simple",
+        status: "published", visibility: "public",
+        createdAt: new Date(), updatedAt: new Date(),
+        publishedAt: new Date(), reviewedAt: new Date(), reviewedBy: "trusted-admin"
+      });
+    });
+    const jobRef = doc(ownerDb, "jobs/published-update-request");
+    const requestedTransition = {
+      status: "pending_review", visibility: "private", updatedAt: serverTimestamp()
+    };
+    await assertFails(updateDoc(doc(otherDb, "jobs/published-update-request"), {
+      ...requestedTransition, title: "Unauthorised change to another employer vacancy"
+    }));
+    await assertFails(updateDoc(jobRef, {
+      ...requestedTransition, organisationName: "Changed organisation identity"
+    }));
+    await assertFails(updateDoc(jobRef, {
+      title: "Changed without requesting review", updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(jobRef, {
+      ...requestedTransition,
+      title: "Senior Regional Operations Officer",
+      description: "Coordinate regional operations, support teams, maintain service standards and prepare weekly performance reports."
+    }));
+    await assertSucceeds(getDoc(jobRef));
+    await assertFails(getDoc(doc(visitorDb, "jobs/published-update-request")));
+    await assertFails(updateDoc(jobRef, {
+      status: "published", visibility: "public", updatedAt: serverTimestamp()
+    }));
+  });
+
   it("reserves vacancy publication and moderation decisions for trusted admins", async () => {
     const adminDb = testEnv.authenticatedContext("admin-user", { admin: true }).firestore();
     await testEnv.withSecurityRulesDisabled(async context => {
