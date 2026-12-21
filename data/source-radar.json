@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T05:30:52.304Z",
+  "generatedAt": "2026-12-21T15:04:52.097Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -43,6 +43,26 @@
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
+    {
+      "id": "4593192b92aa965e10af72a7",
+      "title": "Applications Open for Sustainable Tourism Product Accelerator in Uganda - fundsforNGOs",
+      "summary": "Applications Open for Sustainable Tourism Product Accelerator in Uganda",
+      "deadlineAt": null,
+      "publisherUrl": "https://www2.fundsforngos.org/",
+      "sourceId": "google-news-ug",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "fundsforNGOs",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRy0wMjJnSTgzNHZvVEpScHlETDZvUFM1MGhTSTRlcmhaZWI5dU5uMEEyS1hnN1Jyc19yNjVVRkRuOXF1ZVNPbjFJTFBtYjlBV19pVHZSYXppZzFqVDlOVm9OYW5jYzdVay1MZ2FoOE8zSGRlUVhjc3AyRldKdWRUVUZmVlYtdk44bXZDVG1CLV8wV1VzYUV0MEd2UnBBTjRhSU53UGZnck90WDRqMEZCajFuRnfSAboBQVVfeXFMTndndnMwTXg0MXNtcm5qakZWNzVsZVhUOEt6QTdTdHdlVi14SUVzWHMybkRCTThZMWp0ZExobFJxckZtYXNBWWd6MWV0VGVINlhHeVE5WGRSQ213UXQteUhUcWpWaW9EMmhrTmVxYXVIS3Z1eEd3dWhFMjkzdTFGUmRvcTl5Y1VDdUE0SXpyd2I1MWo1Q0VWRnZMMVJnZHhHNmFRc3FVZXBPUS1CSHFaV25pWUZ1bDZUZUt3?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-21T06:37:15.000Z",
+      "topics": [
+        "applications and calls"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
     {
       "id": "940222dc0deb5e2040d2118c",
       "title": "St. Joseph’s Medical Training College reopens, Sunkuli issues bursaries - Kenya News Agency",
