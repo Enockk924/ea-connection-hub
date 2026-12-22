@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T13:56:09.917Z",
+  "generatedAt": "2026-12-22T23:00:36.078Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -56,7 +56,27 @@
       "country": "KE",
       "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0waXBralJsUXNPbTBKRlhCYW1aX3lXM09uOFZWSVpULTlTaTlMVjFldGFXUFlmREhKMUROTnlyY0FiU09rQ1JiVkpsUWRyYkN6SkhublE2VWhTYU5fbDUzSFJfWmcxZ3NuZFNTVQ?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-22T13:02:04.000Z",
+      "publishedAt": "2026-12-22T17:02:15.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "af9d54d04b83ebd1b29bb225",
+      "title": "Africa Freedom of Information Centre (AFIC) Announces 6 Job Vacancies in Uganda – 2026 Recruitment - Global South Opportunities",
+      "summary": "Africa Freedom of Information Centre (AFIC) Announces 6 Job Vacancies in Uganda – 2026 Recruitment",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ug",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1POENIcE9OQzc5VE94dEZaSzlrT2VWSWlaaE9LdGpOd1EycXJ4cG1wSHp0anN0bUxCZThUVGFpYU9wcTNpWnVjS1ZMQU02eFpNdXFoX3hSNVdIYS11VWYxYU5BYlJ4d1Na?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-22T15:11:57.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -76,7 +96,7 @@
       "country": "UG",
       "sourceUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5JRVEtdXl6dEtXOVZEUWVjSHI1QmhDajNTQ2k5WFk3ZXJuNE9BLUdKenpBMXhTN2Q3b0hOY2RVckxEbWpKTU16dU5TcGdHQ2Q5ZV82X2Z3UmhfTnJoWUpuNHUzSDI1TEJzb1hPWmxJdw?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-22T09:01:35.000Z",
+      "publishedAt": "2026-12-22T10:02:15.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -84,7 +104,7 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "d328d323a2a111822a034673",
+      "id": "0daa8440ce45789ea6aa4000",
       "title": "Call for Applications: Youth Leadership Program (Rwanda) - fundsforNGOs",
       "summary": "Call for Applications: Youth Leadership Program (Rwanda)",
       "deadlineAt": null,
@@ -94,9 +114,9 @@
       "publisherName": "fundsforNGOs",
       "sourceType": "News search feed — independent aggregator",
       "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkEtYUFwUEJDaDZ5N2U1dHJ3a3EydEZUVzZjVnhZZlBqdmQ2NWtxbk9mbEpJMl9Hb3hSamQtZ1RIazByUTM3T28yblVmbXhrRi1FRF9TZU1SQmhYRzdHZ29OUmpseTV0a0ctR1FnVzNxeVhmYzdoTUFYaG9uOE9tVTJUbzdGS18tcnJWOFgtdW1GeXZDSXJONUlXcV8?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkEtYUFwUEJDaDZ5N2U1dHJ3a3EydEZUVzZjVnhZZlBqdmQ2NWtxbk9mbEpJMl9Hb3hSamQtZ1RIazByUTM3T28yblVmbXhrRi1FRF9TZU1SQmhYRzdHZ29OUmpseTV0a0ctR1FnVzNxeVhmYzdoTUFYaG9uOE9tVTJUbzdGS18tcnJWOFgtdW1GeXZDSXJONUlXcV_SAaIBQVVfeXFMTzNRWmg0NU1rdFJPVlZVRzlYVjc2SHUyT1o1dklKQzNTS21NZmxaVFVCanY3eDFUeFBBZV9TcDE3WWlIakM2bTh1OGZUNGpPcXdOOE1JZEhtVjczX0JjamtDTVB5ZUtFWnZnaVhsQ3k5TDgzZ2hHbE1yNEowR05wdzcyZ3k2Tm9Bbzg3ZDhOTklaaGZvMGhMcTRCZlRXQ3lBRWhB?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-22T06:44:19.000Z",
+      "publishedAt": "2026-12-22T06:47:31.000Z",
       "topics": [
         "youth and skills",
         "applications and calls"
@@ -138,6 +158,26 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSmpvM1MxN0xxQmdlQnJMalFrUGJBUzZTZ25uR0I1WDRYMWlQX0JRREhLOW5YenRyRDdSQ19RQk9lREN1cVhpYVhEbGdYTVhUc0lzT0tsMXQ5ZzlDY1VQckl2Ny0xaEZvcDlIRnY3V2pyWl96OVIyX0gyZ1ItRWFwTGlKNjRFSlNCTlR4dnl1RHZOQUU1UVEzcldMNUhuZkxhNW5n?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-12-18T10:02:22.000Z",
+      "topics": [
+        "scholarships and education"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "ada1a42619b5c51d1658ecbb",
+      "title": "Mtaka demands accountability from Olympic scholarship beneficiaries - thecitizen.co.tz",
+      "summary": "Mtaka demands accountability from Olympic scholarship beneficiaries",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.thecitizen.co.tz/",
+      "sourceId": "google-news-tz",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "thecitizen.co.tz",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "TZ",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORVBleEFjcUZYdjB4MUJXSk1xc0ozS0lrTm9PdjQyR0J3SDh5X2NRVDZnWEJBWkF6MGFSLVF3TnpRb3F1a3BPbmpCcHhPY2tiQUhRS2JZQ2JIOHJFNkQ5bEc0NG93TFpKQVh4TnhaaGdQUUlXU1BpTVA2THdfSnIweVo3N3FWaUJMU1pSUzRLMGpJQVoxSmdmTXdneXhxbEpGOHBZYXJ1TWFpRzhWRzl0NkJaOGdNTTBmd1dFcEdlZEx4VDF1UnM4d2tB?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-12T09:23:32.000Z",
       "topics": [
         "scholarships and education"
       ],
