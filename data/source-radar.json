@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T15:04:52.097Z",
+  "generatedAt": "2026-12-22T00:30:15.089Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -59,6 +59,26 @@
       "publishedAt": "2026-12-21T06:37:15.000Z",
       "topics": [
         "applications and calls"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "0043fcdbefacad5c647cfee1",
+      "title": "NPS links four fraud cases to police recruitment exercise - 5050 Markets Kenya",
+      "summary": "NPS links four fraud cases to police recruitment exercise",
+      "deadlineAt": null,
+      "publisherUrl": "https://5050markets.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "5050 Markets Kenya",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1qR2xSWTB5LVNtWWFvemk3ZGpNb0tPa0pwbEpSSmZHRDRYdHVpbjZGNFpwaXhhQ2hqNHBYRldLWm1ITzNmY2FTWXhzUFZFM0x2NWNGNXVmbGJvM1Y4VmVFM2dOenZqQ1JMblhNdmhR?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-21T05:42:34.000Z",
+      "topics": [
+        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
