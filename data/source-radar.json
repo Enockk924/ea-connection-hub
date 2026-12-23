@@ -1,9 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T05:55:32.969Z",
-  "successfulFeeds": 7,
+  "generatedAt": "2026-12-23T13:41:29.787Z",
+  "successfulFeeds": 6,
   "feedCount": 7,
-  "sourceErrors": [],
+  "sourceErrors": [
+    {
+      "source": "kenya-news-agency",
+      "message": "fetch failed"
+    }
+  ],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -34,11 +39,6 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
-    },
-    {
-      "source": "kenya-news-agency",
-      "name": "Kenya News Agency",
-      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
