@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T23:00:36.078Z",
+  "generatedAt": "2026-12-23T05:55:32.969Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -44,26 +44,6 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
-      "id": "9477a7416a73fe60317616a9",
-      "title": "Gates Foundation Jobs 2026: Three Senior Program Officer Vacancies in Nigeria, South Africa and Kenya - Global South Opportunities",
-      "summary": "Gates Foundation Jobs 2026: Three Senior Program Officer Vacancies in Nigeria, South Africa and Kenya",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0waXBralJsUXNPbTBKRlhCYW1aX3lXM09uOFZWSVpULTlTaTlMVjFldGFXUFlmREhKMUROTnlyY0FiU09rQ1JiVkpsUWRyYkN6SkhublE2VWhTYU5fbDUzSFJfWmcxZ3NuZFNTVQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-22T17:02:15.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "af9d54d04b83ebd1b29bb225",
       "title": "Africa Freedom of Information Centre (AFIC) Announces 6 Job Vacancies in Uganda – 2026 Recruitment - Global South Opportunities",
       "summary": "Africa Freedom of Information Centre (AFIC) Announces 6 Job Vacancies in Uganda – 2026 Recruitment",
@@ -76,7 +56,27 @@
       "country": "UG",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1POENIcE9OQzc5VE94dEZaSzlrT2VWSWlaaE9LdGpOd1EycXJ4cG1wSHp0anN0bUxCZThUVGFpYU9wcTNpWnVjS1ZMQU02eFpNdXFoX3hSNVdIYS11VWYxYU5BYlJ4d1Na?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-22T15:11:57.000Z",
+      "publishedAt": "2026-12-22T17:11:57.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "9477a7416a73fe60317616a9",
+      "title": "Gates Foundation Jobs 2026: Three Senior Program Officer Vacancies in Nigeria, South Africa and Kenya - Global South Opportunities",
+      "summary": "Gates Foundation Jobs 2026: Three Senior Program Officer Vacancies in Nigeria, South Africa and Kenya",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0waXBralJsUXNPbTBKRlhCYW1aX3lXM09uOFZWSVpULTlTaTlMVjFldGFXUFlmREhKMUROTnlyY0FiU09rQ1JiVkpsUWRyYkN6SkhublE2VWhTYU5fbDUzSFJfWmcxZ3NuZFNTVQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-22T15:02:15.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -165,21 +165,21 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "ada1a42619b5c51d1658ecbb",
-      "title": "Mtaka demands accountability from Olympic scholarship beneficiaries - thecitizen.co.tz",
-      "summary": "Mtaka demands accountability from Olympic scholarship beneficiaries",
+      "id": "20230a68dfcf42b9787f95f1",
+      "title": "National Police Service recruitment exercise underway across Kenya - Radiokaya",
+      "summary": "National Police Service recruitment exercise underway across Kenya",
       "deadlineAt": null,
-      "publisherUrl": "https://www.thecitizen.co.tz/",
-      "sourceId": "google-news-tz",
+      "publisherUrl": "https://radiokaya.co.ke/",
+      "sourceId": "google-news-ke",
       "sourceName": "Google News keyword radar",
-      "publisherName": "thecitizen.co.tz",
+      "publisherName": "Radiokaya",
       "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORVBleEFjcUZYdjB4MUJXSk1xc0ozS0lrTm9PdjQyR0J3SDh5X2NRVDZnWEJBWkF6MGFSLVF3TnpRb3F1a3BPbmpCcHhPY2tiQUhRS2JZQ2JIOHJFNkQ5bEc0NG93TFpKQVh4TnhaaGdQUUlXU1BpTVA2THdfSnIweVo3N3FWaUJMU1pSUzRLMGpJQVoxSmdmTXdneXhxbEpGOHBZYXJ1TWFpRzhWRzl0NkJaOGdNTTBmd1dFcEdlZEx4VDF1UnM4d2tB?oc=5",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZGlHVGJhMlpGdGMwVVdnMlY2bldlTkdueFA1MzZOVVNnV1puWHJJU1BGT3F2aTlNUkdsaEtJS0VfYlVtMHhjSjlJNGotNEcxSHFFdWo2Vk1zN0lSamJlU0hWT3pteGFELUJWeWoxMlF0NnlrWTdod2RwWU4zMWZWck9CZzI4emJjVzlwSTRmT1RPdGtrdWc?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-12T09:23:32.000Z",
+      "publishedAt": "2026-12-10T08:58:56.000Z",
       "topics": [
-        "scholarships and education"
+        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
