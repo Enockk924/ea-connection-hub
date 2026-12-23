@@ -1,14 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T13:41:29.787Z",
-  "successfulFeeds": 6,
+  "generatedAt": "2026-12-23T22:53:29.743Z",
+  "successfulFeeds": 7,
   "feedCount": 7,
-  "sourceErrors": [
-    {
-      "source": "kenya-news-agency",
-      "message": "fetch failed"
-    }
-  ],
+  "sourceErrors": [],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -39,34 +34,19 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
+    },
+    {
+      "source": "kenya-news-agency",
+      "name": "Kenya News Agency",
+      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
-      "id": "af9d54d04b83ebd1b29bb225",
-      "title": "Africa Freedom of Information Centre (AFIC) Announces 6 Job Vacancies in Uganda – 2026 Recruitment - Global South Opportunities",
-      "summary": "Africa Freedom of Information Centre (AFIC) Announces 6 Job Vacancies in Uganda – 2026 Recruitment",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1POENIcE9OQzc5VE94dEZaSzlrT2VWSWlaaE9LdGpOd1EycXJ4cG1wSHp0anN0bUxCZThUVGFpYU9wcTNpWnVjS1ZMQU02eFpNdXFoX3hSNVdIYS11VWYxYU5BYlJ4d1Na?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-22T17:11:57.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "9477a7416a73fe60317616a9",
-      "title": "Gates Foundation Jobs 2026: Three Senior Program Officer Vacancies in Nigeria, South Africa and Kenya - Global South Opportunities",
-      "summary": "Gates Foundation Jobs 2026: Three Senior Program Officer Vacancies in Nigeria, South Africa and Kenya",
+      "id": "dd34f81de029b95c075a667e",
+      "title": "Reproductive Health Network Kenya Jobs 2026: Applications Open for HR Manager, Finance Officer and Administration Officer - Global South Opportunities",
+      "summary": "Reproductive Health Network Kenya Jobs 2026: Applications Open for HR Manager, Finance Officer and Administration Officer",
       "deadlineAt": null,
       "publisherUrl": "https://www.globalsouthopportunities.com/",
       "sourceId": "google-news-ke",
@@ -74,31 +54,12 @@
       "publisherName": "Global South Opportunities",
       "sourceType": "News search feed — independent aggregator",
       "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0waXBralJsUXNPbTBKRlhCYW1aX3lXM09uOFZWSVpULTlTaTlMVjFldGFXUFlmREhKMUROTnlyY0FiU09rQ1JiVkpsUWRyYkN6SkhublE2VWhTYU5fbDUzSFJfWmcxZ3NuZFNTVQ?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00dWxzTWZNbVJ2VW5JSGE5cnNPX3lwZFQ4UXQ3b3l6bTFobEdLNG8yWWNyUVVOVDhOQURleUdfWE9Lb1VQQ3dodEpMRHBCM0FldkRQTkUxRkx2N2JiRmx0UGZqQUU0VFQ1Z0xZVDh3?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-22T15:02:15.000Z",
+      "publishedAt": "2026-12-23T21:35:21.000Z",
       "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "6f5f777f0d5a563b5d35ec91",
-      "title": "Uganda Communications Commission (UCC) Announces 8 Job Vacancies in Uganda – Apply by 1 April 2027 - Global South Opportunities",
-      "summary": "Uganda Communications Commission (UCC) Announces 8 Job Vacancies in Uganda – Apply by 1 April 2027",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5JRVEtdXl6dEtXOVZEUWVjSHI1QmhDajNTQ2k5WFk3ZXJuNE9BLUdKenpBMXhTN2Q3b0hOY2RVckxEbWpKTU16dU5TcGdHQ2Q5ZV82X2Z3UmhfTnJoWUpuNHUzSDI1TEJzb1hPWmxJdw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-22T10:02:15.000Z",
-      "topics": [
-        "government recruitment"
+        "government recruitment",
+        "applications and calls"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
