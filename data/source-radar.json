@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T13:47:04.415Z",
+  "generatedAt": "2026-12-24T22:50:07.489Z",
   "successfulFeeds": 6,
   "feedCount": 7,
   "sourceErrors": [
@@ -56,7 +56,7 @@
       "country": "KE",
       "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAwTjJEM1pObHk2NXRTZWxIOHg2MXk5ckhuTlBxR1ozSll6cEJoZmdCZ3lvNjlXeDhUeHFDXzhkdk9oY1dXRGRWbGRoUmdSUmM0bm5mT25qV29GMkVmMGRrQlUtT1RkZy1hQnQyNlRB?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-24T06:56:04.000Z",
+      "publishedAt": "2026-12-24T09:04:50.000Z",
       "topics": [
         "tenders and procurement"
       ],
@@ -146,21 +146,41 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "20230a68dfcf42b9787f95f1",
-      "title": "National Police Service recruitment exercise underway across Kenya - Radiokaya",
-      "summary": "National Police Service recruitment exercise underway across Kenya",
+      "id": "3411582dd6bb2e74a06c4f9c",
+      "title": "AHAIC 2027 Media Scholarship in Rwanda for African Health Journalists - Global South Opportunities",
+      "summary": "AHAIC 2027 Media Scholarship in Rwanda for African Health Journalists",
       "deadlineAt": null,
-      "publisherUrl": "https://radiokaya.co.ke/",
-      "sourceId": "google-news-ke",
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-rw",
       "sourceName": "Google News keyword radar",
-      "publisherName": "Radiokaya",
+      "publisherName": "Global South Opportunities",
       "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZGlHVGJhMlpGdGMwVVdnMlY2bldlTkdueFA1MzZOVVNnV1puWHJJU1BGT3F2aTlNUkdsaEtJS0VfYlVtMHhjSjlJNGotNEcxSHFFdWo2Vk1zN0lSamJlU0hWT3pteGFELUJWeWoxMlF0NnlrWTdod2RwWU4zMWZWck9CZzI4emJjVzlwSTRmT1RPdGtrdWc?oc=5",
+      "country": "RW",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GLTdXSFQ2c2ZYblpGVGFhQUJheUxZMFRVWmtubTU1WUEzWHpnaVVPcGhMSUFkOGQ1bG14UjhheGJhZHYzRWJzcG03OG5FY19EaURESjZNcnYzQ1l5blQzeFRjLTRUZ3g1aS14UA?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-10T08:58:56.000Z",
+      "publishedAt": "2026-12-15T17:25:05.000Z",
       "topics": [
-        "government recruitment"
+        "scholarships and education"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "f7a37e3f34e2eecd728738ff",
+      "title": "The Petroleum Authority of Uganda (PAU) Internship Programme 2027 for Ugandan University Students. - Opportunities For Africans",
+      "summary": "The Petroleum Authority of Uganda (PAU) Internship Programme 2027 for Ugandan University Students.",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.opportunitiesforafricans.com/",
+      "sourceId": "google-news-ug",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Opportunities For Africans",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQM3kzOTNGblZILXB3TzNtdjdRalEwV2VnVUkzaDVwLVVaT2gtNldZVV9pTmloYUZ0SHhoUjcwMFFZaGlXOFB0X1dSVGo0UlczbEZMeVRrUnFReHcyTDJpeGRLTTYtT2VpazdWcmZIenF3MWk2U0JvQ3BpbmtDS1BwRVM1VDJMcmtaQTJUQVlIZ1pNc2w2QUxaN205MWczX2p4V2EyMFo0T0c?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-11T08:00:00.000Z",
+      "topics": [
+        "internships and apprenticeships"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
