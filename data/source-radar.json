@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T05:58:54.145Z",
+  "generatedAt": "2026-12-24T13:47:04.415Z",
   "successfulFeeds": 6,
   "feedCount": 7,
   "sourceErrors": [
@@ -43,6 +43,26 @@
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
+    {
+      "id": "160a7e49bbf1adcbf7becad8",
+      "title": "Konrad-Adenauer-Stiftung Kenya Consultancy Opportunity: Call for Expression of Interest for VOICE Kenya Baseline Assessment and CSO Mapping - Global South Opportunities",
+      "summary": "Konrad-Adenauer-Stiftung Kenya Consultancy Opportunity: Call for Expression of Interest for VOICE Kenya Baseline Assessment and CSO Mapping",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAwTjJEM1pObHk2NXRTZWxIOHg2MXk5ckhuTlBxR1ozSll6cEJoZmdCZ3lvNjlXeDhUeHFDXzhkdk9oY1dXRGRWbGRoUmdSUmM0bm5mT25qV29GMkVmMGRrQlUtT1RkZy1hQnQyNlRB?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-24T06:56:04.000Z",
+      "topics": [
+        "tenders and procurement"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
     {
       "id": "dd34f81de029b95c075a667e",
       "title": "Reproductive Health Network Kenya Jobs 2026: Applications Open for HR Manager, Finance Officer and Administration Officer - Global South Opportunities",
