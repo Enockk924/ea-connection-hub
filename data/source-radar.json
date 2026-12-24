@@ -1,9 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T22:53:29.743Z",
-  "successfulFeeds": 7,
+  "generatedAt": "2026-12-24T05:58:54.145Z",
+  "successfulFeeds": 6,
   "feedCount": 7,
-  "sourceErrors": [],
+  "sourceErrors": [
+    {
+      "source": "kenya-news-agency",
+      "message": "fetch failed"
+    }
+  ],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -34,11 +39,6 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
-    },
-    {
-      "source": "kenya-news-agency",
-      "name": "Kenya News Agency",
-      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
@@ -56,7 +56,7 @@
       "country": "KE",
       "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00dWxzTWZNbVJ2VW5JSGE5cnNPX3lwZFQ4UXQ3b3l6bTFobEdLNG8yWWNyUVVOVDhOQURleUdfWE9Lb1VQQ3dodEpMRHBCM0FldkRQTkUxRkx2N2JiRmx0UGZqQUU0VFQ1Z0xZVDh3?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-23T21:35:21.000Z",
+      "publishedAt": "2026-12-23T22:38:21.000Z",
       "topics": [
         "government recruitment",
         "applications and calls"
