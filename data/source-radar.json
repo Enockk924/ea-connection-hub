@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T05:55:11.693Z",
+  "generatedAt": "2026-12-25T13:40:05.608Z",
   "successfulFeeds": 6,
   "feedCount": 7,
   "sourceErrors": [
@@ -44,26 +44,6 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
-      "id": "61fbaecc9a657a5bd507e569",
-      "title": "CEMA Internship Program 2027: University of Nairobi Announces 10 Internship Opportunities for Graduates in Kenya - Global South Opportunities",
-      "summary": "CEMA Internship Program 2027: University of Nairobi Announces 10 Internship Opportunities for Graduates in Kenya",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXVVhoU0NrOUxhNjBXQ3FhS1pwa2FNVHZ5bGo3endRQWR6eGhZZmh4WW94T0hZalJIZ3NVMHJ3MFJZQjVidGZ0YklldFJUc3V3TF9LdXM2cFhSTGlva2h4QWhfN3JoV3FN?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-25T02:53:38.000Z",
-      "topics": [
-        "internships and apprenticeships"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "f0d05dfa25848946ad8a62ef",
       "title": "iGravity Business Development Fellowship 2027: Six-Month Opportunity in Barcelona, Spain or Nairobi, Kenya - Global South Opportunities",
       "summary": "iGravity Business Development Fellowship 2027: Six-Month Opportunity in Barcelona, Spain or Nairobi, Kenya",
@@ -76,9 +56,29 @@
       "country": "KE",
       "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ZQ3ZkWUl5TDhmb3pvQWh2MUNaa09SckFMUVNKUXdSMlh2N2VZc0oyODRUSnlaYXhqcGthOEIwaWlvbHpfZ3pTRE5iVkRPa19fMEFKUFNzMWlFd2x2aGt1TjBQdjNscGRtZXlRNVhR?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-25T00:02:08.000Z",
+      "publishedAt": "2026-12-25T00:02:38.000Z",
       "topics": [
         "scholarships and education"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "61fbaecc9a657a5bd507e569",
+      "title": "CEMA Internship Program 2027: University of Nairobi Announces 10 Internship Opportunities for Graduates in Kenya - Global South Opportunities",
+      "summary": "CEMA Internship Program 2027: University of Nairobi Announces 10 Internship Opportunities for Graduates in Kenya",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXVVhoU0NrOUxhNjBXQ3FhS1pwa2FNVHZ5bGo3endRQWR6eGhZZmh4WW94T0hZalJIZ3NVMHJ3MFJZQjVidGZ0YklldFJUc3V3TF9LdXM2cFhSTGlva2h4QWhfN3JoV3FN?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-24T22:53:38.000Z",
+      "topics": [
+        "internships and apprenticeships"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -104,27 +104,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "0daa8440ce45789ea6aa4000",
-      "title": "Call for Applications: Youth Leadership Program (Rwanda) - fundsforNGOs",
-      "summary": "Call for Applications: Youth Leadership Program (Rwanda)",
-      "deadlineAt": null,
-      "publisherUrl": "https://www2.fundsforngos.org/",
-      "sourceId": "google-news-rw",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkEtYUFwUEJDaDZ5N2U1dHJ3a3EydEZUVzZjVnhZZlBqdmQ2NWtxbk9mbEpJMl9Hb3hSamQtZ1RIazByUTM3T28yblVmbXhrRi1FRF9TZU1SQmhYRzdHZ29OUmpseTV0a0ctR1FnVzNxeVhmYzdoTUFYaG9uOE9tVTJUbzdGS18tcnJWOFgtdW1GeXZDSXJONUlXcV_SAaIBQVVfeXFMTzNRWmg0NU1rdFJPVlZVRzlYVjc2SHUyT1o1dklKQzNTS21NZmxaVFVCanY3eDFUeFBBZV9TcDE3WWlIakM2bTh1OGZUNGpPcXdOOE1JZEhtVjczX0JjamtDTVB5ZUtFWnZnaVhsQ3k5TDgzZ2hHbE1yNEowR05wdzcyZ3k2Tm9Bbzg3ZDhOTklaaGZvMGhMcTRCZlRXQ3lBRWhB?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-22T06:47:31.000Z",
-      "topics": [
-        "youth and skills",
-        "applications and calls"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "4593192b92aa965e10af72a7",
       "title": "Applications Open for Sustainable Tourism Product Accelerator in Uganda - fundsforNGOs",
       "summary": "Applications Open for Sustainable Tourism Product Accelerator in Uganda",
@@ -140,46 +119,6 @@
       "publishedAt": "2026-12-21T06:37:15.000Z",
       "topics": [
         "applications and calls"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "30f4482b37fcb499dff1b5e7",
-      "title": "Tanzania demands results from its Olympic scholarship holders - Inside The Games",
-      "summary": "Tanzania demands results from its Olympic scholarship holders",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.insidethegames.biz/",
-      "sourceId": "google-news-tz",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Inside The Games",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "TZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSmpvM1MxN0xxQmdlQnJMalFrUGJBUzZTZ25uR0I1WDRYMWlQX0JRREhLOW5YenRyRDdSQ19RQk9lREN1cVhpYVhEbGdYTVhUc0lzT0tsMXQ5ZzlDY1VQckl2Ny0xaEZvcDlIRnY3V2pyWl96OVIyX0gyZ1ItRWFwTGlKNjRFSlNCTlR4dnl1RHZOQUU1UVEzcldMNUhuZkxhNW5n?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-18T10:02:22.000Z",
-      "topics": [
-        "scholarships and education"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "3411582dd6bb2e74a06c4f9c",
-      "title": "AHAIC 2027 Media Scholarship in Rwanda for African Health Journalists - Global South Opportunities",
-      "summary": "AHAIC 2027 Media Scholarship in Rwanda for African Health Journalists",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-rw",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "RW",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GLTdXSFQ2c2ZYblpGVGFhQUJheUxZMFRVWmtubTU1WUEzWHpnaVVPcGhMSUFkOGQ1bG14UjhheGJhZHYzRWJzcG03OG5FY19EaURESjZNcnYzQ1l5blQzeFRjLTRUZ3g1aS14UA?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-15T17:25:05.000Z",
-      "topics": [
-        "scholarships and education"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
