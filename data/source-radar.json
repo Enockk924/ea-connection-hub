@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T22:50:07.489Z",
+  "generatedAt": "2026-12-25T05:55:11.693Z",
   "successfulFeeds": 6,
   "feedCount": 7,
   "sourceErrors": [
@@ -44,6 +44,46 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
+      "id": "61fbaecc9a657a5bd507e569",
+      "title": "CEMA Internship Program 2027: University of Nairobi Announces 10 Internship Opportunities for Graduates in Kenya - Global South Opportunities",
+      "summary": "CEMA Internship Program 2027: University of Nairobi Announces 10 Internship Opportunities for Graduates in Kenya",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXVVhoU0NrOUxhNjBXQ3FhS1pwa2FNVHZ5bGo3endRQWR6eGhZZmh4WW94T0hZalJIZ3NVMHJ3MFJZQjVidGZ0YklldFJUc3V3TF9LdXM2cFhSTGlva2h4QWhfN3JoV3FN?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-25T02:53:38.000Z",
+      "topics": [
+        "internships and apprenticeships"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "f0d05dfa25848946ad8a62ef",
+      "title": "iGravity Business Development Fellowship 2027: Six-Month Opportunity in Barcelona, Spain or Nairobi, Kenya - Global South Opportunities",
+      "summary": "iGravity Business Development Fellowship 2027: Six-Month Opportunity in Barcelona, Spain or Nairobi, Kenya",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ZQ3ZkWUl5TDhmb3pvQWh2MUNaa09SckFMUVNKUXdSMlh2N2VZc0oyODRUSnlaYXhqcGthOEIwaWlvbHpfZ3pTRE5iVkRPa19fMEFKUFNzMWlFd2x2aGt1TjBQdjNscGRtZXlRNVhR?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-25T00:02:08.000Z",
+      "topics": [
+        "scholarships and education"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
       "id": "160a7e49bbf1adcbf7becad8",
       "title": "Konrad-Adenauer-Stiftung Kenya Consultancy Opportunity: Call for Expression of Interest for VOICE Kenya Baseline Assessment and CSO Mapping - Global South Opportunities",
       "summary": "Konrad-Adenauer-Stiftung Kenya Consultancy Opportunity: Call for Expression of Interest for VOICE Kenya Baseline Assessment and CSO Mapping",
@@ -59,27 +99,6 @@
       "publishedAt": "2026-12-24T09:04:50.000Z",
       "topics": [
         "tenders and procurement"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "dd34f81de029b95c075a667e",
-      "title": "Reproductive Health Network Kenya Jobs 2026: Applications Open for HR Manager, Finance Officer and Administration Officer - Global South Opportunities",
-      "summary": "Reproductive Health Network Kenya Jobs 2026: Applications Open for HR Manager, Finance Officer and Administration Officer",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00dWxzTWZNbVJ2VW5JSGE5cnNPX3lwZFQ4UXQ3b3l6bTFobEdLNG8yWWNyUVVOVDhOQURleUdfWE9Lb1VQQ3dodEpMRHBCM0FldkRQTkUxRkx2N2JiRmx0UGZqQUU0VFQ1Z0xZVDh3?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-23T22:38:21.000Z",
-      "topics": [
-        "government recruitment",
-        "applications and calls"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
