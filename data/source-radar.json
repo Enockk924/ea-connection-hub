@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T13:40:05.608Z",
+  "generatedAt": "2026-12-26T05:48:15.875Z",
   "successfulFeeds": 6,
   "feedCount": 7,
   "sourceErrors": [
@@ -44,6 +44,26 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
+      "id": "642d12d6a1695ea0ce045179",
+      "title": "PSI Jobs in Kenya 2027: Latest Vacancies, Salaries and How to Apply - Global South Opportunities",
+      "summary": "PSI Jobs in Kenya 2027: Latest Vacancies, Salaries and How to Apply",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE02QzNiVG1GaFdTVlhCeUk4OGJLeVdxUDU1RUJZQnlhVHF1MzA3aHZRczVCUjZsb1dTdzQ0MWtrYkV1eWJPMXJfdjdUalEyR0xTQ3Exc1F0TE9vYlVUMVNGZUF1eWtrSEVKT3c?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-25T16:03:52.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
       "id": "f0d05dfa25848946ad8a62ef",
       "title": "iGravity Business Development Fellowship 2027: Six-Month Opportunity in Barcelona, Spain or Nairobi, Kenya - Global South Opportunities",
       "summary": "iGravity Business Development Fellowship 2027: Six-Month Opportunity in Barcelona, Spain or Nairobi, Kenya",
@@ -56,7 +76,7 @@
       "country": "KE",
       "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ZQ3ZkWUl5TDhmb3pvQWh2MUNaa09SckFMUVNKUXdSMlh2N2VZc0oyODRUSnlaYXhqcGthOEIwaWlvbHpfZ3pTRE5iVkRPa19fMEFKUFNzMWlFd2x2aGt1TjBQdjNscGRtZXlRNVhR?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-25T00:02:38.000Z",
+      "publishedAt": "2026-12-25T02:25:20.000Z",
       "topics": [
         "scholarships and education"
       ],
@@ -79,26 +99,6 @@
       "publishedAt": "2026-12-24T22:53:38.000Z",
       "topics": [
         "internships and apprenticeships"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "160a7e49bbf1adcbf7becad8",
-      "title": "Konrad-Adenauer-Stiftung Kenya Consultancy Opportunity: Call for Expression of Interest for VOICE Kenya Baseline Assessment and CSO Mapping - Global South Opportunities",
-      "summary": "Konrad-Adenauer-Stiftung Kenya Consultancy Opportunity: Call for Expression of Interest for VOICE Kenya Baseline Assessment and CSO Mapping",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAwTjJEM1pObHk2NXRTZWxIOHg2MXk5ckhuTlBxR1ozSll6cEJoZmdCZ3lvNjlXeDhUeHFDXzhkdk9oY1dXRGRWbGRoUmdSUmM0bm5mT25qV29GMkVmMGRrQlUtT1RkZy1hQnQyNlRB?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-24T09:04:50.000Z",
-      "topics": [
-        "tenders and procurement"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
