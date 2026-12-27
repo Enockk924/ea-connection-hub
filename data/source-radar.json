@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T13:08:30.629Z",
+  "generatedAt": "2026-12-27T22:12:50.965Z",
   "successfulFeeds": 6,
   "feedCount": 7,
   "sourceErrors": [
@@ -43,26 +43,6 @@
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
-    {
-      "id": "8330a18453885a7da670da2d",
-      "title": "Kenya Internship and Research Pass: Documents International Students Need in 2027 - The Voice of Africa",
-      "summary": "Kenya Internship and Research Pass: Documents International Students Need in 2027",
-      "deadlineAt": null,
-      "publisherUrl": "https://thevoiceofafrica.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "The Voice of Africa",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZ0k4eW9YNW5reHQ3cVdEZUw0bHBFUjZvSUNSVm9mMVkxMzNoVzVYcFAtNjlSZGVBMVpSN1RBaGtZMGt6RkEtcTBFWk1zSmxCMWRRY3BXZDhMZ2MwNzJOR3paVDdxYVpRVjlBMk5jRzlJLXM5TnJBLTJpc213VTNrelVxbXBDX3pqQVJ6UWpfaw?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-26T06:04:31.000Z",
-      "topics": [
-        "internships and apprenticeships"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
     {
       "id": "4593192b92aa965e10af72a7",
       "title": "Applications Open for Sustainable Tourism Product Accelerator in Uganda - fundsforNGOs",
