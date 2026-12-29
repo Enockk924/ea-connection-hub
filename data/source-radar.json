@@ -1,14 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T16:47:47.982Z",
-  "successfulFeeds": 6,
+  "generatedAt": "2026-12-29T01:49:38.552Z",
+  "successfulFeeds": 7,
   "feedCount": 7,
-  "sourceErrors": [
-    {
-      "source": "kenya-news-agency",
-      "message": "fetch failed"
-    }
-  ],
+  "sourceErrors": [],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -39,10 +34,35 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
+    },
+    {
+      "source": "kenya-news-agency",
+      "name": "Kenya News Agency",
+      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
+    {
+      "id": "0a3cf108f3b103e43f699a38",
+      "title": "International School of Kenya opens Grade 9 scholarship applications for Kenyan learners - Education News",
+      "summary": "International School of Kenya opens Grade 9 scholarship applications for Kenyan learners",
+      "deadlineAt": null,
+      "publisherUrl": "https://educationnews.co.ke/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Education News",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUDdUSHZDNXAtcExncDVLTWU0bEpJWGlXSWVfQjFlOVdpWS1CdWltQl8xaWp4Q2c5czc0NXd2OWxVV3Y3ZDJXQWN6RktVaHlfcGhhOXlWMzJPY1dtYjJLTFp1anhhM29RV0d1UG95VDR6dmVPSUNDV3QteUo3cW5jaHhTYnJwanFMTl9QeFFlNFBobnhDSXhCcWNVanh0QVFQWkF2UFhseE51MnRNVUJuLVZiWE10ZWNmX3p3NUl3?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-28T17:30:16.000Z",
+      "topics": [
+        "scholarships and education"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
     {
       "id": "20c2e2b32469ada4b3373ac7",
       "title": "Kenya Railways warns jobseekers over fake recruitment advert - Howl.Link",
@@ -99,26 +119,6 @@
       "publishedAt": "2026-12-28T05:57:41.000Z",
       "topics": [
         "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "01dacc010d48c6896da74ed4",
-      "title": "Hungary scholarship applications for Kenyans close on January 15 - 5050 Markets Kenya",
-      "summary": "Hungary scholarship applications for Kenyans close on January 15",
-      "deadlineAt": null,
-      "publisherUrl": "https://5050markets.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "5050 Markets Kenya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTE12TEc1dmFzUlFCeVY1V2hrSHZsVkRrajlYQ0l5R3U3dllZNDQ5RjIzWHpwNW5CaFA4ZzFzV0dReWxvVWJWVU5aVVpfZUh5TzloWUxjOHFsNVd1Z0RZUkhZbXkzT2U0WGI3aWxGZEVtSElESVJVY0dF?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-28T04:38:39.000Z",
-      "topics": [
-        "scholarships and education"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
