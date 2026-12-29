@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T01:49:38.552Z",
+  "generatedAt": "2026-12-29T14:57:14.832Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -44,6 +44,66 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
+      "id": "0e57a534e9d25388077f759e",
+      "title": "Judiciary announces five vacancies in Kenya’s Labour Court - People Daily",
+      "summary": "Judiciary announces five vacancies in Kenya’s Labour Court",
+      "deadlineAt": null,
+      "publisherUrl": "https://peopledaily.digital/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "People Daily",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRjBUcXozbnlaeTZTME80N0VuS1BfUXg0TWJqRFUyNzA0QkVsZ2h6b2FxR2U3X0t3MHlNR1dKdEo1czlpSEVONnM1endObllKZlFvWG9hRWZqWmtNdkhSU1ZfazFlek9memNTOERmMGlwSVdLSUlmTmRLQlc0bXYzUGNqYnJ1UWVTOE8yMkxnYnRlZk5a?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-29T14:08:40.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "3ad3264fcfe69b470ff2606e",
+      "title": "UNICEF Kenya Vacancies 2026/27: Career Opportunities and How to Apply - Global South Opportunities",
+      "summary": "UNICEF Kenya Vacancies 2026/27: Career Opportunities and How to Apply",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE12dHZKaDdiS1dTV3FxSDhXLU8yckxGaGphclNSQWQ5eWVfZVdDdWV6bDQxamZzWHpsbWNVZFFQSmlCX2JRa0kxaEtGaUUyX1djMDdEczM1YjJmeV80aHZwUkh4RGVHS3B3blprVXd3?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-29T09:24:21.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "9c6ab0962b83ef22ea48b535",
+      "title": "Kenya Prisons sets nationwide recruitment exercise for January 2027 - Howl.Link",
+      "summary": "Kenya Prisons sets nationwide recruitment exercise for January 2027",
+      "deadlineAt": null,
+      "publisherUrl": "https://t.co/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Howl.Link",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBPVmtPSFFiR3ZnMlFMRkVGTFAtNEtHUlVla2dIcW9hY3hCQzRVUE12bWh5RzRwT0gzYWxJ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-29T09:00:11.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
       "id": "0a3cf108f3b103e43f699a38",
       "title": "International School of Kenya opens Grade 9 scholarship applications for Kenyan learners - Education News",
       "summary": "International School of Kenya opens Grade 9 scholarship applications for Kenyan learners",
@@ -59,26 +119,6 @@
       "publishedAt": "2026-12-28T17:30:16.000Z",
       "topics": [
         "scholarships and education"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "20c2e2b32469ada4b3373ac7",
-      "title": "Kenya Railways warns jobseekers over fake recruitment advert - Howl.Link",
-      "summary": "Kenya Railways warns jobseekers over fake recruitment advert",
-      "deadlineAt": null,
-      "publisherUrl": "https://t.co/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Howl.Link",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFAyQXBOV3BuYUNYMkZQUk1hSDJRZUZnNHJYbTRWU250elBmS1h0UkZTZGZLczQ0cEJNa2tJ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-28T10:44:06.000Z",
-      "topics": [
-        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
