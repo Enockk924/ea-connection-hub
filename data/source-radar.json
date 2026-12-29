@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T14:57:14.832Z",
+  "generatedAt": "2026-12-29T23:32:14.893Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -44,26 +44,6 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
-      "id": "0e57a534e9d25388077f759e",
-      "title": "Judiciary announces five vacancies in Kenya’s Labour Court - People Daily",
-      "summary": "Judiciary announces five vacancies in Kenya’s Labour Court",
-      "deadlineAt": null,
-      "publisherUrl": "https://peopledaily.digital/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "People Daily",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRjBUcXozbnlaeTZTME80N0VuS1BfUXg0TWJqRFUyNzA0QkVsZ2h6b2FxR2U3X0t3MHlNR1dKdEo1czlpSEVONnM1endObllKZlFvWG9hRWZqWmtNdkhSU1ZfazFlek9memNTOERmMGlwSVdLSUlmTmRLQlc0bXYzUGNqYnJ1UWVTOE8yMkxnYnRlZk5a?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-29T14:08:40.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "3ad3264fcfe69b470ff2606e",
       "title": "UNICEF Kenya Vacancies 2026/27: Career Opportunities and How to Apply - Global South Opportunities",
       "summary": "UNICEF Kenya Vacancies 2026/27: Career Opportunities and How to Apply",
@@ -76,7 +56,7 @@
       "country": "KE",
       "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE12dHZKaDdiS1dTV3FxSDhXLU8yckxGaGphclNSQWQ5eWVfZVdDdWV6bDQxamZzWHpsbWNVZFFQSmlCX2JRa0kxaEtGaUUyX1djMDdEczM1YjJmeV80aHZwUkh4RGVHS3B3blprVXd3?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-29T09:24:21.000Z",
+      "publishedAt": "2026-12-29T09:29:21.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -119,26 +99,6 @@
       "publishedAt": "2026-12-28T17:30:16.000Z",
       "topics": [
         "scholarships and education"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "5baf8afcbef29cd6922d72bb",
-      "title": "Kenya Railways warns job seekers against fake recruitment advert circulating online - People Daily",
-      "summary": "Kenya Railways warns job seekers against fake recruitment advert circulating online",
-      "deadlineAt": null,
-      "publisherUrl": "https://peopledaily.digital/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "People Daily",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ0hkNk03WW9fWHhDQUJoeTMwOHE1RkJRbkpnQlFlbVdqRWNUOTlSREk3c0lNRmlzbmd0LU5DRWxGbDRiRmhxYnRadnhNU21hZlRYSXBybFpucmlhenJoYlEzUzd6ZWctLU51OXZKRGVDWnhIQjhNM0tHMk5pNVpyLWhqREFvd3Q3VGtpb3plQmJXZzhsNXAyY0QwTThvNXd3NGJodFk2RHFod0Z3M0EtdWV2RV9kZXc?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-28T05:58:32.000Z",
-      "topics": [
-        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
