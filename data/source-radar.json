@@ -1,14 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T06:13:32.170Z",
-  "successfulFeeds": 6,
+  "generatedAt": "2026-12-30T14:16:12.293Z",
+  "successfulFeeds": 7,
   "feedCount": 7,
-  "sourceErrors": [
-    {
-      "source": "kenya-news-agency",
-      "message": "fetch failed"
-    }
-  ],
+  "sourceErrors": [],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -39,6 +34,11 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
+    },
+    {
+      "source": "kenya-news-agency",
+      "name": "Kenya News Agency",
+      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
@@ -56,7 +56,7 @@
       "country": "KE",
       "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZk1DaXlTd2t3RGNlaV9BSURTN2ZBVjNLR25PVzdDSEFwc0tWbklnSm9KaERKam5QYnRYeTEyNWNJUE1YX1VLUWJuTzNmZUl1VU1rWGNCZjFqVWppSkJ3OFhMMTI0RGhYaWZ2b2pwQTdZWXlmZFlXMS03OW1ScFppUV9CVVVnWUc2Q1dKNmphU005b2l3UUlBZ29OSWdzN3JoRlFoMnloWXdtSkRu?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-30T06:03:14.000Z",
+      "publishedAt": "2026-12-30T06:05:35.000Z",
       "topics": [
         "government recruitment"
       ],
@@ -77,46 +77,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE12dHZKaDdiS1dTV3FxSDhXLU8yckxGaGphclNSQWQ5eWVfZVdDdWV6bDQxamZzWHpsbWNVZFFQSmlCX2JRa0kxaEtGaUUyX1djMDdEczM1YjJmeV80aHZwUkh4RGVHS3B3blprVXd3?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
       "publishedAt": "2026-12-29T09:29:21.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "9c6ab0962b83ef22ea48b535",
-      "title": "Kenya Prisons sets nationwide recruitment exercise for January 2027 - Howl.Link",
-      "summary": "Kenya Prisons sets nationwide recruitment exercise for January 2027",
-      "deadlineAt": null,
-      "publisherUrl": "https://t.co/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Howl.Link",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBPVmtPSFFiR3ZnMlFMRkVGTFAtNEtHUlVla2dIcW9hY3hCQzRVUE12bWh5RzRwT0gzYWxJ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-29T09:00:11.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "e7a7b674061f69632928141e",
-      "title": "Kenya Railways Warns Jobseekers About Fake Recruitment Drive - Nairobi Leo",
-      "summary": "Kenya Railways Warns Jobseekers About Fake Recruitment Drive",
-      "deadlineAt": null,
-      "publisherUrl": "https://nairobileo.co.ke/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Nairobi Leo",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWmx0amIyOHg2WWxXTmo3djJmRWJsV3FMeC1PMHN6bTd5bzFxalh6bWFvZjZ0UmIyOE93ODg4VVRjYVM4dEYxaE5vT1p2WHJQX1FjVjhPRkJURkJCU2ZFeVdxbGVEQ2dxLXRmaF9ja2hWM2tCRkZBeHBwT3k0YTRDd0RockZGdEM1SzZNSWtfWk9sLU01TVFCTDhyYUVlY2piSy0xbFZVTQ?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-28T05:57:41.000Z",
       "topics": [
         "government recruitment"
       ],
