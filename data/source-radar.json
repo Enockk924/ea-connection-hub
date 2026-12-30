@@ -1,9 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T23:32:14.893Z",
-  "successfulFeeds": 7,
+  "generatedAt": "2026-12-30T06:13:32.170Z",
+  "successfulFeeds": 6,
   "feedCount": 7,
-  "sourceErrors": [],
+  "sourceErrors": [
+    {
+      "source": "kenya-news-agency",
+      "message": "fetch failed"
+    }
+  ],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -34,15 +39,30 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
-    },
-    {
-      "source": "kenya-news-agency",
-      "name": "Kenya News Agency",
-      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
+    {
+      "id": "82c27ce830e478ded7442bcb",
+      "title": "Explained: What happens after passing the Kenya Prisons recruitment exercise? - People Daily",
+      "summary": "Explained: What happens after passing the Kenya Prisons recruitment exercise?",
+      "deadlineAt": null,
+      "publisherUrl": "https://peopledaily.digital/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "People Daily",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZk1DaXlTd2t3RGNlaV9BSURTN2ZBVjNLR25PVzdDSEFwc0tWbklnSm9KaERKam5QYnRYeTEyNWNJUE1YX1VLUWJuTzNmZUl1VU1rWGNCZjFqVWppSkJ3OFhMMTI0RGhYaWZ2b2pwQTdZWXlmZFlXMS03OW1ScFppUV9CVVVnWUc2Q1dKNmphU005b2l3UUlBZ29OSWdzN3JoRlFoMnloWXdtSkRu?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-30T06:03:14.000Z",
+      "topics": [
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
     {
       "id": "3ad3264fcfe69b470ff2606e",
       "title": "UNICEF Kenya Vacancies 2026/27: Career Opportunities and How to Apply - Global South Opportunities",
@@ -84,26 +104,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "0a3cf108f3b103e43f699a38",
-      "title": "International School of Kenya opens Grade 9 scholarship applications for Kenyan learners - Education News",
-      "summary": "International School of Kenya opens Grade 9 scholarship applications for Kenyan learners",
-      "deadlineAt": null,
-      "publisherUrl": "https://educationnews.co.ke/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Education News",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUDdUSHZDNXAtcExncDVLTWU0bEpJWGlXSWVfQjFlOVdpWS1CdWltQl8xaWp4Q2c5czc0NXd2OWxVV3Y3ZDJXQWN6RktVaHlfcGhhOXlWMzJPY1dtYjJLTFp1anhhM29RV0d1UG95VDR6dmVPSUNDV3QteUo3cW5jaHhTYnJwanFMTl9QeFFlNFBobnhDSXhCcWNVanh0QVFQWkF2UFhseE51MnRNVUJuLVZiWE10ZWNmX3p3NUl3?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-28T17:30:16.000Z",
-      "topics": [
-        "scholarships and education"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "e7a7b674061f69632928141e",
       "title": "Kenya Railways Warns Jobseekers About Fake Recruitment Drive - Nairobi Leo",
       "summary": "Kenya Railways Warns Jobseekers About Fake Recruitment Drive",
@@ -139,6 +139,26 @@
       "publishedAt": "2026-12-21T06:37:22.000Z",
       "topics": [
         "applications and calls"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "20230a68dfcf42b9787f95f1",
+      "title": "National Police Service recruitment exercise underway across Kenya - Radiokaya",
+      "summary": "National Police Service recruitment exercise underway across Kenya",
+      "deadlineAt": null,
+      "publisherUrl": "https://radiokaya.co.ke/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Radiokaya",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZGlHVGJhMlpGdGMwVVdnMlY2bldlTkdueFA1MzZOVVNnV1puWHJJU1BGT3F2aTlNUkdsaEtJS0VfYlVtMHhjSjlJNGotNEcxSHFFdWo2Vk1zN0lSamJlU0hWT3pteGFELUJWeWoxMlF0NnlrWTdod2RwWU4zMWZWck9CZzI4emJjVzlwSTRmT1RPdGtrdWc?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-10T08:00:00.000Z",
+      "topics": [
+        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
