@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T06:12:28.222Z",
+  "generatedAt": "2026-12-31T14:27:25.927Z",
   "successfulFeeds": 6,
   "feedCount": 7,
   "sourceErrors": [
@@ -44,21 +44,41 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
-      "id": "b8fa98c07e63cd58c5720952",
-      "title": "Ambassador of Africa Internships 2027: Apply Now - The Voice of Africa",
-      "summary": "Ambassador of Africa Internships 2027: Apply Now",
+      "id": "3512d8aa3a942638927284bb",
+      "title": "Judicial Service Commission Kenya Announces Multiple Job Vacancies – 2026/2027 Recruitment - Global South Opportunities",
+      "summary": "Judicial Service Commission Kenya Announces Multiple Job Vacancies – 2026/2027 Recruitment",
       "deadlineAt": null,
-      "publisherUrl": "https://thevoiceofafrica.com/",
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
       "sourceId": "google-news-ke",
       "sourceName": "Google News keyword radar",
-      "publisherName": "The Voice of Africa",
+      "publisherName": "Global South Opportunities",
       "sourceType": "News search feed — independent aggregator",
       "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbDBwLXhpd1FvRlgtU0dRVEFCNTJsdXBpZk13TVVXTzlzUUMxUXY5VlRqanUyV21lZlNYUHVHVXg0WVF0VjNOUU1NUlo3QVZMMmRGbzljTVAyYXhOcVFuWEFrQVp4TWVmMXBHYU44R1dhRzMxanVzTnRldVlIdXdmWG80cTBlZl9ydGlnLUtRZDFfa1pCcjd3dW1zX1dfUjAtM0llNDJfTHEtQWs?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJWjNBRG1PVG1TZmF1QUFaRjU3X19FTWtJazYzNkFET1ZVWGlYUy1oSGRoNklFVm4zVUtVcGxkMUlQcF9qWEVxbHNjakZVX3lwelQ2ZFhzLTJ3dmQxNi13YlVWOHdrZHBmdDdfVUFZaVg1SFU?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-31T04:15:26.000Z",
+      "publishedAt": "2026-12-31T08:50:23.000Z",
       "topics": [
-        "applications and calls"
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "c33321d39ceca3f6a327c6c4",
+      "title": "MEAL Intern – ACTED Internship Opportunity in Nairobi, Kenya (December 2026) - Global South Opportunities",
+      "summary": "MEAL Intern – ACTED Internship Opportunity in Nairobi, Kenya (December 2026)",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9zU2JESXNrTTZqN0wtNVd4bUJhbUpybms5N3RjWW9VTU5kbENrTjhSazZmcm0wbm5ZdTRRb1VxSWRVUzlwR1pSMklwWU5LUHVsZDY2NDMxNTE5WmZBeU96aldITklNeFJHaUhv?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-31T08:30:26.000Z",
+      "topics": [
+        "internships and apprenticeships"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
@@ -84,41 +104,21 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "3ad3264fcfe69b470ff2606e",
-      "title": "UNICEF Kenya Vacancies 2026/27: Career Opportunities and How to Apply - Global South Opportunities",
-      "summary": "UNICEF Kenya Vacancies 2026/27: Career Opportunities and How to Apply",
+      "id": "4593192b92aa965e10af72a7",
+      "title": "Applications Open for Sustainable Tourism Product Accelerator in Uganda - fundsforNGOs",
+      "summary": "Applications Open for Sustainable Tourism Product Accelerator in Uganda",
       "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-ke",
+      "publisherUrl": "https://www2.fundsforngos.org/",
+      "sourceId": "google-news-ug",
       "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
+      "publisherName": "fundsforNGOs",
       "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE12dHZKaDdiS1dTV3FxSDhXLU8yckxGaGphclNSQWQ5eWVfZVdDdWV6bDQxamZzWHpsbWNVZFFQSmlCX2JRa0kxaEtGaUUyX1djMDdEczM1YjJmeV80aHZwUkh4RGVHS3B3blprVXd3?oc=5",
+      "country": "UG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRy0wMjJnSTgzNHZvVEpScHlETDZvUFM1MGhTSTRlcmhaZWI5dU5uMEEyS1hnN1Jyc19yNjVVRkRuOXF1ZVNPbjFJTFBtYjlBV19pVHZSYXppZzFqVDlOVm9OYW5jYzdVay1MZ2FoOE8zSGRlUVhjc3AyRldKdWRUVUZmVlYtdk44bXZDVG1CLV8wV1VzYUV0MEd2UnBBTjRhSU53UGZnck90WDRqMEZCajFuRnfSAboBQVVfeXFMTndndnMwTXg0MXNtcm5qakZWNzVsZVhUOEt6QTdTdHdlVi14SUVzWHMybkRCTThZMWp0ZExobFJxckZtYXNBWWd6MWV0VGVINlhHeVE5WGRSQ213UXQteUhUcWpWaW9EMmhrTmVxYXVIS3Z1eEd3dWhFMjkzdTFGUmRvcTl5Y1VDdUE0SXpyd2I1MWo1Q0VWRnZMMVJnZHhHNmFRc3FVZXBPUS1CSHFaV25pWUZ1bDZUZUt3?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-29T09:38:53.000Z",
+      "publishedAt": "2026-12-21T06:37:22.000Z",
       "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "20230a68dfcf42b9787f95f1",
-      "title": "National Police Service recruitment exercise underway across Kenya - Radiokaya",
-      "summary": "National Police Service recruitment exercise underway across Kenya",
-      "deadlineAt": null,
-      "publisherUrl": "https://radiokaya.co.ke/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Radiokaya",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZGlHVGJhMlpGdGMwVVdnMlY2bldlTkdueFA1MzZOVVNnV1puWHJJU1BGT3F2aTlNUkdsaEtJS0VfYlVtMHhjSjlJNGotNEcxSHFFdWo2Vk1zN0lSamJlU0hWT3pteGFELUJWeWoxMlF0NnlrWTdod2RwWU4zMWZWck9CZzI4emJjVzlwSTRmT1RPdGtrdWc?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-10T08:00:00.000Z",
-      "topics": [
-        "government recruitment"
+        "applications and calls"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
