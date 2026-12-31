@@ -1,14 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T14:27:25.927Z",
-  "successfulFeeds": 6,
+  "generatedAt": "2026-12-31T23:31:56.702Z",
+  "successfulFeeds": 7,
   "feedCount": 7,
-  "sourceErrors": [
-    {
-      "source": "kenya-news-agency",
-      "message": "fetch failed"
-    }
-  ],
+  "sourceErrors": [],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -39,6 +34,11 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
+    },
+    {
+      "source": "kenya-news-agency",
+      "name": "Kenya News Agency",
+      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
@@ -104,21 +104,41 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "4593192b92aa965e10af72a7",
-      "title": "Applications Open for Sustainable Tourism Product Accelerator in Uganda - fundsforNGOs",
-      "summary": "Applications Open for Sustainable Tourism Product Accelerator in Uganda",
+      "id": "3ad3264fcfe69b470ff2606e",
+      "title": "UNICEF Kenya Vacancies 2026/27: Career Opportunities and How to Apply - Global South Opportunities",
+      "summary": "UNICEF Kenya Vacancies 2026/27: Career Opportunities and How to Apply",
       "deadlineAt": null,
-      "publisherUrl": "https://www2.fundsforngos.org/",
-      "sourceId": "google-news-ug",
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
       "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs",
+      "publisherName": "Global South Opportunities",
       "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRy0wMjJnSTgzNHZvVEpScHlETDZvUFM1MGhTSTRlcmhaZWI5dU5uMEEyS1hnN1Jyc19yNjVVRkRuOXF1ZVNPbjFJTFBtYjlBV19pVHZSYXppZzFqVDlOVm9OYW5jYzdVay1MZ2FoOE8zSGRlUVhjc3AyRldKdWRUVUZmVlYtdk44bXZDVG1CLV8wV1VzYUV0MEd2UnBBTjRhSU53UGZnck90WDRqMEZCajFuRnfSAboBQVVfeXFMTndndnMwTXg0MXNtcm5qakZWNzVsZVhUOEt6QTdTdHdlVi14SUVzWHMybkRCTThZMWp0ZExobFJxckZtYXNBWWd6MWV0VGVINlhHeVE5WGRSQ213UXQteUhUcWpWaW9EMmhrTmVxYXVIS3Z1eEd3dWhFMjkzdTFGUmRvcTl5Y1VDdUE0SXpyd2I1MWo1Q0VWRnZMMVJnZHhHNmFRc3FVZXBPUS1CSHFaV25pWUZ1bDZUZUt3?oc=5",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE12dHZKaDdiS1dTV3FxSDhXLU8yckxGaGphclNSQWQ5eWVfZVdDdWV6bDQxamZzWHpsbWNVZFFQSmlCX2JRa0kxaEtGaUUyX1djMDdEczM1YjJmeV80aHZwUkh4RGVHS3B3blprVXd3?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-21T06:37:22.000Z",
+      "publishedAt": "2026-12-29T09:38:53.000Z",
       "topics": [
-        "applications and calls"
+        "government recruitment"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "20230a68dfcf42b9787f95f1",
+      "title": "National Police Service recruitment exercise underway across Kenya - Radiokaya",
+      "summary": "National Police Service recruitment exercise underway across Kenya",
+      "deadlineAt": null,
+      "publisherUrl": "https://radiokaya.co.ke/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Radiokaya",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZGlHVGJhMlpGdGMwVVdnMlY2bldlTkdueFA1MzZOVVNnV1puWHJJU1BGT3F2aTlNUkdsaEtJS0VfYlVtMHhjSjlJNGotNEcxSHFFdWo2Vk1zN0lSamJlU0hWT3pteGFELUJWeWoxMlF0NnlrWTdod2RwWU4zMWZWck9CZzI4emJjVzlwSTRmT1RPdGtrdWc?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-10T08:00:00.000Z",
+      "topics": [
+        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
