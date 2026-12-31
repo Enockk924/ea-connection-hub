@@ -1,9 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T23:36:12.558Z",
-  "successfulFeeds": 7,
+  "generatedAt": "2026-12-31T06:12:28.222Z",
+  "successfulFeeds": 6,
   "feedCount": 7,
-  "sourceErrors": [],
+  "sourceErrors": [
+    {
+      "source": "kenya-news-agency",
+      "message": "fetch failed"
+    }
+  ],
   "successfulSources": [
     {
       "source": "google-news-ke",
@@ -34,15 +39,30 @@
       "source": "google-news-ss",
       "name": "Google News keyword radar",
       "country": "SS"
-    },
-    {
-      "source": "kenya-news-agency",
-      "name": "Kenya News Agency",
-      "country": "KE"
     }
   ],
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
+    {
+      "id": "b8fa98c07e63cd58c5720952",
+      "title": "Ambassador of Africa Internships 2027: Apply Now - The Voice of Africa",
+      "summary": "Ambassador of Africa Internships 2027: Apply Now",
+      "deadlineAt": null,
+      "publisherUrl": "https://thevoiceofafrica.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "The Voice of Africa",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbDBwLXhpd1FvRlgtU0dRVEFCNTJsdXBpZk13TVVXTzlzUUMxUXY5VlRqanUyV21lZlNYUHVHVXg0WVF0VjNOUU1NUlo3QVZMMmRGbzljTVAyYXhOcVFuWEFrQVp4TWVmMXBHYU44R1dhRzMxanVzTnRldVlIdXdmWG80cTBlZl9ydGlnLUtRZDFfa1pCcjd3dW1zX1dfUjAtM0llNDJfTHEtQWs?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-31T04:15:26.000Z",
+      "topics": [
+        "applications and calls"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
     {
       "id": "82c27ce830e478ded7442bcb",
       "title": "Explained: What happens after passing the Kenya Prisons recruitment exercise? - People Daily",
@@ -76,29 +96,9 @@
       "country": "KE",
       "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE12dHZKaDdiS1dTV3FxSDhXLU8yckxGaGphclNSQWQ5eWVfZVdDdWV6bDQxamZzWHpsbWNVZFFQSmlCX2JRa0kxaEtGaUUyX1djMDdEczM1YjJmeV80aHZwUkh4RGVHS3B3blprVXd3?oc=5",
       "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-29T09:29:21.000Z",
+      "publishedAt": "2026-12-29T09:38:53.000Z",
       "topics": [
         "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
-      "id": "4593192b92aa965e10af72a7",
-      "title": "Applications Open for Sustainable Tourism Product Accelerator in Uganda - fundsforNGOs",
-      "summary": "Applications Open for Sustainable Tourism Product Accelerator in Uganda",
-      "deadlineAt": null,
-      "publisherUrl": "https://www2.fundsforngos.org/",
-      "sourceId": "google-news-ug",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "fundsforNGOs",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "UG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRy0wMjJnSTgzNHZvVEpScHlETDZvUFM1MGhTSTRlcmhaZWI5dU5uMEEyS1hnN1Jyc19yNjVVRkRuOXF1ZVNPbjFJTFBtYjlBV19pVHZSYXppZzFqVDlOVm9OYW5jYzdVay1MZ2FoOE8zSGRlUVhjc3AyRldKdWRUVUZmVlYtdk44bXZDVG1CLV8wV1VzYUV0MEd2UnBBTjRhSU53UGZnck90WDRqMEZCajFuRnfSAboBQVVfeXFMTndndnMwTXg0MXNtcm5qakZWNzVsZVhUOEt6QTdTdHdlVi14SUVzWHMybkRCTThZMWp0ZExobFJxckZtYXNBWWd6MWV0VGVINlhHeVE5WGRSQ213UXQteUhUcWpWaW9EMmhrTmVxYXVIS3Z1eEd3dWhFMjkzdTFGUmRvcTl5Y1VDdUE0SXpyd2I1MWo1Q0VWRnZMMVJnZHhHNmFRc3FVZXBPUS1CSHFaV25pWUZ1bDZUZUt3?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-21T06:37:22.000Z",
-      "topics": [
-        "applications and calls"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
