@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T19:47:36.240Z",
+  "generatedAt": "2027-01-02T06:02:15.362Z",
   "successfulFeeds": 7,
   "feedCount": 7,
   "sourceErrors": [],
@@ -44,6 +44,26 @@
   "monitoringMode": "Scheduled RSS discovery; explicit expired deadlines are removed automatically; human verification required before opportunity publication",
   "items": [
     {
+      "id": "6317e595ab3b285db25c0817",
+      "title": "Fully Funded Master's Research Scholarship 2027 at Strathmore University, Kenya | @iLabAfrica Research Scholar Programme - Global South Opportunities",
+      "summary": "Fully Funded Master's Research Scholarship 2027 at Strathmore University, Kenya | @iLabAfrica Research Scholar Programme",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5IeWZXRVZJODcySTN5YmZUemU2LUhUejZKQUZSR1lBQXVXa2JLb3JvZm9lbHdPUzRKdWFYMmdtLWdNYWFHamg4Sk54NUxjdVZwY0lITG1Za3F3YndhUnVISEVGcXA5bENvNmVuNUJhOEQ?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2027-01-01T21:27:29.000Z",
+      "topics": [
+        "scholarships and education"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
       "id": "6fda1097669362f01e91c838",
       "title": "Applications Open: TotalEnergies EP Uganda Girls’ Education Scholarship (Uganda) - fundsforNGOs",
       "summary": "Applications Open: TotalEnergies EP Uganda Girls’ Education Scholarship (Uganda)",
@@ -65,26 +85,6 @@
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
     },
     {
-      "id": "3512d8aa3a942638927284bb",
-      "title": "Judicial Service Commission Kenya Announces Multiple Job Vacancies – 2026/2027 Recruitment - Global South Opportunities",
-      "summary": "Judicial Service Commission Kenya Announces Multiple Job Vacancies – 2026/2027 Recruitment",
-      "deadlineAt": null,
-      "publisherUrl": "https://www.globalsouthopportunities.com/",
-      "sourceId": "google-news-ke",
-      "sourceName": "Google News keyword radar",
-      "publisherName": "Global South Opportunities",
-      "sourceType": "News search feed — independent aggregator",
-      "country": "KE",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJWjNBRG1PVG1TZmF1QUFaRjU3X19FTWtJazYzNkFET1ZVWGlYUy1oSGRoNklFVm4zVUtVcGxkMUlQcF9qWEVxbHNjakZVX3lwelQ2ZFhzLTJ3dmQxNi13YlVWOHdrZHBmdDdfVUFZaVg1SFU?oc=5",
-      "sourceSiteUrl": "https://news.google.com/",
-      "publishedAt": "2026-12-31T08:50:23.000Z",
-      "topics": [
-        "government recruitment"
-      ],
-      "discoveryStatus": "lead-needs-review",
-      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
-    },
-    {
       "id": "c33321d39ceca3f6a327c6c4",
       "title": "MEAL Intern – ACTED Internship Opportunity in Nairobi, Kenya (December 2026) - Global South Opportunities",
       "summary": "MEAL Intern – ACTED Internship Opportunity in Nairobi, Kenya (December 2026)",
@@ -100,6 +100,26 @@
       "publishedAt": "2026-12-31T08:30:26.000Z",
       "topics": [
         "internships and apprenticeships"
+      ],
+      "discoveryStatus": "lead-needs-review",
+      "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
+    },
+    {
+      "id": "3512d8aa3a942638927284bb",
+      "title": "Judicial Service Commission Kenya Announces Multiple Job Vacancies – 2026/2027 Recruitment - Global South Opportunities",
+      "summary": "Judicial Service Commission Kenya Announces Multiple Job Vacancies – 2026/2027 Recruitment",
+      "deadlineAt": null,
+      "publisherUrl": "https://www.globalsouthopportunities.com/",
+      "sourceId": "google-news-ke",
+      "sourceName": "Google News keyword radar",
+      "publisherName": "Global South Opportunities",
+      "sourceType": "News search feed — independent aggregator",
+      "country": "KE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJWjNBRG1PVG1TZmF1QUFaRjU3X19FTWtJazYzNkFET1ZVWGlYUy1oSGRoNklFVm4zVUtVcGxkMUlQcF9qWEVxbHNjakZVX3lwelQ2ZFhzLTJ3dmQxNi13YlVWOHdrZHBmdDdfVUFZaVg1SFU?oc=5",
+      "sourceSiteUrl": "https://news.google.com/",
+      "publishedAt": "2026-12-31T06:49:53.000Z",
+      "topics": [
+        "government recruitment"
       ],
       "discoveryStatus": "lead-needs-review",
       "disclaimer": "A keyword match is not proof that an opportunity is open, genuine or suitable. Check the original source and deadline."
